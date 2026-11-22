@@ -11,12 +11,34 @@ local-data/
 local-lab/
 .worktrees/
 .claude/
+.claude/worktrees/
+.claude/settings.local.json
+__pycache__/
+*.pyc
+
+# Environment files, credentials and secret keys
+.env
+.env.*
+*.env
+*.private.json
+*.key
+*.pem
+
+# Crash dumps, databases and analysis projects
+*.core
+*.dmp
+*.sqlite
+*.gpr
+*.rep/
 
 # Game files, in case one is dropped in by mistake
 *.exe
 *.dll
 *.aya
+*.bea
 *.bes
+*.bik
+*.sav
 *.iso
 
 # The local game folder used during analysis (a user-owned installation), never committed
