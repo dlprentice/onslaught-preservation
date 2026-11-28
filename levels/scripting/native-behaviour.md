@@ -1,7 +1,7 @@
 # Mission-script natives: what each one does
 
 Status: active — static behaviour of 33 mission-script natives, with the names that mislead; no runtime capture
-Last updated: 2026-11-11 (new document)
+Last updated: 2026-11-28 (aligned loose-vs-packed script loading notes with missionscript-iscript-static-contract.md via byte-matched CWorld__LoadScripts 0x0050ac70; earlier, 2026-11-11: new document)
 Evidence: MEASURED — each handler and the code it hands off to is a function of onslaught-decomp that the decompilation lists as matching the retail bytes, so its source is the retail behaviour, read statically; SOURCE — the pinned Onslaught source for the base-class behaviour it contains; INFERRED — what the player sees as a result; UNKNOWN — the open questions at the end.
 Summary: what `SetObjective`, `SetVisible`, `SetTimer`, `SetVar`, the weather natives, `SpawnEscapePod`, `PlayAnimationWait` and the other natives listed below really do, how a native is called, and which names mislead (the "variable" natives are HUD text slots, `SetVar` is a per-thing tuning hook, `SetTimer` queues a `timer` event, `InJetMode` means "not walking").
 Specimen: pristine Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (the file onslaught-decomp matches).
@@ -31,9 +31,10 @@ messages, run cutscenes or control cameras are not covered here.
   [How to read a finding](../../README.md#how-to-read-a-finding) (commit `c3d8ac4`). The natives themselves are not in
   that source.
 - "Shipped use" counts call sites in the loose `.msl` scripts under `data/MissionScripts` of the Steam installation,
-  with `//` and `/* */` comments removed first. It is a corpus observation: it shows that scripts call a native, not that
-  the game reads these loose files rather than packed copies, which the
-  [static contract](missionscript-iscript-static-contract.md) leaves open.
+  with `//` and `/* */` comments removed first. It is a source-corpus observation: retail reads compiled
+  `CMissionScriptObjectCode` synchronously from the level archive's `CDXMemBuffer` via `CWorld__LoadScripts`
+  (`0x0050ac70`; see the [static contract](missionscript-iscript-static-contract.md)), and whether every loose `.msl`
+  file matches its compiled archive bytecode identically is not audited here.
 
 ## How a call runs
 
@@ -184,8 +185,12 @@ Shipped use: 56 sites in 8 files, all in the level 521, 522 and 530 hive-boss sc
 Each is static. The cheapest falsifier is a controlled run of a one-line script in a copy of a level, which this
 document did not do.
 
-1. **Loose or packed scripts.** The counts above come from the loose files. Whether the retail game reads them, or packed
-   copies, is the [static contract](missionscript-iscript-static-contract.md)'s open question.
+1. **Loose sources versus packed bytecode.** The counts above come from the loose `.msl` files under `data/MissionScripts`.
+   Static evidence from `CWorld__LoadScripts` (`0x0050ac70`) establishes that retail synchronously loads compiled
+   `CMissionScriptObjectCode` from the level archive's `CDXMemBuffer` rather than parsing loose `.msl` files at runtime
+   (see the [static contract](missionscript-iscript-static-contract.md)). Whether every loose `.msl` file matches its
+   packed compiled script identically is not audited here. Falsifier: compare decoded native call counts from the
+   compiled `CMissionScriptObjectCode` entries in the level archives against the loose-file counts above.
 2. **The `timer` event's script spelling.** The decompilation lists the event as named `timer` and numbered 2, in a
    table whose names it marks as its own choice (`SCRIPT_EVENT_NAMES`, `ScriptObjectCode.cpp`); no shipped script
    defines it, so how a script declares the handler, and that `SetTimer` reaches it, is unobserved. Falsifier: a script

@@ -1,7 +1,7 @@
 # The Mission script-command registry, recovered from shipped data
 
 Status: active, bounded static registry recovery; boundary and metadata disposition updated
-Last updated: 2026-11-28 (corrected CMessage__ctor arg 5 to CThing* speaker / mSpeaker+mHasSpeaker with voice looked up from mStringId in CMessageBox__StartMessage via CText__GetSoundName and CWaitingThread__StartAsync on COggLoader gVoiceLoader; aligned CUnit__ConfirmedKill and CWorld__GetTextTime; corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
+Last updated: 2026-11-28 (aligned WithPriority suffix notes with CMessageBox__AddMessage 0x004B7CA0 sorting mQueue by mPriority at this+0x2C; corrected CMessage__ctor arg 5 to CThing* speaker / mSpeaker+mHasSpeaker with voice looked up from mStringId in CMessageBox__StartMessage via CText__GetSoundName and CWaitingThread__StartAsync on COggLoader gVoiceLoader; aligned CUnit__ConfirmedKill and CWorld__GetTextTime; corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
 Evidence: MEASURED — abstract interpretation of the stores in
 `gScriptFunctions__initbody` (`0x0052FF30`, earlier `ScriptCommandRegistry__InitBuiltins`) against the pristine specimen,
 reconstructing the record array at `0x0064CE20` and reading its name/handler
@@ -168,8 +168,8 @@ The suffixes on current evidence:
 | --- | --- | --- |
 | `WithCallback` | unsupported | nothing in `PlayCharMessage` registers a callback |
 | `WithFade` | wrong | the two variants it names are the `Wait` forms, which schedule through `CEventManager__GetNextFreeEvent` |
-| `WithPriority` | plausibly right | argument seven (`this+0x2C`) is caller-varied on the `PChar` forms and fixed at ten on the others; see the seven-slot map below |
-| `WithFadeAndPriority` | split | its `Fade` part is wrong, as for `WithFade`; its `Priority` part is plausibly right, as for `WithPriority` |
+| `WithPriority` | confirmed | argument seven (`this+0x2C`, `CMessage::mPriority`) is caller-varied on the `PChar` forms and fixed at ten on the others, and `CMessageBox__AddMessage` (`0x004B7CA0`) inserts into `mQueue` sorted by `mPriority` (lower values earlier, without interrupting the active message); see the seven-slot map below |
+| `WithFadeAndPriority` | split | its `Fade` part is wrong, as for `WithFade`; its `Priority` part is confirmed, as for `WithPriority` |
 
 The correction is therefore the five-row replacement with the registry's script-facing vocabulary. It does not claim that every old suffix described an absent mechanism. Under the naming convention, `WithPriority` still loses to the shipped Tier-2 command names.
 
@@ -272,9 +272,10 @@ Three axes fall out, each on a single slot:
 **Every one of the five passes a script-supplied `string_id` in argument three (`this+0x10`) and the speaking unit (`CUnit *from`, or `NULL` if `mThing` is not a unit) in argument five (`mSpeaker` at `this+0x30` / `mHasSpeaker` at `this+0x38`)** — so all five can carry a voice line (looked up later from `mStringId` by `CText__GetSoundName` inside `CMessageBox__StartMessage`), which closes the Class 2 question from both the constructor and `StartMessage` sides.
 
 Consequences for the three suffixes. `WithPriority` marks a real difference in the call: a
-caller-varied numeric at `this+0x2C` against a fixed ten, which is what a priority would
-look like. That it is a priority is a reading, so its status stays plausible rather than
-measured. `WithFade` is **wrong**: that axis is argument six's scheduling handle, which is
+caller-varied numeric at `this+0x2C` (`CMessage::mPriority`) against a fixed ten, which
+`CMessageBox__AddMessage` (`0x004B7CA0`) uses to insert the message into `mQueue` before the
+first queued item with a strictly greater `mPriority` (without interrupting an already-playing
+message). `WithFade` is **wrong**: that axis is argument six's scheduling handle, which is
 `Wait`. `WithCallback` is **unsupported**: what distinguishes `PlayCharMessage` from
 `AddMessage` is argument one's source, not any callback.
 

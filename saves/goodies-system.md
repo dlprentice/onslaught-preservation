@@ -1,7 +1,7 @@
 # Goodies save and unlock contract
 
 Status: active save contract
-Last updated: 2026-11-28 (updated retired Companion ownership wording and pinned historical Companion paths to commit 51129bab after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion migration into CE noted, current ownership wording and published source named; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (clarified 233 defined non-reserved save slots 0..232 vs 230 wall-displayable slots 0..70 and 74..232; updated retired Companion ownership wording and pinned historical Companion paths to commit 51129bab after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion migration into CE noted, current ownership wording and published source named; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: the 300 Goodie states in the career block, which indices the wall shows, and how unlocks are decided.
 Evidence: MEASURED — pristine instructions and the tracked gold save; SOURCE — `Career.cpp`, `FEPGoodies.cpp`.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -64,7 +64,7 @@ The source table label for Goodie `66` suggests A grades, but the recomputation 
 
 ## Resource and wall evidence
 
-The checked PC install contains 232 matching Goodie archives for 233 displayable save slots. Parsed `GDAT` families were:
+The checked PC install contains 232 matching Goodie archives for 233 defined non-reserved save slots (`0..232`, of which 230 — `0..70` and `74..232` — are displayable on the Goodies wall). Parsed `GDAT` families were:
 
 | Kind | Interpreted family | Count |
 | ---: | --- | ---: |
@@ -73,7 +73,7 @@ The checked PC install contains 232 matching Goodie archives for 233 displayable
 | `2` | video/cutscene | 33 |
 | `3` | level/metadata | 5 |
 
-Every parsed archive's embedded Goodie index matched its filename index. Save index `232` is the only displayable slot without a matching `goodie_232_res_PC.aya` in that corpus.
+Every parsed archive's embedded Goodie index matched its filename index. Save index `232` is the only non-reserved (and wall-displayable) slot without a matching `goodie_232_res_PC.aya` in that corpus.
 
 Goodies `71..73` have source data-table entries, unlock/instruction hooks, and shipped texture-only archives (`ca_be_final01`, `ca_be_final02`, and `ca_bea_battle_pic`). The wall can never show them. The retail wall mapper `get_goodie_number` (`0x0045cb80`) is identical to `FEPGoodies.cpp:393-437`: row 0 gives 0-7, 66-70 (`add eax,0x3a`) and 74-77; row 1 gives 8-65; row 2 gives 201-232; row 3 gives 78-200. No cell produces 71-73, which matches the copied-profile observation of top-row navigation (`66, 67, 68, 69, 70, 74`). `UpdateGoodieStates` can still mark them new, so they can be earned but never viewed. The retired WinUI career editor could preview those shipped artwork resources.
 

@@ -2,7 +2,7 @@
 
 Status: active static contract
 Date: 2026-07-25
-Last updated: 2026-11-28 (corrected 0x004DAFF0 CRound__GetExplosionUnknown34 and 0x004DB090 CRound__GetExplosionRadius ownership/contracts and aligned CRound and UPhysicsManager names across Sections 3.1–3.3 and 6.2 with onslaught-decomp; aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CRound__Unknown4db630, CRound__Unknown4db150, and CRound__Unknown4dac90 in Sections 3.1 and 3.3 with onslaught-decomp; corrected 0x004DAFF0 CRound__GetExplosionUnknown34 and 0x004DB090 CRound__GetExplosionRadius ownership/contracts and aligned CRound and UPhysicsManager names across Sections 3.1–3.3 and 6.2 with onslaught-decomp; aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
 Summary: which record offset each round, weapon-mode, explosion and weapon value id writes, the damage chain for the tutorial rounds, and what stays open.
 Evidence: MEASURED — RTTI descriptors, vtable slots and apply bodies read from the pristine specimen, and the value ids present in the shipped `default physics.dat`; runtime sections cite their own captures, except sections 3.2.1 and 3.2.2, whose receipts are unavailable publicly; INFERRED where marked.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; `data/default physics.dat` SHA-256 `e1fb3dedbeb29b4b4151da2c8cbbdc940b716b1a2321e1d6a9ba1542c74ada14`.
@@ -148,18 +148,18 @@ The names in this section are descriptive semantic labels recovered from callers
 `this+0xf0` (`CRound__ctor 0x004d81e0`, `CRound__Init 0x004d8410`). The reads
 off that pointer line up with the table above:
 
-- `CRound__ArmProjectileAndSpawnTrailEffect` (`0x004db630`):
+- `CRound__Unknown4db630` (`0x004db630`, earlier `CRound__ArmProjectileAndSpawnTrailEffect`):
   multiplies the float at round-definition `+0x2c` by the constant at
   `0x005d8584` to scale the normalised velocity vector — `+0x2c` **is** the
   speed term.
-- `CRound__SpawnConfiguredProjectile` (`0x004db150`) copies `config+0x24`
+- `CRound__Unknown4db150` (`0x004db150`, earlier `CRound__SpawnConfiguredProjectile`) copies `config+0x24`
   (`CRoundLifeSpan`) into the init payload. At `0x004db56d` it compares a
   squared distance with the product of two locals; the branch on
   `config+0x50` (`CRoundBeam`) at `0x004db2bd` selects how the second factor
   is computed. So the check is not a time × speed = range product; its
   factors are not traced here.
 - `CRound__SetTarget` (`0x004daab0`, earlier `CRound__SetTargetReaderIfAllowed`) and
-  `CRound__SelectBestTargetReaderAndSyncAimState` (`0x004dac90`) both gate target
+  `CRound__Unknown4dac90` (`0x004dac90`, earlier `CRound__SelectBestTargetReaderAndSyncAimState`) both gate target
   acquisition when the `CRoundSeek` field (`+0x48`) is nonzero or **`CRoundDamage`
   (`+0x1c`) is negative**: the repair-weapon case (`Repair Pulse Gun` exists in the same
   file).
@@ -299,11 +299,11 @@ changes rather than claimed original source symbols.
 | `0x004DAAB0` -> `0x004DA990` | `CRound__SetTarget` | 159 | Gates target assignment on seek/negative-damage configuration, optionally removes the old reader, binds the new reader, and updates the global tracked-round set. |
 | `0x004DAB50` -> `0x004DAA30` | `CRound__ReleaseTarget` | 77 | Removes owner-monitor/global-set registrations and clears the active target reader. |
 | `0x004DABA0` -> `0x004DAA80` | `CRound__FindTargetNear` | 240 | Scans MapWho within `CRoundJumpRange`, rejects the current target and flag-ineligible entries, and returns the first candidate whose center lies inside the configured radius. |
-| `0x004DAC90` -> `0x004DAB70` | `CRound__SelectBestTargetReaderAndSyncAimState` | 852 | Scores eligible readers in round-local aim space, applies seek-angle/polarity and allegiance gates, binds the best reader, writes aim state, and schedules event 4003. |
+| `0x004DAC90` -> `0x004DAB70` | `CRound__Unknown4dac90` (earlier `CRound__SelectBestTargetReaderAndSyncAimState`) | 852 | Scores eligible readers in round-local aim space, applies seek-angle/polarity and allegiance gates, binds the best reader, writes aim state, and schedules event 4003. |
 | `0x004DAFF0` -> `0x004DAED0` | `CRound__GetExplosionUnknown34` | 152 | Looks up the round's explosion name (`mData->mUnknown08`, i.e., `CRoundExplosion` at `+0x08`) via `UPhysicsManager::GetExplosion` and returns `CExplosionData::mRadius` (`+0x34`), or `0` if not found. |
 | `0x004DB090` -> `0x004DAF70` | `CRound__GetExplosionRadius` | 152 | Looks up the round's explosion name (`mData->mUnknown08`, i.e., `CRoundExplosion` at `+0x08`) via `UPhysicsManager::GetExplosion` and returns `CExplosionData::mDamage` (`+0x38`), or `0` if not found. |
-| `0x004DB150` -> `0x004DB030` | `CRound__SpawnConfiguredProjectile` | 1,185 | Chooses a nearby target or randomized ground point, creates the configured projectile, builds its round-init payload, and dispatches its init virtual. |
-| `0x004DB630` -> `0x004DB510` | `CRound__ArmProjectileAndSpawnTrailEffect` | 541 | For the unarmed torpedo branch, marks launch state, clamps height, normalizes/scales velocity from `CRoundVelocity`, replaces the effect link, creates the configured trail, and synchronizes its transform/time. |
+| `0x004DB150` -> `0x004DB030` | `CRound__Unknown4db150` (earlier `CRound__SpawnConfiguredProjectile`) | 1,185 | Chooses a nearby target or randomized ground point, creates the configured projectile, builds its round-init payload, and dispatches its init virtual. |
+| `0x004DB630` -> `0x004DB510` | `CRound__Unknown4db630` (earlier `CRound__ArmProjectileAndSpawnTrailEffect`) | 541 | For the unarmed torpedo branch, marks launch state, clamps height, normalizes/scales velocity from `CRoundVelocity`, replaces the effect link, creates the configured trail, and synchronizes its transform/time. |
 
 All thirteen independently linked demo bodies again decode with identical
 instruction boundaries, mnemonics, operands after relocation normalization,

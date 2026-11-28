@@ -1,7 +1,7 @@
 # Grade System
 
 Status: active save contract
-Last updated: 2026-11-28 (removed stale "patchers in this repo" wording)
+Last updated: 2026-11-28 (reattributed 0x00468bd5 to CFrontEndData::Init 0x004687e0 instead of non-existent CFrontEnd::LoadSharedResources; removed stale "patchers in this repo" wording)
 Summary: a mission's rank is the float at CCareerNode+0x3C; the converter maps it to S, A-D or E, and -1.0 marks an uncompleted node.
 Evidence: MEASURED — the retail converter and level-map switch; SOURCE — `Career.cpp:1178-1202`; no capture of the map.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -46,7 +46,7 @@ Stuart Gillam's published source (`references/Onslaught/`, pinned as the [README
 
 Retail saves use `-1.0f` (`0xBF800000`) as a sentinel in nodes that are not completed; `Blank` writes it. The converter (`0x00421470`, identical to `Career.cpp:1178-1202`) returns `E` for it, like any `f <= 0`.
 
-The level-select map special-cases exactly `-1.0` (`fcomp` at `0x0046111e`) and substitutes `-`, and a locked world gets a space. But its letter switch (`0x00461153-0x00461166`: the character minus `A`, then a byte table) sends `-`, the space and every character other than `A`-`D` and `S` to the same texture slot as `E` (`[0x0089d82c]`), which `CFrontEnd::LoadSharedResources` fills with `FrontEnd\v2\FE_Ranking_Small_Mask_E.tga` (`0x00468bd5`). So statically an unplayed, unlocked world draws the E mask. No capture has confirmed how it looks.
+The level-select map special-cases exactly `-1.0` (`fcomp` at `0x0046111e`) and substitutes `-`, and a locked world gets a space. But its letter switch (`0x00461153-0x00461166`: the character minus `A`, then a byte table) sends `-`, the space and every character other than `A`-`D` and `S` to the same texture slot as `E` (`[0x0089d82c]`), which `CFrontEndData::Init` (`0x004687e0`, call site `0x00468bd5`) fills with `FrontEnd\v2\FE_Ranking_Small_Mask_E.tga`. So statically an unplayed, unlocked world draws the E mask. No capture has confirmed how it looks.
 
 Rankings above `1.0` give `D - floor(4f)` = `@` or lower, which is not a letter; the map draws those with the E slot too. Editors should keep rankings in `[0, 1]` or `-1.0`.
 

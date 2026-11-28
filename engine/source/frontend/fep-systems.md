@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -82,7 +82,7 @@ The console implementations (`CFEPLoadGame`, `CFEPSaveGame`) contain full save/l
 The load game flow is remarkably straightforward:
 
 ```
-CFEPLoadGame::Load()
+CFEPLoadGame::StartLoad()   // FEPLoadGame.cpp:128; retail 0x00461e20
     │
     ├── Validate mSaveGameNumber != -1 (slot selected)
     │
@@ -90,7 +90,7 @@ CFEPLoadGame::Load()
     │       └── MEMORYCARD.GetCardInfo()
     │
     ├── Allocate buffer via CAREER.SizeOfSaveGame()
-    │       └── Returns sizeof(CCareer) + sizeof(SWORD) in the internal snapshot (numerically close to Steam’s observed 10,004-byte envelope, but not by itself a retail-proof size contract)
+    │       └── Returns sizeof(CCareer) + sizeof(SWORD) on non-PC builds (9,396 + 2 = 9,398 bytes in pinned Career.h, plus XBOX_BLOCK_SIZE on Xbox; stubbed to 0 on TARGET == PC) — 606 bytes smaller than Steam’s observed 10,004-byte envelope
     │
     ├── Read via MEMORYCARD.ReadSave()
     │       └── Copies raw bytes into buffer
@@ -285,15 +285,20 @@ Xbox had a hard limit of 4096 saves due to memory card constraints. The retail W
 ### Save Size Calculation
 
 ```cpp
+// Career.cpp:1151-1163 (#if TARGET != PC; on TARGET == PC, Career.h:138 stubs it to return 0)
 int CCareer::SizeOfSaveGame() {
-    return sizeof(CCareer) + sizeof(SWORD);
-    // sizeof(CCareer) ≈ 10000 bytes
-    // sizeof(SWORD) = 2 bytes (16-bit version word)
-    // Internal-build intuition: ~10002 bytes
+    int retval = sizeof(CCareer) + sizeof(SWORD);
+    // sizeof(CCareer) = 0x24B4 (9,396 bytes) in pinned references/Onslaught/Career.h
+    // sizeof(SWORD)   = 2 bytes (16-bit version word)
+    // Non-PC base size: 9,398 bytes (606 bytes smaller than Steam's 10,004-byte envelope)
+#if TARGET == XBOX
+    retval += XBOX_BLOCK_SIZE;
+#endif
+    return retval;
 }
 ```
 
-**Retail/Steam note (Feb 2026):** the on-disk `.bes` size is **observed fixed at 10,004 bytes** in the Steam build, and includes additional “options + tail” data beyond the fixed CCareer dump. Retail `BEA.exe`:
+**Retail/Steam note (Feb 2026):** the on-disk `.bes` size is **observed fixed at 10,004 bytes** in the Steam build — 606 bytes larger than the pinned source's 9,398-byte base (`+8` bytes in `CCareer` for the retail `mInvertJetYAxis[2]` array, `+512` bytes for 16 options entries, and `+86` bytes for the fixed tail). Retail `BEA.exe`:
 - writes a 16-bit version word at file offset `0x0000`,
 - bulk-copies `0x24BC` bytes of CCareer to `dest + 2`, then
 - appends `0x20 * N` options entries and a fixed `0x56`-byte tail snapshot.

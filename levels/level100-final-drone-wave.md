@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CUnitAI::Unknown3, CEventManager::AddEvent, UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the
@@ -104,7 +104,7 @@ the rebuild's materialized static-world manifest (`<maintainer evidence>`, `17d6
   (`+0x210`, slot 53) is nonzero or its `+0x214` is zero, queuing event 3003 at
   time + 2.0 + r/32768 with one shared-RNG draw (`0x004ff36b`); 3003 queues 3000 for
   the next frame. An active owner runs slot 9 (`0x004fec60`), which calls
-  [`CUnitAI::Update`](../mechanics/ai/CUnitAI__Update__004fef40.md) and requeues
+  [`CUnitAI::Unknown3`](../mechanics/ai/CUnitAI__Update__004fef40.md) (`0x004fef40`, earlier `CUnitAI::Update`) and requeues
   3000 at time + delay. Event 3001 likewise requires `+0x214`.
 - Visibility: an allegiance-0 owner's close-target scan walks list `0x008550c0`
   (`0x004ff7a5-0x004ff7bb`). The `Hangar` script's `SpawnThing` (`0x00536cd0`) gives each drone
@@ -618,7 +618,7 @@ Level-world and spawned units also own AIs: Target Tank and Target Truck
 The four turrets also run the fire-control cycle above. Each AI queues event 3000
 at its construction time. An inactive owner then draws
 once per re-poll, every 2.0–4.0 s plus one frame. An active owner with no target
-takes `Update`'s idle arm: one draw and a delay of 1.5 + r/65536 s when owner `+0x110`
+takes `CUnitAI::Unknown3`'s (earlier `Update`'s) idle arm: one draw and a delay of 1.5 + r/65536 s when owner `+0x110`
 is nonzero, otherwise 3.0 + 2r/65536 s.
 
 Only the Unit 4003 handler (`0x004f98a8-0x004f9972`) writes `+0x110`
@@ -629,7 +629,7 @@ Only the Unit 4003 handler (`0x004f98a8-0x004f9972`) writes `+0x110`
   (dz² + dx²) + dy² from the unit position `+0x1c` is strictly below 2500.0
   (`0x005dfb70`), summed on the x87 without stores.
 - It always takes one draw (`0x004f9924`) and requeues 4003 through
-  `AddEvent_TimeFromNow` at now + 3.0 + (r mod 65536)/65536, reusing the event.
+  `CEventManager::AddEvent` (time-from-now overload, `0x0044b2d0`, earlier `AddEvent_TimeFromNow`) at now + 3.0 + (r mod 65536)/65536, reusing the event.
   `CUnit::Init` queues the first one at −1.0 with no draw.
 - The first-person camera returns the Battle Engine's `+0x1c`. The pan camera
   returns its stored point: the pinned `references/Onslaught/Camera.cpp` spline, updated at end of

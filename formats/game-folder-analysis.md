@@ -1,7 +1,7 @@
 # Game Folder Analysis
 
 Status: historical snapshot — the file layout of the Battle Engine Aquila Steam release as surveyed in December 2025; the format documents linked below hold the current measurements
-Last updated: 2026-11-28 (fixed non-existent ObjectiveComplete/ObjectiveFailed MSL commands to PrimaryObjective*/SecondaryObjective* per IScript.cpp; updated .bes/.bea Tool cell after the 2026-11-21 Companion retirement into Onslaught CE; earlier: 2026-11-06 header added; level, video and resource counts, the level 800 category, the BEA.exe size, the speculative notes and the Tool cell corrected to the format documents)
+Last updated: 2026-11-28 (clarified 233 defined non-reserved goodie save indices 0-232 vs 230 wall-displayable indices 0-70 and 74-232; fixed non-existent ObjectiveComplete/ObjectiveFailed MSL commands to PrimaryObjective*/SecondaryObjective* per IScript.cpp; updated .bes/.bea Tool cell after the 2026-11-21 Companion retirement into Onslaught CE; earlier: 2026-11-06 header added; level, video and resource counts, the level 800 category, the BEA.exe size, the speculative notes and the Tool cell corrected to the format documents)
 Summary: the files, folders and sizes of the Steam release as read in December 2025, with pointers to the level and format documents that now measure each family.
 
 > Historical snapshot (December 2025) of the Battle Engine Aquila Steam release file layout
@@ -180,9 +180,9 @@ Proprietary archive format, extractable with AYAResourceExtractor.
 ### Goodie Resource Files
 
 232 files (`goodie_00` through `goodie_231`) - matches our documentation:
-- 300 save file slots, 233 displayable goodies in retail (indices 0-232)
+- 300 save file slots, 233 defined non-reserved goodie indices in retail (`0-232`), of which 230 are displayable on the Goodies wall (`0-70` and `74-232`; indices `71-73` are stored and earnable with shipped texture archives, but the wall mapper never shows them — see [goodies-system.md](../saves/goodies-system.md))
 - Remaining slots (233-299) are reserved in save storage
-- Slot 232 maps to FMV cutscene 33 (displayable without a `goodie_232_res_PC.aya` resource)
+- Slot 232 maps to FMV cutscene 33 (displayable on the wall without a `goodie_232_res_PC.aya` resource)
 
 ---
 

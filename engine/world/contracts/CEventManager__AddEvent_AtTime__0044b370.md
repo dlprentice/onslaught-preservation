@@ -1,7 +1,7 @@
 # CEventManager__AddEvent_AtTime
 
 Status: active bounded contract
-Last updated: 2026-11-28 (aligned caller names to onslaught-decomp: CAnimation__HandleEvent and CUnitAI__Unknown9; earlier: 2026-11-06 raw instruction bytes removed, the triple defined, a fragment completed, the source commit named, unpublished receipts marked; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28 (noted canonical onslaught-decomp symbol CEventManager__AddEvent for 0x0044b370 absolute-time overload and aligned caller names CAnimation__HandleEvent and CUnitAI__Unknown9; earlier: 2026-11-06 raw instruction bytes removed, the triple defined, a fragment completed, the source commit named, unpublished receipts marked; earlier: research-campaign records removed; findings unchanged)
 Summary: specimen-bound static scheduler contract plus two retained Level-100
 runtime queue envelopes. Two gap-free calls with distinct caller/payload
 identities insert equal-time reused events into one priority-0 ring list in FIFO
@@ -18,6 +18,7 @@ Source File: `references/Onslaught/eventmanager.cpp` at `c3d8ac4` (the README's 
 
 ## Identity
 
+- In [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), `0x0044b370` is `CEventManager__AddEvent` (`CEventManager::AddEvent(const int event_num, CMonitor* to_call, const float& time, ...)`, the absolute-time overload; earlier labelled `CEventManager__AddEvent_AtTime`, retained in this filename/heading for link stability).
 - Body `[0x0044b370,0x0044b5b5)`, 581 bytes / 198 instructions; dated closure SHA-256 `038c8bd8c8886ccda9573fb3c7ea3b7bc2ef477c513c5c853ee8a9f5b1e56b48`.
 - The retained runtime image's same 581-byte body hashes to
   `111aca6daabef73837e0740f27b1b15017c2778f67d8492337f23c564c7b4595`;

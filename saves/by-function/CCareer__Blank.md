@@ -1,7 +1,7 @@
 # CCareer__Blank
 
 Status: active bounded reset contract; original reset-time Goodie recomputation executed
-Last updated: 2026-11-06 (node-count sentence fixed; reserved-dword name marked open; unpublished record labelled)
+Last updated: 2026-11-28 (fixed this+0x2494/+0x2498 ownership to CSArray<BOOL,2> mIsGod cleared by mIsGod.SetAll(FALSE), matching Career.h/Career.cpp and god-mode.md; earlier: 2026-11-06 node-count sentence fixed; unpublished record labelled)
 Summary: rebuilds the authored graph, preserves options and unused storage, and leaves nine Goodies at instruction state.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -36,8 +36,7 @@ A `CCareer` member with no arguments and no return value (`CCareer::Blank()` in 
   - `mKilledThings[5] = 0`
   - `mSlots[32] = 0`
   - `mCareerInProgress = 0` (`this+0x2488`)
-  - `g_bGodModeEnabled = 0` (`this+0x2494`, still cheat-gated)
-  - reserved dword at `this+0x2498 = 0`. Its name is not settled: [god mode](../../mechanics/cheats/god-mode.md) places the per-player god flags at this offset, and [PE mapping](../../platforms/pc/pe-mapping.md) lists `g_bGodModeEnabled` as a BSS runtime global.
+  - `mIsGod[2] = {0, 0}` (`CSArray<BOOL, 2> mIsGod`, cleared by `mIsGod.SetAll(FALSE)` in `Career.cpp`): `this+0x2494` (`mIsGod[0]`, Player 1, BSS `0x00662ab4`, earlier labelled `g_bGodModeEnabled` in [PE mapping](../../platforms/pc/pe-mapping.md)) and `this+0x2498` (`mIsGod[1]`, Player 2, BSS `0x00662ab8`; see [god mode](../../mechanics/cheats/god-mode.md))
   - pending extra-Goodies dword at `this+0x0000 = 0`
   - accumulated new-Goodie count (`0x00662b20`) and first-Goodie flag (`0x00662b24`) cleared to 0
 - Calls `CCareer__UpdateGoodieStates` at end to recompute derived goodies state.

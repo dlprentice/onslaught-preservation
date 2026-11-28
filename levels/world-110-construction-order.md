@@ -1,7 +1,7 @@
 # World 110 construction order, transition and first frames
 
 Status: active static contract for the rebuild's World 110
-Last updated: 2026-11-28 (aligned CWorldMeshList::SpawnUnused and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
+Last updated: 2026-11-28 (aligned CWorld::LoadScripts, CDropshipAI::Unknown3, CUnitAI::Unknown3, CWorldMeshList::SpawnUnused, and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
 Summary: how a Level 100 win leads to World 110, the order in which World 110's
 construction consumes the shared gameplay stream and queues events, what the first
 flush delivers and draws, and when the player gains control.
@@ -73,8 +73,8 @@ player are rebuilt.
 
 The loader is Level 100's; [RLWD and BSWD](level100-construction-order.md#terms-and-event-numbers)
 are defined in the Level 100 note.
-1. World 110's 13 scripts load first, in file order (`LoadScriptEvents` at
-   `0x0050bbde`).
+1. World 110's 13 scripts load first, in file order (`CWorld::LoadScripts` `0x0050ac70`, called at
+   `0x0050bbde`, earlier `LoadScriptEvents`).
 2. The base pass loads the shared base world:
    - the 1,481 pines, one draw and one collision 3000 each;
    - the influence map: one draw (`0x0048bf0f`), 1000 at now + 1.0 +
@@ -309,16 +309,16 @@ The level rows' deliveries:
 | Turret child MOVE (`CComponent` Move `0x00428110`) | one (`0x004284a1`); on its normal path it draws once per Move, and it moves every frame |
 | Battle Engine, landing-craft, tank and fighter MOVEs | none. The dropship guide update draws only in landing states 3 and 5 ([Level 100 table](level100-construction-order.md#what-each-first-delivery-draws)) |
 | Fighter guide 2000 and 2001 | one each, then requeue at now + 0.5 + (r mod 65536) × 2⁻¹⁷ |
-| Lander AI 3000, rows 8 and 20 (AI state 4) | two. The dispatcher (`0x004ff330`) calls `CDropshipAI::Update` (`0x004487e0`: draw `0x0044880f`), then polls (draw `0x004ff371`), then queues 3003 at now + 2.0 + (r mod 65536) × 2⁻¹⁵ |
+| Lander AI 3000, rows 8 and 20 (AI state 4) | two. The dispatcher (`0x004ff330`) calls `CDropshipAI::Unknown3` (`0x004487e0`, earlier `CDropshipAI::Update`: draw `0x0044880f`), then polls (draw `0x004ff371`), then queues 3003 at now + 2.0 + (r mod 65536) × 2⁻¹⁵ |
 | Lander AI 3000, row 12 (landing state 2) | one. Slot 9 (`0x00448580`) does nothing in state 2, then draws (`0x00448763`) and queues 3000 at now + 1.0 + (r mod 65536) × 2⁻¹⁶ |
 | Lander AI 3000, row 13 (airborne) | one (`0x00448763`), same requeue. Its state-0 branch runs the target search (no draw) and steers |
-| Fighter AI 3000 (`CPlaneAI` slot 9 `0x004d21c0`) | the Update's arm draw (see below), then one (`0x004d2434`) and 3000 at now + 0.25 + (r mod 65536) × 2⁻¹⁸ |
-| Turret child and tank AI 3000 (`CUnitAI` slot 9 `0x004fec60`) | the Update's arm draw (see below) |
+| Fighter AI 3000 (`CPlaneAI` slot 9 `0x004d21c0`) | the `Unknown3` arm draw (see below), then one (`0x004d2434`) and 3000 at now + 0.25 + (r mod 65536) × 2⁻¹⁸ |
+| Turret child and tank AI 3000 (`CUnitAI` slot 9 `0x004fec60`) | the `Unknown3` arm draw (see below) |
 | Squad 4002 at −1 (rows 16 and 18) | none while `Process` still returns 1 |
 | Spawner 3000 (row 5) | none; while inactive it re-polls every 0.1 s (`0x004e367d-0x004e36a9`) |
 | INIT_SCRIPT 2001, 2003, collision 3000, animation 3000, motion controller 3000, cockpit 2001, receiver 4000 | none |
 
-- **Update arms.** `CUnitAI::Update` (`0x004fef40`) draws once in its target arm
+- **Update arms.** `CUnitAI::Unknown3` (`0x004fef40`, earlier `CUnitAI::Update`) draws once in its target arm
   (`0x004ff1aa`) or its idle arm, not in its fire-support arm. A target arm can also
   fire through slot 74.
 - **What stays open.** Which arm each turret child, tank and fighter takes at its first

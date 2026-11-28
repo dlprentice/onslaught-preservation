@@ -1,7 +1,7 @@
 # Patch-surface PE mapping (pristine specimen)
 
 Status: active — BSS versus file-backed VAs for this image
-Last updated: 2026-11-28 (clarified that 0x00662F10 CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (clarified 0x00662AB4 first-cut g_bGodModeEnabled as CAREER.mIsGod[0]; clarified that 0x00662F10 CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
 Summary: `file offset = VA − 0x400000` is only valid inside a section's
 raw range. `.data` VirtualSize is far larger than SizeOfRawData, so most
 runtime globals (including `g_bGodModeEnabled`, the mapping table, and
@@ -46,7 +46,7 @@ Same BSS class (not file-patchable):
 
 | VA | first-cut label | refs of the address dword |
 |---|---|---|
-| `0x00662AB4` | `g_bGodModeEnabled` | 1 |
+| `0x00662AB4` | `g_bGodModeEnabled` (`CAREER.mIsGod[0]`, Player 1 god flag; Player 2 `mIsGod[1]` is at `0x00662AB8`) | 1 |
 | `0x00662DD0` | water-death conjunct (not `0x00662DF4`) | 10 |
 | `0x00662DF4` | claimed `g_bDevModeEnabled`; file-flat bytes are UTF-16 `scen` in `.rsrc` | 39 |
 | `0x00679EC1` | `g_bAllCheatsEnabled` | — |

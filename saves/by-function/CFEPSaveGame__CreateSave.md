@@ -1,7 +1,7 @@
 # CFEPSaveGame__CreateSave
 
 Status: mixed — September 27 result branch rechecked; earlier entry-flow summary retains its limits
-Last updated: 2026-11-06 (callee names set to the function-name table; specimen moved into the header; the mapping status dated)
+Last updated: 2026-11-28 (replaced disproven pre-decomp EnumerateSaveFiles_* labels and unnamed 0x00514960 with CPCMemoryCard::GetCardInfo/GetNumSaves/GetSaveName/CreateSave/GetSaveSize per cpcmemorycard-pc-save-backend-semantics.md and onslaught-decomp; earlier: 2026-11-06 callee names set to the function-name table; specimen moved into the header; the mapping status dated)
 Summary: explicit save checks the slot adapter's result, but that adapter discards a close error after a complete item write.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `references/Onslaught/FEPSaveGame.cpp` | Binary: pristine `BEA.exe.original.backup`
@@ -41,12 +41,12 @@ Frontend Save Game menu handler that creates/overwrites a save slot (when allowe
 ## High-Confidence Behavior (Binary Evidence)
 
 - Queries card/device state and save-file counts via:
-  - `0x00514960(...)` (device/card info)
-  - `EnumerateSaveFiles_1(...)` (count saves)
-- Computes required save size via `CCareer__SizeOfSaveGame()` and performs a space/limit check (notably `numsaves > 4095`).
+  - `CPCMemoryCard__GetCardInfo` (`0x00514960`, device/card info)
+  - `CPCMemoryCard__GetNumSaves` (`0x005149c0`, earlier `EnumerateSaveFiles_1`, count saves)
+- Computes required save size via `CCareer__SizeOfSaveGame()` (passed through `CPCMemoryCard__GetSaveSize` `0x00515190`) and performs a space/limit check (notably `numsaves > 4095`).
 - If space is insufficient and overwrite is not allowed, shows a delete/overwrite prompt path.
-- Locates an existing save with the same name via `EnumerateSaveFiles_2(...)` + string compare, recording the existing slot index.
-- Selects a slot / resolves overwrite rules via `EnumerateSaveFiles_Main(device, save_name, &slot, allowed_overwrite)`.
+- Locates an existing save with the same name via `CPCMemoryCard__GetSaveName` (`0x00514a80`, earlier `EnumerateSaveFiles_2`) + string compare, recording the existing slot index.
+- Selects a slot / resolves overwrite rules via `CPCMemoryCard__CreateSave(device, save_name, &slot, allowed_overwrite)` (`0x00514be0`, earlier `EnumerateSaveFiles_Main`).
 - On success (`res == 0`):
   1. allocates `buf` for `size` bytes (the allocator has no name in the function table)
   2. `CCareer__SaveAndMarkInProgress(&CAREER, buf)` (sets `mCareerInProgress` before dumping)
@@ -57,4 +57,4 @@ Frontend Save Game menu handler that creates/overwrites a save slot (when allowe
 ## Notes / Open Questions
 
 - The save/create/write result codes appear to mirror the source build’s `MCE_*` enum (`MCE_SUCCESS`, `MCE_FILEEXISTS`, `MCE_CARDFULL`, `MCE_TOO_MANY_SAVES`, `MCE_NOFILE`, etc.), but the exact numeric mapping in the PC retail build is not fully confirmed as of 2026-10-22.
-- This PC port uses `savegames\\<name>.bes` (see `CPCMemoryCard__WriteSave`), rather than console `MEMORYCARD.*` APIs.
+- This PC port implements the console-shaped `MEMORYCARD.*` interface via `CPCMemoryCard` backed by `savegames\\<name>.bes` files (see [`CPCMemoryCard__WriteSave`](../cpcmemorycard-pc-save-backend-semantics.md)), rather than console memory-card hardware.

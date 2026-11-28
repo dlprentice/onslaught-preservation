@@ -1,7 +1,7 @@
 # Level 100 construction order: shared draws and queued events
 
 Status: active static contract for the Level 100 start of the Godot C# rebuild ([onslaught-godot](https://github.com/dlprentice/onslaught-godot))
-Last updated: 2026-11-28 (aligned CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CMessageBox::RenderBattleLinePulse, CWorld::LoadScripts, CEventManager::AddEvent, CHLCollisionDetector::CheckCollision, CUnitAI::Unknown3, CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
 Summary: the order in which Level 100's construction consumes the shared gameplay
 random stream and queues events, from the base-world pines to the last level-world
 row, and what each event's first delivery draws.
@@ -69,7 +69,7 @@ creates it afresh with seed 123456 at every level start (`0x0046c7e4-0x0046c80d`
   `CGame::ReceiveButtonAction` (`0x0046f96a`, `0x0046fa60`, `references/Onslaught/game.cpp:2677/2716`)
   and the spawn-point pick in `CGame::RespawnPlayer` (`0x00470267`). None runs in
   normal single-player play.
-- `CMessageBox::RenderBattleLinePulseSprites` (12 sites) uses a local generator.
+- `CMessageBox::RenderBattleLinePulse` (`0x004b82b0`, earlier `CMessageBox::RenderBattleLinePulseSprites`; 12 sites) uses a local generator.
 - Two `CWorld::LoadWorld` sites (`0x0050cc62`, `0x0050cc8b`) use a generator seeded
   locally at `0x0050cc3f`.
 
@@ -107,7 +107,7 @@ unless stated.
      `DoesBaseThingExist(world, row)` (`0x0050cf8f`) passes every row on a fresh
      career.
    - The level world's scripts were loaded before this recursive call
-     (`LoadScriptEvents` at `0x0050bbde`), so the base pass's end already collects
+     (`CWorld::LoadScripts` `0x0050ac70`, called at `0x0050bbde`, earlier `LoadScriptEvents`), so the base pass's end already collects
      the unit names the scripts spawn (see step 3).
 2. The level world then allocates its 45 rows, reads past its tree tables and runs
    `Init` for rows 0-44 in file order, with no career gate.
@@ -129,7 +129,7 @@ unless stated.
 
 ## Event placement
 
-`CEventManager::AddEvent_AtTime` (`0x0044b370`,
+`CEventManager::AddEvent` (`0x0044b370`, absolute-time overload, earlier `CEventManager::AddEvent_AtTime`;
 [contract](../engine/world/contracts/CEventManager__AddEvent_AtTime__0044b370.md)):
 - A request at or before now + 0.051 goes to the current ring bucket; a negative
   request is stored as now + 0.0001.
@@ -347,7 +347,7 @@ component `+0x24` (`0x00480a30`, called at `0x004269ec`).
   sum.
 - **Gap above 0.** When the two things' speeds (slot 15) sum to a nonzero value,
   2000 is queued at now + gap / sum, priority 1. Otherwise nothing is queued.
-- **Gap 0 or below.** `HandleCollisionEnter` (`0x00480c90`) runs at once.
+- **Gap 0 or below.** `CHLCollisionDetector::CheckCollision` (`0x00480c90`, earlier `HandleCollisionEnter`) runs at once.
   - When the MapWho cell distance exceeds 1, it only sets the detector flag
     `+0x10`.
   - Otherwise, after an exact overlap test and both mask tests, it calls the
@@ -457,7 +457,7 @@ selective copies and fields left unchanged. `onsldef.msl` names 0 friendly,
   4's (row 16).
 - Lane 2 follows: the Battle Engine's cockpit 2001 and radar-warning receiver 4000
   (0.03 is inside the current bucket's 0.051 window). Neither draws.
-  - Each delivery (`0x004812d0`) re-runs `HandleCollisionEnter` with both components
+  - Each delivery (`0x004812d0`) re-runs `CHLCollisionDetector::CheckCollision` (`0x00480c90`) with both components
     now ready, so the response runs.
   - While the pair still overlaps, it queues another 2000 at −1, which lands in
     bucket 1.
@@ -523,13 +523,13 @@ At frame 2:
 | Event | Handler | Shared draws at delivery |
 | --- | --- | --- |
 | collision 3000 | collision component readiness (`0x00426a20`) | none ([World 110 owner](world-110-initial-constructor-seeds.md#connected-base-tree-prefix-and-numerical-limits)) |
-| detector 2000 | `0x004812d0` → `HandleCollisionEnter` | none through direct calls; for a ready overlapping pair the response `0x004264a0` runs and its virtual callees are open |
+| detector 2000 | `0x004812d0` → `CHLCollisionDetector::CheckCollision` (`0x00480c90`) | none through direct calls; for a ready overlapping pair the response `0x004264a0` runs and its virtual callees are open |
 | animation 3000 | animation `Process` (`0x00404790`), requeued at −1 | none ([World 110 owner](world-110-initial-constructor-seeds.md#initial-scheduled-listeners-remain-distinct)) |
 | Unit 4003 | `CUnit::HandleEvent` (`0x004f98a8-0x004f9972`) | one, then requeue at now + 3.0 + (r mod 65536)/65536 ([final wave](level100-final-drone-wave.md#ai-owners-that-draw-shared-rng)) |
 | fire control 4001 | `0x004fb280` | one, then requeue at now + (r mod 65536) × 0.1/65536 |
 | AI 3000, polling owner | `CUnitAI::HandleEvent` (`0x004ff330`) | one (`0x004ff371`), then 3003 at now + 2.0 + (r mod 65536) × 2⁻¹⁵. An owner polls when inactive (`+0x214` = 0), in deploy state 1 or 2 (`+0x244`), or with its AI switched off (`+0x210` ≠ 0) |
-| AI 3000, active owner | `0x004fec60` → `CUnitAI::Update` (`0x004fef40`) | the idle arm's one draw when there is no target, then 3000 again at now + 1.5 + (r mod 65536) × 2⁻¹⁶ with `+0x110` set, else now + 3.0 + (r mod 65536) × 2⁻¹⁵ (`0x004ff2b3-0x004ff321`, requeue `0x004fef33`); a squad member skips the movement step |
-| AI target search (inside `Update`) | slot 4 (`0x004ff4f0`) calls slot 11 when the AI has no target (`0x004ff6fe`) | `CUnitAI`'s selector (`0x004ff710`) draws once per candidate that passes the side, activity and range tests, and only for a `CUnitIndiscriminate` profile (`0x004ff8c2-0x004ff8d8`). `CRepairPadAI` (Health Pad) differs only in this slot (`0x004d6d10`), which draws nothing. No Level 100 profile is Indiscriminate, so the search draws nothing here |
+| AI 3000, active owner | `0x004fec60` → `CUnitAI::Unknown3` (`0x004fef40`, earlier `CUnitAI::Update`) | the idle arm's one draw when there is no target, then 3000 again at now + 1.5 + (r mod 65536) × 2⁻¹⁶ with `+0x110` set, else now + 3.0 + (r mod 65536) × 2⁻¹⁵ (`0x004ff2b3-0x004ff321`, requeue `0x004fef33`); a squad member skips the movement step |
+| AI target search (inside `Unknown3`) | slot 4 (`0x004ff4f0`) calls slot 11 when the AI has no target (`0x004ff6fe`) | `CUnitAI`'s selector (`0x004ff710`) draws once per candidate that passes the side, activity and range tests, and only for a `CUnitIndiscriminate` profile (`0x004ff8c2-0x004ff8d8`). `CRepairPadAI` (Health Pad) differs only in this slot (`0x004d6d10`), which draws nothing. No Level 100 profile is Indiscriminate, so the search draws nothing here |
 | AI 3001 (Warehouse) | `0x004feac0` | one (`0x004feb80`) when no target is found, then 3001 at now + 1.0 + (r mod 65536) × 2⁻¹⁶ |
 | script 2003 | `0x005335a0` | none; it calls the script's `ready()` event |
 | influence 1000 | `CInfluenceMap` handler (`0x0048c120`) → `0x0048b8e0(1)` | one (`0x0048bf0f`), then a new 1000 at now + 1.0 + (r mod 65536) × 2⁻¹⁶. Load starts two such chains (base pass and tail), so about two draws per 1-2 s all level |

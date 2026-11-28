@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28 (corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28 (clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -1441,7 +1441,7 @@ Career allocates 300 four-byte Goodie states:
 GS_UNKNOWN, GS_INSTRUCTIONS, GS_NEW, GS_OLD
 ```
 
-The wall's source descriptor table contains 232 visible Goodie entries.
+The wall's source descriptor table contains 232 `CGoodieData` entries (`0..231`; the four-row wall grid displays 230 cells covering `0..70` and `74..232`, omitting `71..73`, see [Goodies wall: exact topology](#goodies-wall-exact-topology)).
 MissionScript uses 1-based Goodie ids while the Career array is zero-based;
 retail static work maps script `N` to Career index `N-1`. Preserve all 300
 storage entries even though the source wall has fewer content descriptors.

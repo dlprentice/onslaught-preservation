@@ -1,7 +1,7 @@
 # MSL Mission Scripting Language
 
 Status: active — the `.msl` language reference: syntax conventions and corpus observations, not runtime proof
-Last updated: 2026-11-11 (pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
+Last updated: 2026-11-28 (fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
 Summary: the `.msl` mission language's conventions, command families and examples, with corpus observations labelled as such.
 
 **Battle Engine Aquila** uses a custom `.msl` mission language for objectives,
@@ -14,9 +14,12 @@ keeps the reusable language conventions and examples.
 The retail binary contains the MissionScript/IScript interpreter and command
 registry described by the
 [static contract](missionscript-iscript-static-contract.md).
-That static evidence does not yet prove whether retail selects loose or packed
-scripts, nor the visible or gameplay effect of a command. The project has no
-active MSL compiler, interpreter, or proven live loose-script override.
+`CWorld__LoadScripts` (`0x0050ac70`) synchronously reads compiled
+`CMissionScriptObjectCode` (`0x00538ec0`) from the level archive's
+`CDXMemBuffer` rather than parsing loose `.msl` files at runtime; that static
+evidence does not by itself prove the visible or gameplay effect of a command.
+The project has no active MSL compiler, interpreter, or proven live
+loose-script override.
 
 ## File Structure
 
@@ -308,7 +311,7 @@ PlayCharMessage(P_TATIANA, MESSAGE_CONSTANT, delay);
 // Play and wait for completion
 PlayCharMessageWait(P_TATIANA, MESSAGE_CONSTANT, delay);
 
-// Priority versions: PlayPCharMessage takes a script-supplied numeric argument; whether it sets priority or interrupts is not established (see the command registry)
+// Priority versions: pass 4th arg as CMessage::mPriority (+0x2C) for sorted queue insertion in CMessageBox::AddMessage (lower values sort earlier; PlayCharMessage uses fixed 10; does not interrupt an already-playing message; see the command registry and runtime page)
 PlayPCharMessage(P_KRAMER, MESSAGE_CONSTANT, delay, priority);
 PlayPCharMessageWait(P_KRAMER, MESSAGE_CONSTANT, delay, priority);
 
@@ -386,8 +389,9 @@ GameTime();               // Get elapsed game time in seconds
 ### Animation
 
 ```msl
-PlayAnimation("animation_name", looped, wait);
-PlayAnimationWait("animation_name", looped, wait);  // Block until complete
+// Both call CComplexThing::SetAnimMode(mode, resetFrame, forceLooped) (IScript.cpp; thing.h:284-285); there is no wait argument
+PlayAnimation("animation_name", resetFrame, forceLooped);
+PlayAnimationWait("animation_name", resetFrame, forceLooped);  // Block until complete (see runtime page)
 ```
 
 ### Score and Career

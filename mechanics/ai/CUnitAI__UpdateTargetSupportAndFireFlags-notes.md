@@ -3,7 +3,7 @@
 > Address: `0x004ff4f0`
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-28 (aligned 0x00445900 caller name to CDiveBomberAI__Unknown9 per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, Specimen line added; the GetSquadNB source is named by its pinned call sites; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned dark/rival control identities 0x004ffe00 CUnitAI__NewSweep and 0x004ffdd0 CUnitAI__Unknown4ffdd0, plus CUnitAI__Unknown4/Unknown3/Unknown11 and CDiveBomberAI__Unknown9 per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, Specimen line added; the GetSquadNB source is named by its pinned call sites; earlier: research-campaign records and decompiler-style code removed)
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact branch-specific reader transactions, ordered prerequisite/final
@@ -19,15 +19,16 @@ replay was preregistered with exact positive and dark controls, reached the wrap
 
 - The per-function contract moved to the decompilation notes (not yet published; see
   [DECOMP-BOUND.md](../../DECOMP-BOUND.md)).
+- In [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), `0x004ff4f0` is `CUnitAI__Unknown4` (virtual slot 4).
 - Body `[0x004ff4f0,0x004ff70a]`, 539 bytes; pristine-body SHA-256
   `4bf6a880bceb0db303c5adab07deb05430df97d61a8bdbe34b99cb608958f60d`.
 - ABI: a member with the receiver in ECX, no stack arguments and no result. Runtime carries the receiver in `ECX`;
   EAX at return is residual and has no scalar return meaning.
-- Runtime caller census: 167 calls from `CUnitAI__Update` site `0x004fef4a`;
+- Runtime caller census: 167 calls from `CUnitAI__Unknown3` (`0x004fef40`, earlier `CUnitAI__Update`) site `0x004fef4a`;
   two from `CDiveBomberAI__Unknown9` (`0x00445900`) at `0x004459c9` and
   `0x004459f5`.
 - The previously missing hottest static edge is measured at runtime:
-  ff4f0 calls `CUnitAI__SelectOrRefreshCloseTarget_004ff710` only at
+  ff4f0 calls `CUnitAI__Unknown11` (`0x004ff710`, earlier `CUnitAI__SelectOrRefreshCloseTarget_004ff710`) only at
   `0x004ff702`, 86 times.
 
 ## Exact branch-specific state transactions
@@ -111,7 +112,7 @@ and ballistic reach or line/clearance feasibility. It is a prerequisite:
 every one of the four slot-4/slot-11 transactions branches away when B is zero.
 A, stored at `this+0x18`, repeats the range/height wrapper around its distinct
 delegate and supplies the final aim-angle/obstruction fire acceptance that
-`CUnitAI__Update` later requires before entering its firing arm. All four UnitAI
+`CUnitAI__Unknown3` (`0x004fef40`, earlier `CUnitAI__Update`) later requires before entering its firing arm. All four UnitAI
 sites pass A context zero. The PC wrapper/delegate outputs are exactly `{0,1}`;
 Xbox and PS2 wrappers reproduce the order but forward console delegates whose
 complete exit domains remain unenumerated. “B prerequisite” and “A final
@@ -135,8 +136,8 @@ copied capture target SHA-256
   more than one ff710 call.
 - Receiver containment is `50⊆76`. This proves one shared runtime envelope in
   this trace; it does not prove all ff4f0 paths select/refresh a close target.
-- The positive formation-builder rival ran 73/73/73 with exact caller/body
-  boundaries and disjoint receivers. The exact dark CWaypoint body stayed
+- The positive rival `CUnitAI__Unknown4ffdd0` (`0x004ffdd0`) ran 73/73/73 with exact caller/body
+  boundaries and disjoint receivers. The exact dark `CUnitAI__NewSweep` (`0x004ffe00`, earlier misattributed as `CWaypoint__RandomizeOffsetVectors`) body stayed
   0/0/0. Both preregistered controls survived.
 - After excluding metadata and target rows, all event/invocation rows for
   targets 0..2 match run-a byte-for-byte; both normalized streams SHA-256 to

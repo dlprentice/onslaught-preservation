@@ -1,7 +1,7 @@
 # `CTokenArchive` particle grammar and reference semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-06 (source file checked against the public reference fork; drive-letter build path, stale correction sentence and undated headings fixed; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (reattributed 0x0048de00 to CDXMemBuffer::ReadLine and aligned CTokenArchive::ReadToken/SetFixup/SetFloatRef/HandleRelocation, CompareDescriptorName, and CParticleSet::Create/ReadData names to onslaught-decomp; earlier: 2026-11-06 source file checked against the public reference fork; drive-letter build path, stale correction sentence and undated headings fixed; earlier: neutral evidence wording)
 Evidence: MEASURED — complete pristine retail bodies, exact parser tables,
 particle-set files, callers, memory layout, and twelve normalized-identical PC
 demo twins; October adds bounded original-code numeric/header comparisons.
@@ -41,11 +41,13 @@ and `cf9ea88b76d7a3e1a8f91f22bb9f41e4605055642dd855679bd2599cfefea4fc`.
 
 ## Grammar and parser
 
-`CTokenArchive::ReadLine` delegates to the existing buffered-file owner and
-removes one terminal line-feed byte. `ReadNextToken` reads at most 999 bytes
-into a 1,000-byte global line buffer, scans the first two whitespace-delimited
-words, then performs a case-sensitive linear lookup through token IDs 0..123.
-Unknown names write token ID `-1` and fail.
+`CDXMemBuffer::ReadLine` (`0x0048de00`) calls `CDXMemBuffer::ReadString`
+(`0x00548820`) on the buffered file and removes one terminal line-feed byte.
+`CTokenArchive::ReadToken` (`0x004f57b0`, earlier `ReadNextToken`) calls
+`mFile->ReadLine(sLine, 999)` to read at most 999 bytes into a 1,000-byte global
+line buffer, scans the first two whitespace-delimited words, then performs a
+case-sensitive linear lookup through token IDs 0..123. Unknown names write token
+ID `-1` and fail.
 
 The 124 names form the complete shipped particle descriptor grammar. Across
 `MainSet.par`, `Frontend.par`, and `ModelViewer.par`, the sealed corpus accounts
@@ -149,7 +151,7 @@ Maintainer reproduction owner:
 ## Composed numeric and header reads — 2026-10-01
 
 The maintainer reproduced twelve authored ASCII streams through 38 complete ReadToken
-calls, executing original ReadLine `0x0048de00`, ReadString `0x00548820`, token-name
+calls, executing original `CDXMemBuffer::ReadLine` `0x0048de00`, `CDXMemBuffer::ReadString` `0x00548820`, token-name
 lookup and the admitted CRT scanner. Input is an explicit ready-memory last block;
 refill, allocation and unadmitted code are refused. This is original code under
 Unicorn with control word `0x027f`, not a native complete-game run.
@@ -242,22 +244,28 @@ The loader allocates an exact `0x1388c`-byte workspace:
 - 10,000 destination pointers beginning at `+0x0c`;
 - 10,000 allocated reference-name pointers beginning at `+0x9c4c`.
 
-`BindIndexedFieldPointer` places a caller's field address in the destination
-table. `RegisterReferenceFixup` stores an accompanying scalar in a two-word
-record and binds its second word as the destination. No body in this unit checks
-the 10,000-entry bound or a failed name allocation.
+`CTokenArchive::SetFixup` (`0x004f5b70`, earlier `BindIndexedFieldPointer`)
+places a caller's field address in the destination table.
+`CTokenArchive::SetFloatRef` (`0x004f5b80`, earlier `RegisterReferenceFixup`)
+stores an accompanying scalar in a two-word record and binds its second word as
+the destination. No body in this unit checks the 10,000-entry bound or a failed
+name allocation.
 
-`ResolveReferences` walks the particle objects through their `+0x38` next
-links, builds a temporary pointer array, and resolves every pending name with
-CRT `bsearch`. The previously unnamed adjacent function at `0x004f5c70` is the
-missing comparator: a case-insensitive string compare of the search key with the object's name field at +4. `CreateByType` inserts
-the same list in case-insensitive name order, closing the sort/search contract.
-Each fixup receives the matched object pointer or null; every allocated name
-and the temporary array is freed, and pending count is reset to zero.
+`CTokenArchive::HandleRelocation` (`0x004f5ba0`, earlier `ResolveReferences`)
+walks the particle objects through their `+0x38` next links, builds a temporary
+pointer array, and resolves every pending name with CRT `bsearch`. The
+previously unnamed adjacent function at `0x004f5c70` (`CompareDescriptorName` in
+[onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)) is the
+missing comparator: a case-insensitive string compare of the search key with the
+object's name field at +4. `CParticleSet::Create` (`0x004cc020`, earlier
+`CreateByType`) inserts the same list in case-insensitive name order, closing
+the sort/search contract. Each fixup receives the matched object pointer or
+null; every allocated name and the temporary array is freed, and pending count
+is reset to zero.
 
 ## Particle factory and format coverage
 
-`CParticleSet::LoadFromArchive` validates header tokens 0, 1, and 2; reads each
+`CParticleSet::ReadData` (`0x004cd7f0`, earlier `CParticleSet::LoadFromArchive`) validates header tokens 0, 1, and 2; reads each
 descriptor's type/name through tokens 3 and 4; creates its object; dispatches
 the object's token loader; then performs one reference-resolution pass. The
 factory/RTTI/vtable joins identify all thirteen released descriptor types:
@@ -274,7 +282,7 @@ two with no suffix), masking the defect in the retail corpus.
 
 ## The `Write*` bodies are not writers
 
-The five helpers have 141 direct calls from descriptor `WriteTokenFields`
+The five helpers have 141 direct calls from descriptor `Write` (earlier `WriteTokenFields`)
 bodies and format the expected textual shapes: integer, float, raw string,
 object name or `NONE`, and float plus object name or `NONE`. However, each one
 only calls `sprintf` into a private 400-byte stack buffer and returns. There is

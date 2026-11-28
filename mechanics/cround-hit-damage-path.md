@@ -1,7 +1,7 @@
 # `CRound::Hit`, configured explosion creation, and `CExplosion::Hit`
 
 Status: active, bounded semantic contract
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, CExplosion__Unknown67, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, CExplosion__Unknown67, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, CCSPersistentThing::MovedSector, and CHLCollisionDetector methods including MovedSector 0x00481060; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — pristine retail bytes, strict RTTI/vtables, exact data
 records, dated static exports, replicated runtime carriers, and independent
 PC-demo normalized bodies; SOURCE — pinned `CThing`/init layouts and virtual
@@ -301,8 +301,8 @@ The alternate lifecycle is now bounded as well. When
 `0x400` and schedules event number 3000 after the initializer's
 `mTimeBeforeStart` (`NEXT_FRAME`, `-1.0f`, by default in the pinned source).
 `CCSPersistentThing::HandleEvent @ 0x00426A20` restores the bit only for that
-event number. Its slot-5 bridge at `0x00426A00` forwards subsequent
-previous/current sector changes to `CHLCollisionDetector::ProcessMapWhoCollisionSweep`,
+event number. Its slot-5 bridge `CCSPersistentThing::MovedSector @ 0x00426A00` forwards subsequent
+previous/current sector changes to `CHLCollisionDetector::MovedSector @ 0x00481060` (earlier `CHLCollisionDetector::ProcessMapWhoCollisionSweep`),
 which visits only newly entered 3x3 MapWho cells across descending layers and
 uses the same mutual-filter/pair-dispatch machinery. This closes the static
 immediate-versus-delayed readiness design without claiming an exact observed

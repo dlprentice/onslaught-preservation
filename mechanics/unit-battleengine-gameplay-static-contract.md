@@ -1,7 +1,7 @@
 # Unit / BattleEngine / gameplay static contract
 
 Status: bounded retail static map; not runtime gameplay proof
-Last updated: 2026-11-28 (aligned CUnit and CBattleEngine function names to byte-matched onslaught-decomp identities; earlier: 2026-11-06 weapon caller renamed, unpublished function notes marked, Z values in decimal; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (aligned CUnit, CBattleEngine including CBattleEngine__MassiveHackPutUsInRightMesh 0x00406460, and CRound__Unknown4db150/0x004db630 function names to byte-matched onslaught-decomp identities; earlier: 2026-11-06 weapon caller renamed, unpublished function notes marked, Z values in decimal; earlier: neutral evidence wording)
 Summary: retained gameplay routing plus specimen-bound aircraft arithmetic, provider, debris and squad-registration findings.
 Evidence: MEASURED — October 1 whole-section/relocation match, bounded original-code arithmetic and squad instruction reads; the retained map sections keep their July 16 evidence limits.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -151,7 +151,7 @@ Private decoded evidence is under
   is the shared movement/control handoff.
 - `CBattleEngine__HandleLocks` maintains target locks and calls
   `CBattleEngine__GetClosestLockableUnit` (`0x00406da0`, earlier `CBattleEngine__SelectNearestForwardTargetFromGlobalSet`; in the decompilation notes, not yet published).
-- `CBattleEngine__SwapPrimarySecondaryPartReadersForState` (in the decompilation notes, not yet published)
+- `CBattleEngine__MassiveHackPutUsInRightMesh` (`0x00406460`, earlier `CBattleEngine__SwapPrimarySecondaryPartReadersForState`; in the decompilation notes, not yet published)
   is the observed walker/jet reader swap boundary.
 - `CBattleEngine__HandleEvent`, volume-group helpers, and morph/state helpers
   connect events and selection state; runtime input and morph behavior remain
@@ -166,8 +166,9 @@ configuration reset notes under
 
 Static weapon/projectile anchors include `CWeapon__HandleEvent` (formerly `CWeapon__HandleFireBurstEvent`),
 `CWeapon__Fire` (formerly `ProjectileBurst__SpawnFromPercentBucketFallback`),
-`CWeapon__SpawnRound` (formerly `ProjectileBurst__SpawnFromCurrentPreset`), `CRound__SpawnConfiguredProjectile`,
-and `CRound__ArmProjectileAndSpawnTrailEffect`.
+`CWeapon__SpawnRound` (formerly `ProjectileBurst__SpawnFromCurrentPreset`),
+`CRound__Unknown4db150` (`0x004db150`, earlier `CRound__SpawnConfiguredProjectile`),
+and `CRound__Unknown4db630` (`0x004db630`, earlier `CRound__ArmProjectileAndSpawnTrailEffect`).
 `CBattleEngine__StartLock` (`0x00406fc0`, earlier `CBattleEngine__AddProjectile`; in the decompilation notes, not yet published)
 is the BattleEngine-facing lock-entry handoff. These relationships do not prove exact
 retail `CWeapon::Fire` identity, firing cadence, collision, damage, or stealth
