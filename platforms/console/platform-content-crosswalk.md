@@ -2,7 +2,7 @@
 
 Status: active, bounded platform/content finding
 Date: 2026-08-22
-Last updated: 2026-11-06 (the Xbox table's 34-ID difference stated as a lack, placeholders replaced, PS2 receipt location stated; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (aligned CWorld__IsMultiplayer 0x0050d7d0 and CWorld__Load 0x0050b520 names in crosswalk and TSV per onslaught-decomp; earlier: 2026-11-06 the Xbox table's 34-ID difference stated as a lack, placeholders replaced, PS2 receipt location stated; earlier: links updated for the onslaught-preservation layout)
 Summary: PS2's six canonical language tables are byte-identical to PC, all three
 platforms carry the same 43 mission titles, and the English character profiles
 agree; PS2-only `000` and `888` and PC/Xbox-only `201` are three distinct world
@@ -151,7 +151,7 @@ The second pass resolves the container roles without inventing normal reach:
 | Resource | Exact nested identity | Authored/container role | Reach boundary |
 | --- | --- | --- | --- |
 | PS2 `000` | 11,432,464 bytes, SHA-256 `fdd9aa99…ce058`; `WDAT=(-1,0)`; RLWD version 48, header id 0, mode field 0; configurations Blaster/Laser/Sniper/Standard; 0 compiled scripts | A real world-0 AYA with all eleven expected top-level resource families, 245 TEXT and 25 MESH chunks. It is not `base`, `Frontend`, or `Loading`: PS2 carries separate RCDF rows for all three. | Its PC loose shelf is one empty `level000/text.stf`. No normal gameplay, developer-page, or tool route is proved, so purpose remains unresolved. |
-| PS2 `888` | 17,638,345 bytes, SHA-256 `a3a2f8fc…eea96`; `WDAT=(-1,888)`; RLWD version 50, header id 888, mode field 2; Standard/Laser/Blaster; 3 compiled scripts | A real multiplayer world-888 AYA. The 272 logical asset occurrences include `fenrir-multiplayer.msh` and the `f_ventura*` family; the six-file loose shelf names Fenrir, Venturer, and opposing win events. | Retail `CWorld__IsMultiplayerMode` accepts mode 1 or 2, and `CGame__IsMultiplayer` accepts levels 850..899. The normal multiplayer frontend is narrower at 850..879, so 888 is not proved normally selectable. |
+| PS2 `888` | 17,638,345 bytes, SHA-256 `a3a2f8fc…eea96`; `WDAT=(-1,888)`; RLWD version 50, header id 888, mode field 2; Standard/Laser/Blaster; 3 compiled scripts | A real multiplayer world-888 AYA. The 272 logical asset occurrences include `fenrir-multiplayer.msh` and the `f_ventura*` family; the six-file loose shelf names Fenrir, Venturer, and opposing win events. | Retail `CWorld__IsMultiplayer` (`0x0050d7d0`, earlier `CWorld__IsMultiplayerMode`) accepts mode 1 or 2, and `CGame__IsMultiplayer` accepts levels 850..899. The normal multiplayer frontend is narrower at 850..879, so 888 is not proved normally selectable. |
 | PC/Xbox `201` | PC/Xbox both carry `WDAT=(2,201)`, RLWD version 50, header id 201, mode field 0, Aquila Prototype, and 13 compiled scripts | A real world-201 container on both platforms, not a set marker. PC also installs a 16-file `level201` source shelf whose `LevelScript.msl` reuses `Level200/text.stf`. | It is absent from the 43-node career graph. The retail PC parser accepts `-level N`, but normal PC/Xbox frontend reach and PS2 routing are not proved. |
 
 Across these rows, `WDAT=(a,b)` gives the raw pair in the world's `WDAT` entry: `b` equals the RLWD header id in each row, and `a` (-1 or 2) is not identified in this repository. In each row `a` differs from the RLWD mode field.

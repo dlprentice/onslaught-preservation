@@ -1,7 +1,7 @@
 # MissionScript / IScript static contract
 
 Status: active — bounded static contract; not runtime script proof
-Last updated: 2026-11-11 (pointers to the script-native and runtime pages; earlier: Summary, Evidence and Specimen lines added; function-level note labels aligned)
+Last updated: 2026-11-28 (corrected script loading row: synchronous CWorld__LoadScripts -> CMissionScriptObjectCode__ctor instead of misattributed CXBOXAsyncCache async loader; earlier: 2026-11-11 pointers to the script-native and runtime pages; earlier: Summary, Evidence and Specimen lines added; function-level note labels aligned)
 Summary: The implementation-facing static contract for the retail MissionScript and IScript interpreter, and what that evidence does not prove.
 Evidence: MEASURED for the registry table layout and names, graded in [mission-script-command-registry.md](mission-script-command-registry.md); the Goodie save offsets are graded in [goodies-system.md](../../saves/goodies-system.md); UNKNOWN for handler signatures, argument contracts and runtime command effects.
 Specimen: pristine PC retail `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -41,7 +41,7 @@ current sources.
 | Command registry | `gScriptFunctions__initbody` (`0x0052ff30`, earlier `ScriptCommandRegistry__InitBuiltins`) associates known command names with descriptor slots and handler entries. Exact descriptor field layout and arity remain incomplete. |
 | VM dispatch | `CAsmInstruction__Spawn` (`0x0052d3d0`) creates 27 exact strict-RTTI instruction families for serialized opcodes `0x00..0x1a`; `CDataType__Create` (`0x0052ec60`) creates datatype families; `CVM__Run` (`0x00539b00`) and `CInstructionOP_CALL__Execute` (`0x0052ea40`) form the interpreter/call spine. Eight executor effects remain open. |
 | Event lifecycle | `IScript__PostEvent` → `CScriptEventNB__PostEvent` → `CEventFunction__Execute` → `CVM__CallFunction` is the static event path. |
-| Script loading | `CMissionScriptObjectCode__StartLoadAsync` and `CMissionScriptObjectCode__LoadAsync` load script object code through a `CDXMemBuffer`; packed-versus-loose source selection remains a runtime question. |
+| Script loading | `CWorld__LoadScripts` (`0x0050ac70`) synchronously constructs `CMissionScriptObjectCode` (`0x00538ec0`, via `new(MT_SCRIPT) CMissionScriptObjectCode(file)`) from a `CDXMemBuffer`; `CMissionScriptObjectCode` has only `scalar_deleting_dtor` (`0x00538ea0`), `ctor` (`0x00538ec0`), `Clone` (`0x00539040`), `dtor` (`0x005391a0`), and `LoadSpawnedMeshes` (`0x005392a0`). Earlier notes misattributed the adjacent `CWaitingThread` loader (`CXBOXAsyncCache__Run` `0x00539ca0`, `CXBOXAsyncCache__LoadFile` `0x00539dc0`, used by `CFEPGoodies`, not mission scripts) as `CMissionScriptObjectCode__StartLoadAsync` / `LoadAsync`. |
 | Object bridge | `GetThingRef` and `SpawnThing` bridge scripts to world/thing/spawner systems; corpus name matches do not prove runtime object identity or spawning. |
 | Save bridge | `SetGoodieState` / `GetGoodieState` use one-based script indices. For supported displayable entries, `save_index = script_index - 1` and the true-view dword offset is `0x1F46 + 4 * save_index`. Reserved Goodie rows remain preserve-only. |
 | Player/HUD/audio commands | Static handler/name evidence exists for score, stealth, cockpit, objective, message, audio, HUD, variable, camera, vector/range, and thing-value families. It does not prove visible/audible effects. |

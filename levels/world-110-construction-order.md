@@ -1,7 +1,7 @@
 # World 110 construction order, transition and first frames
 
 Status: active static contract for the rebuild's World 110
-Last updated: 2026-11-28 (aligned Random__NextLCGAbs to CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
+Last updated: 2026-11-28 (aligned CWorldMeshList::SpawnUnused and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
 Summary: how a Level 100 win leads to World 110, the order in which World 110's
 construction consumes the shared gameplay stream and queues events, what the first
 flush delivers and draws, and when the player gains control.
@@ -90,7 +90,7 @@ are defined in the Level 100 note.
    - The pre-run value arrives after FINISHED_PRE_RUN was queued, so every level's
      pre-run lasts 3.0 s.
    - The pan length is used. It is 2.0 s for World 110 and 6.0 s for Level 100.
-5. The tail runs `SpawnInitialThings`, one influence draw with its new 1000, and
+5. The tail runs `CWorldMeshList::SpawnUnused` (`0x0050dcb0`, earlier `SpawnInitialThings`), one influence draw with its new 1000, and
    1001 at now + 0.25. World 110's scripts call no `SpawnThing`, so there are no
    warm-up units.
 

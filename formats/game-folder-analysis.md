@@ -1,7 +1,7 @@
 # Game Folder Analysis
 
 Status: historical snapshot — the file layout of the Battle Engine Aquila Steam release as surveyed in December 2025; the format documents linked below hold the current measurements
-Last updated: 2026-11-28 (updated .bes/.bea Tool cell after the 2026-11-21 Companion retirement into Onslaught CE; earlier: 2026-11-06 header added; level, video and resource counts, the level 800 category, the BEA.exe size, the speculative notes and the Tool cell corrected to the format documents)
+Last updated: 2026-11-28 (fixed non-existent ObjectiveComplete/ObjectiveFailed MSL commands to PrimaryObjective*/SecondaryObjective* per IScript.cpp; updated .bes/.bea Tool cell after the 2026-11-21 Companion retirement into Onslaught CE; earlier: 2026-11-06 header added; level, video and resource counts, the level 800 category, the BEA.exe size, the speculative notes and the Tool cell corrected to the format documents)
 Summary: the files, folders and sizes of the Steam release as read in December 2025, with pointers to the level and format documents that now measure each family.
 
 > Historical snapshot (December 2025) of the Battle Engine Aquila Steam release file layout
@@ -132,8 +132,10 @@ LevelWon()
 LevelLost()
 
 // Objective system
-ObjectiveComplete(id)
-ObjectiveFailed(id)
+PrimaryObjectiveComplete(num, TEXT)
+PrimaryObjectiveFailed(num, TEXT)
+SecondaryObjectiveComplete(num, TEXT)
+SecondaryObjectiveFailed(num, TEXT)
 
 // Special scripts found:
 hack.msl                  # In level741, level742 - hacking gameplay?

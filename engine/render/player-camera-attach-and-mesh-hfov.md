@@ -1,7 +1,7 @@
 # The player camera, the cockpit attach, and what `HFOV` means
 
 Status: active — partial September 27 recheck; earlier sections remain inherited evidence
-Last updated: 2026-11-28 (aligned 0x004b27a0 CMeshPart__Deserialize, 0x004dbff0 CRTCutscene__GetMovieCameraPosition, 0x004b0fb0 CMeshPart__GetWorldTransforms, 0x00550b10 CRenderInfo__SetProjection, and 0x004b1a40 CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected 0x005d8838 @0x8 vtable and 0x0053bb50 Render to CDXCockpit, and CMesh__Load to CMesh__InitFromMem 0x004a5b70; aligned 0x004b27a0 CMeshPart__Deserialize, 0x004dbff0 CRTCutscene__GetMovieCameraPosition, 0x004b0fb0 CMeshPart__GetWorldTransforms, 0x00550b10 CRenderInfo__SetProjection, and 0x004b1a40 CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
 Summary: original camera/projection findings, with a bounded recheck of position
 identities and aggregate result transport appended below. Other earlier claims
 were not reverified by that recheck.
@@ -127,8 +127,8 @@ Battle Engine the camera position is `mPos` with **no offset of any kind**, and
 `CThingCamera::GetOrientation` returns the thing's orientation unchanged.
 
 The cockpit is not the camera's parent; it is a render thing whose transform is
-supplied through the second base class of `CCockpit` (vtable `0x005d8838`,
-installed at `CCockpit+8`):
+supplied through the `IRenderableThing` base subobject at `+0x8` of `CDXCockpit`
+(vtable `0x005d8838`; the base `CCockpit` `@0x8` vtable is `0x005d94ac`):
 
 - **slot 0, `0x00425430` — position.** `[ESI+0x108]` is `mBattleEngine`
   (`CCockpit+0x110`, stored by `CCockpit__ctor` at `0x004244b0`).
@@ -149,8 +149,8 @@ its orientation is exactly the camera orientation. The retail attach offset is
 zero.** `Camera01`'s `CPOS (0.006004, -0.002597, 0)` is authoring imprecision about the
 mesh origin, consistent with — but not the source of — that convention.
 
-`CCockpit::Render` is `0x0053bb50` (earlier analysis
-misnamed it `CDXEngine__RenderOptionalFullscreenEffectPass`; its caller is
+`CDXCockpit::Render` (`CDXCockpit__Render`) is `0x0053bb50` (earlier analysis
+misnamed it `CDXEngine__RenderOptionalFullscreenEffectPass` or `CCockpit::Render`; its caller is
 `CDXEngine__Render+0x98a` at `0x0053ec6a`, with `ECX = battleEngine+0x528` =
 `mCockpit`). It gates on `mShouldRender` (`CCockpit+0x12c`, set to 1 in the
 constructor), computes a fade byte into `0x0063012c`, and dispatches the
@@ -172,7 +172,7 @@ keyframe block is:
 | 3 | `[0xcc] != 0` | `0x04 * [0xbc]` | `+0xcc` | **`Meshes/%s/Part %d/FOV data`** (`0x00630080`, referenced at `0x004b2936`) |
 
 `[0xbc]` is the hierarchy-frame count. The order `HORI, HPOS, HFOV` is exactly
-the chunk order in `m_cockpit2.msh.aya`. The old-style path in `CMesh__Load`
+the chunk order in `m_cockpit2.msh.aya`. The old-style path in `CMesh__InitFromMem` (`0x004a5b70`)
 does the same thing explicitly:
 
 ```
@@ -232,7 +232,7 @@ and `CBattleEngine::mZoom` is what reaches `CRenderInfo__SetProjection`.
 guarded by a `'CORI'` tag compare, the file's `CORI` into `+0x108`
 (`0x30 * [0x118]`, `.../Orientation cache`).
 
-`CMesh__Load` then calls `CMeshPart__BuildCache` (`0x004b1a40`) at
+`CMesh__InitFromMem` (`0x004a5b70`) then calls `CMeshPart__BuildCache` (`0x004b1a40`) at
 `0x004a96dc`. That function **reallocates both arrays** and refills them from
 `CMeshPart__GetWorldTransforms` (`0x004b0fb0`, earlier `CMCMech__BuildInterpolatedPoseAndAnchor`) for every cached frame — the composed
 hierarchy pose. It also short-circuits them away entirely when the local

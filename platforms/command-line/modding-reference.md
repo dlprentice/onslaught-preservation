@@ -1,9 +1,9 @@
 # Modding Reference
 
 Status: mixed — community modding notes and reference tables; launch options follow cli-parameters.md
-Last updated: 2026-11-28 (marked cardid_preset_manager.py as retired tooling pinned at commit 51129bab)
+Last updated: 2026-11-28 (verified cardid.txt parser syntax, tweak list, and CRenderMethod ranges/defaults against retail LoadCardId 0x005286e0 and onslaught-decomp; marked cardid_preset_manager.py as retired tooling pinned at commit 51129bab)
 Summary: launch options from community testing and the retail parser, the cardid.txt graphics tweaks, the widescreen patch and developers' modding notes as reported.
-Evidence: mixed — the two patch sites are MEASURED in [the patch document](../patches/extra-graphics-feature-gate-patch.md); the community reports and recollections here are UNKNOWN and were not re-tested.
+Evidence: mixed — the two patch sites are MEASURED in [the patch document](../patches/extra-graphics-feature-gate-patch.md) and the `cardid.txt` parser/tweak surface is verified against byte-matched retail `BEA.exe` (`onslaught-decomp`); the community reports and recollections here are UNKNOWN and were not re-tested.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
 ## Launch Options (PC Version)
@@ -76,13 +76,17 @@ Or check `game/setuphistory.txt` after running the game once - it logs detected 
 
 ### Syntax
 
+`LoadCardId` (`0x005286e0`, `tweak.cpp` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)) parses only `Version:`, `Vendor:`, `Device:`, `Driver:`, and `Tweak:` lines (plus `//` comments and blank lines):
+
 ```
+Version:version_string
 Vendor:XXXX VendorName
 Device:YYYY DeviceName
+Driver:low_hi low_lo - high_hi high_lo driver_name    // 64-bit hex driver version range
 Tweak:TWEAK_NAME value
-Opt:OPTION_NAME button slider    // -1 = don't change
-Driver:low_ver high_ver - low_ver high_ver driver_name    // version ranges
 ```
+
+`Opt:` lines present in the shipped `cardid.txt` are StarTopia leftovers ignored by retail `LoadCardId`.
 
 ### Key Tweaks for Maximum Quality
 
@@ -110,13 +114,12 @@ Device:2684 RTX_4090
 Device:2782 RTX_4060
 // Add your specific Device ID here
 
-// Enable all high-quality features
-Tweak:GEFORCE_FX_POWER 1          // Unlock advanced shader effects
-Tweak:SRT_ENABLE 1                // Screen-space rendering techniques
-Tweak:IMPOSTOR_ENABLE 1           // Billboard rendering for distant objects
-Tweak:LANDSCAPE_LIGHTING 1        // Full landscape lighting (not 0!)
-Tweak:SNOW_ENABLE 1               // Weather effects
-Tweak:GEFORCE_PARTICLE_FOG 1      // Particle fog effects
+// Enable high-quality features
+Tweak:GEFORCE_FX_POWER 1          // Unlock GeForce FX shader/extra features gate (default 0)
+Tweak:SRT_ENABLE 1                // Shadow render targets enabled (default 1)
+Tweak:LANDSCAPE_LIGHTING 1        // Full landscape lighting (default 1)
+Tweak:DISABLE_SNOW 0              // Keep snow enabled (default 0; 1 disables snow)
+Tweak:GEFORCE_PARTICLE_FOG 1      // Particle fog effects (default 1)
 ```
 
 For AMD GPUs:
@@ -129,53 +132,47 @@ Device:744C RX_7900_XTX
 
 Tweak:GEFORCE_FX_POWER 1
 Tweak:SRT_ENABLE 1
-Tweak:IMPOSTOR_ENABLE 1
 Tweak:LANDSCAPE_LIGHTING 1
 ```
 
 ### All Available Tweaks
 
-| Tweak | Values | Effect |
-|-------|--------|--------|
-| `GEFORCE_FX_POWER` | 0/1 | Enable high-end shader effects |
-| `SRT_ENABLE` | 0/1 | Screen-space rendering |
-| `IMPOSTOR_ENABLE` | 0/1 | Distant object billboards |
-| `LANDSCAPE_LIGHTING` | 0/1 | Terrain lighting |
-| `LANDSCAPE_METHOD` | 0/1/2 | Terrain rendering method |
-| `LANDSCAPE_MAXLEVELS` | 1+ | Terrain LOD levels |
-| `SHADOW_METHOD` | 0/1 | Shadow rendering method |
-| `SUN_METHOD` | 0/1 | Sun/lighting method |
-| `BATTLELINE_METHOD` | 0/1 | Battle line rendering |
-| `SURF_METHOD` | 0/1 | Water surface method |
-| `SNOW_ENABLE` | 0/1 | Weather snow effects |
-| `DISABLE_SNOW` | 0/1 | Force disable snow |
-| `GEFORCE_PARTICLE_FOG` | 0/1 | Particle fog effects |
-| `MY_READABLE_Z_BUFFER` | 0/1 | Z-buffer read access |
-| `DXSHADOWS_INVERSE` | 0/1 | Shadow direction fix |
-| `FORCE_VSYNC` | 0/1 | Force vertical sync |
-| `NOSCROLL_BACKGROUND` | 0/1 | Static menu background |
-| `FASTER_INTERFACE` | 0/1 | Optimized UI rendering |
+Retail `BEA.exe` registers **49** `CTweak`/`CRenderMethod` globals in total (verified in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)); `LoadCardId` matches `Tweak:` names case-insensitively against that list. Each `CRenderMethod` is constructed with a method count `N` and starts at `mMethod = N - 1` (highest method), stepping down toward `0` on validation failure (`RenderMethod.cpp`).
+
+The tables below list the key graphics and compatibility tweaks from that 49-entry retail registry. Six names that appeared in earlier community notes or StarTopia `cardid.txt` entries do **not** exist in retail `BEA.exe` and are ignored by `LoadCardId`: `IMPOSTOR_ENABLE`, `SNOW_ENABLE` (snow is controlled by `DISABLE_SNOW`, default `0`), `FASTER_INTERFACE`, `RENDERSTATE_TWEAK_CARD_CANT_DO_HWTNL`, `RENDERSTATE_TWEAK_CARD_CANT_DO_GLOSSMAP`, and `RENDERSTATE_DISALLOW_MULTITEXTURE`.
+
+| Tweak | Values (default) | Effect |
+|-------|------------------|--------|
+| `GEFORCE_FX_POWER` | `0`/`1` (default `0`) | Unlock GeForce FX extra-features gate (`PauseMenu.cpp`) |
+| `EXTRA_GEFORCE_FX_FEATURES` | `0`/`1` (default `1`, cleared to `0` at startup if `GEFORCE_FX_POWER == 0`) | Extra GeForce FX shader/particle features (`DXParticleTexture.cpp`, `System.cpp`) |
+| `SRT_ENABLE` | `0`/`1` (default `1`) | Enable shadow render targets (`DXShadows.cpp`; `0` forces blob-shadow fallback) |
+| `LANDSCAPE_LIGHTING` | `0`/`1` (default `1`) | Terrain lighting (`DXLandscape.cpp`) |
+| `LANDSCAPE_METHOD` | `0`–`2` (3 methods, default `2`) | Terrain rendering method (`CRenderMethod("landscape_method", 3)`, `DXLandscape.cpp`) |
+| `LANDSCAPE_MAXLEVELS` | `1`–`5` (default `5`) | Maximum terrain LOD levels (`DXLandscape.cpp`) |
+| `SHADOW_METHOD` | `0`–`3` (4 methods, default `3`) | Shadow rendering method (`CRenderMethod("shadow_method", 4)`, `DXShadows.cpp`; `0` = blob fallback, `1`–`3` = 1/2/4 shadow stages) |
+| `WATER_METHOD` | `0`–`2` (3 methods, default `2`) | Water rendering method (`CRenderMethod("water_method", 3)`, `DXWater.cpp`) |
+| `SUN_METHOD` | `0`–`1` (2 methods, default `1`) | Sun reflection/lighting method on water (`CRenderMethod("sun_method", 2)`, `DXWater.cpp`) |
+| `BATTLELINE_METHOD` | `0`–`2` (3 methods, default `2`) | Battle line rendering method (`CRenderMethod("battleline_method", 3)`, `DXBattleLine.cpp`) |
+| `SURF_METHOD` | `0`–`1` (2 methods, default `1`) | Shoreline surf rendering method (`CRenderMethod("surf_method", 2)`, `DXSurf.cpp`) |
+| `DISABLE_SNOW` | `0`/`1` (default `0`) | Disable snow weather effect when nonzero (`DXSnow.cpp`) |
+| `GEFORCE_PARTICLE_FOG` | `0`/`1` (default `1`) | Particle fog effects (`DXParticleTexture.cpp`) |
+| `MY_READABLE_Z_BUFFER` | `0`/`1` (default `0`) | Use readable depth/Z-buffer path on landscape (`DXLandscape.cpp`) |
+| `DXSHADOWS_INVERSE` | `0`/`1` (default `0`) | Render shadows using depth-surface / inverse blend path (`DXShadows.cpp`) |
+| `FORCE_VSYNC` | `0`/`1` (default `0`) | Force vertical sync (`d3dapp.cpp`, `PauseMenu.cpp`) |
+| `NOSCROLL_BACKGROUND` | `0`/`1` (default `0`) | Static front-end background (`FEPCommon.cpp`) |
 
 ### Compatibility Tweaks (for old/problematic GPUs)
 
-| Tweak | Effect |
-|-------|--------|
-| `RENDERSTATE_TWEAK_CARD_CANT_DO_TFACTOR` | Disable texture factor blending |
-| `RENDERSTATE_TWEAK_CARD_CANT_DO_HWTNL` | Disable hardware T&L |
-| `RENDERSTATE_TWEAK_CARD_CANT_DO_GLOSSMAP` | Disable gloss maps |
-| `RENDERSTATE_DISALLOW_MULTITEXTURE` | Disable multi-texturing |
-| `RENDERSTATE_DISALLOW_MIPMAPPING` | Disable mipmaps (1=partial, 2=full) |
-| `SQUARE_TEXTURES_ONLY` | Force square textures |
-| `TEXTURE_RES_LOSS_SHIFT` | Reduce texture resolution (shift bits) |
+| Tweak | Values (default) | Effect |
+|-------|------------------|--------|
+| `RENDERSTATE_TWEAK_CARD_CANT_DO_TFACTOR` | `-1` unset, `0` disables (`-1`) | When explicitly set to `0`, disables the `TFACTOR` texture path (`DXTexture.cpp`) |
+| `RENDERSTATE_DISALLOW_MIPMAPPING` | `0`/`1` (default `0`) | `0` = trilinear (`D3DTEXF_LINEAR`) mip filtering, nonzero = bilinear/point (`D3DTEXF_POINT`) (`renderinfo.cpp`, `PauseMenu.cpp`) |
+| `SQUARE_TEXTURES_ONLY` | `0`/`1` (default `0`) | Force square textures (`DXCompass.cpp`, `DXBattleLine.cpp`) |
+| `TEXTURE_RES_LOSS_SHIFT` | `-1` auto, `0`–`2` (`-1`) | Right-shift texture dimensions to reduce resolution; auto-selected from VRAM when `-1` (`DXTexture.cpp`, `ltshell.cpp`) |
 
 ### In-Game Options (Opt:)
 
-| Option | Button | Effect |
-|--------|--------|--------|
-| `OPT_SAFE_MODE` | 1 | Conservative graphics mode |
-| `OPT_SAFE_MODE_NEW` | 1 | Updated safe mode |
-| `OPT_FOGGING` | 1 | Enable distance fog |
-| `OPT_MIPMAP_QUALITY` | 1 | Mipmap quality level |
+`Opt:` lines in the shipped `cardid.txt` (such as `OPT_SAFE_MODE`, `OPT_SAFE_MODE_NEW`, `OPT_FOGGING`, and `OPT_MIPMAP_QUALITY`) are StarTopia leftovers. Retail `LoadCardId` (`0x005286e0`, `tweak.cpp`) does not parse `Opt:` directives, and none of those `OPT_*` identifiers exist in retail `BEA.exe`.
 
 ---
 

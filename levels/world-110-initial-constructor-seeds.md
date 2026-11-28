@@ -2,7 +2,7 @@
 
 Status: accepted authored-data and bounded Unit static admission; the rebuild code it describes was
 retired on 2026-09-26 (see "Rebuild pointers")
-Last updated: 2026-11-28 (aligned 0x417190 to CBuilding__Init per onslaught-decomp; earlier: 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x417190 CBuilding__Init, CWorld__Load, and CWorldMeshList__SpawnUnused per onslaught-decomp; earlier: 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
 Summary: Static admission of World 110's 40 serialized initial-object rows and of the bounded Unit, tree, Building and Feature construction inputs they feed, as the retired rebuild stage handled them; no runtime construction was observed.
 Verdict: until 2026-09-26, [Core](../INDEX.md#terms) admitted all 40 exact World-110 RLWD initial-object rows as one
 immutable ordered seed projection with closed type-specific tails. These are
@@ -631,7 +631,7 @@ proper prior disposal, not the allocation helper alone.
 
 The definition-usage catalog is also empty on the admitted cleared **resource**
 route. RunLevel loads resources first; `0x4d7379` records the resource level at
-`0x6317cc`, and `0x46ce24` sets the current game level before LoadWorldFile.
+`0x6317cc`, and `0x46ce24` sets the current game level before `CWorld__Load` (`0x0050b520`, earlier `LoadWorldFile`).
 `0x472650` compares them, causing definition Add's branch at `0x50da05` to
 return without catalog insertion. `0x50dc20` uses exact-name lookup and only
 marks an existing entry. `Control Tower` therefore misses; it must not create
@@ -881,7 +881,7 @@ child, before event delivery. The superset of prior ordinary BSWD objects is
 35; career bits may omit their Init. Base pines initialize before those objects.
 RLWD rows 0–7 then initialize LevelScript, Start/engine, Setup, two waypoints,
 the inactive spawner, and two more waypoints. Later squad Init and the final
-SpawnInitialThings pass have not run. Actual BSWD profiles contain no nested
+`CWorldMeshList__SpawnUnused` (`0x0050dcb0`, earlier `SpawnInitialThings`) pass have not run. Actual BSWD profiles contain no nested
 Component or BasedOn entries; their three attached spawners and destructible
 segment objects do not publish additional MapWho Things during Init.
 

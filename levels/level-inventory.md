@@ -1,7 +1,7 @@
 # Level inventory: the 95 MissionScripts folders
 
 Status: active — level inventory
-Last updated: 2026-11-06 (undefined terms defined or flagged; tool and decompilation citations name their public sources; 500 branch and 010 notes corrected)
+Last updated: 2026-11-28 (aligned 0050b780 to CWorld::Deserialize per onslaught-decomp; earlier: 2026-11-06 undefined terms defined or flagged; tool and decompilation citations name their public sources; 500 branch and 010 notes corrected)
 Summary: which of the 95 numbered `data/MissionScripts` folders are playable levels, how the retail game reaches
 each one, and what the 29 folders that cannot load contain.
 Evidence: MEASURED — the pristine specimen's `data/` tree: the folder listing, `data/resources/*_res_PC.aya`,
@@ -31,7 +31,7 @@ Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`
   004, 010, 020, 021, 022), an unfinished level (530), a flagship-duel test (888), and two copies of the hidden
   co-op script (956, 958).
 - **The game does not read these folders.** A level's compiled scripts are part of the world data in its archive:
-  `CWorld::DeserializeWorld` (0050b780) records where the world sits in the resource file, and
+  `CWorld::Deserialize` (0050b780) records where the world sits in the resource file, and
   `CWorld::LoadScripts` (0050ac70) reads each script's name and object code into `CMissionScriptObjectCode`
   (00538ec0). Nothing in the executable compiles scripts: its only script-related strings are the runtime VM's own
   `__FILE__` names (`MissionScript\AsmInstruction.cpp`, `IScript.cpp`, `ScriptObjectCode.cpp`, `Symtab.cpp` and

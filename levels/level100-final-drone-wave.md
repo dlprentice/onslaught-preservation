@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the
@@ -153,7 +153,7 @@ part starting `barrel` (case-sensitive) or `X1 Barrel` sets Unit `+0x224`, weapo
 | `m_ft_sam` (`9a82f274…`) | `Emit01` (11) | `barrel` (3), `support`, `turretbase`, `base` | 1 | 0 |
 | `m_ft_pulse` (`1cc39993…`) | `Emit01` (6) | `barrel` (5), `turret` (2), `turretbase`, root | 1 | 1 |
 
-The refresh `CUnit::UpdateFireControlYawAndQueueEvent` (`0x004fb280`) returns at
+The refresh `CUnit__Unknown4fb280` (`0x004fb280`, earlier `CUnit::UpdateFireControlYawAndQueueEvent`) returns at
 once when `+0x224` is zero or the Unit is dying. Otherwise it aims `+0xec` with the
 ballistic solver when the AI has a target (deadline `+0x20c` = time + 10.0), restores
 the rest angle when the deadline has passed, clamps to [−π/2, π], takes **one** shared

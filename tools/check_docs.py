@@ -29,7 +29,7 @@ from pathlib import Path
 PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-ce", "onslaught-decomp", "onslaught-godot", "onslaught-preservation",
                 "onslaught", "ayaresourceextractor", "dlprentice"}
 MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])", re.IGNORECASE)
-EVIDENCE_BACKSLASH = re.compile(r"<maintainer evidence>\\")
+EVIDENCE_BACKSLASH = re.compile(r"<maintainer evidence>[^`\n\"')>\s,;]*\\")
 REPO_URL = re.compile(r"(?:(?:raw\.)?githubusercontent\.com|github\.com)[/:]dlprentice/([A-Za-z0-9_.-]+)", re.IGNORECASE)
 HEADER_FIELDS = (("Status", ("Status",)), ("Last updated", ("Last updated", "Date")), ("Summary", ("Summary", "Verdict")))
 LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|^\s*\[[^\]]+\]:\s*(\S+)")
@@ -284,7 +284,11 @@ def self_test() -> int:
                                    'https://raw.githubusercontent.com/dlprentice/onslaught-decomp/main/README.md\n'
                                    'git@github.com:dlprentice/onslaught-preservation.git\n'
                                    '<maintainer evidence>\\bea-asset-mirror\\INDEX.jsonl\n'
-                                   '<maintainer evidence>/bea-asset-mirror/INDEX.jsonl\n',
+                                   '<maintainer evidence>/bea-asset-mirror/INDEX.jsonl\n'
+                                   '<maintainer evidence>/a\\b\n'
+                                   '<maintainer evidence>/a/b\\c.txt\n'
+                                   '"<maintainer evidence>/ok/file.log" \\\n'
+                                   '`<maintainer evidence>/ok/file.log` and `data\\video\\x.vid`\n',
                                    encoding="utf-8")
         (root / "nested" / "sub").mkdir(parents=True)
         (root / "nested" / "sub" / "leaf.md").write_text("# Leaf\n\n[rootabs](/a.md)\n", encoding="utf-8")
@@ -314,7 +318,9 @@ def self_test() -> int:
                     "b.md:11: machine-local path (use <maintainer evidence>/… for a private receipt)",
                     "b.md:12: link to a repository that is not a listed public repository",
                     "b.md:13: link to a repository that is not a listed public repository",
-                    "b.md:16: backslash in <maintainer evidence> path (use forward slashes)"]
+                    "b.md:16: backslash in <maintainer evidence> path (use forward slashes)",
+                    "b.md:18: backslash in <maintainer evidence> path (use forward slashes)",
+                    "b.md:19: backslash in <maintainer evidence> path (use forward slashes)"]
         failures = [e for e in expected if e not in found]
         extra = [f for f in found if f not in expected]
         if failures or extra or header_fields(texts["a.md"]) != {"Status"}:

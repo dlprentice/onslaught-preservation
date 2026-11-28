@@ -1,7 +1,7 @@
 # `CRound::Hit`, configured explosion creation, and `CExplosion::Hit`
 
 Status: active, bounded semantic contract
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, CExplosion__Unknown67, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — pristine retail bytes, strict RTTI/vtables, exact data
 records, dated static exports, replicated runtime carriers, and independent
 PC-demo normalized bodies; SOURCE — pinned `CThing`/init layouts and virtual
@@ -662,7 +662,7 @@ centreline hit count does not establish those values.
 The two short virtuals adjacent to `GetRadius`, `Hit`, and `Move` are now
 resolved at the same bounded static level:
 
-- slot 67 `0x0044C170` is `CExplosion::GetConfiguredDamage`. Its complete
+- slot 67 `0x0044C170` is `CExplosion__Unknown67` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (earlier labelled `CExplosion::GetConfiguredDamage`). Its complete
   10-byte/three-instruction body loads the configuration pointer at
   `this+0x84`, returns the float at `config+0x38`, and performs no write or
   call. The raw explosion field table independently identifies `+0x38` as

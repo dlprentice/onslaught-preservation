@@ -1,7 +1,7 @@
 # CUnitAI__Update
 
 Status: active PC retail/demo static contract with deterministic rebuild boundary
-Last updated: 2026-11-28 (aligned caller/callee names to onslaught-decomp: CUnitAI__Unknown9 and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 frozen-copy citation, reference-only type and test project named, confidence scale replaced by words; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28 (corrected 0x004fbc90 to CUnit__GetWeaponUnknownA0_88 weapon-mode delay helper instead of CWarspite pitch helper, aligned 0x004fb650 CUnit__WeaponUnknown509140, 0x004fb840 CUnit__Unknown4fb840, 0x004fde70 CUnit__StartUndeploying, and UnitAI.cpp source attribution; earlier: aligned caller/callee names CUnitAI__Unknown9 and CSeedUniformRandomNumberStream__Next; 2026-11-06 frozen-copy citation, reference-only type and test project named, confidence scale replaced by words; earlier: research-campaign records removed; findings unchanged)
 Summary: exact branch, side-effect, random-consumption, return-delay, and event-3000 scheduling contract for shared `CUnitAI` virtual slot 3 at `0x004fef40`.
 Evidence: MEASURED — pristine retail instructions and constants were independently decoded; the complete PC demo body and its event-3000 caller reproduce the same normalized instruction stream; no runtime or console equivalence is claimed.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -14,7 +14,7 @@ Source File: not_applicable (the pinned source drop has no UnitAI implementation
 - Body `[0x004fef40,0x004ff322)`: 994 bytes, 300 instructions, raw pristine-body SHA-256 `7aca029cc9b576958d86a01282e847e6b624d29dcbc23b4ae2b89cbf8193fffe`.
 - PC demo correspondent `[0x004feff0,0x004ff3d2)`: 994 bytes, 300 instructions, raw SHA-256 `6b676728052401d5acfdabedae081ad48bca95557f080629b59c471afa2a45c6`.
 - Independent Capstone decode found equal mnemonic and instruction-size sequences. Zeroing only encoded immediates/displacements produced the same SHA-256 `d0cd8f0e845a2589b53a61373cc9d08d809a3e7a38086ebed8eb0183bd6b8b34`; the 41 raw-different instructions / 60 bytes are relocated calls, globals, or constants.
-- The nine referenced zero/jitter/step/base/pitch-bias scalar dwords are byte-identical at their relocated demo addresses; normalized instruction identity is therefore not being used to hide a changed cadence constant.
+- The nine referenced zero/jitter/step/base/delay-bias scalar dwords are byte-identical at their relocated demo addresses; normalized instruction identity is therefore not being used to hide a changed cadence constant.
 - This is virtual slot 3 (`+0x0c`) shared by 16 PC retail/demo AI vtables: `CBoatAI`, `CCarrierAI`, `CCarverAI`, `CComponentBomberAI`, `CFenrirMainGunAI`, `CGillMAI`, `CGroundAttackAI`, `CInfantryAI`, `CMechAI`, `CPlaneAI`, `CRepairPadAI`, `CSubmarineAI`, `CTentacleAI`, `CUnitAI`, `CWarspiteAI`, and `CWarspiteDomeAI`. The old analysis name `CWarspite__Update` was too narrow.
 
 ## Calling convention
@@ -62,28 +62,28 @@ If profile `[[owner+0x164]+0x19c]` is nonzero:
 2. Consume four shared `CSeedUniformRandomNumberStream__Next` results in order.
 3. Store `this+0x48` and `this+0x54` as `float32(low16 * 0x3523d70a + 0x3d23d70a)`, i.e. approximately `0.04 + low16*(0.04/65536)`.
 4. For draws three and four independently negate `+0x48` / `+0x54` only when `low16/65536` is strictly greater than `0.5`; equality at `32768` does not negate.
-5. Store `+0x4c=+0x48`, `+0x50=-+0x48`, `+0x58=+0x54`, and `+0x5c=-+0x54`; rotate the target-relative vector through the local Euler matrix; then call `CUnit__ForwardAimTransformAndAttachTargetReader` using a fresh read of `this+0x0c`.
+5. Store `+0x4c=+0x48`, `+0x50=-+0x48`, `+0x58=+0x54`, and `+0x5c=-+0x54`; rotate the target-relative vector through the local Euler matrix; then call `CUnit__WeaponUnknown509140` (`0x004fb650`, earlier `CUnit__ForwardAimTransformAndAttachTargetReader`) using a fresh read of `this+0x0c`.
 6. Set the returned delay to positive zero.
 
-If profile `+0x19c` is zero, call the forward-aim helper with the entry target and `this+0x34`, consume one random result, and store the delay local as float32 `0.5 + low16/65536`.
+If profile `+0x19c` is zero, call `CUnit__WeaponUnknown509140` with the entry target and `this+0x34`, consume one random result, and store the delay local as float32 `0.5 + low16/65536`.
 
-Both sub-arms then call owner virtual `+0x128`. If the profile value at `[[owner+0x164]+0x128]` is nonzero after that call, they invoke `SetReader(this+0x0c,null)`, run the support/attack-provider helper with null, and zero `this+0x10`. This cleanup does not roll back the already-issued aim call or returned delay.
+Both sub-arms then call owner virtual `+0x128`. If the profile value at `[[owner+0x164]+0x128]` is nonzero after that call, they invoke `SetReader(this+0x0c,null)`, run `CUnit__Unknown4fb840` (`0x004fb840`, weapon/spawner selection helper) with null, and zero `this+0x10`. This cleanup does not roll back the already-issued aim call or returned delay.
 
 ### Fire-support arm
 
 When the primary arm is not admitted, nonzero `this+0x18` plus a nonnull fresh `this+0x0c` selects this arm:
 
-1. Run the support/attack-provider helper on that reader.
-2. If the then-current profile `+0x19c` is zero and owner field `+0x168` is not `1`, reload the reader, call its virtual `+0x168` into `this+0x34`, reload the reader again, and invoke forward aim. A null reader at the indirect virtual call would fault; there is no recovery branch.
+1. Run `CUnit__Unknown4fb840` (`0x004fb840`) on that reader.
+2. If the then-current profile `+0x19c` is zero and owner field `+0x168` is not `1`, reload the reader, call its virtual `+0x168` into `this+0x34`, reload the reader again, and invoke `CUnit__WeaponUnknown509140`. A null reader at the indirect virtual call would fault; there is no recovery branch.
 3. Call owner virtual `+0x158`.
-4. Return `CWarspite__GetMountedUnitPitchOrZero(owner) + float32(0.1)` in x87 precision. This arm consumes no random result.
+4. Return `CUnit__GetWeaponUnknownA0_88(owner) + float32(0.1)` in x87 precision (`0x004fbc90`, a non-virtual `CUnit` member returning `mCurrentWeapon->mMode->mUnknown88` — a weapon-mode delay float at `CWeaponModeData+0x88`, or `0` if `mCurrentWeapon` is null; earlier analysis misidentified it as a `CWarspite` mounted-unit pitch helper). This arm consumes no random result.
 
 ### Idle arm
 
 Every other state:
 
 1. Writes owner `+0x1ec=0`, then owner `+0x1e8=0`.
-2. Calls `CWarspite__TransitionToUndeploying` when profile `+0x108` is nonzero.
+2. Calls `CUnit__StartUndeploying` (`0x004fde70`, earlier misattributed to `CWarspite__TransitionToUndeploying`) when profile `+0x108` is nonzero.
 3. Re-reads owner `+0x110` after that call and consumes one random result.
 4. Nonzero `+0x110` returns `1.5 + low16/65536`; zero returns `3.0 + low16*(2/65536)`. Neither expression is stored to float before returning in `ST0`.
 
@@ -91,9 +91,9 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 
 ## Floating-point and random law
 
-- The shipped constants are exact float32 bits: jitter step `0x3523d70a`, jitter base `0x3d23d70a`, unit step `0x37800000`, double step `0x38000000`, half `0x3f000000`, pitch bias `0x3dcccccd`, short base `0x3fc00000`, and long base `0x40400000`.
+- The shipped constants are exact float32 bits: jitter step `0x3523d70a`, jitter base `0x3d23d70a`, unit step `0x37800000`, double step `0x38000000`, half `0x3f000000`, delay bias `0x3dcccccd` (`0.1f`), short base `0x3fc00000`, and long base `0x40400000`.
 - The repeated `and eax,0x8000ffff` plus sign fix-up is MSVC's signed remainder-by-65536 lowering. `CSeedUniformRandomNumberStream__Next` sign-normalizes its ordinary output, so observed samples are the low 16 bits; the exact lowering remains relevant at the `INT_MIN` edge.
-- PC retains the fire and idle delay expressions on x87. The Win32 process precision control is 53 bits, so a binary64 intermediate reproduces these sums for float32 operands. Rounding pitch bias before adding manager time is observably wrong: manager time bits `0x4192430b` and pitch bits `0x3f2924b6` produce due bits `0x419858fd`; float-rounding the pitch sum first produces `0x419858fe`.
+- PC retains the fire and idle delay expressions on x87. The Win32 process precision control is 53 bits, so a binary64 intermediate reproduces these sums for float32 operands. Rounding the weapon-mode delay plus `0.1f` before adding manager time is observably wrong: manager time bits `0x4192430b` and weapon-mode delay bits `0x3f2924b6` produce due bits `0x419858fd`; float-rounding that delay sum first produces `0x419858fe`.
 - The caller's preceding aim-convergence path sets a local flag that discards the slot-3 delay and schedules at current manager time. Slot 3 still performs its complete branch and consumes its branch-specific random results before that override.
 
 ## Error / edge behavior
@@ -104,7 +104,7 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 - `CSeedUniformRandomNumberStream__Next` normally returns a sign-normalized value, while the
   compiler's signed remainder lowering retains a distinct `INT_MIN` edge.
 - Profile pointers, owner pointers, and virtual results are trusted. Corrupt
-  pointers or non-finite virtual pitch values have no accepted bounded witness.
+  pointers or non-finite weapon-mode delay values have no accepted bounded witness.
 - The caller may discard a fully computed delay after this body has already
   performed its branch effects and consumed RNG; that is released ordering,
   not rollback.
@@ -117,9 +117,9 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 - `FMatrix__MakeRotationF` `0x004062d0` ×1.
 - `CSeedUniformRandomNumberStream__Next` `0x004de8d0` ×7 static sites across mutually exclusive arms.
 - `CUnit__WeaponUnknown509140` `0x004fb650` ×3.
-- support/attack-provider helper `0x004fb840` ×2.
-- mounted-unit pitch helper `0x004fbc90` ×1.
-- undeploy transition `0x004fde70` ×1.
+- `CUnit__Unknown4fb840` `0x004fb840` ×2 (weapon/spawner selection helper).
+- `CUnit__GetWeaponUnknownA0_88` `0x004fbc90` ×1 (returns `mCurrentWeapon->mMode->mUnknown88` or `0`; earlier misidentified as a mounted-unit pitch helper).
+- `CUnit__StartUndeploying` `0x004fde70` ×1.
 
 Indirect calls are this slot 4, owner slots `+0x150/+0x128/+0x158`, and target slot `+0x168`. Exact instruction order—not callee labels—is the authority.
 
@@ -138,7 +138,7 @@ natural branch frequency, live pointer validity, or console behavior.
 
 ## Evidence
 
-- Disassembly summary: the `IScript.cpp` function notes, rows for `0x004fec60` and `0x004fef40` (in the decompilation notes, not yet published).
+- Disassembly summary: `UnitAI.cpp` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (`0x004fec60` `CUnitAI__Unknown9` and `0x004fef40` `CUnitAI__Unknown3`; earlier unpublished decompilation notes filed these rows under `IScript.cpp`).
 - PC retail/demo body map: `reverse-engineering/binary-analysis/pc-demo-retail-virtual-target-map-2026-08-11.tsv` in [Onslaught-Career-Editor at commit `51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50) (its frozen `reverse-engineering/` copy).
 - Pinned `references/Onslaught/eventmanager.cpp`,
   `references/Onslaught/scheduledevent.cpp`, and

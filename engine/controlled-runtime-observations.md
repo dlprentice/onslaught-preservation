@@ -2,7 +2,7 @@
 
 Status: historical — controlled copied-runtime observations
 Date: 2026-07-26
-Last updated: 2026-11-06 (Specimen and Evidence lines added, the capture target named, undefined terms glossed, withdrawn and superseded passages marked or removed, unreconciled counts flagged)
+Last updated: 2026-11-28 (aligned 0x0053bb50 to CDXCockpit::Render and CRTTree/CRTMesh BuildRenderOutputs to CRTTree::Render 0x004dd960 / CRTMesh::Render 0x004dcba0 per onslaught-decomp; earlier: 2026-11-06 Specimen and Evidence lines added, the capture target named, undefined terms glossed, withdrawn and superseded passages marked or removed, unreconciled counts flagged)
 Summary: four questions (sections 1 to 4) that static reading could not settle, settled by reading a running copy under CDB (Microsoft's console debugger); section 5 follows up section 2.
 Specimen: `BEA.exe`, SHA-256 `e1436ef7e0ad9ccbddd43aaaca952f6e84d4b1a282835cead745efcfc32fadf4`, the capture target: pristine plus the four-byte `force_windowed` patch and nothing else. It is not the pristine specimen (`BEA.exe.original.backup`, SHA-256 `74154bfa…`); see the [retail specimen baseline](../platforms/pc/retail-specimen-baseline.md).
 Evidence: MEASURED — controlled runtime reads and device-call records of the capture target (sections 1 to 5); INFERRED — the section 3 attribution of the residual pixels to HUD overlay.
@@ -100,7 +100,7 @@ reconstruction already does.
 This retired a blocking contradiction rather than resolving it: the earlier
 static claim that "both traceable world-matrix uploads are identity with zero
 translation" was true of the **reset** at `0x0053ebb6` and false of the draw.
-`CCockpit::Render` overwrites the matrix before any flush. See
+`CDXCockpit::Render` (`0x0053bb50`, earlier `CCockpit::Render`) overwrites the matrix before any flush. See
 `cockpit-world-matrix-static-2026-07-26.md` (not yet published; not in this repository),
 a hand stack-frame trace performed blind to this capture, which independently
 located the real upload at `0x004b697b` and agrees.
@@ -201,8 +201,8 @@ Three launches, two level times, **4,393 mesh draws observed**.
 
 | draws | mode `[0x00704e48]` | `D3DRS_LIGHTING` | inside |
 | ---: | ---: | ---: | --- |
-| 589 + 442 | **0** | **1** | `CRTTree::BuildRenderOutputs` — the pines |
-| 493 + 134 | **0** | **1** | `CRTMesh::BuildRenderOutputs` — the static world |
+| 589 + 442 | **0** | **1** | `CRTTree::Render` (`0x004dd960`, earlier `CRTTree::BuildRenderOutputs`) — the pines |
+| 493 + 134 | **0** | **1** | `CRTMesh::Render` (`0x004dcba0`, earlier `CRTMesh::BuildRenderOutputs`) — the static world |
 | 27 + 19 | **4** | **1** | `CRTMesh`, a later pass |
 | 7 | 0 | 1 | cockpit |
 | 4 | 0 | 0 | first draw of each frame, before the pass turns lighting on |
@@ -353,7 +353,7 @@ sun and anti-sun as recorded. The `D3DMATERIAL9` at every non-terrain draw
 The static-world row above gives 130 draws from this section's two probe launches. Section 3 gives 493 and 134 for the static world, and the two sets are not reconciled here.
 
 The `0.1` is a shipped constant at `0x005d85c0`, applied in
-`CRTTree::BuildRenderOutputs` at `0x004ddcb8`–`0x004ddd2f` alongside `1/256`; the
+`CRTTree::Render` (`0x004dd960`) at `0x004ddcb8`–`0x004ddd2f` alongside `1/256`; the
 anti-sun block at `0x004ddd59` gets `1/256` only.
 
 **So the buildings' law in the reconstruction already matches retail exactly,

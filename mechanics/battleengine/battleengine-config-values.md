@@ -1,7 +1,7 @@
 # BattleEngine Default Configuration Values
 
 Status: active — quick reference for BattleEngine default configuration values
-Last updated: 2026-11-06 (header in the repository format; the Level 710 script and unreceipted values marked; earlier: migrated into this repository)
+Last updated: 2026-11-28 (aligned CWorld__LoadHeader, CWorld__LoadWorld, and UBattleEngineConfigurations__Load names per onslaught-decomp; earlier: 2026-11-06 header in the repository format; the Level 710 script and unreceipted values marked; earlier: migrated into this repository)
 Summary: BattleEngine default config and combat/movement constants.
 
 Default values set in `CBattleEngineData::Initialise()`:
@@ -137,9 +137,9 @@ Derived findings:
 - `Level710script.msl` gates cloak tutorial text on
   `player.GetConfiguration() == "Sniper"`.
 
-A static read of `CWorld__LoadWorldHeader` and
-`CWorld__SpawnInitialThings` shows that the header config table is loaded by
-`BattleEngineConfigurations__Load`, then initial BattleEngine spawn records are
+A static read of `CWorld__LoadHeader` (`0x0050d4c0`, earlier `CWorld__LoadWorldHeader`) and
+`CWorld__LoadWorld` (`0x0050b9c0`, which spawns initial things inline; earlier called `CWorld__SpawnInitialThings`) shows that the header config table is loaded by
+`UBattleEngineConfigurations__Load` (`0x0040f180`, earlier `BattleEngineConfigurations__Load`), then initial BattleEngine spawn records are
 resolved against that table and written to `CBattleEngineInitThing +0x3bc`
 (`mConfigurationId`). This is setup evidence only; it does not yet prove a
 runtime transition into `Sniper`.

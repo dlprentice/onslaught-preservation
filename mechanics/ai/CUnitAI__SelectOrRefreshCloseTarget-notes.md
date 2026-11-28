@@ -3,7 +3,7 @@
 > Address: `0x004ff710`
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-28 (aligned Random__NextLCGAbs to CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned rival CUnitAI functions 0x004ffdd0 CUnitAI__Unknown4ffdd0 and 0x004ffe00 CUnitAI__NewSweep plus CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact PC transaction/scoring law, corresponding PC-demo/Xbox/PS2
@@ -155,9 +155,11 @@ copied capture target SHA-256
   small-integer band: seven non-null heap-shaped values. This establishes a
   raw pointer-shaped return domain in this trace, not pointed-to RTTI or
   ownership.
-- The positive rival `CWarspite__SetReaderAndRefreshSupportSelection` ran
+- The positive rival `CUnitAI__Unknown4ffdd0` (`0x004ffdd0`, earlier
+  misattributed as `CWarspite__SetReaderAndRefreshSupportSelection`) ran
   73/73/73 times only from the two formation-builder sites; its receiver set is
-  disjoint from ff710. The exact dark `CWaypoint__RandomizeOffsetVectors` body
+  disjoint from ff710. The exact dark `CUnitAI__NewSweep` (`0x004ffe00`, earlier
+  misattributed as `CWaypoint__RandomizeOffsetVectors`) body
   stayed 0/0/0. Both preregistered controls survived.
 - After excluding metadata and target rows, which encode the corrected table,
   all event/invocation rows for targets 0..2 match run-a byte-for-byte; both

@@ -1,7 +1,7 @@
 # Mesh, resource, and render static contract
 
 Status: active static map
-Last updated: 2026-11-28 (aligned 0x004b31f0 to CMeshPart__ReducePolys per onslaught-decomp; earlier: 2026-11-06 pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
+Last updated: 2026-11-28 (aligned 0x004b31f0 CMeshPart__ReducePolys and CMesh__GetMesh 0x004aa6e0 per onslaught-decomp; earlier: 2026-11-06 pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
 Summary: specimen-bound rendering and collision contracts, with bounded corrections to arithmetic association, float stores and ordered admission.
 Evidence: MEASURED — specimen instructions, whole-section/[relocation](README.md#glossary) matches and bounded native calculations and buffer comparisons; older slices were not reverified in this pass.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -1071,7 +1071,7 @@ the game render loop into the CDXEngine frame render:
 | `0x00449820` | `CEngine__ctor` | Installs engine vtable, seeds clip constants, clears owned resource pointers, and initializes viewpoint-adjacent state. |
 | `0x004499d0` | `CEngine__Init` | Registers render/mesh cvars and allocates major render resources: gamut, map textures, water, landscape, HUD/light resources, screen effects, shadows, and trees. |
 | `0x00449d50` | `CEngine__InitResources` | Loads zoom textures, blob shadows, highlight/hit/cloak textures, and landscape cloud-shadow texture resources. |
-| `0x00449dc0` | `CEngine__LoadAllNamedMeshes` | Reads named mesh entries, reports `Loading named meshes`, reuses existing names by case-insensitive compare, and calls `CMesh__FindOrCreate` for new entries. |
+| `0x00449dc0` | `CEngine__LoadAllNamedMeshes` | Reads named mesh entries, reports `Loading named meshes`, reuses existing names by case-insensitive compare, and calls `CMesh__GetMesh` (`0x004aa6e0`, via `CEngine::AddNewGlobalNamedMesh`, earlier `CMesh__FindOrCreate`) for new entries. |
 | `0x00449ef0` | `CEngine__GetViewMatrixFromCamera` | Calls camera orientation vfunc, builds/transposes view basis terms, and copies the output view matrix block. |
 | `0x0044a020` | `CEngine__SetViewpoint` | Stores per-view viewport/player/camera wrapper state and allocates a `CInterpolatedCamera`. |
 | `0x0044a6e0` | `CEngine__Deserialize` | Reads `ENGN`/map-texture chunk data and dispatches map texture deserialize/init context. |

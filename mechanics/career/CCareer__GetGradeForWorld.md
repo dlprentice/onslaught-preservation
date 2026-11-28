@@ -1,7 +1,7 @@
 # CCareer__GetGradeForWorld
 
 Status: active function note
-Last updated: 2026-11-06 (Specimen line added, band table made half-open to match the source, placeholder named, pasted code described in words; earlier: removed private-evidence references)
+Last updated: 2026-11-28 (aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added, band table made half-open to match the source, placeholder named, pasted code described in words; earlier: removed private-evidence references)
 Summary: `GRADE` (earlier `CCareer__GetGradeForWorld`) at `0x0041c330`: the letter grade for one world.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -60,4 +60,4 @@ From the source (`references/Onslaught/Career.cpp:1178-1195`, `CCareer::GetGrade
 
 ## Related Functions
 - [CCareer__GetGradeFromRanking](CCareer__GetGradeFromRanking.md) - Core conversion logic
-- CCareer__GetNodeFromWorld (in the decompilation notes, not yet published) - Gets node to read ranking from
+- `CCareer__GetNodeFromWorldNo` (`0x0041b8f0`, earlier `CCareer__GetNodeFromWorld`; in the decompilation notes, not yet published) - Gets node to read ranking from

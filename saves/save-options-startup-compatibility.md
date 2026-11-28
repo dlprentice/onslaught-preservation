@@ -1,7 +1,7 @@
 # Save, options and startup compatibility contract
 
 Status: active bounded contract; comprehensive compatibility recheck in progress
-Last updated: 2026-11-28 (aligned CCareer__SizeOfSaveGame, CPauseMenu__Resume, CPlatform__Flip, CPCMemoryCard__WriteSave, CCareer__WriteOptions/ReadOptions, and CCareer__SaveAndMarkInProgress names with onslaught-decomp; updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28 (aligned CText__Copy 0x004f2660, CPCSoundManager__LoadNewSample 0x00517290, CCareer__SizeOfSaveGame, CPauseMenu__Resume, CPlatform__Flip, CPCMemoryCard__WriteSave, CCareer__WriteOptions/ReadOptions, and CCareer__SaveAndMarkInProgress names with onslaught-decomp; updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
 Summary: independently rechecked startup/serialization behavior and explicit remaining save/settings compatibility boundaries.
 Evidence: MEASURED — selected pristine instructions and the isolated execution below; inherited subsystem summaries remain subject to recheck.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -239,7 +239,7 @@ actions remain intercepted here. No arbitrary malformed-file safety is claimed.
 ## Original language application and persistence
 
 `language_control.py` then replaces the language hook with original
-`CFrontEnd__SetLanguage`, cleanup and `CText__CopyFrom`, keeping the real
+`CFrontEnd__SetLanguage`, cleanup and `CText__Copy` (`0x004f2660`, earlier `CText__CopyFrom`), keeping the real
 Load/TailRead/preset/Save chain. Sixteen cases pass; accepted stem
 `language-run-n__ph8sw/language`, receipt
 `016b415f9846f13e02fc2c290e5c96c52e01f1af9cc245d30d119cf507fde5dd`.
@@ -281,7 +281,7 @@ localized menu acceptance remains open.
 
 `language_file_control.py` passes 19 cases through ten unchanged bodies:
 original Init, text/file constructors, file destructor/size/cached Read/Close,
-and SetLanguage/null cleanup/CopyFrom. All six preserved language inputs are
+and SetLanguage/null cleanup/Copy (`CText__Copy`). All six preserved language inputs are
 identified in `language-file-inputs.json` and parsed from their actual bytes.
 Accepted stem `language-file-run-8clnw9rt/file`; receipt
 `a3bebcc872a6df436cbbdd01351ea4ab0599c55fa48954ef8d48f1ba46d3aaec`.
@@ -506,9 +506,11 @@ bytes: neither tested branch reads that destination afterward.
 
 This contradicted the former metadata name `LoadSampleFromBuffer_StubFail` at
 `00517290`, and the filename implication of `CreateSampleFromFile` at
-`005172a0`. The protected correction (archived research record, not published)
-now saves `CPCSoundManager__LoadNewSample_StubFail` and
-`CPCSoundManager__LoadSampleFromBuffer`, respectively. The caller establishes a
+`005172a0`. That 2026-09-22 correction (archived research record, not published)
+used the descriptive names `CPCSoundManager__LoadNewSample_StubFail` and
+`CPCSoundManager__LoadSampleFromBuffer`, respectively; in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)
+they are `CPCSoundManager__LoadNewSample` (`0x00517290`) and
+`CPCSoundManager__LoadSampleFromBuffer` (`0x005172a0`). The caller establishes a
 filename-route stub and a working cached-buffer loader. The partial source at the earlier fork commit
 [`5352a81cdb838b145a57f7febc5d9fc4b0129ebb`](https://github.com/dlprentice/Onslaught/tree/5352a81cdb838b145a57f7febc5d9fc4b0129ebb) (committed 2025-12-12; the `references/Onslaught` pin in the README is [`c3d8ac4`](https://github.com/dlprentice/Onslaught/tree/c3d8ac464259942b83fa8aa7f867c856e77b734d), a different commit)
 has the opposite PC implementation availability: `pcsoundmanager.h:58` stubs

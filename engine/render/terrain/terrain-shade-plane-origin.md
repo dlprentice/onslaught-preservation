@@ -1,7 +1,7 @@
 # Terrain shade plane — origin, ownership, and axis order
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned pre-decomp function names and texcache.tex path to onslaught-decomp; earlier: 2026-11-06 build path reduced to the file name; the shade-index offset of onslaught-godot's tool, the texel and cell zero shares stated, and the frame of the 61,930-pixel triple noted as unstated; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned SMixerSlot__Init 0x00523190, CHeightField__Unknown47e8e0 0x0047e8e0, other pre-decomp function names, and texcache.tex path to onslaught-decomp; earlier: 2026-11-06 build path reduced to the file name; the shade-index offset of onslaught-godot's tool, the texel and cell zero shares stated, and the frame of the 61,930-pixel triple noted as unstated; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
 Summary: the terrain lighting-index plane is map data read verbatim from the `MMAP` chunks, with its ownership and axis order.
 
 > Verdict: the terrain lighting-index plane is **map asset data read verbatim from
@@ -61,7 +61,7 @@ member. Nothing else in the binary can reach the plane.
   the retail allocation debug string naming `mixermap.cpp` line `0xf6`, storing the array at `this+0`;
 - allocates **`0x40000` bytes** from the same file line `0xf7`, storing it at
   **`this+4`**;
-- reads the 4,096 slots through `CMixerMap__InitSlot`;
+- reads the 4,096 slots through `SMixerSlot__Init` (`0x00523190`, earlier `CMixerMap__InitSlot`);
 - then `CChunkReader__GetNext(reader); CChunkReader__Read(reader, this+4, 1, 0x40000);`
 
 `0x40000` = 262,144 = 512×512 bytes. `CMixerMap__Destroy` @ `0x00523230` only
@@ -125,7 +125,7 @@ mean 22.06, median 22, p10 15, p90 32, max 63.
 
 ## 5. What the shade values can and cannot produce
 
-`CHeightField__InitColorGradient` @ `0x0047e8e0` builds 64 entries at `+0x10d0`
+`CHeightField__Unknown47e8e0` @ `0x0047e8e0` (earlier `CHeightField__InitColorGradient`) builds 64 entries at `+0x10d0`
 from ambient `+0x108c` and sun `+0x107c`; the tail of `CHeightField__Load`
 @ `0x0047f750` then **doubles every entry in place and clamps** to `0x00F80000`,
 `0x0007E000`, `0x00001F00`. Re-implemented exactly, with the Level 100 sun

@@ -1,7 +1,7 @@
 # CCareer__IsEpisodeAvailable
 
 Status: active function note
-Last updated: 2026-11-06 (Specimen line added, unpublished fixture sentence replaced by what is and is not published; earlier: removed private-evidence references)
+Last updated: 2026-11-28 (aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added, unpublished fixture sentence replaced by what is and is not published; earlier: removed private-evidence references)
 Summary: `CCareer__IsEpisodeAvailable` at `0x00421570`: which campaign completions unlock each multiplayer episode.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -40,6 +40,6 @@ Source (`references/Onslaught/Career.cpp`): `CCareer::IsEpisodeAvailable(ep)`
 - The retail body confirms this gate checks `CCareerNode.mComplete` (`node+0x04 == 1`) for the world set in each case; it does not use link states.
 
 ## Related Functions
-- CCareer__GetNodeFromWorld (in the decompilation notes, not yet published) - Used to resolve world ids into `CCareerNode*`
+- `CCareer__GetNodeFromWorldNo` (`0x0041b8f0`, earlier `CCareer__GetNodeFromWorld`; in the decompilation notes, not yet published) - Used to resolve world ids into `CCareerNode*`
 - [CCareer__Update](CCareer__Update.md) - Marks nodes complete, affecting `COMPLETE_LEVEL(...)`
 - [Career graph semantics](../../saves/career-graph.md) - Distinguishes node-complete gates (episodes) vs link-complete gates (career map world unlock)

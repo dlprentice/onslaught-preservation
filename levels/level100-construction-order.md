@@ -1,7 +1,7 @@
 # Level 100 construction order: shared draws and queued events
 
 Status: active static contract for the Level 100 start of the Godot C# rebuild ([onslaught-godot](https://github.com/dlprentice/onslaught-godot))
-Last updated: 2026-11-28 (aligned CWaypoint__Init and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
 Summary: the order in which Level 100's construction consumes the shared gameplay
 random stream and queues events, from the base-world pines to the last level-world
 row, and what each event's first delivery draws.
@@ -98,7 +98,7 @@ unless stated.
    - initialises the explicit trees: ferns are skipped by name, and each of the
      1,481 pines takes one shared draw and then queues collision 3000
      ([World 110 owner](world-110-initial-constructor-seeds.md#connected-base-tree-prefix-and-numerical-limits));
-   - loads the influence map (`CInfluenceMapManager::Load` `0x0048b010`, called at
+   - loads the influence map (`CInfluenceMap::Load` `0x0048b010`, called at
      `0x0050cf38` because this is the base pass). Its last step, `0x0048b8e0`,
      takes one draw (`0x0048bf0f`, on every path) and queues 1000 at now + 1.0 +
      (r mod 65536) × 2⁻¹⁶ (`0x0048bf5a`); `0x0048bf70` then queues 1002 at now + 0.5
@@ -118,7 +118,7 @@ unless stated.
      row 1.
 3. After the last level-world row, the loader's tail (`0x0050d417-0x0050d449`,
    level pass only) runs:
-   - `SpawnInitialThings` (`0x0050dcb0`) warms up script-spawned unit types
+   - `CWorldMeshList::SpawnUnused` (`0x0050dcb0`, earlier `SpawnInitialThings`) warms up script-spawned unit types
      ([below](#warm-up-units));
    - `0x0048b8e0(0)`: one draw (`0x0048bf0f`) and a new 1000 at now + 1.0 +
      (r mod 65536) × 2⁻¹⁶;
@@ -291,7 +291,7 @@ only their 3000.
 7. `CNormalSquad::Init` then takes three draws:
    - `0x004e8100`: draw `0x004e8177`, then 4000 at now + 2.0 + (r mod 65536) × 2⁻¹⁵;
    - `0x004e83b0(1)`: draw `0x004e8486`, then 4001 at now + 1.0 + (r mod 65536) × 2⁻¹⁶;
-   - slot 66 (`0x004e7070`): when `CSquadNormal::Process` (`0x004e7110`) returns 0,
+   - slot 66 (`0x004e7070`): when `CNormalSquad::Unknown4e7110` (`0x004e7110`, earlier `CSquadNormal::Process`) returns 0,
      draw `0x004e709c` and 4002 at now + 0.99 + (r mod 65536) × 1.5258789e-7;
      otherwise 4002 at −1 with no draw.
 8. `Process` returns 0 here, so each row takes five draws. Its return slot is
@@ -375,9 +375,9 @@ Results, from static positions:
 
 ### Warm-up units
 
-`SpawnInitialThings` builds one instance of every unit type the level's scripts
+`CWorldMeshList::SpawnUnused` (`0x0050dcb0`, earlier `SpawnInitialThings`) builds one instance of every unit type the level's scripts
 spawn, then destroys it at once, before play starts.
-- The names come from `CollectSpawnThings` (`0x005392a0`, run for every loaded
+- The names come from `CMissionScriptObjectCode::LoadSpawnedMeshes` (`0x005392a0`, earlier `CollectSpawnThings`, run for every loaded
   script at the end of each load pass). For each native call to `SpawnThing` it
   takes the first argument, the unit-name constant; the compiled scripts confirm it,
   including `LevelScript`'s `GetThingRef("Airfield").SpawnThing("Air Trainer", …)`.
@@ -385,7 +385,7 @@ spawn, then destroys it at once, before play starts.
   listed, prepends (`CSPtrSet::AddToHead`) and recursively adds the units made by
   that profile's attached spawners.
 - `CUnit::Init` calls `MarkUsed` (`0x0050dc20`, at `0x004f908e`) for every unit it
-  builds, and `SpawnInitialThings` skips marked names. Because the names are
+  builds, and `CWorldMeshList::SpawnUnused` skips marked names. Because the names are
   collected before the level rows are built, a type that a row already built is
   skipped.
 - Each remaining name is created by `0x0050df80` with a fresh `CUnitInitThing` at
