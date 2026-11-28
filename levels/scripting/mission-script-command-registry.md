@@ -3,7 +3,7 @@
 Status: active, bounded static registry recovery; boundary and metadata disposition updated
 Last updated: 2026-11-28 (corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
 Evidence: MEASURED — abstract interpretation of the stores in
-`ScriptCommandRegistry__InitBuiltins` against the pristine specimen,
+`gScriptFunctions__initbody` (`0x0052FF30`, earlier `ScriptCommandRegistry__InitBuiltins`) against the pristine specimen,
 reconstructing the record array at `0x0064CE20` and reading its name/handler
 pairs, joined to the function names of the time; UNKNOWN — every
 handler signature, argument contract, side effect and runtime behaviour, none of
@@ -27,7 +27,7 @@ do, and [the natives overview](native-behaviour.md) describes what 33 natives do
   numbered rows already naming `GetRealHealth`, `GetInitialHealth`,
   `SpawnersEmpty`, `EnableWeapon` and `SetSpeed`.
 - `IScript.cpp.md` (in the decompilation notes, not yet published) already states that
-  `ScriptCommandRegistry__InitBuiltins` initialises 144 contiguous `0x40`-byte
+  `gScriptFunctions__initbody` (earlier `ScriptCommandRegistry__InitBuiltins`) initialises 144 contiguous `0x40`-byte
   descriptor slots at base `0x0064CE20`, already binds the `Pause` row to
   `0x00537C70` from direct stores, and already declines to promote that name.
 
@@ -48,7 +48,7 @@ evidence, not as first recovery.
 
 ## Structure
 
-`ScriptCommandRegistry__InitBuiltins @ 0x0052FF30` (13,429 bytes) populates a
+`gScriptFunctions__initbody` (`0x0052FF30`, 13,429 bytes; earlier `ScriptCommandRegistry__InitBuiltins`) populates a
 record array at `0x0064CE20` using `mov [absolute], reg` and
 `mov [absolute], imm` stores, holding shared constants in registers across long
 runs. Interpreting those stores abstractly — tracking `mov reg, imm`,

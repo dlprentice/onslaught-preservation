@@ -1,7 +1,7 @@
 # Display Settings & Screen Mode Analysis
 
 Status: mixed — retained display evidence with scoped parser and options-callback corrections
-Last updated: 2026-11-28 (corrected CD3DApplication vtable base to 0x005e4ab4 and m_bWindowed offset/type to +0x32e44 BOOL per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
+Last updated: 2026-11-28 (corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
 Summary: display/settings reference; bounded options/device execution remains distinct from real driver and full-menu acceptance.
 Source File: pinned `references/Onslaught/d3dapp.cpp` and `references/Onslaught/CLIParams.cpp`
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -147,7 +147,8 @@ configuration flow.
 
 | Address | Type | Description |
 |---------|------|-------------|
-| 0x0089c0f4 | `CD3DApplication*` | Global D3D application instance pointer |
+| 0x00855bb0 | `PCLTShell` (`CD3DApplication`) | Global `LT` application instance |
+| 0x0089c0f4 | `CD3DApplication*` | Global `g_pD3DApp` pointer to `LT` (`0x00855bb0`) |
 
 ### Configuration Flags
 
@@ -158,7 +159,7 @@ configuration flow.
 
 ## Structure Offsets
 
-### CD3DApplication (instance at 0x0089c0f4)
+### CD3DApplication (`LT` instance at `0x00855bb0`; `g_pD3DApp` pointer at `0x0089c0f4`)
 
 | Offset | Type | Field | Description |
 |--------|------|-------|-------------|

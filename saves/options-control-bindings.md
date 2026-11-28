@@ -1,7 +1,7 @@
 # Control Bindings (Options Entries)
 
 Status: active bounded contract; complete remap/input acceptance pending
-Last updated: 2026-11-28 (aligned control-binding and remap function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
+Last updated: 2026-11-28 (aligned control-binding, remap, and CCareer__ReadOptions function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
 Summary: original preset execution establishes initialized-table replacement and device fallback; separate reconstruction comparisons bound remapping and key capture on authored runtime bindings.
 Source File: binary-derived contract; no exact partial-source body asserted. Binary: pristine `BEA.exe.original.backup`.
 Evidence: MEASURED — selected pristine instructions, direct/composed preset controls and the separately dated remap/key-capture comparisons below; historical UI mappings retain their original limits.
@@ -184,7 +184,7 @@ reproduced after tightening scratch admission to the observed bound.
 This trips up testing if you only patch a `.bes` save:
 
 - `CCareer::Load(source, flag)` at `0x00421200`:
-  - Low flag byte zero (boot path for `defaultoptions.bea`): copies options entries (`0x24BE`) into the in-memory options table and calls `OptionsTail_Read`, which calls `ApplyControlPreset` after reading the tail scheme.
+  - Low flag byte zero (boot path for `defaultoptions.bea`): copies options entries (`0x24BE`) into the in-memory options table and calls `CCareer__ReadOptions` (`0x00420d70`, earlier `OptionsTail_Read`), which calls `ApplyControlPreset` after reading the tail scheme.
   - Low flag byte nonzero (career save load): **skips** options entries and the tail snapshot.
 - The frontend load path `CFEPLoadGame__StartLoad` at `0x00461e20` calls `CCareer::Load(..., flag=1)` and may forward the original save buffer to `CFEPOptions__WriteDefaultOptionsFile(source, size)` when the post-page-call low byte at `0082b5b0` is zero.
   - Result: a patched `.bes` can update `defaultoptions.bea` for the **next boot**, but keybind changes generally won’t take effect until restart.

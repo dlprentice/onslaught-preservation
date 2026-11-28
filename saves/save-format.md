@@ -1,7 +1,7 @@
 # BES save file format
 
 Status: supported retail/Steam specimen contract
-Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C, +0x14, +0x18, +0x38, +0x3C, +0x54, +0x55 against byte-matched retail CCareer::WriteOptions/ReadOptions in onslaught-decomp; updated retired Companion CareerSave tests wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C, +0x14, +0x18, +0x38, +0x3C, +0x54, +0x55 and aligned CCareer__ReadOptions against byte-matched retail CCareer::WriteOptions/ReadOptions in onslaught-decomp; updated retired Companion CareerSave tests wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: supported byte layout and preservation policy; startup/load and tail semantics have scoped independent rechecks, not whole-format acceptance.
 Evidence: MEASURED — the scoped September 19 original-code controls and byte findings linked below; remaining field interpretations retain their older evidence limits.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -138,7 +138,7 @@ flag, entry id, and two binding triples. Packed keys use
 - `CCareer__Load(flag=1)` loads a career while preserving current sound/music
   values and skipping application of the entry/tail globals.
 - `CCareer__Load(flag=0)` applies the entry table and calls
-  `OptionsTail_Read`; this is the boot path for `defaultoptions.bea`.
+  `CCareer__ReadOptions` (`0x00420d70`, earlier `OptionsTail_Read`); this is the boot path for `defaultoptions.bea`.
 - A later career save serializes the current in-memory option table, so an
   existing `.bes` options block can be replaced by the current boot settings.
 - The frontend can also publish the original loaded career buffer as the next

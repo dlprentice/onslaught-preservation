@@ -1,7 +1,7 @@
 # DXParticleTexture.cpp Function Mappings
 
 Status: active function reference; retained evidence limits apply
-Last updated: 2026-11-28 (corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, and CVBufTexture__DrawIndexed/DWATS names per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, CVBufTexture__DrawIndexed/DWATS names, CPCPlatform__KeyOn(DIK_F1) guard, stage-1 D3DSAMP sampler states, and ENGINE.mLandscape/tweak/device globals per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
 Summary: the particle-texture objects, their global list, and the engine-side particle bundle helpers that
 create, restore, render and destroy them.
 Evidence: MEASURED — static reads of the pristine instructions (identities, offsets, callsites and render-state values); the usage labels are INFERRED and runtime behaviour is UNKNOWN, as the sections say.
@@ -179,20 +179,20 @@ Main render function that draws all particle textures with optional shader suppo
 
 **Key Operations:**
 1. Saves linked list head
-2. Sets render state `0x1b` to `1` via `PCLTShell__SRS` (`0x00513bc0`)
-3. Clears 0x009c64d4 flag
-4. Checks various conditions: `CGame__IsMultiplayer` (0x004725d0) and the render pass (`CPCPlatform__KeyOn`, 0x00515970)
-5. If shader rendering enabled:
-   - Sets pixel shader (0x009c6468) via D3D call (vtable+0x1ac)
-   - Sets vertex shader (0x009c646c) via 0x00513e20
-   - Configures texture sampler state at slot 1
-   - Sets various render states (6, 5, 7, 10)
-   - Sets 0x009c64d4 flag to 1
+2. Sets render state `0x1b` (`D3DRS_ALPHABLENDENABLE`) to `1` via `PCLTShell__SRS` (`0x00513bc0`)
+3. Clears `sShaderActive` (`0x009c64d4`) flag
+4. Checks shader-pass guards: `!GAME.IsMultiplayer()` (`CGame__IsMultiplayer`, `0x004725d0`), `!PLATFORM.KeyOn(DIK_F1)` (`CPCPlatform__KeyOn`, `0x00515970`, F1 key state check), `EXTRA_GEFORCE_FX_FEATURES.mValue` (`0x009c648c`), `ENGINE.mLandscape` (`0x0089c9b0`) and its stage-1 texture (`mUnknown08`), `sPixelShader`, and `sVertexShader`
+5. If shader rendering enabled and `SetPixelShader` succeeds:
+   - Sets pixel shader (`sPixelShader`, `0x009c6468`) via D3D call (vtable+0x1ac)
+   - Sets vertex shader (`sVertexShader`, `0x009c646c`) via `PCLTShell__SetVertexShader` (`0x00513e20`) and uploads constants
+   - Binds `ENGINE.mLandscape->mUnknown08` to texture stage 1 via `PCLTShell__D3D_SetTexture` (`0x00513a50`) and uploads pixel shader constant `c0`
+   - Sets stage-1 sampler states via `PCLTShell__SSS_NoCache` (`0x00513930`): `D3DSAMP_MINFILTER` (`6`) = `D3DTEXF_POINT` (`1`), `D3DSAMP_MAGFILTER` (`5`) = `D3DTEXF_POINT` (`1`), `D3DSAMP_MIPFILTER` (`7`) = `D3DTEXF_NONE` (`0`), and `D3DSAMP_MAXANISOTROPY` (`10`) = `1`
+   - Disables `D3DRS_FOGENABLE` if `!GEFORCE_PARTICLE_FOG.mValue` (`0x009c647c`)
+   - Sets `sShaderActive` (`0x009c64d4`) flag to `1`
 6. Iterates through all particle textures:
-   - Calls CDXParticleTexture__Render for each
-7. Restores render states
-8. Clears pixel shader (sets to 0)
-9. Sets render state 0x1b to 0
+   - Calls `CDXParticleTexture__Render` for each
+7. If `sShaderActive`: restores stage-1 `D3DSAMP_MINFILTER`/`D3DSAMP_MAGFILTER` to `D3DTEXF_LINEAR` (and re-enables `D3DRS_FOGENABLE` if `!GEFORCE_PARTICLE_FOG.mValue`), unbinds stage-1 texture (`NULL`), clears pixel shader (`NULL`), and clears `sShaderActive`
+8. Sets render state `0x1b` (`D3DRS_ALPHABLENDENABLE`) to `0`
 
 **Called from:**
 - Particle system render (0x004c8cb3)
@@ -286,16 +286,16 @@ Instance method that renders this particle texture's geometry.
 
 | Address | Type | Name | Notes |
 |---------|------|------|-------|
-| 0x009c64d0 | DXParticleTexture* | g_pParticleTextureList | Linked list head |
-| 0x009c64d4 | char | g_bShaderMode | Shader rendering enabled flag |
-| 0x009c6468 | void* | g_pPixelShader | Pixel shader handle |
-| 0x009c646c | void* | g_pVertexShader | Vertex shader handle |
-| 0x009c648c | int | g_bUseShaders | Shader support flag |
-| 0x009c647c | int | — | Unknown render flag |
-| 0x00888b20 | int | — | Hardware capability bits |
-| 0x00854dec | int | — | Unknown hardware flag |
-| 0x0089c9b0 | void* | — | Texture manager/device |
-| 0x00888a50 | void* | — | D3D device pointer |
+| 0x009c64d0 | `CDXParticleTexture*` | `sFirst` | Linked list head |
+| 0x009c64d4 | `bool` | `sShaderActive` | Shader rendering active flag |
+| 0x009c6468 | `IDirect3DPixelShader9*` | `sPixelShader` | Pixel shader handle |
+| 0x009c646c | `CVertexShader*` | `sVertexShader` | Vertex shader handle |
+| 0x009c648c | `SLONG` | `EXTRA_GEFORCE_FX_FEATURES.mValue` | `CTweakSLONG` value enabling GeForce FX particle shader path |
+| 0x009c647c | `SLONG` | `GEFORCE_PARTICLE_FOG.mValue` | `CTweakSLONG` value controlling whether `D3DRS_FOGENABLE` stays enabled during shader particle rendering |
+| 0x00888b20 | `DWORD` | `LT.m_d3dCaps.PixelShaderVersion` | D3D device pixel shader version (`>= D3DPS_VERSION(2, 0)` = `0xffff0200`) |
+| 0x00854dec | `SLONG` | `CLAIM_WRITEONLY.mValue` | `CTweakSLONG` value (`CLAIM_WRITEONLY` at `0x00854de0`); `Get` passes `managed = !CLAIM_WRITEONLY.mValue` to `SetVBFormat`/`SetIBFormat` |
+| 0x0089c9b0 | `CDXLandscape*` | `ENGINE.mLandscape` | Landscape pointer at `ENGINE+0x10` (`ENGINE` at `0x0089c9a0`), supplying stage-1 texture `mUnknown08` |
+| 0x00888a50 | `IDirect3DDevice9*` | `LT.m_pd3dDevice` | D3D device pointer (`LT+0x32ea0`) |
 
 ## Related Functions (External)
 
@@ -314,7 +314,7 @@ Instance method that renders this particle texture's geometry.
 | 0x00568390 | stricmp (`0x00568390`) | Case-insensitive string compare |
 | 0x00441740 | CDebugLog__AddMessage (`0x00441740`) | Debug log marker |
 | 0x004725d0 | CGame__IsMultiplayer | Check multiplayer/current-level render condition |
-| 0x00515970 | CPCPlatform__KeyOn | Check render pass |
+| 0x00515970 | CPCPlatform__KeyOn | Check DirectInput key state (called with `DIK_F1` in `RenderAll` to gate the shader pass) |
 
 ## Texture Type Meanings
 

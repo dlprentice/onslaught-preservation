@@ -1,7 +1,7 @@
 # CCLIParams__GetParams
 
 Status: active — complete parser static audit; bounded original-code execution
-Last updated: 2026-11-06 (source pin aligned with the README's commit; analytic name marked; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CCLIParams__ctor 0x004239f0 and CDebugLog__SetFilename 0x00441730 per onslaught-decomp; earlier: 2026-11-06 source pin aligned with the README's commit; analytic name marked; earlier: research-campaign records and decompiler-style code removed)
 Summary: startup defaults, the 25 retail option comparisons, argument ordering and bounded side effects.
 Evidence: MEASURED — pristine instructions, four initializer controls and 47 isolated parser cases; no retail startup or gameplay acceptance.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, 2,506,752 bytes,
@@ -35,7 +35,7 @@ OS/printf interception; neither count describes retail acceptance runs.
 
 ## Startup defaults ownership
 
-`CLIParams__InitDefaults` (an analytic name; onslaught-decomp has no function of this name) at `004239f0` initializes this same command-line
+`CCLIParams__ctor` (`0x004239f0`, earlier analytic name `CLIParams__InitDefaults`) initializes this same command-line
 object. The old Unit AI attribution was wrong. Startup table slot `006220f0`
 points to the already recovered wrapper `0x004239c0`; its call at `004239c5`
 supplies `ECX=00662db8`. The complete wrapper is 22 bytes, SHA-256
@@ -159,7 +159,7 @@ into `00662cb0`, appends `setuphistory.txt`, and calls `004d2600(path,1)` at
 imported `CreateDirectoryA` through `0055f347`. These are directory creation
 attempts; their success is not checked here.
 
-At `004240a0`, it calls `StoreField04_00441730` with setup-history logger
+At `004240a0`, it calls `CDebugLog__SetFilename` (`0x00441730`, earlier `StoreField04_00441730`) with setup-history logger
 receiver `0066eb90` and filename pointer `00662cb0`. The complete ten-byte
 setter changes only receiver `+4`. This path does not itself open/write the
 log, reset its first-attempt flag, or enable either logger. The isolated

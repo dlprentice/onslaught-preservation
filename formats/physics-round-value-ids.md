@@ -2,7 +2,7 @@
 
 Status: active static contract
 Date: 2026-07-25
-Last updated: 2026-11-06 (value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
 Summary: which record offset each round, weapon-mode, explosion and weapon value id writes, the damage chain for the tutorial rounds, and what stays open.
 Evidence: MEASURED — RTTI descriptors, vtable slots and apply bodies read from the pristine specimen, and the value ids present in the shipped `default physics.dat`; runtime sections cite their own captures, except sections 3.2.1 and 3.2.2, whose receipts are unavailable publicly; INFERRED where marked.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; `data/default physics.dat` SHA-256 `e1fb3dedbeb29b4b4151da2c8cbbdc940b716b1a2321e1d6a9ba1542c74ada14`.
@@ -251,8 +251,9 @@ no READY. The proof therefore promotes only the observed strict-`CRound`
 placement and receiver-preserving call envelope. It does not measure receiver
 writes, discriminate internal branches, establish a semantic return value,
 observe `CMissile` placement, prove the shipped source spelling, or claim full
-Move/contact/lifetime/effect behavior. The function keeps its slot name
-`VFuncSlot_66_004d8e40`.
+Move/contact/lifetime/effect behavior. That trace predated decompilation matching;
+Section 3.2 and `onslaught-decomp` identify `0x004D8E40` as `CRound__Move`
+(superseding the earlier slot label `VFuncSlot_66_004d8e40`).
 
 ### 3.2.2 Slot-0 runtime routing
 
@@ -276,8 +277,10 @@ Level-521 replay requiring 2,532 calls against its unchanged 2,531-call stream
 exits 10 and publishes no READY. The proof therefore promotes only the observed
 strict-`CRound` event-routing envelope. It does not establish arm writes,
 callees, ordering, transitive effects, event-4002 runtime, `CMissile` placement,
-original source spelling, or direct rebuild event-routing parity. The function
-keeps its slot name `VFuncSlot_00_004d9910`.
+original source spelling, or direct rebuild event-routing parity. That trace
+predated decompilation matching; Section 3.2 and `onslaught-decomp` identify
+`0x004D9910` as `CRound__HandleEvent` (superseding the earlier slot label
+`VFuncSlot_00_004d9910`).
 
 ### 3.3 Construction, targeting, and launch helpers
 

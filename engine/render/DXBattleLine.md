@@ -1,7 +1,7 @@
 # DXBattleLine.cpp Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, Render mutually exclusive fallback methods, INFLUENCEMAP global 0x0067a748, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
+Last updated: 2026-11-28 (separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, UpdateVertexBuffer/SetupVertex colours parameter, Render mutually exclusive fallback methods, INFLUENCEMAP/GAME/RENDERINFO globals, CHeightField__Normal description, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
 Summary: the HUD battle-line renderer: its non-virtual 0x80-byte controller, owned 0x158-byte CBLTexture,
 terrain heightmap sampling, mesh triangulation, fallback render methods, dynamic overlay and player markers.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -243,7 +243,7 @@ Initializes mip levels for `mInfluenceTexture` (`+0x04`) with A4R4G4B4 influence
 
 ### CDXBattleLine__UpdateVertexBuffer (0x0053aa40)
 
-**Interface:** Member with the receiver in ECX; takes `hud_y` (float), `use_unit_marker_offsets` (int); returns nothing
+**Interface:** Member with the receiver in ECX; takes `y` (float), `colours` (bool); returns nothing
 
 Updates the battle-line mesh vertex buffer `mVB` (`+0x70`) with current radar coordinates and influence U coordinates.
 
@@ -254,7 +254,7 @@ Updates the battle-line mesh vertex buffer `mVB` (`+0x70`) with current radar co
 4. For each influence node, computes `u = ip->mInfluence * 0.49f + 0.50390625f` and calls `SetupVertex`
 5. Unlocks vertex buffer
 
-`RET 0x8` and the two `CDXBattleLine__Render` callsites prove the `hud_y` / mode-flag stack pair.
+`RET 0x8` and the two `CDXBattleLine__Render` callsites prove the `y` / `colours` stack pair.
 
 **Called from:** CDXBattleLine__Render (0x0053abe0)
 
@@ -262,7 +262,7 @@ Updates the battle-line mesh vertex buffer `mVB` (`+0x70`) with current radar co
 
 ### SetupVertex (0x0053ab40)
 
-**Interface:** `__cdecl`; takes `out_vertex` (float pointer), `screen_base_y` (float), `screen_offset_x` (float), `screen_offset_y` (float), `source_xy` (float pointer), `intensity` (float), `mode` (byte); returns nothing
+**Interface:** `__cdecl`; takes `out_vertex` (float pointer), `screen_base_y` (float), `screen_offset_x` (float), `screen_offset_y` (float), `source_xy` (float pointer), `intensity` (float), `colours` (bool); returns nothing
 
 Sets up a single 0x20-byte `SBattleLineVertex` with position and two texture coordinate pairs. Two `UpdateVertexBuffer` callsites push seven arguments and then add `ESP,0x1c`, confirming the cdecl shape.
 
@@ -349,7 +349,7 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 | 0x00650324 | debug source path of `DXBattleLine.cpp` | Debug path |
 | 0x00650348 | "hud\V2\BattleEngineMarker.tga" | BE marker texture |
 | 0x00650368 | "hud\marker.tga" | Generic marker texture |
-| 0x00650378 | "battleline_method" | CVar name (?) |
+| 0x00650378 | "battleline_method" | `CRenderMethod` name (`BATTLELINE_METHOD` at `0x0089c810`) |
 | 0x0062d1b8 | "hud\v2\BattleLineOutline.tga" | Outline texture (used in CHud) |
 
 ## Related Globals
@@ -360,10 +360,10 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 | 0x00889010 | int | `LT.m_bTextureCompressionDisabled` | Texture compression disable flag saved/restored around resource creation |
 | 0x00888a90 | int | `LT.m_d3dCaps.TextureCaps` | D3D texture capability flags (`0x20` = `D3DPTEXTURECAPS_SQUAREONLY`) |
 | 0x0089c924 | int | `SQUARE_TEXTURES_ONLY.mValue` | Square-textures-only tweak value (`SQUARE_TEXTURES_ONLY` at `0x0089c918`) |
-| 0x008a9d84 | void* | — | Render target/device |
-| 0x008a9a98 | `CGame` | `GAME` | Global game instance (`mPlayers` at `+0x2a4`) |
-| 0x009c68ac | int | — | Z-buffer write flag |
-| 0x009c690d | byte | — | Alpha blend flag |
+| 0x008a9d84 | `CMESSAGEBOX*` | `GAME.mMessageBox` | `GAME` (`0x008a9a98`) `+0x2ec`; read via `GAME.GetMessageBox()->mCurrent` to suppress radar draws and overlay points while a message box is active |
+| 0x008a9a98 | `CGame` | `GAME` | Global game instance (`mPlayers` `int` at `+0x29c`, `mCurrentlyRunningLevel` `int` at `+0x2a0`, `mPlayer[MAX_PLAYERS]` `CPlayer*` array at `+0x2a4`, `mMessageBox` `CMESSAGEBOX*` at `+0x2ec`) |
+| 0x009c68ac | `bool` | `RENDERINFO.mFogEnabled` | `CRenderInfo` (`0x009c65c0`) `+0x2ec`; cleared/restored via `RENDERINFO.SetFogEnabled(false/true)` |
+| 0x009c690d | `bool` | `RENDERINFO.mFogChanged` | `CRenderInfo` (`0x009c65c0`) `+0x34d`; marked `true` by `RENDERINFO.SetFogEnabled(...)` |
 
 ## Related Functions (External)
 
@@ -371,7 +371,7 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 |---------|------|---------|
 | 0x0047ef20 | CHeightField__GetExtents | Heightfield-owned grid extent / height range helper consumed by battle-line mesh and heightmap updates (earlier analysis assigned it to `CDXBattleLine`). |
 | 0x0047eb80 | CHeightField__Collide | Sample terrain height |
-| 0x0047ec60 | CHeightField__Normal | Unknown terrain function |
+| 0x0047ec60 | CHeightField__Normal | Sample terrain surface normal (used in `CDXBattleLine__UpdateHeightmap`) |
 | 0x004f7170 | CTriangulate__ctor | Allocates and seeds the BattleLine CTriangulate work mesh. |
 | 0x004f7460 | CTriangulate__AddPoint | Inserts/appends BattleLine mesh points into the CTriangulate work object. |
 | 0x004f74b0 | CTriangulate__SplitTriangle | Splits a containing triangle and legalizes new shared edges. |

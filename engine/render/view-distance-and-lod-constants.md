@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -89,7 +89,7 @@ end = 10.0**. Density comes from `MAP.GetFogDensity()` at render time.
 `0x005513d0` was named `CDXEngine__SetVertexFormatDeferred` by earlier analysis. Its only
 caller does `FLD float ptr [0x006fbe60]` — which is `MAP + 0x1098`, the fog density
 field — and the member it writes (`this+0x2f0`, dirty byte `+0xe2d`) is flushed as
-`RenderState_Set(0x26 /* D3DRS_FOGDENSITY */)`. It is `CRenderInfo::SetFogDensity`,
+`PCLTShell__SRS` (`0x00513bc0`, earlier `RenderState_Set`, called with `0x26 /* D3DRS_FOGDENSITY */`). It is `CRenderInfo::SetFogDensity`,
 matching `DXEngine.cpp:769`.
 
 ## CHFD fields `0x1050`-`0x1074` are dead on the PC build

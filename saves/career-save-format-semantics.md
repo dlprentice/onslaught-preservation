@@ -1,7 +1,7 @@
 # `CCareer` released PC save-format semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 against byte-matched retail CCareer::WriteOptions/ReadOptions in onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 and aligned CCareer::SaveAndMarkInProgress, CCareer::WriteOptions, CCareer::ReadOptions, and CFEPLoadGame::StartLoad against byte-matched onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
 Evidence: MEASURED — complete pristine retail bodies and instruction streams,
 the supported 10,004-byte save specimen, retained `CCareer` source, typed
 frontend callers, and normalized-identical PC demo twins; UNKNOWN —
@@ -62,7 +62,7 @@ not authorize an editor to resize or synthesize saves for an unobserved table
 configuration.
 
 There are two serializer entry points. `CCareer::Save` leaves the in-memory
-progress flag alone. `CCareer::SaveWithFlag` first writes `1` to
+progress flag alone. `CCareer::SaveAndMarkInProgress` (`0x004213c0`, earlier `CCareer::SaveWithFlag`) first writes `1` to
 `CCareer+0x2488`—file offset `0x248A`—then emits the identical bytes. The
 frontend save transaction uses the latter. The retained source has only one
 `Save(char*)` and always marks the career in progress, so the split is a real
@@ -80,8 +80,8 @@ The low byte of the third argument selects the remaining policy:
 
 | Flag | Released behavior |
 | ---: | --- |
-| `0` | Apply the loaded music and sound volumes; copy each serialized active 0x20-byte option record into the live option table; call `OptionsTail_Read`. This is the default-options mode. |
-| nonzero | Select the latest unlocked world; restore the pre-load sound and music values; skip the serialized option records and tail. `CFEPLoadGame::DoLoad` passes `1` for a normal career load. |
+| `0` | Apply the loaded music and sound volumes; copy each serialized active 0x20-byte option record into the live option table; call `CCareer::ReadOptions` (`0x00420d70`, earlier `OptionsTail_Read`). This is the default-options mode. |
+| nonzero | Select the latest unlocked world; restore the pre-load sound and music values; skip the serialized option records and tail. `CFEPLoadGame::StartLoad` (`0x00461e20`, earlier `CFEPLoadGame::DoLoad`) passes `1` for a normal career load. |
 
 The fixed career copy happens in both cases, so a career file's embedded option
 bytes remain part of its on-disk representation even when the normal load path
@@ -92,7 +92,7 @@ PC behavior where they disagree.
 
 ## The 0x56-byte options tail
 
-`OptionsTail_Write` serializes the following exact slots. Names below describe
+`CCareer::WriteOptions` (`0x00420b10`, earlier `OptionsTail_Write`) serializes the following exact slots. Names below describe
 the released globals or their established product role; they are not a claim
 that a matching source struct existed.
 
@@ -116,7 +116,7 @@ that a matching source struct existed.
 | `+0x44..+0x50` | 16 | hardware-sound flag, sample-rate index, device index, and 3D method (`CLIPARAMS`+0x2bc, +0x2c8, +0x2c0, +0x2cc; the `CHWSound`, `CSoundRate`, `CSoundDeviceSelect` and `C3DSoundMethod` options) |
 | `+0x54..+0x55` | 2 | two shadow enable booleans: `SHADOWS.mShadows` (`cg_Shadows`) at `+0x54` and `SHADOWS.mBlobShadows` (`cg_BlobShadows`) at `+0x55` |
 
-`OptionsTail_Read` restores the scalar values, applies the control preset and
+`CCareer::ReadOptions` (`0x00420d70`, earlier `OptionsTail_Read`) restores the scalar values, applies the control preset and
 language, and routes graphics integers through the current console-variable
 owners. It detects changes to the display-sensitive fields. If the persisted
 device key is not in the current adapter's mode list, it chooses mode zero,

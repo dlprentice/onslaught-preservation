@@ -18,23 +18,25 @@
     {
       "address": "0x00406560",
       "currentRetailName": "CBattleEngine__HandleLocks",
-      "retailNameStatus": "reviewed-current",
+      "retailNameStatus": "byte-matched-in-onslaught-decomp",
       "sourceCandidate": "CBattleEngine::HandleLocks",
-      "sourceCandidateStatus": "reviewed-source-aligned-retail-static"
+      "sourceCandidateStatus": "byte-matched-in-onslaught-decomp"
     },
     {
       "address": "0x00406da0",
-      "currentRetailName": "CBattleEngine__SelectNearestForwardTargetFromGlobalSet",
-      "retailNameStatus": "saved-descriptive",
+      "currentRetailName": "CBattleEngine__GetClosestLockableUnit",
+      "retailNameStatus": "byte-matched-in-onslaught-decomp",
+      "formerRetailName": "CBattleEngine__SelectNearestForwardTargetFromGlobalSet",
       "sourceCandidate": "CBattleEngine::GetClosestLockableUnit",
-      "sourceCandidateStatus": "hypothesis-only"
+      "sourceCandidateStatus": "byte-matched-in-onslaught-decomp"
     },
     {
       "address": "0x00406fc0",
-      "currentRetailName": "CBattleEngine__AddProjectile",
-      "retailNameStatus": "saved-dependent-name-semantic-role-superseded",
+      "currentRetailName": "CBattleEngine__StartLock",
+      "retailNameStatus": "byte-matched-in-onslaught-decomp",
+      "formerRetailName": "CBattleEngine__AddProjectile",
       "sourceCandidate": "CBattleEngine::StartLock",
-      "sourceCandidateStatus": "hypothesis-only"
+      "sourceCandidateStatus": "byte-matched-in-onslaught-decomp"
     }
   ],
   "lockPathRows": [
@@ -124,23 +126,13 @@
       "id": "stealth-adjusted-effective-lock-range",
       "evidenceTier": "pinned-source-hypothesis",
       "retailRuntimeAccepted": false
-    },
-    {
-      "id": "helper-00406da0-is-get-closest-lockable-unit",
-      "evidenceTier": "pinned-source-hypothesis",
-      "retailRuntimeAccepted": false
-    },
-    {
-      "id": "helper-00406fc0-is-start-lock",
-      "evidenceTier": "pinned-source-hypothesis",
-      "retailRuntimeAccepted": false
     }
   ],
   "evidencePaths": [
     "correction plan of 2026-07-13 (archived research record, not published)",
-    "CBattleEngine__UpdateAutoTargetSetAndFireProjectiles function note (in the decompilation notes, not yet published)",
-    "CBattleEngine__SelectNearestForwardTargetFromGlobalSet function note (in the decompilation notes, not yet published)",
-    "CBattleEngine__AddProjectile function note (in the decompilation notes, not yet published)",
+    "CBattleEngine__HandleLocks (formerly CBattleEngine__UpdateAutoTargetSetAndFireProjectiles) function note (in the decompilation notes, not yet published)",
+    "CBattleEngine__GetClosestLockableUnit (formerly CBattleEngine__SelectNearestForwardTargetFromGlobalSet) function note (in the decompilation notes, not yet published)",
+    "CBattleEngine__StartLock (formerly CBattleEngine__AddProjectile) function note (in the decompilation notes, not yet published)",
     "../unit-battleengine-gameplay-static-contract.md",
     "reference-submodule-audit-2026-07-12.md (archived research record, not published)"
   ],
@@ -152,7 +144,7 @@
     "targetChoiceCausalityProven": false,
     "lockTimingProven": false,
     "exactLayoutProven": false,
-    "exactHelperSourceIdentityProven": false,
+    "exactHelperSourceIdentityProven": true,
     "coreImplementation": false,
     "godotImplementation": false,
     "visualProof": false,
@@ -163,15 +155,14 @@
   },
   "claimBoundary": {
     "proves": [
-      "the reviewed retail-static identity and bounded lock-maintenance phases of CBattleEngine__HandleLocks at 0x00406560",
-      "the address-bound candidate-filter ordering retained by the saved 0x00406da0 helper body",
-      "the target, lock-time, and direct-lock call shape of the saved 0x00406fc0 dependent helper"
+      "the byte-matched identity and bounded lock-maintenance phases of CBattleEngine__HandleLocks at 0x00406560",
+      "the byte-matched identity and address-bound candidate-filter ordering of CBattleEngine__GetClosestLockableUnit at 0x00406da0",
+      "the byte-matched identity and target, lock-time, and direct-lock call shape of CBattleEngine__StartLock at 0x00406fc0"
     ],
     "doesNotProve": [
       "runtime target choice",
       "lock timing",
       "Core behavior",
-      "exact helper source identity",
       "the retail semantic meaning of the source stealth expression",
       "projectile emission or weapon firing",
       "exact object or field layouts",

@@ -2,7 +2,7 @@
 
 Status: active — quick reference for engine singleton and subsystem ownership
 
-Last updated: 2026-11-28 (corrected CDXEngine render signatures/ownership and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
+Last updated: 2026-11-28 (corrected CDXEngine render signatures/ownership, TREES.Render() line citation DXEngine.cpp:855, and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
 
 Summary: Engine singleton and subsystem ownership lookup.
 
@@ -223,7 +223,7 @@ These singletons appear in `DXEngine.cpp`'s rendering pipeline, though their hea
 |-----------|---------|
 | `SHADOWS` | Shadow texture, landscape shadow, and blob-shadow rendering (`DXEngine.cpp:720,798,895`) |
 | `WORLD` | World object rendering (`WORLD.Render(...)`, `DXEngine.cpp:837`) |
-| `TREES` | Fast tree rendering (`TREES.Render()`, `DXEngine.cpp:856`) |
+| `TREES` | Fast tree rendering (`TREES.Render()`, `DXEngine.cpp:855`) |
 | `PARTICLE_MANAGER` | In-game particle system (`PARTICLE_MANAGER.RenderOther()`, `DXEngine.cpp:1080`) |
 | `RENDERINFO` | World/view/projection matrix setup (`RENDERINFO.SetProjection(...)`, `DXEngine.cpp:779`) |
 

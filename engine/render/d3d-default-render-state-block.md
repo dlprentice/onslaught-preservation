@@ -1,7 +1,7 @@
 # The default render-state block — `0x004EB1E0`, re-derived from bytes
 
 Status: active static contract
-Last updated: 2026-11-06 (history removed; section references, counts and citations corrected)
+Last updated: 2026-11-28 (identified 0x009C65C0 and 0x005514A0 as RENDERINFO and CRenderInfo__SetDepthBias per onslaught-decomp; earlier: 2026-11-06 history removed; section references, counts and citations corrected)
 Summary: what the default render-state block 0x004EB1E0 sets on the device, re-derived from bytes; it fixes the default state, not the state at any particular later draw.
 Evidence: MEASURED — pristine instructions and whole-image scans; the state at later draws is not traced.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -198,7 +198,7 @@ Three further render states are set on this function's behalf by callees:
   `[0x0089D680]` is set and the FVF shadow is not the invalidate sentinel;
   otherwise `= 0` (`0x004EBAA2`).
 
-`0x004EB550` calls `0x005514A0` on the camera object `0x009C65C0`, which uploads
+`0x004EB550` calls `CRenderInfo__SetDepthBias` (`0x005514A0`) on `RENDERINFO` (`CRenderInfo` at `0x009C65C0`), which uploads
 a `D3DTS_PROJECTION` matrix carrying a depth-offset term. It sets no render
 state.
 

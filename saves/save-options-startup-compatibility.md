@@ -1,7 +1,7 @@
 # Save, options and startup compatibility contract
 
 Status: active bounded contract; comprehensive compatibility recheck in progress
-Last updated: 2026-11-28 (updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28 (aligned CCareer__WriteOptions/ReadOptions and CCareer__SaveAndMarkInProgress names with onslaught-decomp; updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
 Summary: independently rechecked startup/serialization behavior and explicit remaining save/settings compatibility boundaries.
 Evidence: MEASURED — selected pristine instructions and the isolated execution below; inherited subsystem summaries remain subject to recheck.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -127,7 +127,7 @@ complete-body disassembly and `startup_control.py`. The accepted
 Seventeen scenarios execute unchanged original startup, parser, career load,
 career reset, binding initialization and options-tail reader bodies. After
 startup returns through an intercepted graphics-create failure, the driver
-**separately invokes** original Save, SaveWithFlag and the small default-options
+**separately invokes** original `CCareer__Save`, `CCareer__SaveAndMarkInProgress` (earlier `SaveWithFlag`), and the small default-options
 writer. Those later calls do not imply that startup itself saves a file.
 
 The input is the real tracked `gold_career_save.bin`, SHA-256
@@ -145,7 +145,7 @@ code, not a reconstruction serializer testing itself.
 | Does boot restore a campaign? | WinMain calls Load with flag zero, then calls Blank regardless of open/read/load success. Blank resets authored campaign nodes and progression while preserving volumes and control options. It does not erase the whole career record. | Complete direct reset state compared; final Goodie recomputation intercepted. |
 | Are settings copied unchanged? | The tail reader copies some raw dwords, converts six signed integers through float32/x87, normalizes its final two bytes to booleans, and calls preset/language and audio actions. | Actual reader, packed-mode helper and numeric setter executed; downstream actions recorded but intercepted. |
 | Is tail `+28` a device ordinal? | No: it packs width, height and a pixel-format class. Matching-current, matching-second, unavailable and empty mode-list cases have distinct results. A nonempty changed-mode lookup clears the packed key's low 16 bits after selecting a match or fallback. | Original lookup executed with explicitly authored mode capabilities, not host GPU enumeration. |
-| Does Save only copy bytes? | Save appends the current active binding rows and current tail globals. The tail writer also refreshes packed-mode global `0066061c`. SaveWithFlag first changes live career `+2488` to one. | Both complete outputs compared in all 17 scenarios; no file publication. |
+| Does Save only copy bytes? | Save appends the current active binding rows and current tail globals. The tail writer also refreshes packed-mode global `0066061c`. `CCareer__SaveAndMarkInProgress` first changes live career `+2488` to one. | Both complete outputs compared in all 17 scenarios; no file publication. |
 | Does writer return imply durable success? | The small writer ignores both `fwrite` and `fclose` results. Only open failure reaches its logger. | Success, open failure, short-write and close-error return values supplied to unchanged writer code. Actual filesystem effects untested. |
 
 All system, allocator and graphics calls are intercepted. Audio, preset,
@@ -889,7 +889,7 @@ With full settings application, the real 10,004-byte gold fixture survives both
 serializations exactly, with and without intervening career initialization.
 This includes its unknown bytes. Private derivatives distinguish counter
 normalization, preset restoration and progress-flag writes. Plain Save retains
-a zero progress scalar; SaveWithFlag changes it before copying. When only the
+a zero progress scalar; `CCareer__SaveAndMarkInProgress` changes it before copying. When only the
 second save sets it, the sole changed byte is file offset `0x248a`.
 
 Load's preservation flag is its **low byte**: `0x100` applies settings and
@@ -976,7 +976,7 @@ newly verified merely because they remain documented here.
 | --- | --- | --- |
 | Save container | Retail files are `10004` bytes, start with version `0x4BD1`, and store `CCareer` from true-view base `0x0002`. `CCareer__Load`, `CCareer__Save`, and `CCareer__GetSaveSize` own the binary path. | Static ownership does not prove every frontend save-menu path. |
 | Career data | The mapped body includes 100 nodes, 200 links, 300 Goodie slots with 233 displayable entries, five packed kill counters from `0x23F6`, and raw float ranks. | In-game presentation and unlock animation remain runtime behavior. |
-| Options | Flags begin at `0x249E`, control entries at `0x24BE`, and the options tail is `0x56` bytes. `OptionsTail_Write`/`Read` and the binding helpers own this structure. | Hardware/input behavior needs focused runtime evidence when claimed. |
+| Options | Flags begin at `0x249E`, control entries at `0x24BE`, and the options tail is `0x56` bytes. `CCareer__WriteOptions`/`CCareer__ReadOptions` (`0x00420b10`/`0x00420d70`, earlier `OptionsTail_Write`/`Read`) and the binding helpers own this structure. | Hardware/input behavior needs focused runtime evidence when claimed. |
 | Frontend persistence | `CFEPLoadGame__StartLoad`, `CFEPOptions__SaveDefaultOptions`, `CFEPOptions__WriteDefaultOptionsFile`, `CPauseMenu__ResumeGameAndPersistOptions`, and `Platform__AsyncSaveCareer` connect frontend actions to serialization. | Static xrefs do not establish filesystem timing. |
 | Product behavior | The retired AppCore `BesFilePatcher` validated size/version, refused in-place output, preserved unknown and reserved regions, supported scoped options copy, and blocked career writes to options-like files unless explicitly overridden. | The retired Companion's tests in [`companion/OnslaughtToolkit.Godot/Tests/`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Tests) (`CareerSaveTests.cs`, `OptionsTests.cs` and `FileSafetyTests.cs`, Onslaught-Career-Editor `51129bab`) verified those save-layout and file-safety facts before player-facing career and options features moved into [Onslaught CE](https://github.com/dlprentice/onslaught-ce). |
 

@@ -1,7 +1,7 @@
 # BattleEngine Target-Acquisition Static Contract v1
 
 Status: **accepted static contract; not runtime proof**
-Last updated: 2026-11-06 (Specimen line added; source pin set to the README commit; slice label removed; earlier: removed private-evidence references)
+Last updated: 2026-11-28 (aligned 0x00406da0 CBattleEngine__GetClosestLockableUnit and 0x00406fc0 CBattleEngine__StartLock with byte-matched onslaught-decomp; earlier: 2026-11-06 Specimen line added; source pin set to the README commit; slice label removed; earlier: removed private-evidence references)
 Summary: the player Battle Engine lock-acquisition path from source vocabulary to retail addresses; static only.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -27,9 +27,9 @@ Steam-static evidence authoritative for the retail addresses and structure.
 
 | Address | Current retail name | Source alignment | Boundary |
 | --- | --- | --- | --- |
-| `0x00406560` | `CBattleEngine__HandleLocks` | `CBattleEngine::HandleLocks` | Reviewed source-aligned retail-static identity. The old `CBattleEngine__UpdateAutoTargetSetAndFireProjectiles` interpretation is superseded. |
-| `0x00406da0` | `CBattleEngine__SelectNearestForwardTargetFromGlobalSet` | `CBattleEngine::GetClosestLockableUnit` | Saved descriptive retail name; source name remains `hypothesis-only`. |
-| `0x00406fc0` | `CBattleEngine__AddProjectile` | `CBattleEngine::StartLock` | Saved dependent name with superseded projectile semantics; exact source identity remains `hypothesis-only`. |
+| `0x00406560` | `CBattleEngine__HandleLocks` | `CBattleEngine::HandleLocks` | Byte-matched in `onslaught-decomp` (`src/BattleEngine.cpp`). The old `CBattleEngine__UpdateAutoTargetSetAndFireProjectiles` interpretation is superseded. |
+| `0x00406da0` | `CBattleEngine__GetClosestLockableUnit` | `CBattleEngine::GetClosestLockableUnit` | Byte-matched in `onslaught-decomp` (`src/BattleEngine.cpp`); supersedes the earlier descriptive retail name `CBattleEngine__SelectNearestForwardTargetFromGlobalSet`. |
+| `0x00406fc0` | `CBattleEngine__StartLock` | `CBattleEngine::StartLock` | Byte-matched in `onslaught-decomp` (`src/BattleEngine.cpp`); supersedes the earlier dependent name `CBattleEngine__AddProjectile`. |
 
 ## Lock-path rows
 
@@ -77,18 +77,17 @@ helper and field.
 ## Source hypotheses retained, not promoted
 
 - `stealth-adjusted-effective-lock-range`
-- `helper-00406da0-is-get-closest-lockable-unit`
-- `helper-00406fc0-is-start-lock`
 
-The source hypothesis is useful because its filter and call ordering closely
-matches the saved retail bodies. It still does not turn a source expression or
-method name into observed retail behavior.
+`0x00406da0` (`CBattleEngine__GetClosestLockableUnit`) and `0x00406fc0`
+(`CBattleEngine__StartLock`) are byte-matched in `onslaught-decomp`, so their
+static identities are no longer hypothesis-only. Static byte matching still does
+not turn a source expression into observed retail runtime behavior.
 
 ## Accepted static claims
 
-- the reviewed retail-static identity and bounded lock-maintenance phases of CBattleEngine__HandleLocks at 0x00406560
-- the address-bound candidate-filter ordering retained by the saved 0x00406da0 helper body
-- the target, lock-time, and direct-lock call shape of the saved 0x00406fc0 dependent helper
+- the byte-matched identity and bounded lock-maintenance phases of `CBattleEngine__HandleLocks` at `0x00406560`
+- the byte-matched identity and address-bound candidate-filter ordering of `CBattleEngine__GetClosestLockableUnit` at `0x00406da0`
+- the byte-matched identity and target, lock-time, and direct-lock call shape of `CBattleEngine__StartLock` at `0x00406fc0`
 
 ## Claim boundary
 
@@ -98,7 +97,6 @@ candidate-filter map. It does not prove:
 - `runtime target choice`
 - `lock timing`
 - `Core behavior`
-- `exact helper source identity`
 - `the retail semantic meaning of the source stealth expression`
 - `projectile emission or weapon firing`
 - `exact object or field layouts`

@@ -1,7 +1,7 @@
 # Frontend save/load and PC persistence semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CCareer__SaveAndMarkInProgress name per onslaught-decomp; corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — complete pristine retail bodies, retained frontend source,
 PC-platform call targets, released cheat-table bytes and callers, and
 normalized-identical PC demo twins; UNKNOWN — destructive/fault-injected runtime
@@ -90,7 +90,7 @@ Existing names are enumerated and compared with
 `CFEPSaveGame__WideStrCaseInsensitiveCompare`. An existing name without
 overwrite authorization opens the overwrite question. Once authorized, the
 function creates the file record, allocates an exact career-sized buffer,
-serializes through `CCareer__SaveWithFlag`, and writes with
+serializes through `CCareer__SaveAndMarkInProgress` (`0x004213c0`, earlier `CCareer__SaveWithFlag`), and writes with
 `PCPlatform__WriteSaveFile`. The released result paths distinguish success,
 existing file, removal/no file, full storage, and the save-count limit; partial
 failures delete the newly created file where required and refresh the count.

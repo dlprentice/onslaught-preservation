@@ -1,7 +1,7 @@
 # Actor System
 
 Status: historical source analysis (December 2025)
-Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270; earlier: 2026-11-06 header added; water-death and god-mode statements reworded as source observations; emplacement flag name corrected; CComplexThing row aligned with thing-system.md; footer date removed)
+Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270 and IsOnGround/IsInWater/IsOnObject definitions and EVENT_MANAGER.GetTime() calls per actor.h:45-47 and actor.cpp:326-341; earlier: 2026-11-06 header added; water-death and god-mode statements reworded as source observations; emplacement flag name corrected; CComplexThing row aligned with thing-system.md; footer date removed)
 Summary: the CActor movement, physics timing and kill-category layer as written in Stuart's source; its water-death and god-mode statements are source observations, not retail findings.
 Evidence: SOURCE — the pinned Onslaught source (actor.cpp/h, Player.cpp, game.cpp); no retail behaviour is established here.
 
@@ -86,10 +86,10 @@ This is why the game looks smooth despite the 20 FPS physics rate.
 The actor uses time-based state tracking rather than boolean flags:
 
 ```cpp
-// From actor.h - state checks use time thresholds
-BOOL IsOnGround() { return (GetTime() - mLastTimeOnGround < 0.15f); }
-BOOL IsInWater()  { return (GetTime() - mLastTimeInWater < 0.25f); }
-BOOL IsOnObject() { return (GetTime() - mLastTimeOnObject < 0.15f); }
+// Declared in actor.h:45-47 (IsOnGround is virtual); defined in actor.cpp:326-341
+BOOL CActor::IsOnGround() { return (EVENT_MANAGER.GetTime() - mLastTimeOnGround < 0.15f); }
+BOOL CActor::IsInWater()  { return (EVENT_MANAGER.GetTime() - mLastTimeInWater < 0.25f); }
+BOOL CActor::IsOnObject() { return (EVENT_MANAGER.GetTime() - mLastTimeOnObject < 0.15f); }
 ```
 
 **Why this matters for god mode and water death (pinned source):**
@@ -102,7 +102,7 @@ Water Contact
     ▼
 DeclareInWater()
     │
-    ├── mLastTimeInWater = GetTime()
+    ├── mLastTimeInWater = EVENT_MANAGER.GetTime()
     │
     ▼
 IsInWater() returns TRUE

@@ -1,7 +1,7 @@
 # DXFrontEndVideo.cpp - Function Mappings
 
 Status: active — static function map
-Last updated: 2026-11-28 (corrected CDXFrontEndVideo::Open preload and sound_track parameter labels; fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (corrected CDXFrontEndVideo::Open preload/sound_track parameter labels, InitVideo MaxTextureWidth/MaxTextureHeight cap, and ENGINE.GetDefaultTexture()->GetTexture() fallback; fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
 Summary: front-end Bink video playback: the `CDXFrontEndVideo` object, its double-buffered textures, open,
 update and render, and the neighbouring `CDXGame` and `CBinkOpenThread` entries that used to be mistaken for
 its base class.
@@ -179,7 +179,7 @@ Function names follow onslaught-decomp's published function table (`config/funct
 - On failure: prints "failed to find file", triggers error handling
 - Calls BinkDoFrame, BinkNextFrame to prepare first frame
 - Allocates 2 `CUMTexture` objects for double buffering (via `CDXMemoryManager__Alloc` `0x005490e0` and `CUMTexture__ctor` `0x004f79d0`)
-- Calculates power-of-2 texture dimensions (min 128, capped by display size)
+- Calculates power-of-2 texture dimensions (min 128, doubled to cover the Bink frame, then halved until within `LT.m_d3dCaps.MaxTextureWidth` and `MaxTextureHeight`)
 - Configures each texture through `CUMTexture__Init` (`0x004f7ab0`) with the selected size, mode 4 when `USE_32_BIT_FMV.mValue` (`0x0089ca54`, field `+0x0c` of `USE_32_BIT_FMV` at `0x0089ca48`) is nonzero or 5 when zero, and 1 mip level
 - Sets `mFrameDecoded = TRUE`, `mFrameCopied = FALSE`
 
@@ -459,5 +459,5 @@ completion test compares the two, so it does not decide.
 ## Cross-References
 
 - Called from CFrontEnd during menu FMV playback
-- Uses CTexture::FindTexture for fallback placeholder texture
+- Uses `ENGINE.GetDefaultTexture()->GetTexture()` (`CDXEngine`) for the fallback placeholder texture when no video is playing or video dimensions exceed texture bounds (does not call `CTexture::FindTexture`)
 - Related to the `-skipfmv` command line parameter, which the [frontend system notes](../source/frontend/fep-systems.md) document; see also the [front-end index](README.md).

@@ -3,7 +3,7 @@
 Status: accepted static contract with a deterministic reconstruction boundary;
 authored definition reach closed, per-world/runtime invocation reach open
 Date: 2026-08-28
-Last updated: 2026-11-06 (the spawner function spelled as the public decompilation has it, unpublished names marked, live copy of the transaction named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned UPhysicsManager__SpawnSquad and UPhysicsManager__SpawnThing names per onslaught-decomp; earlier: 2026-11-06 the spawner function spelled as the public decompilation has it, unpublished names marked, live copy of the transaction named; earlier: research-campaign records and decompiler-style code removed)
 Verdict: `CSpawner__DoSpawn` admits one squad-production cycle, not one
 unit. A passing call can publish an empty squad, consumes its finite amount
 slot even if squad allocation returns null, starts the first member wave
@@ -85,9 +85,9 @@ spawner `+0x3DC`. The definition separately stores a raw class selector at
 
 Those values have different released lifetimes. Each cycle start re-resolves
 the current authored name, reads the current row's selector, and passes that
-selector directly to `CWorldPhysicsManager__CreateSquad` (in the decompilation notes, not yet published). Each member wave
+selector directly to `UPhysicsManager__SpawnSquad` (`0x0050f4b0`, earlier `CWorldPhysicsManager__CreateSquad`; in the decompilation notes, not yet published). Each member wave
 instead passes the constructor-cached ordinal to
-`CWorldPhysicsManager__CreateThingByType` (in the decompilation notes, not yet published); that factory walks to the ordinal
+`UPhysicsManager__SpawnThing` (`0x0050df80`, earlier `CWorldPhysicsManager__CreateThingByType`; in the decompilation notes, not yet published); that factory walks to the ordinal
 and only then reads the row's selector. A missing name faults on the cycle-start
 path, while a missing/negative ordinal returns a null member. A registry reorder
 could therefore make squad and member selection diverge, although no released

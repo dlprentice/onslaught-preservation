@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28 (updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28 (corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -591,11 +591,11 @@ function denominator.
 The strongest source-defined runtime spine is:
 
 ```text
-WinMain / CLTShell
+WinMain / PCLTShell
   ├─ CCLIParams::GetParams
   ├─ MEM_MANAGER initialization
   ├─ Direct3D/Input/shell initialization
-  └─ CLTShell::MainLoop
+  └─ PCLTShell::MainLoop
        └─ SYSTEM.Init / SYSTEM.Run / SYSTEM.Shutdown
             └─ CGame
                  ├─ Init
@@ -631,8 +631,8 @@ is absent, so its class spelling remains unknown:
 | Source identity | Current Steam address | Boundary |
 | --- | --- | --- |
 | `WinMain` | `0x00512130` | current static identity; former CLTShell qualification was corrected in the C runtime audit |
-| shell/runtime initialization | `0x004EFB10` | current name `SYSTEM__Init`; object identity, not a recovered class declaration |
-| frontend/game shell loop | `0x004F0330` | current name `SYSTEM__Run`; object identity, not a recovered class declaration |
+| shell/runtime initialization | `0x004EFB10` | `CSystem__Init` in `onslaught-decomp` (earlier `SYSTEM__Init`; `System.h` is absent from the pinned source drop) |
+| frontend/game shell loop | `0x004F0330` | `CSystem__Run` in `onslaught-decomp` (earlier `SYSTEM__Run`; `System.h` is absent from the pinned source drop) |
 | `CGame::Init` | `0x0046C360` | source-shaped static match |
 | `CGame::RestartLoopRunLevel` | `0x0046DC30` | source-shaped static match |
 | `CGame::RunLevel` | `0x0046E240` | source-shaped static match |

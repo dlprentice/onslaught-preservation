@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, and CGame::IsMultiplayer against pinned references/Onslaught; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -34,7 +34,7 @@ unconfirmed:
   `click to start`, after which a click entered the main menu.
 
 `CCLIParams__GetParams` (`0x00423BC0`) recognizes `-skipfmv` and writes
-`1` to `0x00663050`. `SYSTEM__Init`
+`1` to `0x00663050`. `CSystem__Init`
 (`0x004EFB10`) checks that same global and branches around the startup
 full-screen FMV group. The lower video-open path at `0x00541173` also avoids
 `BinkOpen` while the flag is set. The flag is shared with the level-intro gate
@@ -472,7 +472,7 @@ BOOL CGame::IsMultiplayer() {
 }
 ```
 
-In retail, `CGame__IsMultiplayer` at `0x004725d0` reads `mCurrentlyRunningLevel` at `CGame+0x2a0` (`game.cpp:4011-4013`) and checks the exact `850..899` range. Treat any `900-905` race/frontend behavior as separate from this CGame helper until separately read back.
+In retail, `CGame__IsMultiplayer` at `0x004725d0` reads `mCurrentlyRunningLevel` at `CGame+0x2a0` (`game.cpp:4011-4017`, read on line 4014) and checks the exact `850..899` range. Treat any `900-905` race/frontend behavior as separate from this CGame helper until separately read back.
 
 ---
 

@@ -1,7 +1,7 @@
 # Index
 
 Status: active — the front door to this repository's findings
-Last updated: 2026-11-28 (updated Toolkit and retired Companion wording to match the 2026-11-21 repurposing)
+Last updated: 2026-11-28 (aligned CONTROL_BINDINGS__init name per onslaught-decomp; updated Toolkit and retired Companion wording to match the 2026-11-21 repurposing)
 Summary: where each kind of finding about *Battle Engine Aquila* lives in this repository, the evidence rules
 every claim meets, and the patch analyses, per-subsystem contracts and machine-readable tables.
 
@@ -87,7 +87,7 @@ correction before acting on either.
 | [Frontend clear-screen colour](platforms/patches/frontend-clear-screen-color-patch.md) | Three mutually exclusive immediates in `CDXFrontEnd__RenderStart`; source anchor `references/Onslaught/DXFrontend.cpp`. |
 | [Goodies gallery display unlock](platforms/patches/goodies-gallery-display-unlock-patch.md) | Forces the existing display flag inside `CFEPGoodies__Process`. **Display only — it does not alter save progression.** |
 | [Free-camera Aurore-gate bypass](platforms/patches/free-camera-aurore-gate-bypass-patch.md) | NOPs the `IsCheatActive(4)` gate on `BUTTON_TOGGLE_FREE_CAMERA` in `CGame__ReceiveButtonAction`, plus eight keyboard cave variants. **Experimental.** |
-| [Pause-key default row](platforms/patches/pause-key-default-row-patch.md) | One immediate in `OptionsEntries__InitDefaultSingleBindingsTable`; the patch site and its bytes are in the document. **Experimental.** |
+| [Pause-key default row](platforms/patches/pause-key-default-row-patch.md) | One immediate in `CONTROL_BINDINGS__init` (`0x00514210`, earlier `OptionsEntries__InitDefaultSingleBindingsTable`); the patch site and its bytes are in the document. **Experimental.** |
 
 ## Static contracts by subsystem
 

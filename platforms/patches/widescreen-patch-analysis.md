@@ -1,7 +1,7 @@
 # Widescreen Patch Analysis
 
 Status: historical external-patch analysis; guard-byte section withdrawn 2026-07-28
-Last updated: 2026-11-28 (corrected Region 3 0x00129696 from INT3 padding to the low byte of BuildDeviceList's jne rel32 displacement; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
+Last updated: 2026-11-28 (corrected Region 3 0x00129696 from INT3 padding to BuildDeviceList jne rel32 low byte; fixed owner_fn attributions for Regions 1-2 and 6-11 against onslaught-decomp, 0x005E4AF0 4/3 vs 0x005D8BC4 0.75f aspect constants, and cave 0x005D7F9D BackBufferHeight/BackBufferWidth division order; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
 Summary: the 28-region `BEA_Widescreen.exe` diff and what each region does.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -39,47 +39,47 @@ The widescreen patch uses a classic **code cave** technique:
 ## Patch Regions
 
 ### Region 1: 0x0001B087 (3 bytes)
-- **Heading address**: file offset. **VA**: 0x0041B087
+- **Heading address**: file offset. **VA**: 0x0041B087 (`CCamera__GetAspectRatio`, `0x0041b070+0x17`)
 - **Change**: `C4 8B 5D` → `F0 4F 9D`
-- **Purpose**: Data reference update (points to new aspect ratio constant)
+- **Purpose**: Data reference update (retargets `0x005D8BC4` `0.75f` load to widescreen `height / width` global `0x009D4FF0`)
 
 ### Region 2: 0x000506CE (5 bytes) - MAIN HOOK
-- **Heading address**: file offset. **VA**: 0x004506CE
+- **Heading address**: file offset. **VA**: 0x004506CE (`CFEPBEConfig__Render`, `0x004505b0+0x11e`, inlined `PushProjection`)
 - **Original**: `68 00 00 40 3F` (PUSH 0x3F400000 = 0.75f)
 - **Patched**: `E9 5F 78 18 00` (JMP 0x005D7F32)
-- **Purpose**: Hook into resolution setup, jumps to code cave
-- **Note**: 0.75f is 3:4 aspect ratio (4:3 inverted)
+- **Purpose**: Replaces immediate `0.75f` projection-aspect push with jump to code cave pushing `[0x009D4FF0]`
+- **Note**: 0.75f is 3:4 aspect ratio (`height / width` for 4:3)
 
 ### Region 3: 0x00129696 (1 byte)
-- **Heading address**: file offset. **VA**: 0x00529696
+- **Heading address**: file offset. **VA**: 0x00529696 (`CD3DApplication__BuildDeviceList`, `0x00529350+0x346`)
 - **Change**: `CC` → `00`
 - **Purpose**: Neutralizes the non-4:3 reject gate in `BuildDeviceList` (functional behavior patch; `0xCC` here is the low byte of the `jne rel32` displacement in `BuildDeviceList`, not INT3 padding; see [retail-specimen-baseline.md](../pc/retail-specimen-baseline.md)).
 
 ### Region 4: 0x0012B156 (6 bytes)
-- **Heading address**: file offset. **VA**: 0x0052B156
-- **Original**: `D9 05 F0 4A 5E 00` (FLD dword ptr [0x5E4AF0])
-- **Patched**: `E9 07 CD 0A 00 90` (JMP + NOP)
-- **Purpose**: Hook aspect ratio loading
+- **Heading address**: file offset. **VA**: 0x0052B156 (`CD3DApplication__Initialize3DEnvironment`, `0x0052af00+0x256`, inlined `UpdateScreenShape`)
+- **Original**: `D9 05 F0 4A 5E 00` (FLD dword ptr [0x005E4AF0], `4.0f / 3.0f`)
+- **Patched**: `E9 07 CD 0A 00 90` (JMP 0x005D7E62 + NOP)
+- **Purpose**: Replaces the hardcoded 4:3 `aspect` load with a cave computing `BackBufferWidth / BackBufferHeight`
 
 ### Region 5: 0x0012B200 (5 bytes)
-- **Heading address**: file offset. **VA**: 0x0052B200
-- **Original**: `E8 3B 65 F1 FF` (CALL)
-- **Patched**: `E9 98 CD 0A 00` (JMP)
-- **Purpose**: Another aspect ratio hook
+- **Heading address**: file offset. **VA**: 0x0052B200 (`CD3DApplication__Initialize3DEnvironment`, `0x0052af00+0x300`)
+- **Original**: `E8 3B 65 F1 FF` (CALL `CDebugLog__AddMessage` `0x00441740`)
+- **Patched**: `E9 98 CD 0A 00` (JMP 0x005D7F9D)
+- **Purpose**: Jumps to cave `0x005D7F9D` to populate `0x009D4FF0`/`0x009D4FF4`/`0x009D4FF8` from `m_d3dpp`, then replays the displaced call
 
 ### Regions 6-7: Data Reference Updates
-- **VA**: 0x0052B983, 0x0052C790
+- **VA**: `0x0052B983` (`CD3DApplication__ToggleFullscreen`, `0x0052b840+0x143`, inlined `UpdateScreenShape`), `0x0052C790` (`CD3DApplication__UpdateScreenShape`, `0x0052c780+0x10`)
 - **Change**: `F0 4A 5E` → `F8 4F 9D`
-- **Purpose**: Update pointers from old aspect constant to new
+- **Purpose**: Retargets `4.0f / 3.0f` (`0x005E4AF0`) loads to the runtime `BackBufferWidth / BackBufferHeight` global (`0x009D4FF8`)
 
 ### Regions 8-11: FPU Instruction Hooks
-- **Region 8 (virtual address 0x0053E32F)**: replaces `mov edx,[ecx]; call [edx+0x10]` with `jmp 0x005D7FD1`.
+- **Region 8 (virtual address 0x0053E32F, `CDXEngine__Render`, `0x0053e2e0+0x4f`)**: replaces `mov edx,[ecx]; call [edx+0x10]` (`CCamera::GetZoom`) with `jmp 0x005D7FD1`.
   - Cave `0x005D7FD1` replays the original vcall, applies `fmul [0x009D4FF4]`, then jumps back to `0x0053E334`.
-- **Region 9 (virtual address 0x0053F3B7)**: replaces `fld [0x00888A40]` with `jmp 0x005A3955`.
+- **Region 9 (virtual address 0x0053F3B7, `CDXFMV__Play`, `0x0053f190+0x227`)**: replaces `fld [0x00888A40]` (`LT.mScreenShapeScale`) with `jmp 0x005A3955`.
   - Cave `0x005A3955` executes `fld [0x005DB398]; fdiv [0x009D4FF8]`, then jumps back to `0x0053F3BD`.
-- **Region 10 (virtual address 0x00541B59)**: replaces `fld [esp+0xC4]` start with `jmp 0x005D7FE1`.
+- **Region 10 (virtual address 0x00541B59, `CDXFrontEndVideo__Render`, `0x00541790+0x3c9`)**: replaces `fld [esp+0xC4]` start with `jmp 0x005D7FE1`.
   - Cave `0x005D7FE1` computes an adjusted value with ratio globals and rejoins via `0x005D7DB5 -> 0x005D7DE6 -> 0x00541B60`.
-- **Region 11 (virtual address 0x00541B5E)**: companion NOP packing for region 10 trampoline (`0x90 0x90`).
+- **Region 11 (virtual address 0x00541B5E, `CDXFrontEndVideo__Render`, `0x00541790+0x3ce`)**: companion NOP packing for region 10 trampoline (`0x90 0x90`).
 
 ### Region 12: Code Cave Block (0x001A3955 - 0x001A3965)
 - **Heading address**: file offset. **VA**: 0x005A3955 - 0x005A3965
@@ -99,11 +99,11 @@ The widescreen patch uses a classic **code cave** technique:
 ## Key Addresses
 
 ### Original Aspect Ratio Constant
-- **Address**: 0x005E4AF0 (file offset 0x1E4AF0)
-- **Value**: 0.75f (3:4 = 4:3 aspect inverted)
+- **Address**: `0x005E4AF0` (file offset `0x1E4AF0`) — `4.0f / 3.0f` (`~1.3333f`, default 4:3 width/height in `CD3DApplication__UpdateScreenShape` and its inlined sites; retargeted to `0x009D4FF8` in Regions 6–7)
+- **Inverted aspect constant**: `0x005D8BC4` (file offset `0x1D8BC4`) — `0.75f` (`3:4` height/width in `CCamera__GetAspectRatio`, retargeted to `0x009D4FF0` in Region 1)
 
 ### New Aspect Ratio Storage
-- **Address**: 0x009D4FF0, 0x009D4FF4, 0x009D4FF8
+- **Address**: `0x009D4FF0` (`height / width`), `0x009D4FF4` (`0.75 / (height / width)`), `0x009D4FF8` (`width / height`)
 - **Purpose**: Runtime-calculated aspect ratios for widescreen
 - **Note**: These addresses are in .bss/uninitialized data section
 
@@ -114,12 +114,16 @@ The widescreen patch uses a classic **code cave** technique:
 
 ## Code Cave Disassembly (Partial)
 
-The hook at `0x004506CE` jumps to a cave at `0x005D7F32` that pushes the
-calculated aspect stored at `0x009D4FF0` and jumps back to `0x004506D3`. A second
-cave at `0x005D7F9D` computes the aspect ratio: it divides the screen width
-(`[EBP+0x32E5C]`) by the height (`[EBP+0x32E58]`), stores the result at
-`0x009D4FF0`, divides the reference constant at `0x005D8BC4` by it and stores
-that at `0x009D4FF4`, followed by further FPU work for the FOV correction.
+The hook at `0x004506CE` (in `CFEPBEConfig__Render`) jumps to a cave at `0x005D7F32` that pushes the
+calculated `height / width` aspect stored at `0x009D4FF0` and jumps back to `0x004506D3`. A second
+cave at `0x005D7F9D` (entered from `CD3DApplication__Initialize3DEnvironment` at `0x0052B200`, where
+`m_d3dpp` starts at `CD3DApplication+0x32E58`, making `[EBP+0x32E58]` `BackBufferWidth` and
+`[EBP+0x32E5C]` `BackBufferHeight`) computes `height / width` (`0.75` for 4:3, `0.5625` for 16:9) via
+`fild [ebp+0x32e5c]; fidiv [ebp+0x32e58]`, stores that result at `0x009D4FF0`, divides the `0.75f`
+reference constant at `0x005D8BC4` by it (`0.75 / (height / width)`) and stores that at `0x009D4FF4`,
+then divides by `0x005D8BC4` again to store `width / height` at `0x009D4FF8`, followed by the displaced
+call and return jump. (Region 16 at `0x005D7E62`, entered from `0x0052B156`, separately computes
+`BackBufferWidth / BackBufferHeight` via `fild [ebp+0x32e58]; fidiv [ebp+0x32e5c]`.)
 
 ## Windowed Mode Analysis
 
