@@ -1,7 +1,7 @@
 # Modding Reference
 
 Status: mixed — community modding notes and reference tables; launch options follow cli-parameters.md
-Last updated: 2026-11-06 (launch-option rows checked against cli-parameters.md; stale banner, dangling references and unsourced statements corrected)
+Last updated: 2026-11-28 (marked cardid_preset_manager.py as retired tooling pinned at commit 51129bab)
 Summary: launch options from community testing and the retail parser, the cardid.txt graphics tweaks, the widescreen patch and developers' modding notes as reported.
 Evidence: mixed — the two patch sites are MEASURED in [the patch document](../patches/extra-graphics-feature-gate-patch.md); the community reports and recollections here are UNKNOWN and were not re-tested.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -86,7 +86,7 @@ Driver:low_ver high_ver - low_ver high_ver driver_name    // version ranges
 
 ### Key Tweaks for Maximum Quality
 
-Companion tooling (in Onslaught-Career-Editor):
+Historical preset tooling (in Onslaught-Career-Editor at pinned commit [`51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/tools/cardid_preset_manager.py); removed from `main` when the standalone Companion was retired):
 
 ```bash
 python3 tools/cardid_preset_manager.py --dry-run --input game/cardid.txt --preset modern
@@ -98,7 +98,7 @@ The equivalent executable patches (documented in [the patches folder](../patches
 - `GEFORCE_FX_POWER` default-on patch (`0x0CDD40`)
 - Optional cardid override-load bypass patch (`0x12AF3F`) to ignore `cardid.txt` tweak overrides entirely.
 
-Back up `cardid.txt` before you edit it by hand. The companion's preset manager (in Onslaught-Career-Editor, commands above) copies the file to `cardid.txt.original.backup` before its first write, and its `--restore` option copies that backup back.
+Back up `cardid.txt` before you edit it by hand. The retired preset manager (at commit `51129bab`, commands above) copied the file to `cardid.txt.original.backup` before its first write, and its `--restore` option copied that backup back.
 
 Add this block to the END of `cardid.txt` for modern NVIDIA GPUs:
 

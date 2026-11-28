@@ -298,10 +298,7 @@ handle goes to the base class. Four event numbers are handled; the decompilation
 | Event | What the handler does |
 | --- | --- |
 | 4001 | Updates the unit's weapon pitch: toward the AI's target when it has one and the current weapon fires a round, otherwise back to the rest value once ten seconds have passed since the last target, clamped between -π/2 and π. It then queues 4001 again after a random delay under 0.1 s. It does nothing, and does not requeue, while its enabling flag is clear or the unit is dying. |
-| 4003 | Sets a flag if a current camera of a present player is within 50 units of the unit (the squared distance is below 2500; equality does not count), then queues 4003 again after `3 + a random fraction` seconds (3 to under 4). The random number is drawn after the camera tests. The first 4003 is queued on the next frame when the unit is initialised. The flag marks the unit as near a player's camera and several routines read it (decompilation source, read statically):
-`CUnit::GetEmitter` takes a different path when it is clear, `CInfantryUnit::SetAnimMode` does nothing without it (infantry
-animate only near a camera) and `CInfantryUnit::Move` acts only with it, and `CUnitAI` picks a re-plan delay of 1.5 to
-under 2.5 seconds with it and 3 to under 5 without. |
+| 4003 | Sets a flag if a current camera of a present player is within 50 units of the unit (the squared distance is below 2500; equality does not count), then queues 4003 again after `3 + a random fraction` seconds (3 to under 4). The random number is drawn after the camera tests. The first 4003 is queued on the next frame when the unit is initialised. The flag marks the unit as near a player's camera and several routines read it (decompilation source, read statically): `CUnit::GetEmitter` takes a different path when it is clear, `CInfantryUnit::SetAnimMode` does nothing without it (infantry animate only near a camera) and `CInfantryUnit::Move` acts only with it, and `CUnitAI` picks a re-plan delay of 1.5 to under 2.5 seconds with it and 3 to under 5 without. |
 | 4004 | Spawns the unit's configured explosion at its position, then schedules the unit's shutdown (`AddShutdownEvent`). |
 | 4005 | Lowers the recent-damage level (step 8 above) by 10 and queues itself for the next frame while the level is above zero, otherwise sets it to zero. |
 

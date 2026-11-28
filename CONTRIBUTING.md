@@ -1,7 +1,7 @@
 # Contributing
 
 Status: active — how contributions are accepted
-Last updated: 2026-11-11 (how to compare against this repository's main from a fork; the findings rule stated; code of conduct linked)
+Last updated: 2026-11-28 (updated Onslaught-Career-Editor routing after the 2026-11-21 Companion retirement and Toolkit repurposing)
 Summary: where each kind of work belongs, how to propose and check a documentation change, the licence contributions
 come in under, the evidence a finding needs, and the material this repository never accepts.
 
@@ -20,9 +20,10 @@ contributes by fork and pull request; no invitation, collaborator access or priv
   [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (generated; matching work needs your own copy of the
   game plus the compiler and SDK inputs its guide names). This repository uses its function names.
 - The Godot rebuild: [onslaught-godot](https://github.com/dlprentice/onslaught-godot).
-- The Companion (saves, backups, settings, lore, music) and the program's goals and plan:
-  [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor). Its `reverse-engineering/` tree is a
-  frozen copy of this repository's documents: corrections to game findings come here, not there.
+- The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools, lore, and the program's goals
+  and plan): [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor). Its former standalone Companion
+  GUI and frozen `reverse-engineering/` copy were retired from `main` on 2026-11-21 (player career, backup, mod and map-editor
+  features live in Onslaught CE, and game-documentation corrections come here).
 - The [Onslaught](https://github.com/dlprentice/Onslaught) and
   [AYAResourceExtractor](https://github.com/dlprentice/AYAResourceExtractor) forks are pinned references, not
   contribution targets.

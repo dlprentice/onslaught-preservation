@@ -1,8 +1,9 @@
+# Source File Organization
+
 Status: active — quick reference for how Stuart's source files are organized
 Last updated: 2026-11-06 (provenance line replaced; counts dated to the commit each was read at, with the c3d8ac4 count added; the not-provided heading and sub-counts corrected; the audit link made to the public Toolkit path; the Goodie wording corrected)
 Source: the file layout of Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md); counts below are dated to the commit each was read at.
 Summary: Stuart source file organization lookup.
-# Source File Organization
 
 ## Core Systems (52 files provided)
 

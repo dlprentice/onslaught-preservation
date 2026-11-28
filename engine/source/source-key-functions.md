@@ -1,8 +1,9 @@
+# Key Function Signatures
+
 Status: active — quick reference for key source function signatures
 Last updated: 2026-11-06 (raw stamp bytes removed; struct-layouts.md linked at its commit; the active-reader protocol marked as intended; the save-layout implication corrected; earlier: retired tools no longer described as current)
 Source: function excerpts from Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md), with the corrections noted below.
 Summary: Key source function signature lookup.
-# Key Function Signatures
 
 ## Grade Calculation (Career.cpp:1178)
 

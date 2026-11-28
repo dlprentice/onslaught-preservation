@@ -1,7 +1,7 @@
 # Cheat codes
 
 Status: active — the retail cheat table and what each cheat does
-Last updated: 2026-11-11 (autosave and screen-dump effects and the index 2 search corrected; migrated from the Toolkit's frozen cheat note and rewritten as a subsystem page; every effect re-read against the decompilation)
+Last updated: 2026-11-28 (corrected `ê` position in `latête` from third to fourth character)
 Summary: the retail PC build has six cheats, each switched on by a code word inside the name of the save that is loaded;
 this page says what each one changes, how far the evidence for each goes, and how they differ from the four names in
 the internal source.
@@ -58,9 +58,9 @@ behaviour, read from the decompilation's matching copy and, for the internal bui
 | 2 | `V3R5IOF` | None known: no caller. | Static (absence) |
 | 3 | `Maladim` | Adds a God ON / God OFF line to Controller Options in the pause menu. | Static; hand-test report |
 | 4 | `Aurore` | Lets the free-camera button work. | Static only |
-| 5 | `latête` (the third character is the Latin-1 letter `ê`) | Makes the Goodies wall show each Goodie's unlock condition. | Static only |
+| 5 | `latête` (the fourth character is the Latin-1 letter `ê`) | Makes the Goodies wall show each Goodie's unlock condition. | Static only |
 
-The third character of index 5 is one byte in the table, equal to Latin-1 and Windows-1252 `ê` (U+00EA). It is not the
+The fourth character of index 5 is one byte in the table, equal to Latin-1 and Windows-1252 `ê` (U+00EA). It is not the
 two-byte UTF-8 form. Because the comparison keeps only the low byte of each character of the name, a name that contains the
 character `ê` matches.
 

@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-06 (god flags, level-loss path, frame timing, state and lives names, multiplayer and FMV ranges, grade bounds, volume curve and Music.cpp citation checked against the pinned source; earlier: the debug-key table distinguished from the retail PC default bindings; research-campaign records removed)
+Last updated: 2026-11-28 (completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -436,11 +436,11 @@ This invalidates earlier hypotheses that the historically labeled "mystery regio
 | `mSecondaryObjectives` | CMissionObjective[10] | ❌ No | Runtime display only |
 | `mWorldFinished` | int | ❌ No | Used for routing (100, 211, 500, etc.) |
 | `mFinalState` | EGameState | ❌ No | WIN/LOSE determination |
-| `mRanking` | float (0.0-1.0) | ✅ Yes* | `CCareerNode::mRanking` (only if better) |
+| `mRanking` | float (0.0-1.0) | ✅ Yes\* | `CCareerNode::mRanking` (only if better) |
 | `mScore` | SINT | ❌ No | Displayed on results screen |
 | `mTimeTaken` | float (seconds) | ❌ No | Displayed on results screen |
-| `mThingsKilled` | int[5] | ✅ Yes** | **Added to** `CCareer::mKilledThings` |
-| `mSlots` | int[32] | ✅ Yes*** | **Copied to** `CCareer::mSlots` |
+| `mThingsKilled` | int[5] | ✅ Yes\*\* | **Added to** `CCareer::mKilledThings` |
+| `mSlots` | int[32] | ✅ Yes\*\*\* | **Copied to** `CCareer::mSlots` |
 
 \* Rankings only update if the new ranking is BETTER than the existing saved ranking.
 \*\* Kill counts are **cumulative** - added to existing totals, not replaced.
@@ -456,12 +456,12 @@ them; anything lower gives 0.0. A time multiplier first scales the score, and th
 
 **CRITICAL: Secondary Objectives Gate Ranking**
 
-For levels that have secondary objectives, `CGame::FillOutEndLevelData` (`references/Onslaught/game.cpp:1028-1042` at the pin) raises a ranking below 0.4 to 0.4 when `IsAllSecondaryObjectivesComplete()` is true, and caps it at 0.6 when it is false. The source's own comments call 0.4 a C and 0.6 a B. `IsAllSecondaryObjectivesComplete()` (`references/Onslaught/EndLevelData.cpp:21-49`) returns false when any secondary objective has failed.
+For levels that have secondary objectives, `CGame::FillOutEndLevelData` (`references/Onslaught/game.cpp:1028-1042` at the pin) raises a ranking below 0.4 to 0.4 when `IsAllSecondaryObjectivesComplete()` is true, and caps it at 0.6 when it is false. The source's own comments call 0.4 a C and 0.6 a B. `IsAllSecondaryObjectivesComplete()` (`references/Onslaught/EndLevelData.cpp:21-49`) returns false if any secondary objective has failed, and also returns false if none is either complete or failed (`is_set == FALSE`).
 
 | Secondary Status | Minimum Rank | Maximum Rank | Notes |
 |------------------|--------------|--------------|-------|
-| None failed (function returns true) | 0.4 (C) | 1.0 | Full ranking range available |
-| Any failed (function returns false) | 0.0 | 0.6 (B) | **The ranking cannot exceed 0.6** |
+| None failed and at least one complete (function returns true) | 0.4 (C) | 1.0 | Full ranking range available |
+| Any failed, or none complete/failed (function returns false) | 0.0 | 0.6 (B) | **The ranking cannot exceed 0.6** |
 
 ### Data Flow: EndLevelData → Career
 

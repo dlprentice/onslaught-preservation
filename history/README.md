@@ -37,4 +37,4 @@ kept privately as history and are not published, and nothing in this repository 
 
 ## See Also
 
-- [Lore](https://github.com/dlprentice/Onslaught-Career-Editor/tree/main/lore) in Onslaught-Career-Editor (the companion app's repository): full team roster, development history and community history
+- [Lore](https://github.com/dlprentice/Onslaught-Career-Editor/tree/main/lore) in Onslaught-Career-Editor (the Modding & Content Toolkit repository): full team roster, development history and community history

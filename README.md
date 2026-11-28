@@ -1,7 +1,7 @@
 # Onslaught preservation
 
 Status: active — the repository's front page
-Last updated: 2026-11-21 (front-page Discussions link; removed stale Companion rename wording)
+Last updated: 2026-11-28 (updated Onslaught-Career-Editor description for its 2026-11-21 repurposing as the Modding & Content Toolkit)
 Summary: what this repository documents about *Battle Engine Aquila*, where to start in each section, how to read a
 finding, the licence, related projects and how to contribute.
 
@@ -77,7 +77,7 @@ patch site, as [CONTRIBUTING.md](CONTRIBUTING.md) allows.
 - A path cited "in Onslaught-Career-Editor", such as `tools/…`, `rebuild/…`, `companion/…`, `tests_shared/…` or
   `VALIDATION.md`, names the file at commit [`51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50) of
   [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor), where the tools, the rebuild and the companion were developed when the finding
-  was written. The rebuild (`rebuild/…`) has since moved to [onslaught-godot](https://github.com/dlprentice/onslaught-godot). The retired
+  was written. The rebuild (`rebuild/…`) has since moved to [onslaught-godot](https://github.com/dlprentice/onslaught-godot), and the standalone Companion (`companion/…`) and frozen `reverse-engineering/…` copy were retired from `main` on 2026-11-21 (both remain in Git history at `51129bab`). The retired
   AppCore editor and its patch catalogue (`OnslaughtCareerEditor.AppCore/…`, `patches/…`) are cited at
   [`4ac3c9ae`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/4ac3c9ae32d97c1293858c49bf9cc485eb814f28), the last commit that has them.
   A document that cites a tool added later, such as the animation census in `formats/lvlr-archive.md`, names its own
@@ -105,16 +105,17 @@ Credits are in [`history/attribution.md`](history/attribution.md).
 ## Related projects
 
 - [onslaught-ce](https://github.com/dlprentice/onslaught-ce): Onslaught CE, a native Linux and Windows port of the game built from its
-  source, to play it on current systems with your own copy of the game.
+  source, with built-in career management, backups, mods and map editor, to play it on current systems with your own copy of the game.
 - [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp): the byte-matching decompilation of the retail executable, the naming
   authority for the function names used here.
 - [onslaught-godot](https://github.com/dlprentice/onslaught-godot): a proof-of-concept C# rebuild of the game on Godot,
   not yet a playable release. Its simulation is compared Present by Present with selected recorded runs of Onslaught CE
   and the original game; its [parity record](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/PARITY.md)
   describes the measured routes and their limits.
-- [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor) (also called the Toolkit): Onslaught
-  Companion, the app for careers, saves, settings and backups, with the game's lore and lore book, and the project's
-  goal and plan. Its player capabilities are moving into Onslaught CE, and the separate app is to be phased out after verified replacement; it has no published release yet.
+- [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor) (the Onslaught Modding & Content Toolkit):
+  the JSON Content Catalogue, byte-level Content Inventory, format decoders/encoders and mod-staging tools, with the game's
+  lore and lore book, and the project's goal and plan. Its former standalone Onslaught Companion GUI was retired on 2026-11-21
+  now that player-facing career, backup, audio/lore, mod and map-editor features live natively in Onslaught CE.
 - [stuart73/Onslaught](https://github.com/stuart73/Onslaught): Stuart Gillam's published Onslaught source, which
   many findings here cite.
 

@@ -1,7 +1,7 @@
 # Grade System
 
 Status: active save contract
-Last updated: 2026-11-06 (source defined as Stuart Gillam's published source, code block removed; earlier: private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (removed stale "patchers in this repo" wording)
 Summary: a mission's rank is the float at CCareerNode+0x3C; the converter maps it to S, A-D or E, and -1.0 marks an uncompleted node.
 Evidence: MEASURED — the retail converter and level-map switch; SOURCE — `Career.cpp:1178-1202`; no capture of the map.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -30,7 +30,7 @@ In other words: CCareer dwords are aligned to offsets where `file_offset % 4 == 
 | E | 0.0 | 0x00000000 |
 | NONE | -1.0 | 0xBF800000 |
 
-Practical patching note: the patchers in this repo write these **bit patterns** directly to the node's `+0x3C` dword.
+Practical patching note: save editors write these **bit patterns** directly to the node's `+0x3C` dword.
 
 ## Grade Letter Conversion (Source Reference)
 

@@ -1,7 +1,7 @@
 # Index
 
 Status: active — the front door to this repository's findings
-Last updated: 2026-11-21 (removed stale Companion rename wording)
+Last updated: 2026-11-28 (updated Toolkit and retired Companion wording to match the 2026-11-21 repurposing)
 Summary: where each kind of finding about *Battle Engine Aquila* lives in this repository, the evidence rules
 every claim meets, and the patch analyses, per-subsystem contracts and machine-readable tables.
 
@@ -130,7 +130,7 @@ explained in the [render glossary](engine/render/README.md#glossary).
 Per-function contracts sit beside their subsystem: [Battle Engine](mechanics/battleengine/contracts/README.md),
 [world](engine/world/contracts/README.md), [unit AI](mechanics/ai/README.md), [career](mechanics/career/README.md)
 and [save functions](saves/by-function/README.md). Function-level notes that were mostly records of the research
-process were removed from this repository; the decompilation's own per-function notes are not published, and earlier copies of most remain in the Toolkit's frozen `reverse-engineering/` tree. [DECOMP-BOUND.md](DECOMP-BOUND.md) lists them.
+process were removed from this repository; the decompilation's own per-function notes are not published, and earlier copies of most remain in the Toolkit's Git history (at pinned commit [`51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50), `reverse-engineering/`). [DECOMP-BOUND.md](DECOMP-BOUND.md) lists them.
 
 Machine-readable tables:
 
@@ -154,5 +154,5 @@ Machine-readable tables:
 - [Save/options boundary](saves/public-save-options.md)
 - [Assets and modding boundary](formats/public-assets-and-modding.md)
 
-The companion app for careers, saves, settings and lore is [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor); it does not patch executables. Its player capabilities are moving into Onslaught CE, and the separate app is to be phased out after verified replacement; it has no published release yet ([the Toolkit's PROGRAM.md](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md), Companion row). To play the game, see [onslaught-ce](https://github.com/dlprentice/onslaught-ce); the
+The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools, lore and project goals) is [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor); it does not patch executables. Its former standalone Companion GUI was retired on 2026-11-21 now that player-facing career, backup, audio/lore, mod and map-editor features live natively in [onslaught-ce](https://github.com/dlprentice/onslaught-ce) ([the Toolkit's PROGRAM.md](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md)). The
 rebuild is [onslaught-godot](https://github.com/dlprentice/onslaught-godot).

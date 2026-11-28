@@ -1,13 +1,22 @@
 # Retail save format
 
 Status: active — the saves folder index
-Last updated: 2026-11-06 (every top-level saves document now has a row in the Documents table; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (linked the by-function/ subfolder and noted the retired Companion)
 Summary: the fixed 10,004-byte `.bes` career format and the documents that describe it.
 
 This directory documents the observed fixed 10,004-byte (`0x2714`) `.bes`
 career format used by the supported retail/Steam specimen. An editor starts from
 a real baseline, preserves unknown bytes and file size, and writes only fields
-selected by the user; the Onslaught Companion in Onslaught-Career-Editor (`CareerSave`) does so.
+selected by the user; player-facing career management now lives in
+[Onslaught CE](https://github.com/dlprentice/onslaught-ce) (the retired
+Onslaught Companion's `CareerSave` in Onslaught-Career-Editor at commit
+`51129bab` followed the same rules).
+
+## Subfolder
+
+| Folder | Covers |
+| --- | --- |
+| [`by-function/`](by-function/README.md) | Function-level contracts for writing, reading and sizing career saves and `defaultoptions.bea` |
 
 ## Documents
 

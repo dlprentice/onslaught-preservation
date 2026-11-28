@@ -1,10 +1,10 @@
 # BES Struct Layouts (Retail/Steam)
 
 Status: active — quick reference for BES and CCareer struct layouts
-Last updated: 2026-11-06 (code blocks replaced by prose with save-format.md pointers; attempt-counter wording, archived-record path and save-format date corrected; source named as Stuart Gillam's published source; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (removed stale "patchers in this repo" wording)
 Summary: BES/CCareer struct layout lookup.
 
-This is a concise reference for the **retail/Steam** `.bes` layout used by the current patchers in this repo.
+This is a concise reference for the **retail/Steam** `.bes` layout used by save editors targeting this build.
 
 **True dword view reminder:** `BEA.exe` copies `CCareer` bytes from/to `file + 2` after a 16-bit version word, so patch using `file_off = 0x0002 + career_off`.
 
