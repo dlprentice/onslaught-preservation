@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-28 (reattributed 0x00426218-0x0042626a centre-offset computation from CThing::Init to CCollisionSeekingThing::Init 0x00426150 called via CThing::InitCollisionSeekingThing 0x004f39c0; aligned pre-decomp function names to onslaught-decomp: CUnitAI::Unknown3, CEventManager::AddEvent, UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (used the canonical SpawnSquad name in the script-spawn path; earlier: reattributed 0x00426218-0x0042626a centre-offset computation from CThing::Init to CCollisionSeekingThing::Init 0x00426150 called via CThing::InitCollisionSeekingThing 0x004f39c0; aligned pre-decomp function names to onslaught-decomp: CUnitAI::Unknown3, CEventManager::AddEvent, UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the
@@ -111,7 +111,7 @@ the rebuild's materialized static-world manifest (`<maintainer evidence>`, `17d6
   the Airfield's allegiance 0 (`0x00536f7a-0x00536f97`; the Airfield is a unit, so the owner
   test passes, see [allegiance at construction](level100-construction-order.md#allegiance-at-construction)),
   so `CUnit::Init` lists it in
-  `0x008550b0`. `SpawnThing` then calls `CreateSquad` with the Target Drone's selector
+  `0x008550b0`. `SpawnThing` then calls `UPhysicsManager::SpawnSquad` with the Target Drone's selector
   8 (behaviour 9); the squad jump table (`0x0050f5bc`/`0x0050f5c8`) returns null, so
   the drone has no squad. Its `SetAllegiance(ENEMY)` reaches
   `CUnit__SetAllegiance` (`0x004fd830`), which removes it from both lists and,

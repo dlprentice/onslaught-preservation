@@ -1,7 +1,7 @@
 # DXBattleLine.cpp Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, UpdateVertexBuffer/SetupVertex colours parameter, Render mutually exclusive fallback methods, INFLUENCEMAP/GAME/RENDERINFO globals, CHeightField__Normal description, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
+Last updated: 2026-11-28 (cited the published render-method helpers; earlier: separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, UpdateVertexBuffer/SetupVertex colours parameter, Render mutually exclusive fallback methods, INFLUENCEMAP/GAME/RENDERINFO globals, CHeightField__Normal description, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
 Summary: the HUD battle-line renderer: its non-virtual 0x80-byte controller, owned 0x158-byte CBLTexture,
 terrain heightmap sampling, mesh triangulation, fallback render methods, dynamic overlay and player markers.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -385,9 +385,9 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 | 0x00513930 | PCLTShell__SSS_NoCache | Set sampler state |
 | 0x00513a50 | PCLTShell__D3D_SetTexture | Set texture |
 | 0x00513c70 | PCLTShell__D3D_DrawIndexedPrimitive | Draw indexed primitives |
-| 0x00527cc0 | CRenderMethod__Try | Returns true when the method's stored index equals the pass index it is given; logs a first-time attempt (basis: the decompilation's body, not yet published) |
-| 0x00527d20 | CRenderMethod__Validate | While the method is not accepted, validates the Direct3D device; the body has no stencil test (basis: the decompilation's body, not yet published) |
-| 0x00527da0 | CRenderMethod__Accept | Marks the method accepted, logging the first acceptance; the body has no stencil step (basis: the decompilation's body, not yet published) |
+| 0x00527cc0 | CRenderMethod__Try | Returns true when the stored method index equals the requested index and logs the attempt if the method is still unaccepted. [`src/RenderMethod.cpp:24–32`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/RenderMethod.cpp#L24-L32) |
+| 0x00527d20 | CRenderMethod__Validate | Validates the Direct3D device for an unaccepted method. Failure steps down a nonzero method and returns false. Method zero logs failure and returns true. [`src/RenderMethod.cpp:42–65`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/RenderMethod.cpp#L42-L65) |
+| 0x00527da0 | CRenderMethod__Accept | Logs the first acceptance and marks the method accepted. [`src/RenderMethod.cpp:68–73`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/RenderMethod.cpp#L68-L73) |
 
 ## Inheritance
 

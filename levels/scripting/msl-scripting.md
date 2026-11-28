@@ -1,7 +1,7 @@
 # MSL Mission Scripting Language
 
 Status: active — the `.msl` language reference: syntax conventions and corpus observations, not runtime proof
-Last updated: 2026-11-28 (linked published sibling 144-entry native registry instead of stale not-published citation; earlier: fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
+Last updated: 2026-11-28 (corrected the SpawnThing signature and annotated the Airfield example; earlier: linked published sibling 144-entry native registry instead of stale not-published citation; earlier: fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
 Summary: the `.msl` mission language's conventions, command families and examples, with corpus observations labelled as such.
 
 **Battle Engine Aquila** uses a custom `.msl` mission language for objectives,
@@ -279,12 +279,16 @@ SetAIState(AI_DEFENSIVE);  // Defensive stance
 ### Spawning
 
 ```msl
-// Spawn from a spawner
-thing.SpawnThing("Unit Type", "Spawner Name", count, "New Object Name");
+// Spawn one thing from an emitter on the receiver
+thing.SpawnThing("Unit Type", "Emitter Name", emitterIndex, "Script Name");
 
 // Example
 GetThingRef("Airfield").SpawnThing("Air Trainer", "SpawnerB", 1, "AirTrainer");
 ```
+
+In this example, `"SpawnerB"` names the emitter, `1` is its index, and `"AirTrainer"` is the script name.
+`IScript::SpawnThing` passes the name and index to `GetRTEmitter`, creates one thing of the requested type,
+and copies the nonempty script name into `init.mScript`. See [onslaught-decomp, `src/MissionScript/IScript.cpp:1541–1569`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/IScript.cpp#L1541-L1569).
 
 ### Distance and Position
 

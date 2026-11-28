@@ -3,7 +3,7 @@
 Status: active source/history/removed-release audit; format claims remain bounded by
 current corpus and retail evidence
 Date: 2026-08-22
-Last updated: 2026-11-06 (pins named by repository, the Toolkit commit for the audit tool stated, count and citation corrections, machine-local paths removed; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (updated collision and skinning follow-ups to reflect the current static contracts)
 Verdict: **Stuart intentionally published the extractor implementation and its
 reverse-engineered format assumptions. Nothing in the removed release proves
 that original Battle Engine Aquila source was published. No extra named
@@ -12,8 +12,8 @@ release, and the binaries predate two surviving-source fixes. Behavioral
 equivalence is not established: no source-build IL (intermediate language) comparison was made, and the
 native/non-IL bodies of the two mixed-mode DLLs (managed and native code in one file) remain semantically uninspected; the [managed metadata section](#managed-metadata-and-release-il-inventory-not-source-build-equivalence) counts them.
 Current AYA/CMSH tools already corroborate or supersede most extractor claims.
-The remaining actionable gaps are skinning/blending, PB-family payloads, TEXR
-layer semantics, and a few explicitly unproved labels. The September 30 retail
+The remaining actionable gaps include runtime comparisons for skeletal draws and packed collision positions,
+TEXR layer semantics, and a few unproved labels. The September 30 retail
 consumer recheck corroborates the weight dimensions and contradicts the
 extractor's extra bone-count multiplier for bone slots.**
 Evidence: SOURCE + CORPUS-MEASURED + BINARY-METADATA — complete read of every
@@ -184,10 +184,10 @@ all 40 routines has a row; no row is unclassified.
    already stronger.** The current parser frames all 367 measured streams,
    emits 366, and byte-round-trips all 367 while retaining opaque bytes
    ([`cmsh-mesh.md`](cmsh-mesh.md):45-49,64-88,104-125).
-3. **Skinning has advanced beyond the extractor.** The three stride-48 words are
-   matrix-palette slots (`BONE index * 3`), not unnamed “bone weighting”; the
-   combination/weight and bind rule remain open
-   ([`cmsh-animation-usage.md`](cmsh-animation-usage.md):127-139; [palette contract](cmsh-matrix-palette-skinning.md)).
+3. **Skinning has advanced beyond the extractor.** The three stride-48 words
+   store matrix-palette offsets. The linked position shader and the palette
+   matrix order are documented in the [position blend](cmsh-matrix-palette-skinning.md)
+   and [matrix and normal](cmsh-matrix-normal-deformation.md) contracts.
 4. **CPOS/CORI are no longer generic unknowns.** They are bounded derived
    model-space caches indexed by virtual frame. Exact bitwise regeneration is
    not claimed.
@@ -210,7 +210,11 @@ all 40 routines has a row; no row is unclassified.
    “used region and scale”; serialized skipped words are not proved pointers;
    repeated BBOX is not proved an exporter bug; and the guncrab memory-saving
    story is an example, not universal ownership evidence.
-8. **Legacy texture lookup is incomplete.** The extractor tries only
+8. **The part chain and animation frame count have retail consumers.** The mesh-part loader
+   resolves the `NMIC` index through `CMesh::GetPart` into `mNextMeshPartInChain`. The
+   `CMSP+0xB4` field is `mNumAFrames`, which controls the number of position sets read.
+   See [`src/mesh.h:150–156`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mesh.h#L150-L156), [`src/MeshPart.cpp:1494–1527`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1494-L1527).
+9. **Legacy texture lookup is incomplete.** The extractor tries only
    `A1R5G5B5` then `A8R8G8B8`; the measured shelf has five source-format suffixes ([aya-asset-format.md](aya-asset-format.md#path-convention)).
    Current shelf indexing is stronger than manufacturing two-name precedence.
 
@@ -346,19 +350,20 @@ game code published.”
 
 Only actual gaps survive this audit:
 
-1. **P1 — skinning/blending:** recover how the three matrix-palette slots combine,
-   their weights, bind matrices, and the exact skeletal runtime consumer. The
-   extractor adds no hidden answer.
+1. **P1 — skinning/blending:** compare one retail infantry draw against the
+   [position blend](cmsh-matrix-palette-skinning.md) and
+   [matrix and normal](cmsh-matrix-normal-deformation.md) contracts.
 2. **P2 — TEXR layers:** close slot positions/blend rules beyond the bounded
    slot-zero diffuse route and `0xFFFFFFFF` sentinel before claiming material
    parity.
-3. **P2 — PB family:** join one exact PBKT/PB* instance to its retail consumer;
-   the extractor only skips PBKT by length.
+3. **P2 — PB family:** compare unpacked `PBPP` positions from a hash-pinned grid with retail.
+   The [collision-grid contract](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays) identifies `CPolyBucket::Load` and records the on-disk schema and
+   unpacking formula.
 4. **P2 — component provenance:** recover/pin the missing DDSReader/FreeImage
    license chain and the Hamish Milne FBX license before redistribution. Keep
    root MIT, zlib, DDS/FreeImage, and FBX terms separate.
-5. **P3 — disputed labels:** trace TEXB's first 20 bytes, `CMSP+0xB4` aFrames,
-   NMIC, and skipped serialized words to exact consumers. Do not promote
+5. **P3 — disputed labels:** trace the skipped serialized words to exact consumers and check
+   how the [TEXB texture lanes](cmsh-fields.md#texture-record-cmst-entries-36-bytes-and-texture-lanes-texb) compose on PC. Do not promote
    “scale/region,” “pointer,” or “BBOX bug” labels meanwhile.
 6. **P3 — topology/normals:** close remaining FVF/topology combinations and one
    rendered winding/normal falsifier; the README symptom is not a decoded rule.

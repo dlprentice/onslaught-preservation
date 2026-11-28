@@ -1,7 +1,7 @@
 # Level 100 construction order: shared draws and queued events
 
 Status: active static contract for the Level 100 start of the Godot C# rebuild ([onslaught-godot](https://github.com/dlprentice/onslaught-godot))
-Last updated: 2026-11-28 (aligned CMessageBox::RenderBattleLinePulse, CWorld::LoadScripts, CEventManager::AddEvent, CHLCollisionDetector::CheckCollision, CUnitAI::Unknown3, CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (used the canonical SpawnSquad name in the world loader; earlier: aligned CMessageBox::RenderBattleLinePulse, CWorld::LoadScripts, CEventManager::AddEvent, CHLCollisionDetector::CheckCollision, CUnitAI::Unknown3, CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
 Summary: the order in which Level 100's construction consumes the shared gameplay
 random stream and queues events, from the base-world pines to the last level-world
 row, and what each event's first delivery draws.
@@ -240,7 +240,7 @@ neighbour scan; the scan's later-time 2000s are listed under
 **Class selection.** `0x00433010` stores slot 1 of the profile's behaviour object
 (`0x0043ddc0`) at profile `+0xe0`: Target Tank 3 → 2, Warehouse 8 → 7, Air Trainer
 9 → 8, U-17 12 → 12.
-- Pass 1 asks `CreateSquad` (`0x0050f4b0`, called at `0x0050c999`) first:
+- Pass 1 asks `UPhysicsManager::SpawnSquad` (`0x0050f4b0`, called at `0x0050c999`) first:
   - selectors 1, 2 and 21 (and any above 25) get a `CNormalSquad` (0x144 bytes,
     constructor `0x004e6870`);
   - 0 and 3 get the 0xb4-byte squad (constructor `0x004e5da0`);

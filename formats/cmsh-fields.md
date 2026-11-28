@@ -2,7 +2,7 @@
 
 Status: active format contract — the PC loader's complete chunk grammar and every stored record layout
 Date: 2026-10-16
-Last updated: 2026-11-28 (corrected on-disk PBKE field order in the Grammar block to u32 height mask, i16 × 3 vertex indices, i16 search stamp per CPolyBucket::Load 0x004d59f0 / onslaught-decomp src/PolyBucket.cpp:735-738; earlier: 2026-11-06 count-free Verdict and Specimen, the collision grid stated as parsed with its unpacking open, and the primitive-type numbering stated explicitly; earlier, 2026-10-29: the `TEXB` name field: its terminator and the loader's suffix rule; the chained meshes counted as meshes, not files; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (identified the full collision-grid read and documented the matched PBPP unpacking formula; earlier: corrected on-disk PBKE field order in the Grammar block to u32 height mask, i16 × 3 vertex indices, i16 search stamp per CPolyBucket::Load 0x004d59f0 / onslaught-decomp src/PolyBucket.cpp:735-738; earlier: 2026-11-06 count-free Verdict and Specimen, the collision grid stated as parsed with its unpacking open, and the primitive-type numbering stated explicitly; earlier, 2026-10-29: the `TEXB` name field: its terminator and the loader's suffix rule; the chained meshes counted as meshes, not files; earlier: links updated for the onslaught-preservation layout)
 Verdict: every installed PC mesh file parses to its exact final byte under the grammar below, with exactly
 one tag in every grammar slot. Every stored record is the loader's in-memory object image, with the sizes
 given in the grammar and the Records section.
@@ -34,7 +34,7 @@ The grammar walk settles several tags that [cmsh-mesh.md](cmsh-mesh.md) left ope
 | `CEMT` | end metadata | the mesh's emitter table |
 | `NMIC` | chain metadata | a part's next-part-in-chain index |
 | `MMPT` | geometry/material array | one vertex-buffer piece's six counts |
-| `PB*`, `CPBT`, `SIZS`, `PLQT` | opaque | the part's collision polygon grid: parsed, but the packed-position unpacking is open (see [Open questions](#open-questions)) |
+| `PB*`, `CPBT`, `SIZS`, `PLQT` | opaque | the part's collision polygon grid, including a decoded packed-position formula |
 | 48-byte vertex | position, normal, colour, UV, then three palette offsets | position, then the three palette offsets, then normal, colour and UV |
 
 The census in [cmsh-mesh.md](cmsh-mesh.md) counts each file's first mesh only. The counts below include the
@@ -157,7 +157,7 @@ Cited loaders:
 - `CMeshPart::Deserialize`, `0x004b27a0`
 - `CMeshPart::ReadBoundingBox`, `0x004b3180`
 - `CDXMeshVB::Load`, `0x0054e160`
-- `CPolyBucket::Load` (the collision grid's loader), `0x004d59f0` (`onslaught-decomp` `src/PolyBucket.cpp:735-738` for `PBKE`)
+- `CPolyBucket::Load`, `0x004d59f0`, entered from `CMeshPart::Deserialize`. The loader reads the chunk payloads in the order above. See [`src/MeshPart.cpp:1584–1585`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1584-L1585) and [`src/PolyBucket.cpp:673–754`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/PolyBucket.cpp#L673-L754).
 - the chunk reader's `GetNext`, `Read` and `Skip`, at `0x00423910`, `0x00423960` and `0x00423990`
 
 ## Records
@@ -403,7 +403,8 @@ Of the grid record, a reader needs these fields:
 | Offset | Type | Meaning |
 | ---: | --- | --- |
 | `+0x30` | vector | origin |
-| `+0x40` | vector, f32 | packing origin and scale, used to unpack `PBPP` positions |
+| `+0x40` | vector | `mPacking.mOrigin` for `PBPP` positions |
+| `+0x50` | f32 | `mPacking.mScale` for `PBPP` positions |
 | `+0x68` | i32 | `width` (cells) |
 | `+0x6C` | i32 | `height` (cells) |
 | `+0x70` | f32 | cell size across |
@@ -413,9 +414,11 @@ Of the grid record, a reader needs these fields:
 The record's other fields are runtime search state, pointers or bytes whose meaning is open.
 
 Each cell present in the grid lists triangle indices. The lists' indices are one shared array of
-`index_count` values, which the loader gives each list a slice of. Positions are three signed 16-bit values,
-unpacked through the packing origin and scale. The exact unpacking formula is open here; the grid is
-collision data and not needed to export geometry.
+`index_count` values, which the loader gives each list a slice of. Each `PBPP` vertex stores three signed
+16-bit components. `CPolyBucketVertex::Unpack` (`0x004d4b30`) converts each component to float,
+multiplies by the packing scale, multiplies by `1.0f / 32767.0f`, then adds the corresponding
+packing-origin component. `CPolyBucket::DebugRender` uses that helper on the loaded vertices.
+See [`src/PolyBucket.h:12–45`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/PolyBucket.h#L12-L45), [`src/PolyBucket.h:112–117`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/PolyBucket.h#L112-L117), [`src/PolyBucket.cpp:782–788`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/PolyBucket.cpp#L782-L788).
 
 ## Corpus counts (grammar walk)
 
@@ -442,8 +445,8 @@ Every part has a virtual-frame map, an `HORI` and an `HPOS`. 2,205 parts have no
   texture `Activate` path per mode, against a capture of a multi-layer piece.
 - **Texture lanes.** How the U/V offset and scale lanes compose into the PC texture transform. The PS2 law is in
   [cmsh-mesh.md](cmsh-mesh.md). Falsifier: the PC texture `Activate` path for modes 0–5.
-- **Collision positions.** The collision grid's position unpacking. Falsifier: the grid's unpack helper
-  against a part's vertex-buffer positions.
+- **Collision positions.** Compare the formula above against the floats returned by retail for one
+  hash-pinned part's loaded `PBPP` vertices.
 - **Cue factors.** The mesh and part cue factors. Falsifier: the level-of-detail callers.
 - **Runtime-only bytes.** The meaning of the part's runtime-only bytes at `+0x110` and `+0x114`, if any is
   ever stored meaningfully.

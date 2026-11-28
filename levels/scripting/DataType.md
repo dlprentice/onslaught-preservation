@@ -1,7 +1,7 @@
 # DataType.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (aligned datatype, destructor, opcode-spawn and allocator names and 0x0064cc58 string to onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (corrected thing-reader ownership and datatype vtable accessor names and slots; earlier: aligned datatype, destructor, opcode-spawn and allocator names and 0x0064cc58 string to onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
 Summary: the mission-script datatype classes (int, float, bool, string, position, thing pointer): factory,
 vtables, operator slots, layouts and the GETTOP reassign rule.
 Evidence: MEASURED — static reads of the pristine specimen's vtables, slot targets, debug strings and the factory's type-id mapping. Exact source identity, runtime MissionScript behaviour, layouts beyond the observed fields and rebuild parity are not established, as each section states.
@@ -146,7 +146,7 @@ CDataType                    (base class)
   +-- CBoolDataType         (boolean byte value; type-id 4 installs observed vtable region 0x005e4d50)
   +-- CStringDataType       (null-terminated strings)
   +-- CPositionDataType     (3D vector positions)
-  +-- CThingPtrDataType     (smart pointers to game things)
+  +-- CThingPtrDataType     (deletion-monitored pointers to game things)
 ```
 
 **RTTI Strings Found:**
@@ -248,9 +248,12 @@ CDataType                    (base class)
 | Address | Name | Purpose |
 |---------|------|---------|
 | 0x0052f430 | CThingPtrDataType__Assign | Assign / rebind the thing slot at `this+4` via `CGenericActiveReader__SetReader` (earlier table label `CThingPtrDataType__Print`) |
-| 0x0052f470 | CThingPtrDataType__Clone | Creates copy with reference counting |
+| 0x0052f470 | CThingPtrDataType__Clone | Creates a new datatype with its own reader registration for the same thing, when present |
 | 0x0052f550 | CThingPtrDataType__scalar_deleting_dtor | Scalar deleting destructor |
-| 0x0052f570 | CThingPtrDataType__dtor | Releases thing reference |
+| 0x0052f570 | CThingPtrDataType__dtor | Unregisters the reader from the monitored thing when present |
+
+The `mThing` member is a non-owning `CActiveReader<CThing>`. It registers with the thing's `CMonitor`,
+which clears the reader on shutdown or destruction. See [`src/MissionScript/DataType.h:165–181`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/DataType.h#L165-L181), [`src/activereader.h:15–40`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/activereader.h#L15-L40), [`src/Monitor.h:21–34`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.h#L21-L34), [`src/Monitor.cpp:9–29`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.cpp#L9-L29).
 
 The `0x0052f430` row's earlier labels (`CStringDataType__Print`, then `CThingPtrDataType__Print`) are recorded in the [Name corrections](#name-corrections--2026-07-28) table above.
 
@@ -262,7 +265,7 @@ The `0x0052f430` row's earlier labels (`CStringDataType__Print`, then `CThingPtr
 | `CIntDataType`, `CFloatDataType`, `CBoolDataType` | 8 | `+0x04` the integer, float or bool value |
 | `CStringDataType` | 8 | `+0x04` pointer to the NUL-terminated string |
 | `CPositionDataType` | `0x14` | `+0x04` x, `+0x08` y, `+0x0C` z, `+0x10` a fourth float (use unknown) |
-| `CThingPtrDataType` | 8 | `+0x04` reference to the game thing (reference-counted) |
+| `CThingPtrDataType` | 8 | `+0x04` `CActiveReader<CThing> mThing` (non-owning, deletion-monitored) |
 
 ## Error Messages
 
@@ -291,13 +294,15 @@ All data types use `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation with:
 
 1. **Factory type-id mapping in the retail binary** - type `2` installs `CFloatDataType` vtable `0x005e4ea4`, while type `4` installs the observed `CBoolDataType` region containing `CBoolDataType__Assign`, `CBoolDataType__Equals`, and `CBoolDataType__NotEquals`. Exact original enum spelling remains unproven.
 
-2. **Virtual method dispatch** - All operations (Add, Subtract, etc.) call virtual methods on the other operand via vtable offsets:
-   - 0x30 = GetAsInt()
-   - 0x34 = GetAsFloat()
-   - 0x38 = GetAsString()
-   - 0x40 = GetAsThing()
-   - 0x44 = GetAsPosition()
-   - 0x48 = Clone()
+2. **Virtual method dispatch** — Datatype operations use these vtable byte offsets to read or clone operands. See [`src/MissionScript/DataType.h:33–59`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/DataType.h#L33-L59).
+
+   - `+0x30` = `GetInt()`
+   - `+0x34` = `GetFloat()`
+   - `+0x38` = `GetString()`
+   - `+0x3c` = `IsTrue()`
+   - `+0x40` = `GetThing()`
+   - `+0x44` = `GetPosition()`
+   - `+0x48` = `Clone()`
 
 3. **Exception handling** - All functions set up SEH (Structured Exception Handling) via ExceptionList manipulation
 

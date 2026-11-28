@@ -85,7 +85,7 @@ once, and key held. The PC build extends the switch through `17`:
 
 Those numeric cases and operations are exact; historical enum names for the
 added cases are not present and are not invented here. The mouse magnitude is
-`clamp(g_MouseSensitivity * centred_pixels * 0.004333333, -1, 1)`. A transient
+`clamp(gMouseSensitivity * centred_pixels * 0.004333333, -1, 1)`. A transient
 flag prevents a zero-valued recenter event from refreshing the inactivity
 timer. Both Shift scan codes (`0x2A` and `0x36`) held together emit action
 `0x2D`, `BUTTON_FRONTEND_CHEAT`.

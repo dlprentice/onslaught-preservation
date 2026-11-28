@@ -1,7 +1,7 @@
 # Rendering
 
 Status: active — folder index
-Last updated: 2026-11-06 (glossary of the static-contract terms added; truncated index summaries completed; earlier: summaries filled, titles in sentence case)
+Last updated: 2026-11-28 (corrected the battle-line renderer summary)
 Summary: Render resources, trees, patches, palettes, particles, view distance, LOD constants and the default Direct3D state.
 
 ## Folders
@@ -14,7 +14,7 @@ Summary: Render resources, trees, patches, palettes, particles, view distance, L
 
 | Document | Summary |
 | --- | --- |
-| [DXBattleLine.cpp Function Mappings](DXBattleLine.md) | the HUD battle-line renderer: its texture-backed object, terrain heightmap sampling, mesh triangulation, marker vertices and three-pass render. |
+| [DXBattleLine.cpp Function Mappings](DXBattleLine.md) | the HUD battle-line renderer: its texture-backed object, terrain heightmap sampling, mesh triangulation, marker vertices and three fallback render methods. |
 | [DXPalletizer.cpp - Function Mappings](DXPalletizer.md) | the nine-function octree colour quantiser that converts 32-bit textures to 8-bit palettised ones, its node layout, nearest-colour rule and console swizzle tables. |
 | [DXParticleTexture.cpp Function Mappings](DXParticleTexture.md) | the particle-texture objects, their global list, and the engine-side particle bundle helpers that create, restore, render and destroy them. |
 | [DXPatchManager.cpp](DXPatchManager.md) | retained patch-manager analysis; the Engine shutdown receiver is re-derived from pristine bytes, while other historical claims remain to audit. |

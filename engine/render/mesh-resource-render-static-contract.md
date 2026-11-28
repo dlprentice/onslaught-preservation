@@ -1,7 +1,7 @@
 # Mesh, resource, and render static contract
 
 Status: active static map
-Last updated: 2026-11-28 (aligned 0x004b31f0 CMeshPart__ReducePolys and CMesh__GetMesh 0x004aa6e0 per onslaught-decomp; earlier: 2026-11-06 pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
+Last updated: 2026-11-28 (updated the palette-darkening note with the published full Palletize match; earlier: aligned 0x004b31f0 CMeshPart__ReducePolys and CMesh__GetMesh 0x004aa6e0 per onslaught-decomp; earlier: 2026-11-06 pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
 Summary: specimen-bound rendering and collision contracts, with bounded corrections to arithmetic association, float stores and ordered admission.
 Evidence: MEASURED — specimen instructions, whole-section/[relocation](README.md#glossary) matches and bounded native calculations and buffer comparisons; older slices were not reverified in this pass.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -179,10 +179,10 @@ operand follows the receiver slot, distinct from the output-pointer slot, throug
 
 The maintainer reproduced the static correction with a fresh build, preserving all
 26 target reference identities, eleven other callable sections and nine exact
-controls. The complete `Palletize` body remains unmatched; no image conversion
-ran. Complete compiled matching and a controlled conversion comparison remain
-separate open checks. Maintainer readback `palette-owner-root-readback.json` records
-the decoded operands and preservation checks.
+controls. Maintainer readback `palette-owner-root-readback.json` records that
+partial check. The published onslaught-decomp match table now records the full
+`CDXPalletizer::Palletize` body as matched. A controlled image-conversion comparison
+remains open. See [`docs/check/matched.tsv:5440`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/docs/check/matched.tsv#L5440).
 
 ## Hive-boss cylinder transforms — October 1
 

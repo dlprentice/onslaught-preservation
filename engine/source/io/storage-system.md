@@ -1,7 +1,7 @@
 # Storage System
 
 Status: active — source map of the storage layer, with retail cross-checks
-Last updated: 2026-11-28 (clarified defining source files for MemoryCard.h vs XBoxMemoryCard.h/.cpp key constants; earlier: corrected storage.cpp description to empty include-only file per storage.cpp:1-2 / storage.h:4-8, and corrected TCR 1.7-2-22 comment citation from XBoxMemoryCard.cpp line 322 to lines 323-324; earlier: aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
+Last updated: 2026-11-28 (attributed the definitions in the overview memory-card table; earlier: clarified defining source files for MemoryCard.h vs XBoxMemoryCard.h/.cpp key constants; earlier: corrected storage.cpp description to empty include-only file per storage.cpp:1-2 / storage.h:4-8, and corrected TCR 1.7-2-22 comment citation from XBoxMemoryCard.cpp line 322 to lines 323-324; earlier: aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
 Summary: the storage classes in Stuart's published source (the PC and Xbox implementations, buffers and the memory-card interface; the PS2 class is named but not in the drop), and how the Steam save's version word and size compare with them.
 
 ## Storage System (storage.cpp/h, DXMemBuffer.cpp/h, MemoryCard.h)
@@ -64,11 +64,11 @@ Xbox saves include a tamper-detection header:
 
 ### Memory Card Constants
 
-| Constant | Value | Purpose |
-|----------|-------|---------|
-| `MAX_MEMORY_CARD_SAVES` | 4096 | Maximum saves per memory card |
-| `XBOX_BLOCK_SIZE` | 16384 | 16KB per block on Xbox |
-| `TOTAL_XBOX_CARDS` | 9 | 8 Memory Unit slots + 1 HDD |
+| Constant | Value | Defined in | Purpose |
+| --- | ---: | --- | --- |
+| `MAX_MEMORY_CARD_SAVES` | 4096 | [`MemoryCard.h:8`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/MemoryCard.h#L8) | Maximum saves per memory card |
+| `XBOX_BLOCK_SIZE` | 16384 | [`XBoxMemoryCard.h:8`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/XBoxMemoryCard.h#L8) | 16 KiB per Xbox block |
+| `TOTAL_XBOX_CARDS` | 9 | [`XBoxMemoryCard.h:9`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/XBoxMemoryCard.h#L9) | Eight Memory Unit slots and one HDD |
 
 ### Platform-Specific File Operations
 

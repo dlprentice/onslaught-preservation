@@ -1,7 +1,7 @@
 # AYA Tag Reference
 
 Status: superseded for layouts by cmsh-fields.md and cmsh-mesh.md; kept for tag IDs — AYA tag quick reference
-Last updated: 2026-11-28 (aligned PBKT heading from "Part Bucket" to "CPolyBucket collision-grid wrapper" and Num VFrames from "Vertex frames" to "Virtual frames" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 layouts and roles checked against cmsh-fields.md, cmsh-mesh.md and the extractor audit)
+Last updated: 2026-11-28 (identified the collision-grid loader for PBKT and its payloads; earlier: aligned PBKT heading from "Part Bucket" to "CPolyBucket collision-grid wrapper" and Num VFrames from "Vertex frames" to "Virtual frames" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 layouts and roles checked against cmsh-fields.md, cmsh-mesh.md and the extractor audit)
 Summary: AYA tag IDs and mesh/texture marker lookup.
 
 Quick reference of the CMSH mesh tag IDs; layouts and open items are in [cmsh-fields.md](cmsh-fields.md) and the [extractor audit](aya-resource-extractor-source-audit.md).
@@ -272,7 +272,9 @@ Points at another part's geometry: reference parts (type 6) draw the part this i
 When encountered, copy vertex/index data from referenced part using current part's transform.
 
 ### PBKT - `CPolyBucket` collision-grid wrapper
-Wrapper of the part's collision grid, entered rather than read: the next header is the CPBT grid record (184 bytes), followed by the grid's arrays ([layout in cmsh-fields.md](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays)). The consumer join for the PB* payload is open (audit P2 item 3 in the [extractor audit](aya-resource-extractor-source-audit.md)).
+`CPolyBucket::Load` enters this wrapper, then reads the 184-byte `CPBT` record and the cell, triangle and
+packed-vertex arrays. The [collision-grid contract](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays) gives the tag order and unpacking formula. A controlled retail comparison
+of unpacked `PBPP` positions remains open.
 
 | Field | Size | Description |
 |-------|------|-------------|

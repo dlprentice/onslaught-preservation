@@ -1,7 +1,7 @@
 # Key Function Signatures
 
 Status: active — quick reference for key source function signatures
-Last updated: 2026-11-28 (corrected CPlayer::KilledEnemyThing, CCareer::SetSlot/GetSlot, GetGradeFromRanking, and IsCheatActive signatures against pinned references/Onslaught; earlier: 2026-11-06 raw stamp bytes removed; struct-layouts.md linked at its commit; the active-reader protocol marked as intended; the save-layout implication corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (named the active-reader accessor ToRead; earlier: corrected CPlayer::KilledEnemyThing, CCareer::SetSlot/GetSlot, GetGradeFromRanking, and IsCheatActive signatures against pinned references/Onslaught; earlier: 2026-11-06 raw stamp bytes removed; struct-layouts.md linked at its commit; the active-reader protocol marked as intended; the save-layout implication corrected; earlier: retired tools no longer described as current)
 Source: function excerpts from Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md), with the corrections noted below.
 Summary: Key source function signature lookup.
 
@@ -121,7 +121,7 @@ CActiveReader<CUnit> mTarget;
 // When target destroyed (intended protocol):
 // 1. the reader's ToReadDied() is called
 // 2. mToRead = NULL
-// 3. Read() returns NULL safely
+// 3. ToRead() returns NULL
 ```
 
-`ToReadDied()` is declared on `CGenericActiveReader` (`references/Onslaught/activereader.h:19`), which `CActiveReader<T>` derives from (`activereader.h:29`). The generic `HandleEvent` that would deliver the deletion event is declared at `activereader.h:15` and never defined in the pinned drop. `Monitor.h`, the header that would define `CMonitor`, is absent ([synthesis](stuart-source-synthesis.md#active-readers-and-scheduled-deletion-safety)).
+`ToReadDied()` is declared on `CGenericActiveReader` (`references/Onslaught/activereader.h:19`), which `CActiveReader<T>` derives from (`activereader.h:29`). `ToRead()` returns the stored pointer ([`references/Onslaught/activereader.h:40`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/activereader.h#L40)). The generic `HandleEvent` that would deliver the deletion event is declared at `activereader.h:15` and never defined in the pinned drop. `Monitor.h`, the header that would define `CMonitor`, is absent ([synthesis](stuart-source-synthesis.md#active-readers-and-scheduled-deletion-safety)).

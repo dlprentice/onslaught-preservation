@@ -17,5 +17,5 @@ default-physics-dat	1	UPhysicsManager__Reload=0x00510800	outer-statement-framing
 worldheaders-dat	1	CWorld__LoadHeader=0x0050D4C0; config load/skip=0x0040F180/0x0040F260	byte-exact-layout
 Dial.raw	1	HUD compass consumer VA unknown	input-hash-and-frame-zero-bounded-layout-open
 particle-par	3	CParticleSet__ReadData=0x004CD7F0; CTokenArchive__ReadToken=0x004F57B0; 13 loaders=0x004C05C0..0x004C5730	grammar-factory-and-corpus-bounded
-splash-tga	1	startup consumer VA unknown	single-file-header-bounded
+splash-tga	1	CSystem::Init=0x004EFB10; CSystem::Run=0x004F0330 (both call CDXTexture::FindTexture)	single-file-header-bounded
 textlist-h	1	generated-by-TextConvert.cpp	demo-era-generated-residue

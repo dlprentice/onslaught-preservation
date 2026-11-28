@@ -1,7 +1,7 @@
 # World 110 construction order, transition and first frames
 
 Status: active static contract for the rebuild's World 110
-Last updated: 2026-11-28 (aligned CWorld::LoadScripts, CDropshipAI::Unknown3, CUnitAI::Unknown3, CWorldMeshList::SpawnUnused, and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
+Last updated: 2026-11-28 (used the canonical SpawnSquad name in the type-28 squad loader; earlier: aligned CWorld::LoadScripts, CDropshipAI::Unknown3, CUnitAI::Unknown3, CWorldMeshList::SpawnUnused, and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
 Summary: how a Level 100 win leads to World 110, the order in which World 110's
 construction consumes the shared gameplay stream and queues events, what the first
 flush delivers and draws, and when the player gains control.
@@ -132,7 +132,7 @@ All events are priority 0 unless stated. Event numbers are defined in the
 
 - **Loading.** A type-28 row builds a `CSquadInitThing` whose loader (`0x0048d8d0`)
   stores the amount at `+0x3bc` (the member count) and, for version 50, the mode at
-  `+0x4c0`. The loader then calls `CreateSquad(profile +0xe0)` (`0x0050bd8a`); a null
+  `+0x4c0`. The loader then passes the profile selector at `+0xe0` to `UPhysicsManager::SpawnSquad` (`0x0050bd8a`); a null
   result would drop the row. Light Gun Tank and AV-14B are both behaviour 3 →
   selector 2 → `CNormalSquad` with `CGroundVehicle` members.
 - **Scripts.** A type-28 row leaves squad `+0x84` at 0, unlike a type-8 squad row.

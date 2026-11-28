@@ -1,7 +1,7 @@
 # MSL Command Reference
 
 Status: active — quick reference for MSL commands
-Last updated: 2026-11-28 (linked published sibling 144-entry native registry and signature tables instead of stale not-published citation; earlier: 2026-11-06 AI_ONF added to SetAIState; header moved above the title; Source names the maintainer-held corpus)
+Last updated: 2026-11-28 (corrected the SpawnThing arguments; earlier: linked published sibling 144-entry native registry and signature tables instead of stale not-published citation; earlier: 2026-11-06 AI_ONF added to SetAIState; header moved above the title; Source names the maintainer-held corpus)
 Source: the authored MissionScript corpus (maintainer-held, not published) and current tracked RE contracts.
 Summary: MSL command and mission scripting verb lookup.
 
@@ -70,8 +70,10 @@ SetAIState(AI_OFF/AI_ON/AI_NORMAL/AI_DEFENSIVE/AI_ONF);  // AI_ONF is 4, see AI 
 ## Spawning
 
 ```msl
-thing.SpawnThing("Unit Type", "Spawner", count, "Name");
+thing.SpawnThing("Unit Type", "Emitter Name", emitterIndex, "Script Name");
 ```
+
+Each successful call creates one thing. The emitter name and index select the spawn pose on the receiver's render thing. A nonempty script name is copied into `init.mScript`. See [onslaught-decomp, `src/MissionScript/IScript.cpp:1541–1569`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/IScript.cpp#L1541-L1569).
 
 ## Dialog
 

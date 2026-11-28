@@ -1,7 +1,7 @@
 # CMSH `CPOS` / `CORI` identity — settled from the bytes
 
 Status: settled for the CPOS/CORI cache identity; the fields under Not decoded remain open
-Last updated: 2026-11-28 (updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned the PBKT sibling with the collision-grid loader and unpacking evidence; earlier: updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
 Summary: `CPOS` and `CORI` are a derived model-space composition cache, not an independent animation track.
 Evidence class: static byte decode of user-supplied retail `.msh.aya` inputs.
 Nothing was launched. No retail file was modified.
@@ -114,7 +114,8 @@ offset from the part origin.
 - The fourth float in each `HPOS` / `CPOS` record.
 - `aFrames` (`CMSP+0xB4`), which takes values 0, 1 and 2 across the 3,774 parts
   of the corpus with no chunk confidently associated with it.
-- `PBKT`, the collision-grid wrapper. Its layout is in [`cmsh-fields.md`](cmsh-fields.md); the consumer join for the PB* payload is open (audit P2 item 3, in [`aya-resource-extractor-source-audit.md`](aya-resource-extractor-source-audit.md)).
+- `PBKT`, the collision-grid wrapper consumed by `CPolyBucket::Load`. The [collision-grid contract](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays)
+  records the array layouts and the `PBPP` unpacking formula. The runtime comparison is still open.
 - Whether the released engine *plays* any given static-object track
   automatically or only on script trigger. This document establishes what the
   bytes contain, not what schedules them.

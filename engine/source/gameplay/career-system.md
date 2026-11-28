@@ -1,7 +1,7 @@
 # Career System
 
 Status: active — source analysis of the Career system, with bounded retail save corrections
-Last updated: 2026-11-28 (corrected CCareer array member names to mNode and mNodeLink per Career.h:193-194, aligned 0x0041b6a0 to CAREER__init per onslaught-decomp, and removed duplicate See Also entry; earlier: 2026-11-06 god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
+Last updated: 2026-11-28 (attributed each constant and distinguished the pinned and retail version definitions; earlier: corrected CCareer array member names to mNode and mNodeLink per Career.h:193-194, aligned 0x0041b6a0 to CAREER__init per onslaught-decomp, and removed duplicate See Also entry; earlier: 2026-11-06 god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
 Summary: the Career constants, campaign graph, version-stamp formula and per-player settings as written in Stuart's pinned source; the retail .bes layout is owned by save-format.md.
 Evidence: MEASURED — the retail stamp, offsets and startup-default address, read from the pristine specimen named below and recorded in save-format.md; SOURCE — the pinned Career.cpp, Career.h, Array.h and Controller.cpp, cited by name and line.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256
@@ -15,21 +15,23 @@ The Career system manages player progression through the campaign, tracking miss
 
 ---
 
-## Source Code Constants (Career.h)
+## Source Code Constants and Version
 
-Key constants that define the structure of career save files:
+The values below are from the pinned source.
 
-| Constant | Value | Notes |
-|----------|-------|-------|
-| `MAX_NODES` | 100 | Career node slots |
-| `MAX_LINKS` | 200 | MAX_NODES × 2 |
-| `MAX_NUM_GOODIES` | 300 | Goodie slots |
-| `MAX_CAREER_SLOTS` | 32 | Tech slots: 32 dwords (1,024 bits; slot ids 0-255 addressable) |
-| `NUM_LEVELS` | 43 | Actual campaign missions |
-| `BASE_THINGS_EXISTS_SIZE` | 288 | Bits for objective tracking |
-| `BASE_THINGS_EXISTS_MEM_REQ` | 9 | 288>>5 = 9 ints (36 bytes) |
-| `NUM_LANGUAGES` | 5 | Localization count |
-| `CAREER_VERSION` | 9 | Internal build version |
+| Name | Value | Defined in | Meaning |
+| --- | ---: | --- | --- |
+| `MAX_NODES` | 100 | [`Career.h:15`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L15) | Career node slots |
+| `MAX_LINKS` | 200 | [`Career.h:16`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L16) | `MAX_NODES × 2` |
+| `MAX_NUM_GOODIES` | 300 | [`Career.h:22`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L22) | Goodie slots |
+| `MAX_CAREER_SLOTS` | 32 | [`Career.h:17`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L17) | Tech slots use 32 dwords. Slot IDs 0–255 are addressable. |
+| `NUM_LEVELS` | 43 | [`Career.h:103`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L103) | Campaign entries |
+| `BASE_THINGS_EXISTS_SIZE` | 288 | [`Career.h:13`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L13) | Bits for base-object persistence |
+| `BASE_THINGS_EXISTS_MEM_REQ` | 9 | [`Career.h:14`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L14) | `288 >> 5` dwords (36 bytes) |
+| `NUM_LANGUAGES` | 5 | [`Career.h:24`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L24) | Language capacity |
+| `CAREER_VERSION` | 9 | [`Career.cpp:22`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.cpp#L22) | Pinned build’s version variable, declared in [`Career.h:19`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.h#L19) |
+
+The retail reconstruction defines `CAREER_VERSION` as 17. See [`src/Career.cpp:70`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Career.cpp#L70).
 
 Many of these constants align between the source snapshot (internal build) and the retail/Steam build, but this is not a blanket 1:1 guarantee for persistence behavior. For the retail `.bes` format, many values only *look* “shift-16” in 4-byte aligned hex dumps because `BEA.exe` copies `CCareer` bytes from/to `file + 2` after a 16-bit version word (misaligned view).
 

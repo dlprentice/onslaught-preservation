@@ -1,7 +1,7 @@
 # Platform System
 
 Status: mixed — source architecture with bounded retail corrections
-Last updated: 2026-11-28 (corrected DX.H description from d3dapp.h to ltshell.h/XBOXDX.h per DX.H:5-13; earlier: fixed CPCPlatform::InitFonts() line range citation from PCPlatform.cpp:77–131 to PCPlatform.cpp:82–129; earlier: 2026-11-06 source-only labels, dated attribution, a duplicate table and banners corrected; god-mode persistence follows the god-mode account; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected pinned-source display format selection, device types and fullscreen defaults; earlier: corrected DX.H description from d3dapp.h to ltshell.h/XBOXDX.h per DX.H:5-13; earlier: fixed CPCPlatform::InitFonts() line range citation from PCPlatform.cpp:77–131 to PCPlatform.cpp:82–129; earlier: 2026-11-06 source-only labels, dated attribution, a duplicate table and banners corrected; god-mode persistence follows the god-mode account; earlier: research-campaign records and decompiler-style code removed)
 Summary: platform source reference with bounded retail font, device lifecycle, window-message and shell-helper corrections.
 Evidence: MEASURED — static pristine font/device-lifecycle bodies, strings, callers and RTTI; SOURCE — the pinned platform implementation elsewhere below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256
@@ -667,29 +667,23 @@ public:
 #define DX_SCREEN_HEIGHT    480
 ```
 
-During device enumeration, the framework specifically searches for 640x480 modes and prefers 32-bit color formats.
+During device enumeration, the pinned source searches for a valid 640×480 mode using the format rule below. See [`references/Onslaught/d3dapp.cpp:36–37`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/d3dapp.cpp#L36-L37).
 
 The retail default creation size is also 640x480; `-res W H` overrides it, with a 640x480 minimum (see [display settings](../../../platforms/display/display-settings.md) and [lore errata](../../../history/lore-errata.md)).
 
 ### Display Format Priority
 
-The framework prefers 32-bit color modes over 16-bit:
-
-| Priority | Format | Bit Depth |
-|----------|--------|-----------|
-| 1 | `D3DFMT_R8G8B8` | 24-bit (rarely used) |
-| 2 | `D3DFMT_A8R8G8B8` | 32-bit with alpha |
-| 3 | `D3DFMT_X8R8G8B8` | 32-bit no alpha |
-| 4 | Any 16-bit format | 16-bit (fallback) |
-
-This suggests the game was originally designed for 16-bit display but was updated to prefer 32-bit.
+The pinned source selects the first valid 640×480 mode in the device's mode list
+whose format is `D3DFMT_R8G8B8`, `D3DFMT_A8R8G8B8` or `D3DFMT_X8R8G8B8`.
+The list order decides among those three. If none qualifies, the loop leaves
+the last valid 640×480 mode it visited selected, if it found one. See [`references/Onslaught/d3dapp.cpp:395–438`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/d3dapp.cpp#L395-L438).
 
 ### Device Enumeration
 
 The framework enumerates display adapters and devices on startup:
 
 - Filter out resolutions below 640x400
-- Try device types: HAL first, REF as fallback
+- Enumerate HAL and REF in that order. See [`references/Onslaught/d3dapp.cpp:210–218`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/d3dapp.cpp#L210-L218).
 
 #### Device Types
 
@@ -697,7 +691,6 @@ The framework enumerates display adapters and devices on startup:
 |------|-------------|-------------|
 | `D3DDEVTYPE_HAL` | Hardware Acceleration Layer | Fast (GPU) |
 | `D3DDEVTYPE_REF` | Reference Rasterizer | Slow (CPU) |
-| `D3DDEVTYPE_SW` | Software device | Medium |
 
 ### Vertex Processing Modes
 
@@ -719,7 +712,7 @@ The framework tries vertex processing modes in this order:
 
 #### Automatic Fullscreen Toggle
 
-Source only (not retail): in release builds, the game automatically switches to fullscreen. The retail `Create` body lacks the release-profile `ToggleFullscreen` branch; see [Retail startup shell — September 27 correction](#retail-startup-shell--september-27-correction).
+The pinned source toggles to fullscreen at startup under the build and command-line conditions below. See [`references/Onslaught/d3dapp.cpp:162–170`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/d3dapp.cpp#L162-L170). The retail startup sequence is described in [Retail startup shell — September 27 correction](#retail-startup-shell--september-27-correction).
 
 **Build Configuration Matrix:**
 
@@ -727,7 +720,7 @@ Source only (not retail): in release builds, the game automatically switches to 
 |------------|--------------|-------|
 | `_DEBUG` | Windowed | Always windowed for debugging |
 | `OPTIMISED_DEBUG` | Windowed | Optimized debug stays windowed |
-| `DEV_VERSION` | Windowed | Fullscreen unless modelviewer/cutsceneeditor |
+| `DEV_VERSION` without either debug flag above | Fullscreen | Stays windowed with `-modelviewer`, `-cutsceneeditor` or `-forcewindowed` |
 | Release | Fullscreen | Auto-fullscreen unless `-forcewindowed` |
 
 #### Fullscreen Presentation

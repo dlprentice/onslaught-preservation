@@ -1,10 +1,12 @@
 # DXPalletizer.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (corrected CPalNode +0x04/+0x10 fields, SwizzleBlock page/block dimensions, and MAP.GetSun/GetAmbient globals at 0x006fbe44/0x006fbe54 per onslaught-decomp; aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
-Summary: the nine-function octree colour quantiser that converts 32-bit textures to 8-bit palettised ones, its
+Last updated: 2026-11-28 (corrected BGRA input, palette assignment and collapse, GS swizzling and the landscape-cache caller; earlier: corrected CPalNode +0x04/+0x10 fields, SwizzleBlock page/block dimensions, and MAP.GetSun/GetAmbient globals at 0x006fbe44/0x006fbe54 per onslaught-decomp; aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
+Summary: the nine-function octree colour quantiser that converts 32-bit BGRA textures to 8-bit palettised ones, its
 node layout, nearest-colour rule and swizzle tables.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
+
+Evidence: MEASURED — retail function map and the published byte-matched reconstruction.
 
 > Colour palette quantisation for 8-bit indexed textures. The functions are found from the
 > `DXPalletizer.cpp` debug source path string at `0x00651d60`.
@@ -17,39 +19,38 @@ Every function except the two swizzles is a member with the receiver in ECX; the
 | --- | --- | --- |
 | `0x0054e500` | `CPalNode__Insert` | four colour bytes (three channels and alpha or a fourth channel) and the bit depth; returns a node pointer |
 | `0x0054e670` | `CPalNode__BuildPalette` | the output palette words |
-| `0x0054e6e0` | `CPalNode__AssignIndices` | a pointer to the palette counter and the minimum pixel count; returns an `int` |
+| `0x0054e6e0` | `CPalNode__AssignIndices` | a pointer to the palette counter and the minimum pixel count; returns the number of pixels assigned as a `DWORD` |
 | `0x0054e790` | `CPalNode__Collapse` | none |
 | `0x0054e950` | `CPalNode__scalar_deleting_dtor` | a free-self flag byte; returns the node pointer |
-| `0x0054e9d0` | `CDXPalletizer__Palletize` | source RGBA, width, height, requested palette size, output index and palette references, and flags for source alpha, allocating outputs, swizzling, preserving alpha, expanding a half palette and copying palette tiles |
+| `0x0054e9d0` | `CDXPalletizer__Palletize` | 32-bit BGRA source, width, height, palette size, index and palette output pointers, then six `BOOL` flags in order: `alpha`, `allocate`, `swizzle`, `full_alpha`, `darken`, `swizzle_palette` |
 | `0x0054ef70` | `CDXPalletizer__FindNearestColour` | four colour values; returns the palette index byte |
 | `0x0054f090` | `CDXPalletizer__SwizzleBlock` | block width, block height, source block, destination block; returns an `int` |
 | `0x0054f380` | `CDXPalletizer__SwizzleTexture` | width, height, source indices, destination; returns an `int` |
 
-The exact workspace, octree-node, palette and swizzle layouts, the console texture format and runtime
-texture output remain unproven.
+The argument types and layout are in the published [`src/DXPalletizer.h:9–75`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.h#L9-L75). A controlled texture-output comparison remains open.
 
 ## Overview
 
-DXPalletizer implements an **octree-based colour quantisation** system for converting 32-bit RGBA textures to 8-bit indexed (palettised) textures. This is a common technique in game engines for reducing texture memory while maintaining visual quality.
+DXPalletizer builds a colour tree from 32-bit BGRA pixels and outputs 8-bit indices with an RGBA palette. See [`src/DXPalletizer.cpp:258–274`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L258-L274) and [`src/DXPalletizer.cpp:314–331`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L314-L331).
 
 The system uses:
 - **Octree data structure** - 16-entry child nodes (2^4 for RGBA bit levels)
 - **Colour frequency tracking** - Counts pixels per colour region
 - **Manhattan distance** - For nearest-colour matching in palette lookup
-- **Morton-order swizzling** - reorders indexed pixels into Morton (Z-order) blocks
+- **PS2 GS swizzling** — reorders indexed pixels and the 256-entry colour lookup table (CLUT)
 
 ## Functions (9 total)
 
 | Address | Name | Size (bytes) | Purpose |
 |---------|------|------|---------|
-| 0x0054e9d0 | CDXPalletizer__Palletize | 1,425 | Main entry point - converts RGBA to indexed |
+| 0x0054e9d0 | CDXPalletizer__Palletize | 1,425 | Converts BGRA to indices and an RGBA palette |
 | 0x0054e500 | CPalNode__Insert | 361 | Insert colour into octree, creating nodes as needed |
 | 0x0054e6e0 | CPalNode__AssignIndices | 176 | Recursively assign palette indices to leaf nodes |
 | 0x0054e790 | CPalNode__Collapse | 445 | Collapse octree nodes to reduce colours |
 | 0x0054e670 | CPalNode__BuildPalette | 102 | Extract final palette from octree |
 | 0x0054e950 | CPalNode__scalar_deleting_dtor | 116 | Recursively free octree node memory |
 | 0x0054ef70 | CDXPalletizer__FindNearestColour | 274 | Find closest palette entry using Manhattan distance |
-| 0x0054f380 | CDXPalletizer__SwizzleTexture | 575 | Swizzle texture into Morton-order blocks |
+| 0x0054f380 | CDXPalletizer__SwizzleTexture | 575 | Swizzles the indexed texture into PS2 GS pages |
 | 0x0054f090 | CDXPalletizer__SwizzleBlock | 742 | Swizzle one page/block (up to 128x64) in 16x16 sub-blocks, or 4-row strips when smaller than 16 |
 
 ---
@@ -63,10 +64,16 @@ The system uses:
 **Algorithm:**
 1. Allocates octree root node (0x54 bytes)
 2. Iterates all source pixels, inserting into octree
-3. Collapses octree to fit target palette size
-4. Builds final palette from remaining nodes
-5. Maps each pixel to nearest palette entry
-6. Optionally swizzles the output into Morton order
+3. While pixels remain unassigned, assigns indices to eligible leaves using the current threshold
+   `(left - mNumColours + colours - 1) / (colours - mNumColours)`. After each pass it subtracts the
+   number of pixels assigned from `left`. If a pass assigns none and pixels remain, it collapses
+   unassigned leaves and retries. See [`src/DXPalletizer.cpp:277–296`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L277-L296).
+4. Builds the palette from nodes with assigned indices, then maps each source pixel to its nearest entry.
+5. Swizzles the indices when `swizzle` is set. With `darken`, it reserves half of the requested palette during
+   quantisation and then fills that half with darkened colours.
+6. Exports the palette with the PS2 GS CLUT block swizzle when the final palette has 256 entries and either
+   `swizzle` or `swizzle_palette` is set. The twelfth parameter, `swizzle_palette`, can request this independently
+   of index swizzling. See [`src/DXPalletizer.cpp:254–256`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L254-L256) and [`src/DXPalletizer.cpp:325–369`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L325-L369).
 
 **Memory allocations:**
 - Line 0xee (238): Octree root node - 0x54 bytes
@@ -90,7 +97,7 @@ Takes the colour bytes and the current bit depth, which starts at 7.
 | `0x04` | `SINT mIndex` — assigned palette entry index (initialised to `-1` / `0xFFFFFFFF`) |
 | `0x08` | `DWORD mCount` — pixel count in this region |
 | `0x0C` | `BOOL mLeaf` — leaf flag (`TRUE` for a leaf) |
-| `0x10` | `BOOL mAssigned` — assigned-index flag (`TRUE` once assigned or holding an assigned child) |
+| `0x10` | `BOOL mAssigned` — set when the node gets an index or a collapse retains an assigned child |
 | `0x14` | `CPalNode *mChildren[2][2][2][2]` — sixteen child node pointers (one per combination of the four channel bits) |
 
 **Algorithm:**
@@ -109,7 +116,7 @@ Takes a pointer to the running palette index counter and the minimum pixel count
 
 **Algorithm:**
 - Recursively traverses octree
-- Leaf nodes with pixelCount >= threshold get assigned a palette index
+- Leaves whose count reaches the threshold get a palette index and have their count cleared
 - Non-leaf nodes recurse into all 16 children
 - Returns total pixels assigned
 
@@ -122,13 +129,11 @@ Takes a pointer to the running palette index counter and the minimum pixel count
 Takes no arguments.
 
 **Algorithm:**
-- Checks if all children are leaves
-- If so, merges children into parent:
-  - Sums pixel counts
-  - Sets isLeaf = 1
-  - Frees child nodes
-- If not, recursively collapses children first
-- Called repeatedly until palette fits target size
+- Returns immediately if the node is assigned or already a leaf.
+- If every existing child is a leaf, sets the parent's `mLeaf` and adds the children's pixel counts.
+  It frees and clears only unassigned children. Each assigned child is retained and sets the parent's
+  `mAssigned` flag.
+- If any child is a branch, recurses into the children. See [`src/DXPalletizer.cpp:148–196`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L148-L196).
 
 ---
 
@@ -176,19 +181,14 @@ Takes the four colour components and returns the index byte.
 
 ### CDXPalletizer__SwizzleTexture (0x0054f380)
 
-**Swizzle texture into Morton order**
+**Swizzle an indexed texture into PS2 GS pages**
 
 Takes the width, the height, the source indexed pixels and the output buffer.
 
 **Algorithm:**
 - Validates dimensions are powers of 2 (up to 1024)
-- Divides texture into 128x64 blocks (or smaller for small textures)
-- Calls CDXPalletizer__SwizzleBlock for each block
-- Uses lookup tables at:
-  - 0x00651760: Small texture swizzle table
-  - 0x00651960: Large texture swizzle table
-  - 0x00651c60: Block index table
-  - 0x00651ce0: Morton order table
+- Copies up to 128×64 source texels at a time into a 128×64 workspace and calls `CDXPalletizer::SwizzleBlock` on it.
+- Copies the corresponding swizzled region to the destination. See [`src/DXPalletizer.cpp:499–565`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L499-L565).
 
 ---
 
@@ -198,9 +198,8 @@ Takes the width, the height, the source indexed pixels and the output buffer.
 
 Takes the block width (up to 128), the block height (up to 64), the source block and the output block. Processes 16×16 sub-blocks when both dimensions are at least 16, or falls back to 4-row strips using the small-texture swizzle table when width or height is below 16.
 
-**Morton Order Tables:**
-- 0x00651ce0: 4x8 lookup table for Morton indices
-- Reorders the block's pixels into Morton order (the cache purpose is not established here)
+The block swizzle uses `sBlock8` for destination block coordinates, `sBlockOrder` for source block order,
+`sColumnSwizzle` within blocks and `sSmallSwizzle` for the four-row path. See [`src/DXPalletizer.cpp:406–486`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L406-L486).
 
 ---
 
@@ -209,10 +208,10 @@ Takes the block width (up to 128), the block height (up to 64), the source block
 | Address | Type | Purpose |
 |---------|------|---------|
 | 0x00651d60 | string | Debug source path of `DXPalletizer.cpp` |
-| 0x00651760 | int[128] | Small texture swizzle table |
-| 0x00651960 | int[128] | Large texture swizzle table |
-| 0x00651c60 | int[] | Block index lookup table |
-| 0x00651ce0 | int[32] | Morton order lookup (4x8) |
+| 0x00651760 | int[128] | `sSmallSwizzle`, four-row strip order |
+| 0x00651960 | int[128] | `sColumnSwizzle`, column order inside 16×16 blocks |
+| 0x00651c60 | int[32] | `sBlockOrder`, source-to-destination block indices |
+| 0x00651ce0 | int[32] | `sBlock8`, PS2 PSMT8 block layout (4×8) |
 | 0x006fbe44 | DWORD | `MAP.GetSun()` (`CHeightField.mHFP.Sun`; read when darkening the second half of the palette) |
 | 0x006fbe54 | DWORD | `MAP.GetAmbient()` (`CHeightField.mHFP.Ambient`; read when darkening the second half of the palette) |
 
@@ -228,9 +227,9 @@ The octree structure efficiently represents the colour space:
 - Leaf nodes represent actual colours used
 - Branch nodes represent colour regions
 
-### Swizzling (Morton Order)
+### Swizzling for the PS2 GS
 
-The swizzle functions reorder linear indexed textures (row by row) into Morton (Z-order) blocks, which interleave the bits of the x and y coordinates. The lookup tables under Data References show the order. Which console target, if any, these layouts serve is not established here.
+The swizzle functions reorder linear texels for PS2 GS indexed textures. The page layout uses the block and column tables listed under [Data References](#data-references). See [`src/DXPalletizer.cpp:22–59`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L22-L59).
 
 ### Memory Allocation Pattern
 
@@ -256,7 +255,7 @@ CDXPalletizer__Palletize
     +-> CPalNode__BuildPalette
     +-> CDXPalletizer__FindNearestColour (for each pixel)
     +-> CDXPalletizer__SwizzleTexture (optional)
-            +-> CDXPalletizer__SwizzleBlock
+    |       +-> CDXPalletizer__SwizzleBlock
     +-> CPalNode__scalar_deleting_dtor (cleanup)
 ```
 
@@ -264,9 +263,8 @@ CDXPalletizer__Palletize
 
 ## Related Files
 
-- **DXTexture.cpp** - Texture loading, uses palletizer for 8-bit textures
-- **tgaloader.cpp** - TGA image loading, may feed into palletizer
-- **imageloader.cpp** - Base image loading class
+`CDXLandscape::BuildTextureCache` (`0x00547860`) is the sole retail caller. It builds the PS2 landscape
+texture cache with 256 palette entries and index swizzling enabled. See [`src/DXLandscape.cpp:1610–1653`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXLandscape.cpp#L1610-L1653).
 
 ---
 
@@ -286,5 +284,5 @@ Helper functions discovered by analyzing call targets within the main functions.
 - [x] All 9 DXPalletizer functions are named and their interfaces recorded.
 - [x] Static call graph, xref, debug-path, and table-address evidence is documented.
 - [x] Swizzle table addresses are identified.
-- [ ] Swizzle table values and exact console texture format identity are not fully decoded.
-- [ ] Runtime texture output, exact source identity, exact structure layouts, BEA patching, and rebuild parity remain unproven.
+- [x] The published reconstruction contains the node layout and PS2 GS swizzle tables.
+- [ ] A controlled texture-output comparison remains open.

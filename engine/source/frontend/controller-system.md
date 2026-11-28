@@ -1,7 +1,7 @@
 # Controller System
 
 Status: active — mixed source reference and bounded retail evidence
-Last updated: 2026-11-28 (corrected pinned-source BUTTON_LEFT1_FOR_TOGGLE/BUTTON_RIGHT1_FOR_TOGGLE pad indices to buttons 6 and 7 per PCController.cpp:73-74, noted retail PC EJoyButtonPushType values 10-17 per onslaught-decomp src/Controller.h:36-43, and fixed ltshell.cpp:1058-1068 span; earlier: corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (identified the retail DirectInput mouse-look accumulators and their Win32 message guard; earlier: corrected pinned-source BUTTON_LEFT1_FOR_TOGGLE/BUTTON_RIGHT1_FOR_TOGGLE pad indices to buttons 6 and 7 per PCController.cpp:73-74, noted retail PC EJoyButtonPushType values 10-17 per onslaught-decomp src/Controller.h:36-43, and fixed ltshell.cpp:1058-1068 span; earlier: corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
 Summary: controller architecture and retail differences; the keyboard queries
 and POV neutral comparison were rechecked on September 26, while other sections
 retain their own dated evidence and limitations. The September 27 joystick and
@@ -91,7 +91,7 @@ For mouse push types `0x0B..0x0E`, Steam `CController__DoMappings` at
 `0x0042DB40` computes the dispatched analogue axis as:
 
 ```text
-clamp(g_MouseSensitivity * centeredCursorPixels * 0.004333333, -1, 1)
+clamp(gMouseSensitivity * centeredCursorPixels * 0.004333333, -1, 1)
 ```
 
 `UpdateMouseCentre` at `0x0042DA00` (earlier `Input__UpdateCursorCenterWithWindowScale`) has a nominal `10/17`
@@ -323,11 +323,17 @@ above, whose only tests are the `±1.0` clamp and a sign gate at exactly `0.0`
 (sha256 `74154bfa…`, 2,506,752 bytes): the float32 encoding of `0.36` occurs
 **zero** times in the file.
 
-Consequence: **retail's look axis has no dead zone.** Its floor is a quantum —
-the cursor displacement is an integer pixel count (`0x0089BDA8`/`0x0089BDA4`
-are `int`, fed from `WM_MOUSEMOVE` in `ltshell.cpp:1058-1068`), so at the image's
-untouched sensitivity of `7.0` the reachable axis is the lattice
-`{0, ±30, ±61, ±91, …}` permille and nothing lies between zero and thirty.
+Retail mouse look reads integer cursor coordinates from the `mouse.cpp` globals
+`MOUSE_X` (`0x0089BDA8`) and `MOUSE_Y` (`0x0089BDA4`). `InitMouse` centres them
+and calls `SetMouseInputActive(TRUE)`. With this flag set, `HandleMouseMessage` skips
+copying the `WM_MOUSEMOVE` coordinates, and `PollMouseMotion` and `PollMouseState`
+instead accumulate the DirectInput relative deltas `sMouseState.lX` and `sMouseState.lY`.
+The shell's separate `WM_MOUSEMOVE` branch updates its own `mMouseX` and `mMouseY`.
+[`mouse.cpp:34–39`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mouse.cpp#L34-L39), [`mouse.cpp:49–75`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mouse.cpp#L49-L75), [`Controller.cpp:76–89`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Controller.cpp#L76-L89), [`Controller.cpp:113–153`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Controller.cpp#L113-L153), [pinned `references/Onslaught/ltshell.cpp:1058–1068`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/ltshell.cpp#L1058-L1068).
+
+**Retail's look axis has no dead zone.** At the image's untouched sensitivity of
+`7.0`, integer cursor displacement yields the lattice `{0, ±30, ±61, ±91, …}`
+permille.
 
 ### Input Recording/Playback System
 

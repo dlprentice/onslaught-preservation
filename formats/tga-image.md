@@ -2,7 +2,7 @@
 
 Status: active single-file contract — byte/header layout bounded
 Date: 2026-08-22
-Last updated: 2026-10-22 (private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (identified the retail startup and attract-mode callers)
 Verdict: the sole installed TGA has an exact one-file header/pixel/trailer
 contract; presentation timing and render fidelity remain open.
 Evidence: MEASURED — the sole mirror-index image row and complete prior corpus
@@ -30,8 +30,11 @@ The mirror's image decoder reports mode RGB and 512×512. The rebuild has a
 bounded startup consumer for this exact input. This is a one-specimen contract,
 not justification for a general TGA parser.
 
+The retail startup and attract-mode paths request `splash.tga` through
+`CDXTexture::FindTexture`. See [`CSystem::Init`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/System.cpp#L113-L130) and [`CSystem::Run`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/System.cpp#L356-L369).
+
 ## Open questions
 
-Startup timing, orientation/draw state, colour treatment, and sequencing against
-the intro videos require retail runtime evidence. A decode match alone does not
+On-screen timing relative to the intro videos, orientation, draw state, and
+colour treatment require retail runtime evidence. A decode match alone does not
 prove presentation parity. No image bytes are tracked here.
