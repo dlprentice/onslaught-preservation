@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-06 (startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (corrected campaign range to 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, and save-tooling wording; earlier: 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -142,7 +142,7 @@ corresponding cheat.
 | 0 | `105770Y2` | All goodies unlocked | Leetspeak for "LOSTTOYZ" |
 | 1 | `!EVAH!` | All levels unlocked | "HAVE!" backwards |
 | 2 | `V3R5ION` | Display version number | Source/internal string; Steam build decrypts to `V3R5IOF` and remains unconfirmed (no call sites found yet) |
-| 3 | `B4K42` | God mode available | Runtime only, see god-mode.md |
+| 3 | `B4K42` | God mode available | Gates the pause-menu god toggle; per-player `CCareer::mIsGod[2]` is persisted in both source and retail saves, see [god-mode.md](../../../mechanics/cheats/god-mode.md) |
 
 **PC Port Note:** In the Steam build, the XOR-decrypted cheat table yields `V3R5IOF` at index 2 (not `V3R5ION`), and includes additional strings like `Aurore` (free camera) and `latête` (goodie UI override). Call sites for index 2 have not been found yet (treat “version display” as unconfirmed in this build).
 
@@ -296,7 +296,7 @@ int CCareer::SizeOfSaveGame() {
 - bulk-copies `0x24BC` bytes of CCareer to `dest + 2`, then
 - appends `0x20 * N` options entries and a fixed `0x56`-byte tail snapshot.
 
-Total size formula: `0x2514 + 0x20*N` with observed `N=16` in the Steam build (`0x2714` = 10,004 bytes). For this repo/tooling, treat `.bes` as fixed-size and do not resize.
+Total size formula: `0x2514 + 0x20*N` with observed `N=16` in the Steam build (`0x2714` = 10,004 bytes). Save editors and tooling must treat `.bes` as fixed-size and not resize.
 
 ---
 
@@ -454,7 +454,7 @@ This "press to join" system is common in console games and ensures the correct c
 
 | Range | Type | Notes |
 |-------|------|-------|
-| 100-799 | Campaign levels | Standard single-player missions |
+| 100-800 | Campaign levels | Standard single-player missions, including final campaign level 800 (*The Sentinel Awakes*) |
 | 850-899 | Multiplayer levels | Versus, co-op, skirmish modes covered by `CGame::IsMultiplayer` |
 | 900-905 | Race levels | Unlockable via goodies; outside the range `CGame::IsMultiplayer` checks |
 
@@ -490,7 +490,7 @@ These allow developers to quickly save/load without navigating menus during test
 | `BUTTON_FRONTEND_MENU_UP` | 42 | Navigate menu up |
 | `BUTTON_FRONTEND_MENU_DOWN` | 43 | Navigate menu down |
 | `BUTTON_FRONTEND_MENU_SELECT` | 44 | Confirm selection |
-| `BUTTON_FRONTEND_CHEAT` | 45 | Cheat code entry mode |
+| `BUTTON_FRONTEND_CHEAT` | 45 | Unrelated to save-name cheat entry: toggles an unread frontend flag and sets a 0.1 s debrief fast-forward timer (see [cheat-codes.md](../../../mechanics/cheats/cheat-codes.md#a-button-that-is-named-like-a-cheat)) |
 | `BUTTON_FRONTEND_MENU_BACK` | 46 | Go back / cancel |
 | `BUTTON_FRONTEND_MENU_LEFT` | 54 | Navigate left |
 | `BUTTON_FRONTEND_MENU_RIGHT` | 55 | Navigate right |

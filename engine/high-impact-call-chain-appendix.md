@@ -1,7 +1,7 @@
 # High-impact call chains
 
 Status: active — static summary
-Last updated: 2026-11-06 (companion named; primary owner name follows the published function table; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (updated retired Companion wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion named; primary owner name follows the published function table; earlier: retired tools no longer described as current)
 Summary: static call chains with their product consequence for save and options persistence, the world lifecycle and text lookup.
 
 These chains explain product-relevant ownership and side effects. They are
@@ -21,8 +21,10 @@ Primary owners are
 [`CCareer__Save`](../saves/by-function/CCareer__Save.md),
 `CPauseMenu__ResumeGameAndPersistOptions` (in the decompilation notes, not yet published),
 and the [save/options contract](../saves/save-options-startup-compatibility.md).
-These relationships are why the Onslaught Companion, in the
-[Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor) repository, patches real baseline files, preserves unknown bytes, and writes separate outputs instead of synthesizing saves.
+These relationships are why save-editing tools — including [Onslaught CE](https://github.com/dlprentice/onslaught-ce)'s
+native career management and, previously, the retired Onslaught Companion (in
+[Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor) at pinned commit `51129bab`) — patch
+real baseline files, preserve unknown bytes, and write separate outputs instead of synthesizing saves.
 
 ## World lifecycle
 

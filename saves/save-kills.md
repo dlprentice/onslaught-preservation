@@ -1,7 +1,7 @@
 # Kill counters quick reference
 
 Status: active — quick reference for kill counter offsets, the encoding, unlock thresholds and the killed-type enum
-Last updated: 2026-11-06 (unit-goodie list removed; unlock-source, goodie-timing and killed-type enum statements corrected; header moved below the title)
+Last updated: 2026-11-28 (updated retired Companion unlock service reference to past tense; earlier: 2026-11-06 unit-goodie list removed; unlock-source, goodie-timing and killed-type enum statements corrected; header moved below the title)
 Summary: Kill counter and metadata lookup.
 
 ## Kill Counter Offsets (True View)
@@ -36,7 +36,7 @@ Preserve `meta` when patching. Clamp `kills` to 24-bit (`0..0x00FFFFFF`).
 
 ## Kill-Based Goodie Unlocks (Unit Goodies)
 
-The per-threshold unlock rules are not yet tabulated in this repository. [goodies-system.md](goodies-system.md) gives the index ranges and categories, and the companion's [unlock service](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) maps the rules by goodie index and marks the indices it has not mapped. Unit-goodie names are not listed here until they are sourced.
+The per-threshold unlock rules are not yet tabulated in this repository. [goodies-system.md](goodies-system.md) gives the index ranges and categories, and the retired Companion's [unlock service](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) (Onslaught-Career-Editor `51129bab`) mapped the rules by goodie index and marked the indices it had not mapped. Unit-goodie names are not listed here until they are sourced.
 
 ## Runtime Behavior
 

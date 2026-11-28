@@ -2,7 +2,7 @@
 
 Status: active format contract — key convention, frame selection, interpolation and mode timing for PC meshes
 Date: 2026-10-16
-Last updated: 2026-11-06 (names checked against onslaught-decomp; commands and flags checked against the Toolkit at commit 51129bab; earlier: the skeletal path reads `last`; the companion's glTF export checked pose by pose)
+Last updated: 2026-11-28 (updated retired Companion glTF exporter wording after the 2026-11-21 retirement; earlier: 2026-11-06 names checked against onslaught-decomp; commands and flags checked against the Toolkit at commit 51129bab; earlier: the skeletal path reads `last`; the companion's glTF export checked pose by pose)
 Verdict: a part's keys (`HORI`, `HPOS`, chosen through `VHFM`) are relative to its parent. Composing them from the
 root with column vectors (`position = Pp + Op·p`, `orientation = Op·O`) reproduces every cached model-space frame
 in the installed corpus, all within single-precision
@@ -148,11 +148,10 @@ authored animation without them:
 
 ## Mapping to glTF (guidance)
 
-This mapping is not part of the format. It is how the companion's exporter (`companion/OnslaughtToolkit.Godot/Assets/GltfExport.cs` in the Toolkit at commit 51129bab)
-reproduces the game. The Toolkit's program plans to move the companion's player capabilities into Onslaught CE and to phase the companion out, so this path may change. Evaluated by the glTF rules from the exported files, every node of every exported
-animation at every sample matches the composition above: 158 animations and 124,822 node poses, with a worst
+This mapping is not part of the format. It is how the retired Companion's exporter (`companion/OnslaughtToolkit.Godot/Assets/GltfExport.cs` in Onslaught-Career-Editor at pinned commit `51129bab`, retired from `main` on 2026-11-21) reproduced the game. Evaluated by the glTF rules from the exported files, every node of every exported
+animation at every sample matched the composition above: 158 animations and 124,822 node poses, with a worst
 error of 5e-7 (`python tools/gltf_pose_check.py --game GAME_FOLDER --exports EXPORTS`, over the exports that a run of
-`companion/OnslaughtToolkit.Godot/Development/AssetCheck.cs` in the Toolkit keeps with `ASSET_KEEP=all`; `EXPORTS` is the folder of those exports).
+`companion/OnslaughtToolkit.Godot/Development/AssetCheck.cs` at commit `51129bab` kept with `ASSET_KEEP=all`; `EXPORTS` is the folder of those exports).
 
 - **Nodes.** One node per part, parented as `PRNT` says. A node's rest transform is its key at virtual
   frame 0.

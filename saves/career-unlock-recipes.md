@@ -1,7 +1,7 @@
 # Career Unlock Recipes (Steam)
 
 Status: active — editor design guidance for world unlocks; its patch paths are unverified
-Last updated: 2026-11-06 (header, Evidence and Specimen lines added; patch paths labelled unverified)
+Last updated: 2026-11-28 (aligned unlock gate name to CFEPLevelSelect__IsWorldUnlocked; earlier: 2026-11-06 header, Evidence and Specimen lines added; patch paths labelled unverified)
 Summary: for each campaign world, the link edits and natural mission conditions that make the world available on the career map.
 Evidence: SOURCE — `references/Onslaught/Career.cpp` (`level_structure`, `CCareer::ReCalcLinks`); UNKNOWN — whether any listed patch path yields its unlock in a game; no runtime capture is cited.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -62,7 +62,7 @@ Legend:
 | 800 | 42 | `82` | set link `82` `mLinkType=1` | complete world `742` (primary path) |
 
 ## Notes
-- For map availability, `Career_IsWorldUnlocked` requires at least one incoming parent link with `mLinkType == 1` (`CN_COMPLETE`).
+- For map availability, `CFEPLevelSelect__IsWorldUnlocked` requires at least one incoming parent link with `mLinkType == 1` (`CN_COMPLETE`).
 - `CN_COMPLETE_BROKEN (2)` does not satisfy the unlock gate.
 - `mLinkType` normalization/promotion in retail is driven by `CCareer__Update` (`0x0041bd00`) calling `CCareer__ReCalcLinks` (`0x0041bdf0`); load flow consumes existing link states and does not directly recalc links.
 - World-500 branch bits are in `mSlots[1]` (file `0x240E`): bit 29 = slot 61 (`SLOT_500_ROCKET`, unlocks higher link `47` -> world `512`), bit 30 = slot 62 (`SLOT_500_SUB`, unlocks lower link `46` -> world `511`).

@@ -491,7 +491,7 @@ for (WCHAR *walker = mCardName[card]; *walker; walker++) {
 In outline: saving a career creates (or overwrites) a save on the chosen card and writes the whole `CCareer`
 object to it; loading reads the same number of bytes back into `CAREER`.
 
-The retail build computes save size in the function the decompilation names `CCareer__SizeOfSaveGame` (the source's `CCareer::SizeOfSaveGame()` is at Career.cpp:1151 at c3d8ac4), and serializes bytes beginning at `file + 2` after a 16-bit version word. In the Steam build we patch here, `.bes` is **observed fixed at 10,004 bytes** (size formula yields that with `N=16`), so do not resize saves without separate build verification.
+The retail build computes save size in the function the decompilation names `CCareer__SizeOfSaveGame` (the source's `CCareer::SizeOfSaveGame()` is at Career.cpp:1151 at c3d8ac4), and serializes bytes beginning at `file + 2` after a 16-bit version word. In the checked Steam build, `.bes` is **observed fixed at 10,004 bytes** (size formula yields that with `N=16`), so do not resize saves without separate build verification.
 
 ---
 

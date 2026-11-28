@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-06 (census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28 (updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -1425,8 +1425,7 @@ save/options data. The measured file is 10,004 bytes:
 
 Retail `CCareer__Load @ 0x00421200` and `CCareer__Save @ 0x00421350`
 therefore have useful source names and broad serializer shape, but the source
-PC branch is not the Steam implementation. Retail byte evidence (and the companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs), which
-follows it) own actual `.bes` offsets and mutation safety.
+PC branch is not the Steam implementation. Retail byte evidence (followed by Onslaught CE and, previously, the retired Companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) at Onslaught-Career-Editor `51129bab`) owns actual `.bes` offsets and mutation safety.
 
 `PCFEPLoadGame.cpp` and `PCFEPSaveGame.cpp` are seven-line implementation
 stubs; their headers declare page shells. The substantial FE save/load

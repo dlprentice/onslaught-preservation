@@ -1,7 +1,7 @@
 # Frontend save/load and PC persistence semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-06 (options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — complete pristine retail bodies, retained frontend source,
 PC-platform call targets, released cheat-table bytes and callers, and
 normalized-identical PC demo twins; UNKNOWN — destructive/fault-injected runtime
@@ -118,8 +118,10 @@ though the retained source would treat them as distinct.
 ## Cheat-name gate
 
 The name `IsCheatActive` is source-correlated to
-`CFEPSaveGame::IsCheatActive`. Either the developer-mode flag or the runtime
-all-cheats flag returns true immediately. Otherwise the body selects a
+`CFEPSaveGame::IsCheatActive`. Either the `-autoconfigtest` CLI flag (`0x00662df4`,
+distinct from the developer selector at `0x00662dd0`; see
+[`IsCheatActive.md`](../mechanics/cheats/IsCheatActive.md)) or the runtime
+all-cheats flag (`0x00679ec1`) returns true immediately. Otherwise the body selects a
 256-byte row beginning at VA `0x00629464`, XORs its first nine bytes with
 `"HELP ME!!"` at VA `0x00629a64`, converts the current wide save name to the
 PC byte form, and uses `strstr`. Matching is therefore substring-based and
@@ -134,7 +136,7 @@ The pristine table decodes exactly as follows:
 | 2 | `V3R5IOF` | No released caller found; the retained-source version-display meaning remains only a source hypothesis for this PC build. |
 | 3 | `Maladim` | God-mode menu gate; the toggle and normal combat-damage effect are observed in unarchived runtime notes ([`mechanics/cheats/god-mode.md`](../mechanics/cheats/god-mode.md), Runtime notes). |
 | 4 | `Aurore` | Free-camera action gate. |
-| 5 | `lat<0xEA>te` | Goodie state/gating override. The third byte is CP1252/Latin-1 `0xEA`, not UTF-8. |
+| 5 | `lat<0xEA>te` | Goodie state/gating override. The fourth byte is CP1252/Latin-1 `0xEA`, not UTF-8. |
 
 This differs materially from the retained four plaintext strings
 `105770Y2`, `!EVAH!`, `V3R5ION`, and `B4K42`. The released byte table and

@@ -1,16 +1,16 @@
 # Goodies save and unlock contract
 
 Status: active save contract
-Last updated: 2026-11-06 (companion migration into CE noted, current ownership wording and published source named; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (updated retired Companion ownership wording and pinned historical Companion paths to commit 51129bab after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion migration into CE noted, current ownership wording and published source named; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: the 300 Goodie states in the career block, which indices the wall shows, and how unlocks are decided.
 Evidence: MEASURED — pristine instructions and the tracked gold save; SOURCE — `Career.cpp`, `FEPGoodies.cpp`.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
-This document owns the public format boundary and the evidence needed to interpret the product. Exact unlock descriptions are implemented once in `companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs` in Onslaught-Career-Editor, backed by the pinned source references [`Career.cpp`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.cpp) and [`FEPGoodies.cpp`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPGoodies.cpp).
+This document owns the public format boundary and the evidence needed to interpret the product. Exact unlock descriptions were tabulated in the retired Companion's [`GoodieUnlockRequirementService.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) (Onslaught-Career-Editor at pinned commit `51129bab`), backed by the pinned source references [`Career.cpp`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Career.cpp) and [`FEPGoodies.cpp`](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPGoodies.cpp); player-facing career and Goodies management now lives natively in [Onslaught CE](https://github.com/dlprentice/onslaught-ce).
 
 ## Save layout
 
-`CCareer` stores 300 four-byte Goodie states. The retail save view (used by the companion's `CareerSave`) is:
+`CCareer` stores 300 four-byte Goodie states. The retail save view (followed by save editors, including the retired Companion's `CareerSave`) is:
 
 ```text
 offset(index) = 0x1F46 + index * 4
@@ -35,7 +35,7 @@ renders blue. Stuart's `FEPGoodies.cpp` has the same state switch. Horizontal
 wall panning changes projected screen position, not the cursor coordinate used
 by `get_goodie_number`.
 
-The retired AppCore editor accepted only a real `10004`-byte, version-`0x4BD1` baseline, refused in-place Goodie patching, limited writes to displayable indices, and preserved unselected and reserved bytes ([`BesFilePatcher.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs), Onslaught-Career-Editor `4ac3c9ae`). The companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) (Onslaught-Career-Editor `51129bab`) and its tests currently own this contract. The companion's features are moving into Onslaught CE ([GOAL.md](https://github.com/dlprentice/Onslaught-Career-Editor/blob/0ebde72bbc85972461fa5903390c5607e4d17376/GOAL.md) line 79; [PROGRAM.md](https://github.com/dlprentice/Onslaught-Career-Editor/blob/0ebde72bbc85972461fa5903390c5607e4d17376/PROGRAM.md) line 85); the standalone companion stays until a verified replacement exists.
+The retired AppCore editor accepted only a real `10004`-byte, version-`0x4BD1` baseline, refused in-place Goodie patching, limited writes to displayable indices, and preserved unselected and reserved bytes ([`BesFilePatcher.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs), Onslaught-Career-Editor `4ac3c9ae`). After it, the retired Companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) (Onslaught-Career-Editor `51129bab`) and its tests implemented this contract until the standalone Companion GUI was retired on 2026-11-21; player-facing career and Goodies management now lives natively in [Onslaught CE](https://github.com/dlprentice/onslaught-ce) (see [`PROGRAM.md`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md)).
 
 MissionScript handlers use one-based indices:
 
@@ -101,7 +101,7 @@ Goodie 228 = 0x1F46 + 228 * 4 = 0x22D6
 mCareerInProgress = file offset 0x248A
 ```
 
-Writing a progress flag at `0x22D4` corrupts the neighboring Goodie dword. Any editor must use the true view; the companion's `CareerSave` does.
+Writing a progress flag at `0x22D4` corrupts the neighboring Goodie dword. Any editor must use the true view (as the retired Companion's `CareerSave` did).
 
 ## Claim boundary
 

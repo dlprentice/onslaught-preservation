@@ -1,8 +1,8 @@
 # Career Link Index Map (Steam)
 
-Status: active reference for companion career edits
-Last updated: 2026-11-06 (validation claim narrowed to the one tracked gold save; the save named in full)
-Summary: every campaign link index, its parent and target nodes, and the invariants the companion relies on.
+Status: active reference for career-save edits
+Last updated: 2026-11-28 (updated Status and Summary after the 2026-11-21 Companion retirement; earlier: 2026-11-06 validation claim narrowed to the one tracked gold save; the save named in full)
+Summary: every campaign link index, its parent and target nodes, and the invariants save editors rely on.
 Evidence: SOURCE — `Career.cpp` `level_structure`; MEASURED — the tracked gold save and retail `ReCalcLinks`.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; the tracked gold save (`tests_shared/fixtures/gold_career_save.bin` in Onslaught-Career-Editor).
 

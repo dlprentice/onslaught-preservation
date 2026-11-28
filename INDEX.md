@@ -63,7 +63,7 @@ when a copied executable carried the change. An observation covers only the copy
 to an installed game is the player's own choice and needs a verified backup first; the pristine
 `BEA.exe.original.backup` is never a target. These notes are historical analyses: no maintained
 tool applies them. The patch catalogue of the retired AppCore editor (Onslaught-Career-Editor
-[`4ac3c9ae`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/4ac3c9ae32d97c1293858c49bf9cc485eb814f28), `patches/`) was removed, and the companion app no longer patches executables.
+[`4ac3c9ae`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/4ac3c9ae32d97c1293858c49bf9cc485eb814f28), `patches/`) was removed; neither the retired Companion app nor the current Modding & Content Toolkit patches executables.
 
 **Two documents carry a withdrawn claim.** The 2026-07-28 guard-byte correction struck a hex-edit recipe out of both
 the windowed-mode and the widescreen analyses. Each page keeps a one-sentence record of the withdrawn claim under a struck-through heading and does not repeat the recipe. Read the

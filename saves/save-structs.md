@@ -1,7 +1,7 @@
 # BES Struct Layouts (Retail/Steam)
 
 Status: active — quick reference for BES and CCareer struct layouts
-Last updated: 2026-11-28 (removed stale "patchers in this repo" wording)
+Last updated: 2026-11-28 (aligned unlock gate name to CFEPLevelSelect__IsWorldUnlocked and removed stale "patchers in this repo" wording)
 Summary: BES/CCareer struct layout lookup.
 
 This is a concise reference for the **retail/Steam** `.bes` layout used by save editors targeting this build.
@@ -26,7 +26,7 @@ A node is 64 bytes. Its field offsets and sizes are in the [`CCareerNode` table]
 A link is 8 bytes. `+0x00` is the raw link type (0 NOT_COMPLETE, 1 COMPLETE, 2 COMPLETE_BROKEN; preserve unknown values), and `+0x04` is the destination node index (0xFFFFFFFF for unused).
 
 A node whose parent links are **all** `COMPLETE_BROKEN (2)` reads as LOCKED at the
-retail `Career_IsWorldUnlocked` gate, which unlocks only on a parent link equal to
+retail `CFEPLevelSelect__IsWorldUnlocked` gate, which unlocks only on a parent link equal to
 `COMPLETE (1)`. See
 `struct-layouts.md` (archived research record, not published) for the
 downgrade rule and [`career-graph.md`](career-graph.md)

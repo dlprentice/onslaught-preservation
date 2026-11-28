@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-28 (completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
+Last updated: 2026-11-28 (corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -425,7 +425,7 @@ Performance profiling via `TIME_THIS_FUNCTION()` macro:
 2. Is consumed by `CCareer::Update()` to update the persistent career
 3. Is discarded after career update completes
 
-This invalidates earlier hypotheses that the historically labeled "mystery region" at 0x24CC-0x2714 contained "cached EndLevelData". That region contains remaining CCareer members (per-player settings, configuration).
+This invalidates earlier hypotheses that the historically labeled "mystery region" at `0x24CC-0x2714` contained "cached EndLevelData". `CCareer` ends at `0x24BE` (`0x0002 + 0x24BC`), with per-player settings at `0x249E-0x24BD`; `0x24BE-0x2713` holds the 16 serialized options entries (`0x24BE-0x26BD`) and the `0x56`-byte options/global tail snapshot (`0x26BE-0x2713`, see [save-format.md](../../../saves/save-format.md#file-layout)).
 
 ### Struct Members
 
@@ -505,14 +505,12 @@ CCareer::Update() called
 
 ### Confirmation: Reserved/Unmapped Region is NOT EndLevelData
 
-The historically labeled mystery region at file offsets 0x24CC-0x2714 was previously hypothesized to contain cached EndLevelData. For the Steam build analyzed here, current evidence argues against that theory:
+The historically labeled mystery region at file offsets `0x24CC-0x2714` was previously hypothesized to contain cached EndLevelData. For the Steam build analyzed here, current evidence refutes that theory:
 
 - EndLevelData is never serialized to disk
 - EndLevelData is a transient runtime structure
-- The reserved/unmapped region contains remaining CCareer members:
-  - Per-player settings (invert Y-axis, vibration, controller config)
-  - Unknown padding/reserved fields
-  - Possibly platform-specific data
+- `CCareer` ends at file offset `0x24BE` (`0x0002 + 0x24BC`); per-player settings (invert Y-axis, vibration, controller preset) live inside `CCareer` at `0x249E-0x24BD`
+- File offsets `0x24BE-0x2713` (which enclose `0x24CC-0x2713`) hold the 16 serialized options entries (`0x24BE-0x26BD`, 512 bytes) and the `0x56`-byte options/global tail snapshot (`0x26BE-0x2713`, 86 bytes), as mapped in [save-format.md](../../../saves/save-format.md#file-layout)
 
 ---
 

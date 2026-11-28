@@ -1,7 +1,7 @@
 # BES save file format
 
 Status: supported retail/Steam specimen contract
-Last updated: 2026-11-06 (specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (updated retired Companion CareerSave tests wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: supported byte layout and preservation policy; startup/load and tail semantics have scoped independent rechecks, not whole-format acceptance.
 Evidence: MEASURED — the scoped September 19 original-code controls and byte findings linked below; remaining field interpretations retain their older evidence limits.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -204,7 +204,8 @@ language and audio calls remain behavioral dependencies, not raw-field copies.
    validation failure.
 6. Do not infer runtime behavior or another build's format from this specimen.
 
-Focused implementation protection lives in the companion's `CareerSave` tests
-(Onslaught-Career-Editor `51129bab`). The reviewed
-`tests_shared/fixtures/gold_career_save.bin` fixture there is the only
-tracked save-payload exception.
+Historical implementation protection lived in the retired Companion's `CareerSave`
+tests (Onslaught-Career-Editor at pinned commit `51129bab`); player-facing career
+management now lives natively in [Onslaught CE](https://github.com/dlprentice/onslaught-ce).
+The reviewed `tests_shared/fixtures/gold_career_save.bin` fixture in
+Onslaught-Career-Editor is the only tracked save-payload exception.

@@ -1,13 +1,13 @@
 # Public assets and modding overview
 
 Status: public-safe overview
-Last updated: 2026-11-06 (Evidence and Specimen lines added; the walker-to-jet interpretation cites the pinned BattleEngine.cpp lines; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (updated retired Companion wording to cover current public project repositories; earlier: 2026-11-06 Evidence and Specimen lines added; the walker-to-jet interpretation cites the pinned BattleEngine.cpp lines; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: what public changes may contain, and two controlled copied-game findings (one localization entry, one
 compiled mission command) that show which modified retail inputs the engine consumes.
 Evidence: MEASURED — the two controlled copied-game runs below; SOURCE — the pinned `BattleEngine.cpp` lines cited for the walker-to-jet interpretation only.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; the [walker-to-jet timing record](../mechanics/battleengine/walker-transform-morph-timing-v1.md) names the same canonical Steam executable for its controlled copies, which used the same early-flight archive change.
 
-The companion's source tree and portable app do not include retail game assets or converted copies. Resource
+None of the project's public repositories or releases (including Onslaught CE, the Modding & Content Toolkit, the Godot rebuild, and the retired standalone Companion) include retail game assets or converted copies. Resource
 analysis, copied-game runs and the rebuild read a user's lawfully obtained installation as local input.
 
 ## Public Boundary

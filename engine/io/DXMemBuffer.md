@@ -1,7 +1,7 @@
 # CDXMemBuffer: retail file buffering and text I/O
 
 Status: active specimen-bound contract; dated historical records retained below
-Last updated: 2026-11-06 (pin and blob identity stated; a name-correction row dropped where its owner records it; superseded labels marked historical; superseded-label replacement for the ReadString body corrected to the authority name; earlier: VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28 (updated retired Companion publication wording; earlier: 2026-11-06 pin and blob identity stated; a name-correction row dropped where its owner records it; superseded labels marked historical; superseded-label replacement for the ReadString body corrected to the authority name; earlier: VALIDATION citations pinned to sections; neutral evidence wording)
 Summary: source method identities, measured receiver fields, retail/source differences,
 and bounded original-code evidence for buffered reads, line reading and failed writes. File/device
 acceptance and complete save compatibility remain separate.
@@ -256,8 +256,9 @@ serialization helper uses it or prove a full startup/save round trip.
 
 The [rebuild](https://github.com/dlprentice/onslaught-godot) can use the measured byte
 consumption, buffering and source variations for compatibility.
+Save-writing tools (as the retired
 [Companion](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/README.md)
-publication must retain its existing verified-copy/write/reopen protection: retail
+did) must retain verified-copy/write/reopen protection: retail
 Close returning true is not proof of a successful write.
 
 Remaining work: confirm the receiver, signed-size and return-width findings

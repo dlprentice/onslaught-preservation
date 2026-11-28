@@ -1,7 +1,7 @@
 # Battle Engine System
 
 Status: active — source analysis of the Battle Engine classes, with the god-mode and save links
-Last updated: 2026-11-06 (class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
+Last updated: 2026-11-28 (corrected save-format.md god-flag citation from "rows 37-38" to offsets 0x2496 and 0x249A; earlier: 2026-11-06 class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
 Summary: the Battle Engine classes, transformation states, god-mode flags, damage flow and configuration data as written in Stuart's pinned source; runtime claims stay with their dated notes and open questions.
 Evidence: SOURCE — the pinned Battle Engine source files, cited by name and line; the god-mode runtime notes linked below are dated and have no archived capture.
 
@@ -266,7 +266,7 @@ Walk cycle animation is tied to movement velocity for realistic locomotion.
 
 However, understanding the Battle Engine system explains:
 
-1. **God mode persistence**: The internal build has a per-player `mIsGod[]` array in CCareer, and the Steam save persists per-player god flags ([save-format.md](../../../saves/save-format.md) rows 37-38; [god-mode.md](../../../mechanics/cheats/god-mode.md)). Whether a saved flag without the cheat name changes combat at runtime is an open question (the open questions in [god-mode.md](../../../mechanics/cheats/god-mode.md)). The pause-menu item that toggles the flag is gated by `IsCheatActive(3)` (the `Maladim` name); the dated runtime notes in god-mode.md report a visible toggle and a combat-damage effect, with no archived capture.
+1. **God mode persistence**: The internal build has a per-player `mIsGod[]` array in CCareer, and the Steam save persists per-player god flags ([save-format.md](../../../saves/save-format.md) offsets `0x2496` and `0x249A`; [god-mode.md](../../../mechanics/cheats/god-mode.md)). Whether a saved flag without the cheat name changes combat at runtime is an open question (the open questions in [god-mode.md](../../../mechanics/cheats/god-mode.md)). The pause-menu item that toggles the flag is gated by `IsCheatActive(3)` (the `Maladim` name); the dated runtime notes in god-mode.md report a visible toggle and a combat-damage effect, with no archived capture.
 2. **Water death exception**: On the source-only reading (not runtime-tested), god mode does not prevent water death unless `mDeveloperMode` is set
 3. **Kill tracking**: Battle Engine damage reports feed into kill counters saved at CCareer `+0x23F4` (file `0x23F6`, true view)
 4. **Configuration system**: Mech stats are loaded from config files, not save files

@@ -1,7 +1,7 @@
 # Widescreen Patch Analysis
 
 Status: historical external-patch analysis; guard-byte section withdrawn 2026-07-28
-Last updated: 2026-11-06 (measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
+Last updated: 2026-11-28 (corrected Region 3 0x00129696 from INT3 padding to the low byte of BuildDeviceList's jne rel32 displacement; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
 Summary: the 28-region `BEA_Widescreen.exe` diff and what each region does.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -53,7 +53,7 @@ The widescreen patch uses a classic **code cave** technique:
 ### Region 3: 0x00129696 (1 byte)
 - **Heading address**: file offset. **VA**: 0x00529696
 - **Change**: `CC` → `00`
-- **Purpose**: Neutralizes the non-4:3 reject gate in `BuildDeviceList` (functional behavior patch; this byte was formerly INT3 padding).
+- **Purpose**: Neutralizes the non-4:3 reject gate in `BuildDeviceList` (functional behavior patch; `0xCC` here is the low byte of the `jne rel32` displacement in `BuildDeviceList`, not INT3 padding; see [retail-specimen-baseline.md](../pc/retail-specimen-baseline.md)).
 
 ### Region 4: 0x0012B156 (6 bytes)
 - **Heading address**: file offset. **VA**: 0x0052B156

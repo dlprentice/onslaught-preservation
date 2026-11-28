@@ -81,8 +81,8 @@ backing at all.
   `.cpp`, 54 headers (53 `.h` + 1 `.H`), 1 `.md`, 1 `LICENSE`.** That confirms
   the "52 files provided" heading at the top of this document for that commit, and 52 + 117 = 169
   is internally consistent — but consistency is not evidence. At the current pin,
-  `c3d8ac4`, the same listing (read 2026-11-06) has **131 entries — 62 `.cpp`, 64 `.h`
-  + 1 `.H`, 3 `.md`, 1 `LICENSE`**; its 23 extra files are mesh sources and two Markdown
+  `c3d8ac4`, the same listing (read 2026-11-06) has **131 entries — 62 `.cpp`,
+  64 `.h` + 1 `.H`, 3 `.md`, 1 `LICENSE`**; its 23 extra files are mesh sources and two Markdown
   files added after `5352a81`.
 - The current inventory posture is owned by
   [`reference-submodule-audit-2026-07-12.md`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/reverse-engineering/source-code/reference-submodule-audit-2026-07-12.md),

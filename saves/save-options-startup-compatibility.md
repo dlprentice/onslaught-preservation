@@ -1,7 +1,7 @@
 # Save, options and startup compatibility contract
 
 Status: active bounded contract; comprehensive compatibility recheck in progress
-Last updated: 2026-11-06 (commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28 (updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
 Summary: independently rechecked startup/serialization behavior and explicit remaining save/settings compatibility boundaries.
 Evidence: MEASURED — selected pristine instructions and the isolated execution below; inherited subsystem summaries remain subject to recheck.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -978,7 +978,7 @@ newly verified merely because they remain documented here.
 | Career data | The mapped body includes 100 nodes, 200 links, 300 Goodie slots with 233 displayable entries, five packed kill counters from `0x23F6`, and raw float ranks. | In-game presentation and unlock animation remain runtime behavior. |
 | Options | Flags begin at `0x249E`, control entries at `0x24BE`, and the options tail is `0x56` bytes. `OptionsTail_Write`/`Read` and the binding helpers own this structure. | Hardware/input behavior needs focused runtime evidence when claimed. |
 | Frontend persistence | `CFEPLoadGame__DoLoad`, `CFEPOptions__SaveDefaultOptions`, `CFEPOptions__WriteDefaultOptionsFile`, `CPauseMenu__ResumeGameAndPersistOptions`, and `Platform__AsyncSaveCareer` connect frontend actions to serialization. | Static xrefs do not establish filesystem timing. |
-| Product behavior | The retired AppCore `BesFilePatcher` validated size/version, refused in-place output, preserved unknown and reserved regions, supported scoped options copy, and blocked career writes to options-like files unless explicitly overridden. | The companion's tests in [`companion/OnslaughtToolkit.Godot/Tests/`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Tests), `CareerSaveTests.cs`, `OptionsTests.cs` and `FileSafetyTests.cs`, now carry the save-layout and file-safety facts. |
+| Product behavior | The retired AppCore `BesFilePatcher` validated size/version, refused in-place output, preserved unknown and reserved regions, supported scoped options copy, and blocked career writes to options-like files unless explicitly overridden. | The retired Companion's tests in [`companion/OnslaughtToolkit.Godot/Tests/`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Tests) (`CareerSaveTests.cs`, `OptionsTests.cs` and `FileSafetyTests.cs`, Onslaught-Career-Editor `51129bab`) verified those save-layout and file-safety facts before player-facing career and options features moved into [Onslaught CE](https://github.com/dlprentice/onslaught-ce). |
 
 ## Canonical owners
 
@@ -992,7 +992,7 @@ newly verified merely because they remain documented here.
 - [Control bindings](options-control-bindings.md)
 - [`CFEPOptions__WriteDefaultOptionsFile`](by-function/CFEPOptions__WriteDefaultOptionsFile.md)
 - `CPauseMenu__ResumeGameAndPersistOptions` (in the decompilation notes, not yet published)
-- The companion's [`CareerSave.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) (Onslaught-Career-Editor `51129bab`); before it, the retired [`BesFilePatcher.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs) (`4ac3c9ae`)
+- Historical editor implementations: the retired Companion's [`CareerSave.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) (Onslaught-Career-Editor `51129bab`) and, before it, the retired [`BesFilePatcher.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs) (`4ac3c9ae`); current player-facing career management lives in [Onslaught CE](https://github.com/dlprentice/onslaught-ce)
 
 ## Open boundaries
 

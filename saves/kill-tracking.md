@@ -1,7 +1,7 @@
 # Kill Tracking System
 
 Status: active reference; the top-byte notes are corrected to the byte-level rule in [save-format.md](save-format.md#kill-counters-and-slots)
-Last updated: 2026-11-06 (source named as Stuart Gillam's published source; dated labels removed; code blocks replaced by prose with pinned citations; the screen-position owner names aligned with the decompilation; the goodie-unlock list is no longer described as complete; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (updated retired Companion CareerSave and unlock service references to past tense; earlier: 2026-11-06 source named as Stuart Gillam's published source; dated labels removed; code blocks replaced by prose with pinned citations; the screen-position owner names aligned with the decompilation; the goodie-unlock list is no longer described as complete; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: kill categories, 24-bit counts and their Goodie thresholds; the first two counters' top byte is a front-end screen offset that Load resets to 0 when out of range.
 Evidence: MEASURED for the 24-bit mask and the top-byte rule (pristine bytes `0x0041C16B`, `0x0042126a`-`0x00421280`, `0x004218f0`-`0x00421960`); SOURCE for the kill categories (`Player.h`); thresholds per the cited Goodie owner.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256
@@ -107,7 +107,7 @@ The *top byte* of the first two kill counters (CCareer offsets `0x23F4` and `0x2
 - `CScreenPosition__Read` (`0x0051f470`) reads both values
 - `CScreenPosition__Write` (`0x0051f490`) writes both values
 
-**Practical consequence for patchers:** when writing kill counts (true view at `0x23F6..0x2409`), preserve the existing top byte: `new = (old & 0xFF000000) | (kills & 0x00FFFFFF)`. A byte-level diff of two saves must also report that byte as a screen-position difference rather than a kill-count difference; the retired AppCore editor's [`BesFilePatcher.GetRegionName`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs) (Onslaught-Career-Editor `4ac3c9ae`) labelled it `ScreenPos[0]`/`ScreenPos[1]`, and the companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) never authors it.
+**Practical consequence for patchers:** when writing kill counts (true view at `0x23F6..0x2409`), preserve the existing top byte: `new = (old & 0xFF000000) | (kills & 0x00FFFFFF)`. A byte-level diff of two saves must also report that byte as a screen-position difference rather than a kill-count difference; the retired AppCore editor's [`BesFilePatcher.GetRegionName`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/4ac3c9ae32d97c1293858c49bf9cc485eb814f28/OnslaughtCareerEditor.AppCore/BesFilePatcher.cs) (Onslaught-Career-Editor `4ac3c9ae`) labelled it `ScreenPos[0]`/`ScreenPos[1]`, and the retired Companion's [`CareerSave`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/CareerSave.cs) (`51129bab`) never authored it.
 
 **Important:** This is *not* the Sound/Music volume system. The real audio volumes are IEEE-754 floats in CCareer at:
 - `mSoundVolume` (true view `0x248E`)
@@ -119,7 +119,7 @@ The *top byte* of the first two kill counters (CCareer offsets `0x23F4` and `0x2
 
 ## Goodie Unlocks by Kill Count
 
-The per-threshold list is not yet in this repository. [goodies-system.md](goodies-system.md#unlock-ownership) gives the index ranges and categories, and the companion's [unlock service](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) maps the rules by goodie index and marks the indices it has not mapped.
+The per-threshold list is not yet in this repository. [goodies-system.md](goodies-system.md#unlock-ownership) gives the index ranges and categories, and the retired Companion's [unlock service](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) (Onslaught-Career-Editor `51129bab`) mapped the rules by goodie index and marked the indices it had not mapped.
 
 **Summary of thresholds:**
 

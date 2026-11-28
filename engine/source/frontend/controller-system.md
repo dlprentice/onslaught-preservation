@@ -1,7 +1,7 @@
 # Controller System
 
 Status: active — mixed source reference and bounded retail evidence
-Last updated: 2026-11-06 (cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; earlier: 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
 Summary: controller architecture and retail differences; the keyboard queries
 and POV neutral comparison were rechecked on September 26, while other sections
 retain their own dated evidence and limitations. The September 27 joystick and
@@ -366,7 +366,7 @@ playback remains the gate before claiming a reproducible natural combat chain.
 
 ### Cheat Combo Detection
 
-The controller implements a shoulder button combo for activating the cheat input screen:
+The controller implements a shoulder button combo (`LEFT1` + `RIGHT1` on pads in the pinned source, or both Shift keys in retail `CController::DoMappings`) that sends `BUTTON_FRONTEND_CHEAT` (`45`):
 
 ```cpp
 // From Controller.cpp DoMappings()
@@ -384,10 +384,10 @@ if (IsButtonSet(BUTTON_LEFT1_FOR_TOGGLE) &&
 }
 ```
 
-- **Normal builds**: Hold L1+R1 simultaneously
+- **Normal builds**: Hold L1+R1 simultaneously (pads in source; both Shift keys in retail PC)
 - **E3 Build**: L1+R1 + push both sticks outward (harder to trigger accidentally)
 
-This explains how `!EVAH!` and `105770Y2` cheat codes are entered - the shoulder combo brings up a text input screen.
+Despite its name, `BUTTON_FRONTEND_CHEAT` does **not** open a text-input screen and has nothing to do with save-name cheat codes (`!EVAH!`, `105770Y2`, `MALLOY`, `TURKEY`, `Maladim`, etc., which are substrings in the loaded career save name checked by `CFEPSaveGame::IsCheatActive`). In `FrontEnd.cpp`, `CFrontEnd::ReceiveButtonAction` toggles `mAllLevelsCheatActive` (unread in retail; under `E3BUILD` in source it toggles `GAME.mSupervisorMode` between `FEP_LEVEL_SELECT` and `FEP_INTRO`) and forwards the button to the active page, where only `CFEPDebriefing::ButtonPressed` reacts by setting a 0.1-second fast-forward timer (see [cheat-codes.md](../../../mechanics/cheats/cheat-codes.md#a-button-that-is-named-like-a-cheat)).
 
 ### Inactivity Timer
 

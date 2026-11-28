@@ -251,8 +251,8 @@ writes show:
   collision ignore pointer.
 
 `CExplosion::Init @ 0x0044B930` first shuts the explosion down through slot 14
-(`0x0044beae-0x0044bebd`) when its initial z ≥ the water level `0x006fbdfc`
-+ 1.5, that is 1.5 units or more under the surface (z grows downward;
+(`0x0044beae-0x0044bebd`) when its initial z ≥ the water level `0x006fbdfc` + 1.5,
+that is 1.5 units or more under the surface (z grows downward;
 `0x0044b964-0x0044b978`). Otherwise it
 copies `mAttachedTo` to `CInitCSThing::mIgnoreThing` and adds `0x01000000` to
 `mNotSeekCollisionWithBF`. When the radius is at or below 0, or the configured

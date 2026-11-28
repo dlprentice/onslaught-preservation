@@ -30,7 +30,7 @@ PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-ce", "onslaught-decomp", "
                 "onslaught", "ayaresourceextractor", "dlprentice"}
 MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])")
 HEADER_FIELDS = (("Status", ("Status",)), ("Last updated", ("Last updated", "Date")), ("Summary", ("Summary", "Verdict")))
-LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|(?<!\!)\[[^\]]+\]:\s*(\S+)")
+LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|^\s*\[[^\]]+\]:\s*(\S+)")
 INLINE_CODE = re.compile(r"(`+)(?!`)(.*?)(?<!`)\1(?!`)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
 
@@ -101,7 +101,7 @@ def check_links(root: Path, files: list[str], texts: dict[str, str]) -> list[str
     anchor_cache: dict[str, set[str]] = {}
     for name in files:
         for number, line in prose_lines(texts[name]):
-            line = INLINE_CODE.sub("", line)
+            line = INLINE_CODE.sub("_", line)
             for found in LINK.finditer(line):
                 target = found.group(1) or found.group(2)
                 target = target.strip("<>")
@@ -221,8 +221,13 @@ def self_test() -> int:
                                    "[d](gone.md) [e](#real-heading) [f](#nope) [g](https://example.org/x) "
                                    "[esc](../a.md) [dir](nested/) [anc](b.md#MyAnchor)\n"
                                    "`[h](ignored.md)` and ``code ` span`` [dbl](missing-dbl.md) `ok`\n"
+                                   "See array[0]: value and `code`[0]: value and [not]`a`(nope.md) and [`ok`](missing-code.md)\n"
+                                   "[goodref]: b.md#there\n"
+                                   "[badref]: missing-ref.md\n"
                                    "````markdown\n```\n[i](ignored.md)\n```\n````\n", encoding="utf-8")
-        (root / "b.md").write_text('# B\n\n<a id="MyAnchor"></a>\n\n## There\n\n/home/someone/work and C:/Users/alice/x and https://github.com/dlprentice/hidden-repo/blob/main/y\n',
+        (root / "b.md").write_text('# B\n\n<a id="MyAnchor"></a>\n\n## There\n\n/home/someone/work and https://github.com/dlprentice/hidden-repo/blob/main/y\n'
+                                   'C:/Projects/alice/x\n'
+                                   'D:\\Work\\bob\n',
                                    encoding="utf-8")
         (root / "nested" / "sub").mkdir(parents=True)
         (root / "nested" / "sub" / "leaf.md").write_text("# Leaf\n", encoding="utf-8")
@@ -235,19 +240,32 @@ def self_test() -> int:
         expected = ["a.md:7: no heading anchor #missing in b.md", "a.md:7: link target not found: gone.md",
                     "a.md:7: no heading anchor #nope in a.md", "a.md:7: link target not found: ../a.md",
                     "a.md:8: link target not found: missing-dbl.md",
+                    "a.md:9: link target not found: missing-code.md",
+                    "a.md:11: link target not found: missing-ref.md",
                     "delref.md:3: link target not found: deleted.md",
                     "b.md:7: machine-local path (use <maintainer evidence>/… for a private receipt)",
-                    "b.md:7: link to a repository that is not a listed public repository"]
+                    "b.md:7: link to a repository that is not a listed public repository",
+                    "b.md:8: machine-local path (use <maintainer evidence>/… for a private receipt)",
+                    "b.md:9: machine-local path (use <maintainer evidence>/… for a private receipt)"]
         failures = [e for e in expected if e not in found]
         extra = [f for f in found if f not in expected]
         if failures or extra or header_fields(texts["a.md"]) != {"Status"}:
             print("SELF-TEST FAIL", failures, extra)
             return 1
-        # --base: the ref is read from the command line, and --changed compares with exactly that ref.
-        parsed = [parse_base([]), parse_base(["--changed", "--base", "upstream/main"]), parse_base(["--base=fork/x"])]
-        if parsed != ["origin/main", "upstream/main", "fork/x"]:
-            print("SELF-TEST FAIL --base parsing", parsed)
-            return 1
+        # CLI parsing: valid flag combinations and error cases for parse_args().
+        valid_cases = [
+            ([], (False, False, False, "origin/main")),
+            (["--changed", "--base", "upstream/main"], (False, False, True, "upstream/main")),
+            (["--base=fork/x"], (False, False, False, "fork/x")),
+            (["-h"], (True, False, False, "origin/main")),
+            (["--help"], (True, False, False, "origin/main")),
+            (["--self-test"], (False, True, False, "origin/main")),
+        ]
+        for argv, want_parsed in valid_cases:
+            got_parsed = parse_args(argv)
+            if got_parsed != want_parsed:
+                print("SELF-TEST FAIL parse_args", argv, got_parsed, want_parsed)
+                return 1
         git_env = ["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@example.org"]
         subprocess.run(git_env + ["rm", "-q", "deleted.md"], check=True)
         subprocess.run(git_env + ["add", "delref.md"], check=True)
@@ -291,15 +309,24 @@ def self_test() -> int:
                 return 1
         import contextlib
         import io
-        try:
-            with contextlib.redirect_stderr(io.StringIO()):
-                parse_args(["--bogus-flag"])
-            print("SELF-TEST FAIL unknown flag was not rejected")
-            return 1
-        except SystemExit as exc:
-            if exc.code != 2:
-                print("SELF-TEST FAIL unknown flag exit code", exc.code)
+        for bad_argv in (
+            ["--bogus-flag"],
+            ["--base"],
+            ["--base", ""],
+            ["--base="],
+            ["--base", "-h"],
+            ["--base", "--changed"],
+            ["--base=-h"],
+        ):
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    parse_args(bad_argv)
+                print("SELF-TEST FAIL bad argv was not rejected", bad_argv)
                 return 1
+            except SystemExit as exc:
+                if exc.code != 2:
+                    print("SELF-TEST FAIL bad argv exit code", bad_argv, exc.code)
+                    return 1
     print("SELF-TEST PASS")
     return 0
 
@@ -309,23 +336,8 @@ def fail_base() -> None:
     raise SystemExit(2)
 
 
-def parse_base(argv: list[str]) -> str:
-    """The ref --changed compares with: `--base REF` or `--base=REF`; origin/main when absent."""
-    base = "origin/main"
-    for i, arg in enumerate(argv):
-        if arg.startswith("--base="):
-            base = arg[len("--base="):]
-        elif arg == "--base":
-            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
-                fail_base()
-            base = argv[i + 1]
-    if not base:
-        fail_base()
-    return base
-
-
 def parse_args(argv: list[str]) -> tuple[bool, bool, bool, str]:
-    """Parse CLI flags; exit 2 on unknown options or missing --base values."""
+    """Parse CLI flags; exit 2 on unknown options or missing/invalid --base values."""
     help_flag = False
     self_test_flag = False
     changed = False
@@ -341,13 +353,15 @@ def parse_args(argv: list[str]) -> tuple[bool, bool, bool, str]:
             changed = True
         elif arg.startswith("--base="):
             base = arg[len("--base="):]
-            if not base:
+            if not base or base.startswith("-"):
                 fail_base()
         elif arg == "--base":
-            if i + 1 >= len(argv) or argv[i + 1].startswith("--"):
+            if i + 1 >= len(argv):
                 fail_base()
             i += 1
             base = argv[i]
+            if not base or base.startswith("-"):
+                fail_base()
         else:
             print(f"check_docs: unknown argument: {arg} (run with --help for usage)", file=sys.stderr)
             raise SystemExit(2)

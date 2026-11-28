@@ -2,7 +2,7 @@
 
 Status: active format contract — complete PC Goodie archive layout and Goodie-to-content mapping
 Date: 2026-10-16
-Last updated: 2026-11-06 (the Goodie 232 cutscene rule sourced; function names in the decompilation's spelling and cited to their public sources; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (updated retired Companion C# reader reference to past tense; earlier: 2026-11-06 the Goodie 232 cutscene rule sourced; function names in the decompilation's spelling and cited to their public sources; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all 232 installed Goodie archives parse to their exact final byte. In each, the number matches the
 file name and the type matches the game's number rule. Every texture and mesh they name resolves to exactly one
 installed file: 312 texture references and 45 mesh references, 248 distinct files. The archives hold no pixels or
@@ -18,8 +18,8 @@ byte-matching decompilation, [onslaught-decomp](https://github.com/dlprentice/on
 - `CMesh__Deserialize`, `0x004aab90`;
 - `MakeCutsceneName`, `0x0046d810`, and `CDXFMV__Play`, `0x0053f190`.
 
-The archives were walked with `tools/goodie_resource_walk.py` in Onslaught-Career-Editor. The companion's
-separate C# reader resolves every archive the same way: both print the content digest
+The archives were walked with `tools/goodie_resource_walk.py` in Onslaught-Career-Editor. The retired Companion's
+separate C# reader (at pinned commit `51129bab`) resolved every archive the same way: both printed the content digest
 `f4ddfbbe3c2df24b734efaeb4e5d1228538dcbb36b055380c11c01c723015a5e`, a SHA-256 over one
 "number type item | item" line per archive.
 Specimen: retail addresses cite `BEA.exe.original.backup`, SHA-256

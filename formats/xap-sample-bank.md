@@ -2,7 +2,7 @@
 
 Status: active format contract — complete PC bank layout and sample decode
 Date: 2026-10-16
-Last updated: 2026-11-06 (function names in the decompilation's spelling and cited to onslaught-decomp, decompilation linked as public, reference build described as maintainer-only, run location and GAME_FOLDER defined, IMA reference named; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (updated retired Companion decoder reference to past tense; earlier: 2026-11-06 function names in the decompilation's spelling and cited to onslaught-decomp, decompilation linked as public, reference build described as maintainer-only, run location and GAME_FOLDER defined, IMA reference named; earlier: links updated for the onslaught-preservation layout)
 Verdict: all five installed banks parse to their exact final byte, 164 samples each (820 in all), and every sample
 decodes. The decode is IMA ADPCM, four bits per sample, high nibble first, from a zero prediction and step index,
 to 16-bit mono PCM at 44,100 Hz. It is byte-identical, for all 820 samples, to a maintainer-only reference build of the
@@ -91,7 +91,7 @@ where the loader uses the decoded samples unchanged. At the lower settings it co
 
 From a checkout of Onslaught-Career-Editor at [`51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50), run `python tools/xap_bank_walk.py --game GAME_FOLDER`, where `GAME_FOLDER` is the installed game folder that contains `data/sounds/`. It prints these counts and the manifest digest. With
 `--pcm-digests` it prints a SHA-256 of every decoded sample, so another decoder can be compared sample by sample.
-The companion decodes the banks the same way and saves samples as WAV files.
+The retired Companion (at commit `51129bab`) decoded the banks the same way and saved samples as WAV files.
 
 ## Open questions
 

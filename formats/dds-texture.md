@@ -4,7 +4,7 @@ Status: active format contract — complete AYA/DDS header census, a complete
 stored mip-chain and alpha census, and a check of every lower mip level's pixels;
 render semantics remain bounded
 Date: 2026-08-22
-Last updated: 2026-11-06 (function names taken from the public decompilation table; census tool named by commit; lower-level and alpha counts scoped; Verdict made count-free; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (updated retired Companion probe wording to past tense; earlier: 2026-11-06 function names taken from the public decompilation table; census tool named by commit; lower-level and alpha counts scoped; Verdict made count-free; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all AYA/DDS headers in the installed tree are accounted for, and every file's payload is
 exactly the mip chain its header declares, in one of four pixel formats; font,
 upload, and render fidelity remain bounded or open.
@@ -135,8 +135,8 @@ Alpha at the top level, for all 847 textures:
 | A8R8G8B8 | 0 | 2 | 7 |
 
 No DXT1 texture uses DXT1's transparent colour, so every DXT1 texture is opaque.
-The companion decodes the top level of all 847 (its `Development/AssetCheck.cs`
-probe).
+The retired Companion decoded the top level of all 847 (its `Development/AssetCheck.cs`
+probe in Onslaught-Career-Editor at pinned commit `51129bab`).
 
 ## Lower mip levels (2026-10-16)
 
