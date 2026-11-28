@@ -1,7 +1,7 @@
 # HUD / frontend overlay static contract
 
 Status: bounded — static contract for the frontend HUD overlay; not visual proof
-Last updated: 2026-11-11 (pointer to the HUD natives page; earlier: process terms defined; private-correction and public-export status stated; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (aligned the Retained August HUD map table with onslaught-decomp symbols and VAs, annotating superseded pre-decomp labels; earlier: 2026-11-11 pointer to the HUD natives page; earlier: process terms defined; private-correction and public-export status stated; earlier: neutral evidence wording)
 Summary: specimen-bound frontend input, color and coordinate corrections; complete function matches and isolated calculations remain distinct from player acceptance.
 Evidence: MEASURED — October 1 native compass and font fragments, isolated menu runs and full-section/relocation matches, plus September 30 font and scale-menu readback; August HUD claims were not reverified in this pass.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -426,16 +426,19 @@ audio acceptance.
 ## Retained August HUD map
 
 The analyzed retail specimen maps `CHud` as a lifecycle, component-slot,
-per-viewpoint overlay, battleline, and active-component render subsystem.
+per-viewpoint overlay, battleline, and active-component render subsystem. The
+table below aligns the retained August pre-decomp labels with their
+[onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) symbols and
+retail addresses, annotating superseded pre-decomp names:
 
-| Area | Representative static anchors |
+| Area | Representative static anchors (`onslaught-decomp` / superseded August pre-decomp labels) |
 | --- | --- |
-| Lifecycle | `CHud__Init`, `CHud__Reset`, `CHud__LoadTextures`, `CHud__PostLoadProcess`, `CHud__ShutDown` |
-| Component slots | `CHud__SetHudComponent`, `CHud__SwitchInOverlay`, `CHud__RenderOverlay`, `CHudComponent__RequestDestroy` |
-| Viewpoint overlay | `CHud__RenderOverlayForViewpoint`, `CHud__RenderTargetIndicatorOverlay`, `CHud__RenderWorldTargetSprites`, `CHud__RenderTargetMarkers3D` |
-| Objectives and weapons | `CHud__RenderObjectiveStatusPanel`, `CHud__RenderObjectiveSlotFillPanel`, `CHud__RenderSegmentedMeterBar` |
-| Radar and status | `CHud__RenderTacticalRadarContacts`, `CHud__RenderControllerSlotStatusPanel`, `HudOverlay__DrawSpriteQuad` |
-| Battleline/messages | `CHud__RenderBattleline`, `CDXBattleLine__PopulateBattleLineAndInfluenceOverlayVertices`, `CMessageBox__RenderOverlay` |
+| Lifecycle | `CHud__Init` (`0x00481450`), `CHud__Reset` (`0x004815c0`), `CHud__InitResources` (`0x00481650`, earlier `CHud__LoadTextures`), `CHud__PostLoadProcess` (`0x00481af0`), `CHud__ShutDown` (`0x00481b00`) |
+| Component slots | `CHud__SetHudComponent` (`0x00481f40`), `CHud__SwitchInOverlay` (`0x00482050`), `CHud__RenderOverlay` (`0x00488090`), `CScreenOverlay__Finish` (`0x004de850`, earlier `CHudComponent__RequestDestroy`) |
+| Viewpoint overlay | `CHud__RenderOverlayForViewpoint` (`0x004879e0`), `CHud__RenderTargetIndicator` (`0x00482590`, earlier `CHud__RenderTargetIndicatorOverlay`), `CHud__RenderWorldTargets` (`0x00486e00`, earlier `CHud__RenderWorldTargetSprites`), `CHud__RenderTargetMarkers` (`0x00484340`, earlier `CHud__RenderTargetMarkers3D`) |
+| Objectives and weapons | `CHud__RenderObjectiveBar` (`0x00482210`), `CHud__Render00483530` (`0x00483530`), `CHud__RenderWeaponPanel` (`0x004858d0`), `CHud__Render00485d50` (`0x00485d50`), `CHud__Render00486940` (`0x00486940`) *(superseded August pre-decomp labels: `CHud__RenderObjectiveStatusPanel`, `CHud__RenderObjectiveSlotFillPanel`, `CHud__RenderSegmentedMeterBar`)* |
+| Radar and status | `CHud__RenderRadar` (`0x00484c50`, earlier `CHud__RenderTacticalRadarContacts`), `CDXSpriteRenderer__DrawSprite` (`0x00555be0`) / `CDXSpriteRenderer__DrawColouredSprite` (`0x005563d0`, earlier `HudOverlay__DrawSpriteQuad`) *(earlier pre-decomp label `CHud__RenderControllerSlotStatusPanel` refers to one of the per-viewpoint status panels above)* |
+| Battleline/messages | `CHud__RenderBattleline` (`0x00487d10`), `CDXBattleLine__UpdateVertexBuffer` (`0x0053aa40`, earlier `CDXBattleLine__PopulateBattleLineAndInfluenceOverlayVertices`), `CMessageBox__RenderOverlay` (`0x004b8850`, paired with `CMessageBox__RenderBattleLinePulse` at `0x004b82b0`) |
 
 High-level static calls connect game init/reset/load/shutdown to the HUD
 lifecycle; cutscene start/stop/update to component selection; and

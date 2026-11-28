@@ -1,7 +1,7 @@
 # Control Bindings (Options Entries)
 
 Status: active bounded contract; complete remap/input acceptance pending
-Last updated: 2026-11-28 (aligned control-binding, remap, and CCareer__ReadOptions function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
+Last updated: 2026-11-28 (corrected 0x006290b4 to bool gKeytrapReleased = true with inverted polarity relative to earlier g_ControlRemapActive label, and aligned remap globals and control-binding/remap/CCareer__ReadOptions function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
 Summary: original preset execution establishes initialized-table replacement and device fallback; separate reconstruction comparisons bound remapping and key capture on authored runtime bindings.
 Source File: binary-derived contract; no exact partial-source body asserted. Binary: pristine `BEA.exe.original.backup`.
 Evidence: MEASURED — selected pristine instructions, direct/composed preset controls and the separately dated remap/key-capture comparisons below; historical UI mappings retain their original limits.
@@ -287,14 +287,14 @@ The remap pipeline uses these globals:
 
 | Address | Name | Notes |
 |---------|------|------|
-| 0x00677868 | `g_ControlRemapSlotIndex` | Slot index `0/1` being edited |
-| 0x0067786c | `g_ControlRemapActionCode` | UI action code (drives dispatch table in remap callback) |
-| 0x00677870 | `g_ControlRemapBindingType` | Binding type/category (4/5 etc) used to map device_code |
-| 0x00677874 | `g_ControlRemapVkScanPacked` | Packed key state used during capture/write-back |
-| 0x00677878 | `g_ControlRemapCurrentBindingType` | UI renderer: binding type for the current row (set by callback at `0x00456060`) |
-| 0x0067787c | `g_ControlRemapCurrentEntryId` | Current entry ID used by the UI renderer |
-| 0x00677d74 | `g_ControlRemapArmed` | Capture state flag (byte) |
-| 0x006290b4 | `g_ControlRemapActive` | UI “remap active” flag (byte) |
+| 0x00677868 | `sRemapInput` *(earlier `g_ControlRemapSlotIndex`)* | Slot index `0/1` being edited |
+| 0x0067786c | `sRemapAction` *(earlier `g_ControlRemapActionCode`)* | UI action code (drives dispatch table in remap callback) |
+| 0x00677870 | `sRemapType` *(earlier `g_ControlRemapBindingType`)* | Binding type/category (4/5 etc) used to map device_code |
+| 0x00677874 | `sRemapKey` *(earlier `g_ControlRemapVkScanPacked`)* | Captured key/character pair (`WORD mChar`, `WORD mKey`) used during capture/write-back |
+| 0x00677878 | `sFixedType` *(earlier `g_ControlRemapCurrentBindingType`)* | UI renderer: binding type for the current row (set by `RecordFixedKey` at `0x00456060`) |
+| 0x0067787c | `sFixedButton` *(earlier `g_ControlRemapCurrentEntryId`)* | Current entry ID used by the UI renderer |
+| 0x00677d74 | `sKeyDown` *(earlier `g_ControlRemapArmed`)* | Key-down capture state flag (`bool`, initialized `false`; set `true` on `KEY_EVENT_DOWN` in `RemapKeyTrap`) |
+| 0x006290b4 | `gKeytrapReleased` *(earlier misnamed `g_ControlRemapActive`)* | Inverted polarity (`bool`, initialized `true` = `1` when **not** remapping): `CControllerDefinition__Render` returns early when `gKeytrapReleased` is `true`; `CControllerDefinition__BeginRemapCapture` clears it to `false` (`0`) while remap key-capture is active, and completion/cancel/`~CControllerDefinition` restores it to `true` (`1`) and clears `PLATFORM.SetKeytrap(NULL)` |
 
 ## Notes
 

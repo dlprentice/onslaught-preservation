@@ -1,7 +1,7 @@
 # Terrain draw — texture-stage flags, and the falsification of both settings
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CDXHud__ctor, PCLTShell__SetModulate, PCLTShell__ForceModulate, PCLTShell__ForceTS, PCLTShell__SRS, CDXBitmapFont__DrawTextScaled; earlier: 2026-11-06 state 15 labelled ALPHATESTENABLE, as the CDXTrees__Render call sets it; the closing gain stated as 1.40x; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: PCLTShell__D3D_DrawIndexedPrimitive 0x00513c70, CDXHud__ctor, PCLTShell__SetModulate, PCLTShell__ForceModulate, PCLTShell__ForceTS, PCLTShell__SRS, CDXBitmapFont__DrawTextScaled; earlier: 2026-11-06 state 15 labelled ALPHATESTENABLE, as the CDXTrees__Render call sets it; the closing gain stated as 1.40x; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
 Summary: the one unmodelled texture-stage choice in the terrain draw, and the measurements that falsify both of its settings.
 
 > Verdict: `CDXLandscape__RenderTerrain` has exactly **one** unmodelled degree of
@@ -65,8 +65,9 @@ Consequently, and against the specific candidates the previous pass named:
 - **No `D3DTA_COMPLEMENT`.** No argument carries the `0x10` flag bit.
 - **No second draw over the same geometry.** The sole caller
   `CDXLandscape__Render` @ `0x00545410` calls `RenderTerrain` exactly once, and
-  the draws inside it are the base grid (`CEngine__DrawIndexedPrimitives(...,
-  0x1081, ...)`, `0x1081` = 65x65 vertices) plus the disjoint LOD-tile loop.
+  the draws inside it are the base grid (`PCLTShell__D3D_DrawIndexedPrimitive`
+  at `0x00513c70`, called as `LT.D3D_DrawIndexedPrimitive(..., 0x1081, ...)`,
+  `0x1081` = 65x65 vertices) plus the disjoint LOD-tile loop.
 - **No per-vertex colour.** The tile loop indexes vertices at stride `0x14` = 20
   bytes = position + one texture coordinate pair. Stage 0's `COLORARG2` is
   `D3DTA_DIFFUSE`, which with no `D3DFVF_DIFFUSE` and lighting suppressed is

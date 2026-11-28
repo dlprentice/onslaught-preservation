@@ -12,10 +12,10 @@ for this Unit/Feature record family; it does not make every WRES record, spawn,
 component, named animation range, or render schedule understood.
 Evidence: MEASURED — `tools/cmsh_animation_usage_census.py` hash-verified 213
 loose CMSH archives, 66 numeric LVLR archives, 733 loose MSL files, and
-`default physics.dat` (1,013 inputs) against `<maintainer evidence>\bea-asset-mirror\INDEX.jsonl`.
+`default physics.dat` (1,013 inputs) against `<maintainer evidence>/bea-asset-mirror/INDEX.jsonl`.
 The focused 17-test gate at Onslaught-Career-Editor commit [`51129bab`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50) (seven synthetic and ten specimen-bound tests) reproduces every count and the synthetic can-fail
 controls. Static consumer identities come from the cited pristine-binary notes.
-Specimen: `<maintainer evidence>\bea-asset-mirror\INDEX.jsonl`, SHA-256
+Specimen: `<maintainer evidence>/bea-asset-mirror/INDEX.jsonl`, SHA-256
 `c45722aeed52e77788c7886cb30b813900d3516b1c387983c442d2b02d4fe4b9`;
 `default physics.dat`, SHA-256
 `e1fb3dedbeb29b4b4151da2c8cbbdc940b716b1a2321e1d6a9ba1542c74ada14`;

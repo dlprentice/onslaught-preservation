@@ -8,7 +8,7 @@ Verdict: the six v3 DAT layouts and ID/audio-name census are closed; loose
 TXT/STF selection, signed-ID tooling, and language fallback remain open.
 Evidence: MEASURED — 227 mirror-index text-family rows plus six language DATs;
 retail loader VAs and the complete corpus crosswalk are cited.
-Specimen: `<maintainer evidence>\bea-asset-mirror\INDEX.jsonl`, SHA-256
+Specimen: `<maintainer evidence>/bea-asset-mirror/INDEX.jsonl`, SHA-256
 `c45722aeed52e77788c7886cb30b813900d3516b1c387983c442d2b02d4fe4b9`;
 retail VAs cite `BEA.exe.original.backup`, SHA-256
 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

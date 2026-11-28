@@ -1,7 +1,7 @@
 # DXTrees.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (identified 0x009cc160/0x009cc190 as DXTrees.obj file-static ID_FMATRIX/ZERO_FVECTOR, corrected CRTTree__Init -hidetail gate, CDXImposter__AddQuad name, SetMipFilterNone(0), DeviceObject::mNext, and MAP_WHO global; aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS and identified 0x00854e6c as CVertexShader::mSoftware controlling D3DUSAGE_SOFTWAREPROCESSING per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; identified 0x009cc160/0x009cc190 as DXTrees.obj file-static ID_FMATRIX/ZERO_FVECTOR, corrected CDXImposter__AddQuad name, SetMipFilterNone(0), DeviceObject::mNext, and MAP_WHO global; aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS and identified 0x00854e6c as CVertexShader::mSoftware controlling D3DUSAGE_SOFTWAREPROCESSING per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
 Summary: the fast tree batch: two card buffers built from the map, how a destroyed tree is hidden, and the fast/close selection facts the rebuild uses.
 Evidence: MEASURED — pristine instructions; the fast/close selection section is the rebuild-cited part.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -27,8 +27,8 @@ note:
   `g_MeshQualityDistance`, or while the tree is falling. The image value at
   `0x006321A0` is `30.0`; boot options can overwrite it from
   `defaultoptions.bea` OptionsTail `+0x0C`. A max-quality options snapshot kept by the maintainer
-  (maintainer evidence, not published; persisted user state, not shipped data), read on 2026-07-22, stores `70.0` (`0x428C0000`) there. In `CRTTree__Init`,
-  `CLIPARAMS.mHiDetailMode` (`0x00662f10`, CLI `-hidetail`) overrides it to `45.0`.
+  (maintainer evidence, not published; persisted user state, not shipped data), read on 2026-07-22, stores `70.0` (`0x428C0000`) there. `CRTTree__Init`
+  contains a branch that overrides it to `45.0` when `CLIPARAMS.mHiDetailMode` (`0x00662f10`) is nonzero, but on retail PC `CCLIParams__ctor` initializes `mHiDetailMode` to `FALSE` and `CCLIParams__GetParams` never parses or sets it (`-hidetail` exists only in Stuart's published source, and retail `BEA.exe` has zero writers to `0x00662f10`; see [cli-parameters.md](../../platforms/command-line/cli-parameters.md#sourceretail-boundary)).
 - `CRTTree__RenderImposter` (`0x004DD850`) queues
   `CDXImposter__Render` (`0x00543300`) outside that boundary.
   The helper calls `CDXImposter__AddQuad` (`0x00542f90`, earlier `CDXImposter__BuildQuadGeometry`) six times: four faces whose

@@ -2,7 +2,7 @@
 
 Status: active — the record of what lore documents used to say wrongly, why it was wrong, and what settled it. Moved
 out of the articles themselves on 2026-08-01.
-Last updated: 2026-11-11 (cheat-codes link points at the published page; earlier: 2026-10-22 links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (aligned CD3DApplication__ctor 0x00528f80 in place of non-existent CD3DApplication__Init per onslaught-decomp; earlier: 2026-11-11 cheat-codes link points at the published page; earlier: 2026-10-22 links updated for the onslaught-preservation layout)
 Summary: corrections lifted out of the shipped lore corpus, plus the questions they left open.
 Evidence: SOURCE — each entry cites the evidence that corrected it. The superseded text is quoted here verbatim; it is
 not quoted anywhere a reader goes.
@@ -58,7 +58,7 @@ hull is not restored by toggling it back on —
 ### `technical-deep-dive.md` — the display resolution
 
 **Superseded 2026-07-28.** The row previously read *"Hardcoded to 640x480, assumed
-GeForce 3 card"*. MEASURED: `CD3DApplication__Init` sets 640x480 as the default
+GeForce 3 card"*. MEASURED: `CD3DApplication__ctor` (`0x00528f80`) sets 640x480 as the default
 *creation* size only, `CD3DApplication__BuildDeviceList` enumerates adapter/device/mode
 support, and `-res W H` overrides it down to a 640x480 minimum. The pinned GPL source
 selects 640x480 out of an enumerated mode list too, so it is a default there as well.

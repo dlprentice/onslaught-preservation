@@ -1,7 +1,7 @@
 # Texture and resource decode static contract
 
 Status: active static map
-Last updated: 2026-10-22 (retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (separated game CDXTexture/CFastVB/CVBufTexture methods from statically linked Microsoft d3dx9.lib internals and aligned CDXTexture__FindTexture and CFastVB__RenderStrip per onslaught-decomp; earlier: 2026-10-22 retired AppCore/WinUI tools in the past tense)
 Summary: routes texture and resource decode work to its retail evidence without promoting static names to runtime
 or pixel-fidelity claims.
 Evidence class: reviewed Steam-binary instructions, xrefs, strings, and
@@ -13,13 +13,12 @@ to runtime or pixel-fidelity claims.
 | Lane | Retained anchors | Demonstrated boundary |
 | --- | --- | --- |
 | Resource ingress | `CChunkReader`, `CDXMemBuffer__Read`, mapped-file and path helpers | Resource streams and mapped buffers feed loaders; archive completeness is not proven. |
-| Texture lifetime | `CTexture__FindTexture`, constructor/release paths, global list and fallback fields | Lookup, fallback and release topology are mapped; the concrete object layout is not. |
-| Serialized node tree | `CTexture__NodePayloadRecordCtor`, node-type constructors, `CDXTexture__RegisterSerializedChunk`, compatibility/selection helpers | Node creation, structural predicates and selection flow are mapped; hidden ABI and payload schemas remain provisional. |
-| Decode setup | scratch-table, header, job-descriptor and decode-block helpers | Descriptor and component-plane setup is visible statically; decoded output is not verified. |
-| Codec fronts | memory/header dispatch plus PNG, JPEG, BMP and DDS helpers | Format routing and validation paths are mapped; library identity and format completeness are not. |
-| JPEG entropy | `CTexture__LoadDefaultHuffmanTables`, `CDXTexture__FlushEntropyBitWriter` | JPEG tables and entropy writing are a separate lane from inflate Huffman construction. |
-| Zlib/inflate | `CDXTexture__InflateStream_ProcessZlibState`, code-state, dynamic-tree and table builders | Stream/state/table topology is mapped; exact `z_stream` layouts and decompression behavior are not. |
-| Conversion and render handoff | packed-texel helpers, `CDXTexture__UploadDecodedBufferToSurface`, `CFastVB__RenderTriangleStripImmediate`, `CVBufTexture__DrawSpriteEx` | CPU conversion and render-facing handoff are visible; GPU upload and rendered pixels are not proven. |
+| Texture lifetime | `CDXTexture__FindTexture` (`0x004F27F0`), `CDXTexture__ctor` (`0x00556CC0`), `CDXTexture__LoadFrame` (`0x00557300`), `CDXTexture__Deserialize` (`0x00559BE0`), release paths, global list and fallback fields | Game texture lookup, loading, serialization and release topology are mapped; `LoadFrame` hands in-memory image bytes to `D3DXCreateTextureFromFileInMemoryEx` in statically linked `d3dx9.lib`. |
+| `d3dx9.lib` image/node internals | statically linked Microsoft `d3dx9.lib` (`d3dx9tex.obj`, `cimage.obj`, `cblt.obj`, `ccodec.obj`; `0x00574492..0x005888bb`) | All game objects end before `0x0055D5E0` (`onslaught-decomp` `config/objects.tsv`, `config/link-library-order.txt`); earlier pre-decomp notes misattributed these `d3dx9.lib` surface/node/codec helpers as game `CTexture`/`CDXTexture` methods. |
+| `d3dx9.lib` decode setup & codec fronts | statically linked `d3dx9.lib` (`cimage.obj` fallback dispatch BMP→PPM→DDS→JPEG→PNG→TGA→DIB, embedded libpng `png*.obj`, embedded libjpeg `jd*`/`jc*`) | Format routing and validation inside `d3dx9.lib` are mapped statically; decoded output is not verified here. |
+| `d3dx9.lib` embedded libjpeg entropy | statically linked `d3dx9.lib` (`jdhuff.obj` `0x005AD000`, `jchuff.obj` `0x005B39D0`) | Embedded libjpeg Huffman decode/encode internals inside `d3dx9.lib` (not game `CTexture`/`CDXTexture` methods). |
+| `d3dx9.lib` embedded zlib/inflate | statically linked `d3dx9.lib` (`inflate.obj` `0x0059C8C1`, `infblock.obj` `0x005B1E94`, `infcodes.obj`, `inftrees.obj`, `inffast.obj`) | Embedded zlib inflate internals inside `d3dx9.lib` used for PNG decoding (distinct from external `zlib.dll` used by `CDXMemBuffer`, and not game `CDXTexture` methods). |
+| Conversion and render handoff | `d3dx9.lib` surface-upload/packed-texel helpers (`d3dx9tex.obj` / `cblt.obj` / `ccodec.obj`), game draw paths `CFastVB__RenderStrip` (`0x0051A6A0`), `CVBufTexture__DrawIndexed` (`0x005010E0`), `CVBufTexture__DWATS` (`0x00500FA0`), and `CDXSpriteRenderer__DrawSprite` (`0x00555BE0`) | Static library upload and game-side vertex/sprite handoff are visible; GPU upload and rendered pixels are not proven. |
 
 The retained function notes (in the decompilation notes, not yet published) and
 [`../engine/render/mesh-resource-render-static-contract.md`](../engine/render/mesh-resource-render-static-contract.md)

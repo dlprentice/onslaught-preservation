@@ -1,7 +1,7 @@
 # `CPCSoundManager` DirectSound backend semantic recovery
 
 Status: active — bounded semantic recovery
-Last updated: 2026-11-06 (source commit named as the README pins it; the Evidence line carries no volatile count; earlier: VALIDATION citations pinned to sections)
+Last updated: 2026-11-28 (corrected ConvertAudioFormat quality index 1 to average consecutive 44,100 Hz mono 16-bit pairs rather than stereo pairs and corrected CreateSampleFromData caller to CMessageBox__PlayPendingSamples Ogg Vorbis voice PCM rather than Bink per onslaught-decomp; earlier: 2026-11-06 source commit named as the README pins it; the Evidence line carries no volatile count; earlier: VALIDATION citations pinned to sections)
 Evidence: SOURCE — pinned `pcsoundmanager.cpp`/`.h` and the first-party GDC
 shared/platform architecture; MEASURED — complete pristine retail bodies,
 DirectSound calls, formats, tables, constants, and normalized-identical
@@ -209,15 +209,15 @@ shape alone; the table and state transition identify IMA ADPCM mechanically.
 
 Output quality is an exact three-way law:
 
-- index 0 preserves decoded PCM bytes at 44,100 Hz;
-- index 1 averages stereo 16-bit pairs into 22,050 Hz 16-bit mono;
-- lower quality averages four source samples into 11,025 Hz unsigned 8-bit
+- index 0 preserves decoded 44,100 Hz mono 16-bit PCM bytes at 44,100 Hz;
+- index 1 (`CLIPARAMS.mSoundRate == 1`) averages consecutive 44,100 Hz **mono** 16-bit sample pairs (`(source[i * 2] + source[i * 2 + 1]) >> 1`, zero-padding any trailing odd sample) into 22,050 Hz 16-bit mono (`CreateSoundBuffer` creates mono buffers with `nChannels = 1`);
+- lower quality averages four consecutive mono source samples into 11,025 Hz unsigned 8-bit
   output.
 
 The secondary-buffer helper builds the matching `WAVEFORMAT` and buffer
 description, selects the configured 3D algorithm, scales target byte count,
 creates the buffer, and locks its full writable range. A separate PCM-data path
-uses the same buffer/conversion owner for queued Bink voice samples. Sample
+(`CPCSoundManager__CreateSampleFromData` at `0x005176d0`) uses the same buffer/conversion owner for queued Ogg Vorbis radio-message voice samples: its sole caller is `CMessageBox__PlayPendingSamples` (`0x004b7d90`), passing PCM decoded from `.ogg` files by `COggLoader`/`COggFileRead` (not Bink). Sample
 length is decoded bytes divided by the selected rate and two bytes per sample.
 
 ## Playback and 3D updates

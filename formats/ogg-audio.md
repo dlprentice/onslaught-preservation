@@ -3,13 +3,13 @@
 Status: active format contract — Ogg framing and installed media census complete;
 XAP/SFX semantics bounded; end-to-end playback graph open
 Date: 2026-08-22
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned Ogg/XAP/SFX retail symbols to onslaught-decomp: COggFileRead 0x00523DF0..0x00524820, COggLoader 0x004B6CD0..0x004B6DF0, CPCSoundManager__LoadSampleBank 0x00517D00, CEffect__LoadSFXFile 0x004E2530; normalized Specimen path to forward slashes; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Verdict: Ogg framing/metadata and XAP/SFX identity joins are bounded across the
 installed corpus; full decode and playback behavior remain open.
 Evidence: MEASURED — mirror-index heads/counts rechecked for 3,057 Ogg, five XAP,
 and one SFX file; deeper durations and bank/catalog joins cite the complete
 installed-corpus pass.
-Specimen: `<maintainer evidence>\bea-asset-mirror\INDEX.jsonl`, SHA-256
+Specimen: `<maintainer evidence>/bea-asset-mirror/INDEX.jsonl`, SHA-256
 `c45722aeed52e77788c7886cb30b813900d3516b1c387983c442d2b02d4fe4b9`;
 retail VAs cite `BEA.exe.original.backup`, SHA-256
 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -68,7 +68,7 @@ build of the game's matched decoder, to 16-bit mono PCM at 44,100 Hz.
 
 ## `sounds.sfx` text catalog
 
-The single 13,669-byte file starts `# SFX sample list`, declares version 103,
+The single 13,669-byte file (loaded by `CEffect__LoadSFXFile` at `0x004E2530`) starts `# SFX sample list`, declares version 103,
 and contains 170 indexed records (0–169), 167 descriptions, and 164 distinct
 sample references. Source lineage names five values per record: volume, falloff,
 pitch variance, looping, and language dependence; 55 records also carry
@@ -85,14 +85,14 @@ The executable imports the codec ABIs through six-byte IAT thunks documented in
 
 | VA range / anchor | API lane | Static callers |
 | --- | --- | --- |
-| `0x0055D5FE`–`0x0055D63A` | `ogg_sync_*`, `ogg_stream_*`, page helpers | `OggVorbisStream__InitDecoder` and read paths |
-| `0x0055D640`–`0x0055D688` | Vorbis info/comment/synthesis/block helpers | header parse and PCM synthesis/read paths |
-| `0x0055D62E` | `ogg_sync_clear` | Ogg stream and `COggFileRead` close/destructor paths |
+| `0x0055D5FE`–`0x0055D63A` | `ogg_sync_*`, `ogg_stream_*`, page helpers | `COggFileRead__ReadHeaders` (`0x00523DF0`), `COggFileRead__Decode` (`0x00524180`), and `COggFileRead` `Open`/`Read`/`Close` (`0x005246A0`–`0x00524770`, used by `COggLoader` at `0x004B6CD0`–`0x004B6DF0` and `PCMusicStream`) |
+| `0x0055D640`–`0x0055D688` | Vorbis info/comment/synthesis/block helpers | `COggFileRead__ReadHeaders` and `COggFileRead__Decode` |
+| `0x0055D62E` | `ogg_sync_clear` | `COggFileRead__Decode`, `Open`, `Close`, and `COggFileRead__dtor` (`0x00524600`) |
 
 The static family review
 `audio-media-cutscene-static-review-2026-05-26.md` (archived research record, not published)
-connects `COggLoader`, `OggVorbisStream`, `COggFileRead`,
-`CSoundManager__LoadCompressedSampleBank`, `CPCSoundManager__DecodeADPCM`, and
+connects `COggLoader` (`0x004B6CD0`–`0x004B6DF0`), `COggFileRead` (`0x00523DF0`–`0x00524820`; earlier pre-decomp notes split this into a non-existent `OggVorbisStream` label),
+`CPCSoundManager__LoadSampleBank` (`0x00517D00`, earlier `CSoundManager__LoadCompressedSampleBank`), `CPCSoundManager__DecodeADPCM` (`0x00517FA0`), and
 the DirectSound backend. It intentionally does not claim runtime decode or
 playback behavior.
 

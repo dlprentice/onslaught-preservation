@@ -4,7 +4,7 @@ Status: active format contract — complete AYA/DDS header census, a complete
 stored mip-chain and alpha census, and a check of every lower mip level's pixels;
 render semantics remain bounded
 Date: 2026-08-22
-Last updated: 2026-11-28 (updated retired Companion probe wording to past tense; earlier: 2026-11-06 function names taken from the public decompilation table; census tool named by commit; lower-level and alpha counts scoped; Verdict made count-free; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (reattributed 0x00574492, 0x0057BF1F, and 0x0057CA6A to statically linked Microsoft d3dx9.lib instead of game CDXTexture methods and named 0x0053A040 CBLTexture__RestoreDeviceObjects per onslaught-decomp; updated retired Companion probe wording to past tense; earlier: 2026-11-06 function names taken from the public decompilation table; census tool named by commit; lower-level and alpha counts scoped; Verdict made count-free; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all AYA/DDS headers in the installed tree are accounted for, and every file's payload is
 exactly the mip chain its header declares, in one of four pixel formats; font,
 upload, and render fidelity remain bounded or open.
@@ -70,10 +70,12 @@ X8R8G8B8-suffixed names store DXT1. Read the DDS header.
 | `0x00557300` | `CDXTexture__LoadFrame` | File/load path with resource-handle validation. |
 | `0x005586E0` | `CDXTexture__Dump` | CPU-side RGBA dump helper. |
 | `0x00559BE0` | `CDXTexture__Deserialize` | Tagged serialized texture reader using `CChunkReader`. |
-| `0x00574492` | `CDXTexture__UploadDecodedBufferToSurface`, not in the public tree (private decompilation) | Static decoded-buffer handoff to a texture surface. |
-| `0x0057BF1F` | `CDXTexture__BuildDdsSurfaceNodeTree`, not in the public tree (private decompilation) | Validates DDS magic/header and builds mip/depth nodes and extents. |
-| `0x0057CA6A` | `CDXTexture__DecodeFromMemory_WithFallbackCodecs`, not in the public tree (private decompilation) | Static fallback order BMP→PPM→DDS→JPEG→PNG→TGA→DIB. |
-| `0x0053A040` | raw inherited trampoline | Jumps to `0x00557060`; not a separate decoder body. |
+| `0x00574492` | `d3dx9.lib` (`d3dx9tex.obj`, statically linked; earlier misattributed to `CDXTexture__UploadDecodedBufferToSurface`) | Static library decoded-buffer handoff to a texture surface, entered via `D3DXCreateTextureFromFileInMemoryEx` in `CDXTexture__LoadFrame`. |
+| `0x0057BF1F` | `d3dx9.lib` (`cimage.obj`, statically linked; earlier misattributed to `CDXTexture__BuildDdsSurfaceNodeTree`) | Static library DDS magic/header validation and mip/depth node construction. |
+| `0x0057CA6A` | `d3dx9.lib` (`cimage.obj`, statically linked; earlier misattributed to `CDXTexture__DecodeFromMemory_WithFallbackCodecs`) | Static library in-memory codec fallback dispatch (BMP→PPM→DDS→JPEG→PNG→TGA→DIB). |
+| `0x0053A040` | `CBLTexture__RestoreDeviceObjects` | Inherited `CBLTexture` override (`DXBattleLine.cpp`) that jumps to `CDXTexture__RestoreDeviceObjects` (`0x00557060`); not a separate decoder body. |
+
+All game object files end before `0x0055D5E0` (`config/objects.tsv` and `config/link-library-order.txt` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)); `0x00574492..0x005BE627` is statically linked Microsoft `d3dx9.lib` (not game `CDXTexture` code).
 
 See
 [`texture-resource-decode-static-contract.md`](texture-resource-decode-static-contract.md),

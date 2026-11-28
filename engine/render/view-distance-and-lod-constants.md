@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, CRTTree__Init CLIPARAMS.mHiDetailMode -hidetail gate, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -55,7 +55,7 @@ and `LANDSCAPE_LOWRES_GEOM` (`0x008aa990`):
 | 1 | **30.0** | 1.0 | 1.0 | 30.0 | 0 |
 | 2 | **70.0** | 0.3 | 2.0 | 40.0 | 0 |
 
-`CRTTree__Init` (`0x004dd7b0`) then overrides `TREE_MESH_DISTANCE` (`g_MeshQualityDistance`) to `45.0` when `CLIPARAMS.mHiDetailMode` (`0x00662f10`, CLI `-hidetail`) is nonzero. Trees cull with
+`CRTTree__Init` (`0x004dd7b0`) contains a branch that overrides `TREE_MESH_DISTANCE` (`g_MeshQualityDistance`) to `45.0` when `CLIPARAMS.mHiDetailMode` (`0x00662f10`) is nonzero, but on retail PC `CCLIParams__ctor` initializes `mHiDetailMode` to `FALSE` and `CCLIParams__GetParams` never parses or sets it (`-hidetail` exists only in Stuart's published source, and retail `BEA.exe` has zero writers to `0x00662f10`; see [cli-parameters.md](../../platforms/command-line/cli-parameters.md#sourceretail-boundary)). Trees cull with
 `dist^2 - g_MeshQualityDistance^2 <= 0`; dynamic unit passes use
 `(g_MeshQualityDistance + 10.0)^2`. The value is persisted to the options tail.
 

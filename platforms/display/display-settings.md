@@ -1,7 +1,7 @@
 # Display Settings & Screen Mode Analysis
 
 Status: mixed — retained display evidence with scoped parser and options-callback corrections
-Last updated: 2026-11-28 (corrected 0x009c7c54/0x009c7c56 to SHADOWS.mShadows/mBlobShadows, resolved 0x00527d00 as CRenderMethod::Set unrelated to CReconnectInterface, and named CTweakSLONG and options-detail helpers; corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
+Last updated: 2026-11-28 (named DXUtil_Timer 0x0052cd20 and aligned 640x480 default creation dimensions to CD3DApplication__ctor 0x00528f80; corrected 0x009c7c54/0x009c7c56 to SHADOWS.mShadows/mBlobShadows, resolved 0x00527d00 as CRenderMethod::Set unrelated to CReconnectInterface, and named CTweakSLONG and options-detail helpers; corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
 Summary: display/settings reference; bounded options/device execution remains distinct from real driver and full-menu acceptance.
 Source File: pinned `references/Onslaught/d3dapp.cpp` and `references/Onslaught/CLIParams.cpp`
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -96,8 +96,8 @@ The 14-slot `CD3DApplication` vtable starts at `0x005e4ab4` (`0x005e4ad0` is slo
   `g_ScreenShape`.
 - `D3DUtil_SetDeviceCursor` converts a Win32 icon's mask and colour bitmaps into a
   Direct3D cursor surface.
-- An unnamed routine returns timer values as `double` through `QueryPerformanceCounter`,
-  falling back to `timeGetTime`.
+- `DXUtil_Timer` (`0x0052cd20`) returns timer values (`float`, computed via `QueryPerformanceCounter`,
+  falling back to `timeGetTime`).
 
 Runtime Direct3D behaviour and the exact application, dialog and object layouts remain open.
 
@@ -213,7 +213,7 @@ Widescreen modes are gated by the `ALLOW_WIDESCREEN_MODES` configuration option,
 ## Resolution Constraints
 
 - **Minimum**: 640x480 observed in mode enumeration and command-line/config handling; `SetResolution` itself does not clamp
-- **Default**: 640x480 (set in `Init`)
+- **Default**: 640x480 (set in `CD3DApplication__ctor`, `0x00528f80`)
 - **Maximum**: Limited by display adapter capabilities (enumerated in `BuildDeviceList`)
 
 ## Localization (0x00524830)

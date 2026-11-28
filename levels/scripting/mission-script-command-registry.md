@@ -1,7 +1,7 @@
 # The Mission script-command registry, recovered from shipped data
 
 Status: active, bounded static registry recovery; boundary and metadata disposition updated
-Last updated: 2026-11-28 (corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
+Last updated: 2026-11-28 (corrected CMessage__ctor arg 5 to CThing* speaker / mSpeaker+mHasSpeaker with voice looked up from mStringId in CMessageBox__StartMessage via CText__GetSoundName and CWaitingThread__StartAsync on COggLoader gVoiceLoader; aligned CUnit__ConfirmedKill and CWorld__GetTextTime; corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
 Evidence: MEASURED — abstract interpretation of the stores in
 `gScriptFunctions__initbody` (`0x0052FF30`, earlier `ScriptCommandRegistry__InitBuiltins`) against the pristine specimen,
 reconstructing the record array at `0x0064CE20` and reading its name/handler
@@ -146,11 +146,12 @@ message and queue it. The two `…Wait` variants add `CEventManager__GetNextFree
 and `CScheduledEvent__Set`.
 
 The queued message does reach audio. `CMessageBox__AddMessage` calls
+`CMessageBox__TryAdvance` (`0x004B7B80`), which schedules `MESSAGE_BOX_START` into
 `CMessageBox__HandleEvent` (`0x004B81D0`, earlier `CMessageBox__VFunc_0_004B81D0`), which calls `CMessageBox__StartMessage` (`0x004B7EA0`, earlier `CMessageBox__StartVoiceOrFallbackTextReveal`),
-which calls `CText__GetAudioNameById` and `CBinkOpenThread__StartAsync`. A message
-carries a voice line, and the message box starts it when the queue advances, so
+which looks up the voice stem from `mCurrent->mStringId` (`this+0x10`) via `CText__GetSoundName` (`0x004F24B0`) and starts asynchronous `.ogg` loading via `CWaitingThread__StartAsync` (`0x00528D50`) on `COggLoader gVoiceLoader` (`0x00704F78`). A message
+carries a string ID whose voice line the message box starts when the queue advances, so
 `PlaySound` is a defensible description of the **effect**. The queue is not script-only:
-`CUnit__Damage` (`0x004F9A90`, earlier `CUnit__ApplyDamage`) and `CUnit__TriggerEffect` also insert queued messages. The
+`CUnit__Damage` (`0x004F9A90`, earlier `CUnit__ApplyDamage`) and `CUnit__ConfirmedKill` (`0x004FE030`, earlier `CUnit__TriggerEffect`) also insert queued messages. The
 paragraphs in this class cover the immediate call layer only.
 
 | Idx | Registry command | Earlier name (2026-08-12) |
@@ -174,29 +175,26 @@ The correction is therefore the five-row replacement with the registry's script-
 
 ### `CMessage__ctor_base` recovered — and it settles the voice question
 
-`0x004B6E50`, 191 bytes, `ret 0x1c` — **seven stack arguments** plus `this`.
-Each is stored to a fixed field, and two are decisive:
+`0x004B6E50` (`CMessage::CMessage(WCHAR *name, WCHAR *text, int string_id, float delay, CThing *speaker, CScheduledEvent *event, int priority)`), 191 bytes, `ret 0x1c` — **seven stack arguments** plus `this`.
+Each is stored to a fixed field:
 
 | Arg slot | Stored to | Role |
 | --- | --- | --- |
-| `[esp+0x24]` | `this+0x18` | — |
-| `[esp+0x28]` | `this+0x0C` | **the wide message text** — also passed to `WcsLen` |
-| `[esp+0x2C]` | `this+0x10` | — |
-| `[esp+0x30]` | `this+0x20` | — |
-| `[esp+0x34]` | — | **optional audio reader**: if non-zero, `CGenericActiveReader__SetReader` runs and `this+0x38` is set to 1 |
-| `[esp+0x38]` | `this+0x28` | — |
-| `[esp+0x3C]` | `this+0x2C` | — |
+| `[esp+0x24]` | `this+0x18` (`mName`) | speaker display name (`WCHAR *name`; `AddMessage` passes static `sSpeaker` `"(unknown)"` at `0x0089C328`) |
+| `[esp+0x28]` | `this+0x0C` (`mText`) | **the wide message text** (`WCHAR *text`) — also passed to `WcsLen` |
+| `[esp+0x2C]` | `this+0x10` (`mStringId`) | **localized string ID** (`int string_id`), later passed to `CText__GetSoundName` (`0x004F24B0`) inside `CMessageBox__StartMessage` (`0x004B7EA0`) to look up the `.ogg` voice filename |
+| `[esp+0x30]` | `this+0x20` (`mDelay`) | delay (`float delay`) |
+| `[esp+0x34]` | `this+0x30` (`mSpeaker`), `this+0x38` (`mHasSpeaker`) | **optional speaking unit (`CThing *speaker`)**: if non-zero, `CGenericActiveReader__SetReader` installs it into `CActiveReader<CThing> mSpeaker` and `mHasSpeaker` (`this+0x38`) is set to `1` (`TRUE`) |
+| `[esp+0x38]` | `this+0x28` (`mEvent`) | optional completion event (`CScheduledEvent *event`) |
+| `[esp+0x3C]` | `this+0x2C` (`mPriority`) | queue sort priority (`int priority`) |
 
-Two facts follow, and both rest on stores rather than on inferred call windows:
+Two facts follow from the constructor and `CMessageBox::StartMessage` (correcting an earlier misreading of argument five as an audio reader):
 
-1. **A message carries an optional voice stream directly.** Argument five is a
-   reader handle; when supplied, the constructor installs it and raises a
-   has-voice flag at `this+0x38`. This is the concrete mechanism behind the
-   Class 2 audio reach described above: the audio is attached at construction,
-   not looked up later.
+1. **Argument five is the speaking unit (`CThing *speaker`), while voice audio is looked up later from argument three (`mStringId`).**
+   When non-null, argument five is installed in `CActiveReader<CThing> mSpeaker` (`this+0x30`) and raises `mHasSpeaker` at `this+0x38`; `CMessageBox__TryAdvance`, `StartMessage`, and `AdvanceReveal` check it to drop or cut off messages from dead speakers and pass it to `HUD.SetMessageSpeaker`. Voice audio is **not** attached at construction: `CMessageBox__StartMessage` (`0x004B7EA0`) reads argument three (`mStringId` at `this+0x10`), resolves the sound stem via `CText__GetSoundName` (`0x004F24B0`), and starts asynchronous `.ogg` loading via `CWaitingThread__StartAsync` (`0x00528D50`) on `COggLoader gVoiceLoader`.
 2. **Display duration is computed from text length.**
-   `this+0x14 = WcsLen(text) * [0x005DC6AC] + [0x005D8604]` — a linear reveal
-   time. Those two shipped floats are the cheapest next measurement.
+   `this+0x14 = WcsLen(text) * [0x005DC6AC] + [0x005D8604]` (`wcslen(text) / 22.f + 0.2f`) — a linear reveal
+   time.
 
 Mapping which slots each native fills was then attempted with call boundaries
 honoured — each intervening `call` consuming its own callee-popped pushes, named
@@ -252,7 +250,7 @@ With getter arity resolved the walk completes for all five. Arguments are pushed
 right-to-left, so argument one is the last push and lands at `this+0x18`;
 argument seven is the first push and lands at `this+0x2C`.
 
-| Native | 1 | 2 (text) | 3 | 4 | 5 (audio) | 6 | 7 |
+| Native | 1 (name) | 2 (text) | 3 (string_id) | 4 (delay) | 5 (speaker) | 6 (event) | 7 (priority) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | `AddMessage` | **`0x89C328`** | `ebx` | `eax` | `eax` | `ebp` | `eax` | **`0xA`** |
 | `PlayCharMessage` | `ebx` | `ebp` | `eax` | `edx` | `edi` | **`0`** | **`0xA`** |
@@ -269,11 +267,9 @@ Three axes fall out, each on a single slot:
   `0`; both `Wait` forms pass a register, alongside their
   `CEventManager__GetNextFreeEvent` scheduling.
 - **Argument 1 separates `AddMessage`**, which alone passes the fixed global
-  `0x0089C328` where every `…CharMessage` form passes a script value.
+  `0x0089C328` (`sSpeaker`, `"(unknown)"`) where every `…CharMessage` form passes a script-resolved speaker name.
 
-**Every one of the five passes a register in argument five**, the audio-reader
-slot — so all five can carry a voice line, which closes the Class 2 question from
-the store side.
+**Every one of the five passes a script-supplied `string_id` in argument three (`this+0x10`) and the speaking unit (`CUnit *from`, or `NULL` if `mThing` is not a unit) in argument five (`mSpeaker` at `this+0x30` / `mHasSpeaker` at `this+0x38`)** — so all five can carry a voice line (looked up later from `mStringId` by `CText__GetSoundName` inside `CMessageBox__StartMessage`), which closes the Class 2 question from both the constructor and `StartMessage` sides.
 
 Consequences for the three suffixes. `WithPriority` marks a real difference in the call: a
 caller-varied numeric at `this+0x2C` against a fixed ten, which is what a priority would
@@ -289,9 +285,9 @@ convention, not a measurement.
 **Class 3 — descriptive placeholder the registry supersedes (16).** `GetX/GetY/
 GetZ` over `GetVectorX/Y/Z`, `Magnitude` over `GetVectorLength`,
 `IsNumberBetween` over `CheckValueInRange`, `EnableWeapon`/`DisableWeapon` over
-`SetThingValueViaVFunc198/19C_FromArg`, and similar. `GetVariable` wraps
-`CWorld__GetWorldTextSlotTimerValue`, so only the wrapper is at issue and the
-callee keeps its name.
+`SetThingValueViaVFunc198/19C_FromArg`, and similar. `GetVariable` (`IScript__GetVariable`, `0x005362A0`) wraps
+`CWorld__GetTextTime` (`0x0050D760`, earlier pre-decomp label `CWorld__GetWorldTextSlotTimerValue`), so only the wrapper is at issue and the
+callee keeps its `CWorld` method identity.
 
 Consequently a blanket replacement of all 23 differing descriptive labels
 would have been wrong: 21 lose to the registry vocabulary, while the two pan-

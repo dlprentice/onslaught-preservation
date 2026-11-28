@@ -1,7 +1,7 @@
 # Game binaries contract — DLLs and helper executable
 
 Status: active static identity/ABI census
-Last updated: 2026-11-06 (ledger wording corrected, a campaign folder name dropped from a receipt path; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned ogg.dll caller attribution to COggFileRead/COggLoader per onslaught-decomp, removing non-existent OggVorbisStream label; earlier: 2026-11-06 ledger wording corrected, a campaign folder name dropped from a receipt path; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all five non-main PE files have exact identities, version/import/export
 censuses, and bounded evidence-based roles; invocation/load-time behavior stays
 open.
@@ -78,7 +78,7 @@ installer-era status—remains unknown, not a proved game launcher.
 The 44 exports cover the complete `ogg_sync_*`, `ogg_stream_*`, `ogg_page_*`,
 and `oggpack_*` public surface. Its only dependency is KERNEL32 runtime support.
 Pristine `BEA.exe` has six-byte IAT thunks beginning at `0x0055D5FE` for the
-same Ogg functions, with xrefs from `OggVorbisStream` and `COggFileRead`. This is
+same Ogg functions, with xrefs from `COggFileRead` (`0x00523DF0`–`0x00524770`, used by `COggLoader` and `PCMusicStream`; earlier notes used the non-existent label `OggVorbisStream`). This is
 external container-framing code for [../../formats/ogg-audio.md](../../formats/ogg-audio.md), not an embedded
 copy inside BEA.
 

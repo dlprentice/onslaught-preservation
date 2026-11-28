@@ -4,7 +4,7 @@ Status: **partially superseded 2026-07-28**, parser scope corrected 2026-09-26 �
 and the hex-edit instruction built on it are **withdrawn as false**. The two-gate
 model, the startup-flow patch record (no maintained tool applies it), and the wrapper workarounds stand
 unchanged. See "Correction 2026-07-28" immediately below.
-Last updated: 2026-11-06 (tool citations labelled, the command-line route first, copied source replaced by citations, withdrawn steps removed)
+Last updated: 2026-11-28 (reconciled Key Addresses row for 0x00423c7d with the September 26 initializer-clear correction at 0x00423ad6; earlier: 2026-11-06 tool citations labelled, the command-line route first, copied source replaced by citations, withdrawn steps removed)
 Verdict: `-forcewindowed` is real and reachable, but its parser gate
 `0x00662f3e` is **BSS — zero at load**; on the inspected startup route,
 the parser sets it for `-testeur` appearing **earlier on the same command line**. So `-forcewindowed` alone
@@ -196,7 +196,7 @@ Order matters: `-testeur` must come **first**.
 | 0x00424168 | Set `mForceWindowed = 1` |
 | 0x006244a0 | String `"-forcewindowed"` |
 | 0x00662f3e | Guard flag — `CCLIParams` member `this+0x186`, **BSS, zero at load**; set to `1` at `0x00423c7d` only on the `-testeur` path. No file byte exists for it. *(Corrected 2026-07-28; previously read "current canonical Steam hash `74154bfa...` = 0x01; some historical baselines reported 0x00".)* |
-| 0x00423c7d | `mov byte ptr [ebx + 0x186], 1` — the only writer of the guard, on `-testeur` |
+| 0x00423c7d | `mov byte ptr [ebx + 0x186], 1` — sets the guard to `1` on `-testeur` (distinct from `CCLIParams__ctor`'s startup clear at `0x00423ad6`) |
 | 0x00624618 | String `"-testeur"` |
 | 0x00662db8 | The `CCLIParams` singleton; `+0x186` is the guard, `+0x38` is `mForceWindowed` |
 | 0x005290a0 | D3D window/device creation (suspected) |
