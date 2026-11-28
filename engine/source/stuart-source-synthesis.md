@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28 (fixed blank-boundary and truncated pinned-source line ranges across engine/audio/music/resource/memory/shell/CLI citations; earlier: clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28 (completed brace-balance and statement-completeness sweep on pinned-source line ranges including SoundManager.h:43-91, FEPGoodies.cpp:1906-1955, DXMemBuffer.cpp:21-46, DXEngine.cpp:375-430, FrontEnd.cpp:1399-1457, and DXMemoryManager.cpp:94; earlier: fixed blank-boundary and truncated pinned-source line ranges across engine/audio/music/resource/memory/shell/CLI citations; clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -613,12 +613,12 @@ WinMain / PCLTShell
 
 `SYSTEM` is referenced but its implementation is absent. Source locations:
 
-- `ltshell.cpp:489-575`: exception setup, default 96 MiB heap selection,
+- `ltshell.cpp:489-576`: exception setup, default 96 MiB heap selection,
   command-line parse, memory manager, shell creation, and delegation to
   `SYSTEM`;
-- `game.cpp:246-409`: game initialization, event/script/particle/fear-grid
+- `game.cpp:246-410`: game initialization, event/script/particle/fear-grid
   setup, initial state, and three-second pre-run event;
-- `game.cpp:624-760`: resource/archive/world/player/controller load order;
+- `game.cpp:624-761`: resource/archive/world/player/controller load order;
 - `game.cpp:1260-1833`: restart, level run, viewports, and render coordinator;
 - `game.cpp:1836-2293`: model update, pause/audio behavior, interpolated render
   loop, timing/catch-up, and base-time repair.
@@ -656,7 +656,7 @@ The source favors one process-wide owner per major service, selected by target:
 | `MUSIC` | PC/PS2/Xbox music implementation (`Music.h:109-124`) | song/playlist/fade state |
 | `EVENT_MANAGER` | `CEventManager` (`eventmanager.h:90`) | fixed-time scheduling |
 | `CAREER` | `CCareer` (`Career.h:211`) | campaign graph and persistent state |
-| `MEM_MANAGER` | DirectX or PS2 memory manager (`MemoryManager.h:429-439`) | custom heap routing |
+| `MEM_MANAGER` | DirectX or PS2 memory manager (`MemoryManager.h:429-441`) | custom heap routing |
 | `MEMORYCARD` | target-defined `CMEMORYCARD` alias (`MemoryCard.h:105`) | save device abstraction |
 | `LT` | `PCLTShell` (`ltshell.h:38`) | Win32/D3D/input shell |
 | `END_LEVEL_DATA` | `CEndLevelData` (`EndLevelData.h:36`) | runtime mission result bridge, not persistent Career storage |
@@ -734,11 +734,11 @@ Source-defined base contracts:
 `thing.cpp:28-130` allocates sequential object numbers, initializes render and
 collision state, clamps against water/ground, and registers in world/MapWho
 collections. Shutdown unregisters world/big-thing state, clears monitoring, and
-self-deletes. `thing.cpp:133-179` implements render/objective-highlight gates
+self-deletes. `thing.cpp:133-180` implements render/objective-highlight gates
 and event-driven death/shutdown.
 
 `CComplexThing` adds orientation, authored name, and script ownership.
-`thing.cpp:563-723` registers names in the noticeboard, clones an authored
+`thing.cpp:563-724` registers names in the noticeboard, clones an authored
 script object, schedules `INIT_SCRIPT`, and forwards ready/death/shutdown
 events.
 
@@ -791,7 +791,7 @@ Key source ranges:
 | --- | --- |
 | `actor.cpp:15-70` | initialization, randomized phase, low-fidelity integration |
 | `actor.cpp:74-173` | full integration, terrain/water and collision |
-| `actor.cpp:213-321` | reusable events, fidelity cadence, render interpolation |
+| `actor.cpp:213-322` | reusable events, fidelity cadence, render interpolation |
 
 Interpolation is not automatically orthonormal: the source's
 `GetRenderOrientation` is a component-wise matrix interpolation and has the
@@ -892,7 +892,7 @@ buckets plus a sorted overflow list:
 - pool/free-list initialization: `eventmanager.cpp:41-68`;
 - insertion: `eventmanager.cpp:170-279`;
 - time step: `eventmanager.cpp:293-304`;
-- flush/overflow execution: `eventmanager.cpp:311-397`.
+- flush/overflow execution: `eventmanager.cpp:311-411`.
 
 For future times the bucket offset is:
 
@@ -976,18 +976,18 @@ High-value source regions:
 
 | Range | System |
 | --- | --- |
-| `BattleEngine.cpp:63-352` | construction/init, configuration, weapons/equipment, part state |
+| `BattleEngine.cpp:63-353` | construction/init, configuration, weapons/equipment, part state |
 | `:586-752` | target-lock validation/acquisition and stealth gates |
 | `:1014-1061` | collision `Hit`, safe-position recovery |
-| `:1094-1114` | shock/cockpit shake |
-| `:1270-1750` | main movement/update pipeline |
+| `:1094-1116` | shock/cockpit shake |
+| `:1270-1760` | main movement/update pipeline |
 | `:2038-2124` | morph gating, energy, events, animations, cockpit/sound |
 | `:2127-2240` | damage, repair, shield/augment, shock/vibration, god-mode restoration |
 | `:2278-2616` | crosshair, predictive target and auto-aim cluster |
 | `:3000-3072` | launch position |
 | `:3096-3139` | cloak |
 | `:3199-3216` | interpolated auto-aim position |
-| `:3302-3343` | augmentation activation/reset |
+| `:3302-3344` | augmentation activation/reset |
 
 ### Damage law and high-confidence retail correspondence
 
@@ -1113,7 +1113,7 @@ Source algorithm map:
 
 | Range | Behavior |
 | --- | --- |
-| `BattleEngineJetPart.cpp:64-220` | gesture/input sequencing and aerial maneuvers |
+| `BattleEngineJetPart.cpp:64-302` | gesture/input sequencing and aerial maneuvers |
 | `:305-504` | main move, energy cost, stall, ground effect, target-speed correction, orientation/friction, auto-morph, loops/rolls, shields, skim |
 | `:516-543` | water skim |
 | `:546-606` | ground effect |
@@ -1159,8 +1159,8 @@ Source ranges:
 | Range | Behavior |
 | --- | --- |
 | `BattleEngineWalkerPart.cpp:30-58` | gait constants/setup |
-| `:119-160`, `:265-316` | dash gates and progression |
-| `:361-474` | movement, recharge, water, sliding, friction, velocity cap |
+| `:119-165`, `:265-316` | dash gates and progression |
+| `:361-475` | movement, recharge, water, sliding, friction, velocity cap |
 
 The strict source-to-retail name mapping is
 `CBattleEngineWalkerPart::Move` →
@@ -1461,7 +1461,7 @@ Options, Credits, Controller, Virtual Keyboard, Directory,
 E3 Level Select, Language Test, Demo Main, Unknown
 ```
 
-Initialization (`FrontEnd.cpp:49-155`) creates/initializes frontend data, text,
+Initialization (`FrontEnd.cpp:49-342`) creates/initializes frontend data, text,
 video, Career, controller/card/message-box state, fills unknown slots with the
 unknown-page fallback, and then installs the concrete page owners.
 
@@ -1470,12 +1470,12 @@ The main source flow:
 | Range | Contract |
 | --- | --- |
 | `FrontEnd.cpp:177-285` | entry selection: normal, attract, loaded system, dev/select, demo and debrief routes |
-| `:477-561` | controller ownership and action dispatch |
-| `:563-596` | immediate or timed page transition |
-| `:650-699` | transition completion and every-page process state |
-| `:777-1225` | shared curved borders, title, video background, transition composition |
-| `:1259-1340` | pre-common/common/page/post-common render order |
-| `:1438+` | frontend run loop and timing |
+| `:477-560` | controller ownership and action dispatch |
+| `:563-592` | immediate or timed page transition |
+| `:651-698` | transition completion and every-page process state |
+| `:777-1228` | shared curved borders, title, video background, transition composition |
+| `:1259-1360` | pre-common/common/page/post-common render order |
+| `:1399-1457` | frontend run loop and timing |
 
 `SetPage(page, time)` either switches immediately or stores from/to pages,
 enters `FEP_TRANSITION`, and gives both pages notifications. During transition,
@@ -1529,7 +1529,7 @@ descriptor indices. The array layout is exact: indices `0..77` are
 are 32 default/movie rows. The grid never exposes valid indices `71..73`, uses
 index 200 as the last concept cell, and emits invalid id 232 for its last FMV
 cell. Rendering indexes `goodietransition[goodienum]` at
-`FEPGoodies.cpp:1906-1949`, so the last cell can access one element past that
+`FEPGoodies.cpp:1906-1955`, so the last cell can access one element past that
 232-entry array. This is a concrete source defect, not demonstrated Steam
 behavior.
 
@@ -1588,9 +1588,9 @@ Core ranges:
 | --- | --- |
 | `FEPGoodies.cpp:150-386` | 232 unlock-description records |
 | `:393-454` | grid id/state mapping |
-| `:512-999` | texture, mesh, background, type, text, FMV and level maps |
+| `:512-1000` | texture, mesh, background, type, text, FMV and level maps |
 | `:1004-1336` | resource build/serialize/load/free |
-| `:1339-1679` | navigation, state transitions, open/close, FMV/level action |
+| `:1339-1715` | navigation, state transitions, open/close, FMV/level action |
 | `:1775+` | full grid render and selected-content render |
 
 The descriptor table stores up to two localized requirement text ids, two
@@ -1747,7 +1747,7 @@ CDXEngine::ShutDown → CEngine::Shutdown
 ```
 
 The base initializer is at `engine.cpp:104-190`; the DirectX extension is at
-`DXEngine.cpp:150-204`; resource resolution is at `engine.cpp:194-224` and
+`DXEngine.cpp:150-204`; resource resolution is at `engine.cpp:194-226` and
 `DXEngine.cpp:207-221`; teardown is at `engine.cpp:69-100` and
 `DXEngine.cpp:90-110`.
 
@@ -1756,23 +1756,23 @@ The base initializer is at `engine.cpp:104-190`; the DirectX extension is at
 The active DirectX body is large but its phase boundaries are explicit:
 
 1. `PreRender` stores viewport state, clears the depth buffer (and Xbox
-   stencil), and advances ripple phase (`DXEngine.cpp:375-427`).
+   stencil), and advances ripple phase (`DXEngine.cpp:375-430`).
 2. `Render` selects the camera/viewpoint, builds the `C3DGamut`, and calculates
    landscape LODs (`:637-711`).
 3. It resets render state/queue, renders shadow textures, begins a scene,
-   prepares lights, billboard angle, fog colour, and fog density (`:712-770`).
+   prepares lights, billboard angle, fog colour, and fog density (`:712-769`).
 4. It draws the Kempy sky cube with its own projection (`:772-783`).
 5. It restores the world projection with a hard active far distance of
    `700.0f`, draws landscape and landscape shadows, and on PC optionally
-   captures the backbuffer for cloak/blur use (`:786-819`).
+   captures the backbuffer for cloak/blur use (`:786-818`).
 6. It draws world objects, trees, water/reflection paths, debug markers,
-   particles, and queued geometry (`:821-1084`).
+   particles, and queued geometry (`:821-1083`).
 7. It stores matrices needed by the HUD, conditionally renders the internal
    cockpit, flushes its queue, and renders screen effects
-   (`:573-614`, called from the main body).
+   (`:574-633`, called from the main body).
 8. `PostRender` draws HUD, message/briefing/pause, overlay, debug, console, and
    game-interface layers plus blur, then finishes the scene
-   (`:1279-1527`). It does not directly call `FRONTEND.Render` in this body.
+   (`:1279-1540`). It does not directly call `FRONTEND.Render` in this body.
 
 `DEFAULT_Z_FAR` is `256.0f` in `engine.h:14`, and the base constructor stores
 it in `mFarZ` (`engine.cpp:44`). That member is not the active
@@ -1796,7 +1796,7 @@ Other finite render facts:
   (`engine.cpp:580-603`);
 - PC capture allocates a 1024×512 `X8R8G8B8` texture
   (`DXEngine.cpp:169-176`);
-- blur alpha falls by 15 per post-render pass (`DXEngine.cpp:1424-1430`);
+- blur alpha falls by 15 per post-render pass (`DXEngine.cpp:1424-1431`);
 - `PATCHMANAGER.Init(800,300,90)` is the selected source call
   (`DXEngine.cpp:199`);
 - the seven debug bits are map-who, profiler, cuboids, cockpit, accurate
@@ -1818,9 +1818,9 @@ The supplied Windows shell is unambiguously Direct3D 8:
   `d3dapp.h` and `ltshell.h`;
 - a D3D8 application framework handling adapter enumeration, device choice,
   resize/reset, fullscreen, pause, and error display
-  (`d3dapp.cpp:91-1846`);
+  (`d3dapp.cpp:91-1925`);
 - `PCLTShell` wrapping device calls and shadowing 172 render states plus 30
-  states for each of eight texture stages (`ltshell.h:48-66`).
+  states for each of eight texture stages (`ltshell.h:48-50,59-66`).
 
 The unpatched baseline imports D3D9, and the recovered retail state block uses D3D9
 device slots including `SetSamplerState`. Source architecture and state intent
@@ -1870,7 +1870,7 @@ CPCSoundManager      DirectSound buffer/device operations
 
 `CEffect` stores 64-byte effect/sample names, a low-pass sample name, integer
 volume/falloff/pitch variance, language/loop flags, and an optional chained
-effect (`SoundManager.h:43-83`). `CSoundEvent` stores an active-reader owner,
+effect (`SoundManager.h:43-91`). `CSoundEvent` stores an active-reader owner,
 channel, sample, four-way tracking mode, menu/game sound class, loop/fade/time,
 pan, pitch interpolation, position/velocity, current and attenuated volume,
 end point, completion notification, and pause state (`:124-158`).
@@ -1886,7 +1886,7 @@ The manager has a pool ceiling of 256 logical sound events
 (`SoundManager.cpp:21`) while the PC device has 32 simultaneous sound buffers
 (`pcsoundmanager.h:20`). Logical events are created, inserted, sorted,
 spatially updated, faded, paused, killed by owner/sample, or retired when the
-device reports completion (`SoundManager.cpp:451-1038,1224-1414`).
+device reports completion (`SoundManager.cpp:451-1040,1224-1414`).
 
 ### Supplied PC device path
 
@@ -1942,7 +1942,7 @@ The drop defines:
 - queued fade-to-zero track changes;
 - per-frame target-volume motion in steps of five;
 - automatic next/random/selection behavior when a device track finishes
-  (`Music.h:8-106`, `Music.cpp:111-302,306-456`).
+  (`Music.h:8-107`, `Music.cpp:111-302,306-457`).
 
 The selection table is finite:
 
@@ -1954,10 +1954,10 @@ The selection table is finite:
 | Stealth / in-game | demo track 0; otherwise `(rand() >> 8) % 8`, with 7 remapped to 9 |
 
 See `Music.cpp:460-553`. Non-Xbox directory loading requests both `mp3` and
-`wav`; Xbox requests `wma` (`:366-382`). The saved normalized music volume is
+`wav`; Xbox requests `wma` (`:366-381`). The saved normalized music volume is
 converted to the device's 0..127 domain using
 `1 - tan((1-vol)*1.38)/tan(1.38)` on non-PS2 targets
-(`:557-570`).
+(`:557-573`).
 
 Two source-level hazards must not silently become reconstruction behavior:
 
@@ -1991,10 +1991,10 @@ reader (`chunker.h`, `chunker.cpp`). A physical chunk is:
 
 `Start` writes tag plus a placeholder and records the size-field position.
 `End` patches `DataUsed - start - 4`; when the outermost chunk ends, it flushes
-the accumulated bytes (`chunker.cpp:56-81`). The initial/growth quantum is
+the accumulated bytes (`chunker.cpp:56-83`). The initial/growth quantum is
 256 KiB and maximum nesting is 255 active levels because `Start` rejects
 `Chunk >= LENGTHSMAX-1` with `LENGTHSMAX = 256`
-(`chunker.h:8-9`, `chunker.cpp:46-66`). The reader tracks bytes consumed inside
+(`chunker.h:8-9`, `chunker.cpp:46-67`). The reader tracks bytes consumed inside
 the current payload, asserts against overread, and can skip the unknown
 remainder (`chunker.cpp:151-200`).
 
@@ -2006,7 +2006,7 @@ data.
 
 `CResourceAccumulator` declares fixed arrays for 100 meshes and 1,000 textures
 and assigns resource ids from zero, or from 10,000 for intended goodie files
-(`ResourceAccumulator.h:11-12`, `ResourceAccumulator.cpp:231-244`). `AddMesh`
+(`ResourceAccumulator.h:11-12`, `ResourceAccumulator.cpp:238-240`). `AddMesh`
 and `AddTexture` increment those arrays without a capacity guard
 (`ResourceAccumulator.cpp:82-154`), so the numbers are storage capacities, not
 enforced caps. It merges duplicate resources by source identity and reconciles
@@ -2022,7 +2022,7 @@ The exact source filename mapping is:
 | `>= 0` | `data\Resources\<level:03>_res_<TARGET>.aya` |
 | every other negative value | `data\Resources\goodie_<-level-1000:02>_res_<TARGET>.aya` |
 
-That filename mapping is implemented at `ResourceAccumulator.cpp:162-205`.
+That filename mapping is implemented at `ResourceAccumulator.cpp:159-206`.
 Values `<= -1000` are the intended Goodie/resource-id convention and select
 resource ids starting at 10,000 (`:238-240`), but `GetFileName` does not enforce
 that bound: `-4..-999` also take the Goodie filename branch and produce
@@ -2058,10 +2058,10 @@ The top-level tag vocabulary emitted or recognized by the supplied code is:
 
 Direct accumulator writes span `ResourceAccumulator.cpp:311-703`;
 `FEPGoodies.cpp:1010` emits `GDIE`; read dispatch is at
-`ResourceAccumulator.cpp:868-1029`. Unknown tags are traced and skipped,
+`ResourceAccumulator.cpp:868-1035`. Unknown tags are traced and skipped,
 giving forward-compatible chunk traversal but not semantic compatibility.
 The PC writer emits `LNDS` (`:631-650`), while the non-PS2 reader explicitly
-skips it (`:970-976`); this source reader does not reconstruct PC landscape
+skips it (`:970-977`); this source reader does not reconstruct PC landscape
 data from that chunk.
 
 Thirteen independent resource bits control paging, target exclusion (two bits, PS2 and Xbox), base and
@@ -2086,7 +2086,7 @@ when applicable (`ResourceAccumulator.cpp:389-497`).
 - Windows `CreateFile`/`ReadFile`/`WriteFile` backing;
 - position-aware block crossing, string reads, skip, EOF, and conversion of an
   in-memory writer to a reader
-  (`DXMemBuffer.cpp:21-42,65-628`).
+  (`DXMemBuffer.cpp:21-46,65-628`).
 
 The sidecar “CRC” is only a signed-byte sum per read block
 (`DXMemBuffer.cpp:261-279`). Its read path is disabled by
@@ -2097,7 +2097,7 @@ integrity enforcement from the class or filename.
 ### Memory-card abstraction
 
 `CMemoryCard` defines nine result codes and a platform-neutral card/save
-interface (`MemoryCard.h:8-101`). The PC subclass is intentionally inert:
+interface (`MemoryCard.h:8-105`). The PC subclass is intentionally inert:
 zero cards, no HDD, empty names, successful no-op format/create/read/write,
 and a zero save size (`PCMemoryCard.h:8-98`). Therefore it cannot be used as
 the model for Steam `.bes` I/O.
@@ -2178,10 +2178,10 @@ and source copy behavior can affect event and gameplay results.
 ### PC shell, platform, CLI, and editor lanes
 
 `WinMain` parses startup state, creates the global `PCLTShell LT`, then enters
-`PCLTShell::MainLoop` (`ltshell.cpp:489-575`). The shell owns the D3D8 window
+`PCLTShell::MainLoop` (`ltshell.cpp:489-576`). The shell owns the D3D8 window
 and device, DirectInput keyboard/joysticks, up to four joypads, force feedback,
 render-state mirrors, screenshots, and system-message dispatch
-(`ltshell.h:10-286`, `ltshell.cpp:579-1819`).
+(`ltshell.h:10-333`, `ltshell.cpp:579-1819`).
 
 `CPCPlatform` adapts game-facing process/flip, timing, input, rumble, viewport,
 font-resource, prompt, and registry operations (`PCPlatform.cpp:22-506`). Its
@@ -2199,14 +2199,14 @@ members (`CLIParams.h:10-69`). Its raw-string parser has nominal storage for 30
 space-separated 256-byte parameter rows, but its guards permit writes to
 `parms[30]` and `parms[*][256]`; these are dimensions, not safe accepted
 limits. It has no quote/escape grammar and walks one large case-insensitive
-independent-`if` chain (`CLIParams.cpp:15-392`). Appendix B records its exact
+independent-`if` chain (`CLIParams.cpp:15-405`). Appendix B records its exact
 flags and defaults.
 Several source flags are absent from the Steam parser; accepted source syntax
 is not a supported retail launch contract.
 
 `d3dapp.*` and `EditorD3DApp.*` provide mutually guarded parallel D3D8
 framework bases; `PCLTShell` chooses between them under `EDITORBUILD2`
-(`ltshell.h:52-57`, `ltshell.cpp:48-52`). `InitThing.cpp` similarly contains
+(`ltshell.h:52-56`, `ltshell.cpp:48-52`). `InitThing.cpp` similarly contains
 both normal factory/initialization work and editor-only Save/Load work. A
 single guarded region must never be used to label an entire unit
 “editor-only.” Conversely, `CEditorD3DApp::Run` begins inside a block comment
@@ -2225,16 +2225,16 @@ intent selectively, not evidence that Steam executes the same defect.
 | `engine.cpp:648-695` | engine resources nest an `ENGN` chunk, count 7, seven map textures, then `MAP` | preserve nested framing when reading this source format |
 | `DXEngine.cpp:869-878` | selected DX body draws ordinary water only when `mRenderReflections` is false and contains no replacement reflection render call there | selected source reflection toggle can suppress water; old `PCEngine` reflection code is not the active lane |
 | `DXEngine.cpp:1315,1336` | viewport copies use `sizeof(mCurrentViewpoint)` rather than `sizeof(mCurrentViewport)` | only four bytes are copied in the source text; do not silently call that retail behavior |
-| `FEPGoodies.cpp:393-438,1906-1949` | the grid omits valid indices 71..73 and emits 232 for a 232-entry transition array | last-FMV selection can access one past the source array; recover retail behavior before copying the topology |
+| `FEPGoodies.cpp:393-438,1906-1955` | the grid omits valid indices 71..73 and emits 232 for a 232-entry transition array | last-FMV selection can access one past the source array; recover retail behavior before copying the topology |
 | `SoundManager.cpp:669-756` | one bubble-sort pass orders events, then PC admits three quarters of device channels—24 of 32 | priority/channel behavior needs its own parity test |
-| `SoundManager.cpp:1495-1535` | empty SFX lines can underflow `line[strlen(line)-1]`; names are copied into fixed fields with `strcpy` | use bounded, validated parsing |
+| `SoundManager.cpp:1495-1504,1528-1535` | empty SFX lines can underflow `line[strlen(line)-1]`; names are copied into fixed fields with `strcpy` | use bounded, validated parsing |
 | `pcsoundmanager.cpp:25-30` | `mWavData` allocated with `new[]` is released through scalar `delete` macro | source memory-management defect; never reproduce it |
 | `pcsoundmanager.cpp:366-395` | live 3D parameter updates are block-commented, although a 3D interface is queried | the source PC device path is internally transitional/incomplete |
 | `pcsoundmanager.cpp:207-255` | buffers omit `DSBCAPS_CTRL3D`, then `PlaySound` performs an unchecked 3D-interface query whose per-channel result is not released by `StopSound` | do not copy this inconsistent COM/device ownership |
-| `pcsoundmanager.cpp:420-425` | status mask uses logical OR inside bitwise `&` | test actual desired status bits explicitly |
+| `pcsoundmanager.cpp:420-426` | status mask uses logical OR inside bitwise `&` | test actual desired status bits explicitly |
 | `Music.cpp:448` | `mPlayType=MPT_RANDOM` is assignment inside a condition | do not port as intended random-mode comparison without adjudication |
-| `chunker.cpp:16-19` | array `Data` is destroyed with scalar `delete` | replace with safe owned storage |
-| `chunker.cpp:56-92` | tag/size words are host-endian unaligned casts with no arithmetic overflow guard | source format is 32-bit little-endian in practice; implement explicit checked reads/writes |
+| `chunker.cpp:16-20` | array `Data` is destroyed with scalar `delete` | replace with safe owned storage |
+| `chunker.cpp:56-93` | tag/size words are host-endian unaligned casts with no arithmetic overflow guard | source format is 32-bit little-endian in practice; implement explicit checked reads/writes |
 | `ResourceAccumulator.cpp:569-575` | mesh filtering reads `mTextureFlags[i]` for `RES_LOADINGSET` | likely wrong table and potentially wrong bound; do not normalize silently into a retail claim |
 | `ResourceAccumulator.cpp:82-154` | fixed mesh/texture arrays are appended without capacity checks | reject or grow safely rather than treating 100/1,000 as enforced limits |
 | `ResourceAccumulator.cpp:353-354,544-545` | `writetexture` and `droppedmipmaps` are allocated with `new[]` then passed to scalar `SAFE_DELETE` | preserve the data-flow intent, not the mismatched deletion |
@@ -2243,14 +2243,14 @@ intent selectively, not evidence that Steam executes the same defect.
 | `MemoryManager.cpp:371-391,568-603` | heap initialization shifts the `malloc` pointer to align it, later frees the shifted pointer, and records pre-alignment `aSize` as free size | replace the allocator; its ownership pointer and statistics are unsound |
 | `MemoryManager.cpp:1147-1150` | `CMemoryHeap::FreeAll` is a false-returning stub | it supplies no reclamation contract |
 | `MemoryManager.cpp:1573-1616` | `FindLargestFree` dereferences the initial free node; `FindSmallestFree` returns null with its algorithm commented | diagnostic/query names overstate implementation |
-| `DXMemoryManager.cpp:93` | PC sound heap size is `30*1024*1025 + 512*1024` | exact source value is 32,012,288 bytes ≈ 30.53 MiB and strongly resembles a 1025 typo |
+| `DXMemoryManager.cpp:94` | PC sound heap size is `30*1024*1025 + 512*1024` | exact source value is 32,012,288 bytes ≈ 30.53 MiB and strongly resembles a 1025 typo |
 | `DXMemoryManager.cpp:151-159` | shutdown closes the default heap and only Xbox texture heap, not dump/thing/sound heaps | source teardown is incomplete |
 | `DXMemoryManager.cpp:221-243` | `DoesExist` returns true for an invalid header and deliberately null-dereferences a freed valid block | never port this predicate; current safe identity must own validity |
 | `SPtrSet.cpp:70-147` | one process-global node pool is shut down independently of live sets; size zero writes `mBlock[-1]` | replace with independently owned managed collections |
 | `SPtrSet.cpp:335-345` | `GenericSPtrSet::At` dereferences `current` after traversal without an out-of-range check | use a checked lookup contract |
-| `Array.h:11-49` | dynamic array resizing is raw byte reallocation; release indexing is unchecked | safe only for very narrow types; managed containers intentionally supersede it |
+| `Array.h:11-50` | dynamic array resizing is raw byte reallocation; release indexing is unchecked | safe only for very narrow types; managed containers intentionally supersede it |
 | `Array.h:21` | assignment copies exactly the destination's current size without resizing or checking the source | do not preserve this asymmetric out-of-range copy contract |
-| `CLIParams.cpp:85-135,390-404` | fixed token arrays, no quoting, unchecked value increments, unbounded argv concatenation | current launch parsing must be bounded and explicit |
+| `CLIParams.cpp:94-135,390-405` | fixed token arrays, no quoting, unchecked value increments, unbounded argv concatenation | current launch parsing must be bounded and explicit |
 | `ltshell.cpp:1089-1107,1259-1260` | joystick callback writes `pJoystick[mJoypads]` before later clamping count to four | more than four devices can overwrite the source array |
 | `ltshell.cpp:1213-1310` | ordinary startup rejects zero joypads outside selected dev/resource modes | source internal-PC input assumptions are not a Steam/rebuild UX contract |
 

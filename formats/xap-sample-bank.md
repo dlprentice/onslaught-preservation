@@ -2,7 +2,7 @@
 
 Status: active format contract — complete PC bank layout and sample decode
 Date: 2026-10-16
-Last updated: 2026-11-28 (updated retired Companion decoder reference to past tense; earlier: 2026-11-06 function names in the decompilation's spelling and cited to onslaught-decomp, decompilation linked as public, reference build described as maintainer-only, run location and GAME_FOLDER defined, IMA reference named; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (corrected PSMP open question to state that CPCSoundManager::LoadSampleBank reads and discards the 4-byte field per sample rather than never reading it, matching line 43 and onslaught-decomp src/pcsoundmanager.cpp:897; earlier: updated retired Companion decoder reference to past tense; earlier: 2026-11-06 function names in the decompilation's spelling and cited to onslaught-decomp, decompilation linked as public, reference build described as maintainer-only, run location and GAME_FOLDER defined, IMA reference named; earlier: links updated for the onslaught-preservation layout)
 Verdict: all five installed banks parse to their exact final byte, 164 samples each (820 in all), and every sample
 decodes. The decode is IMA ADPCM, four bits per sample, high nibble first, from a zero prediction and step index,
 to 16-bit mono PCM at 44,100 Hz. It is byte-identical, for all 820 samples, to a maintainer-only reference build of the
@@ -96,6 +96,6 @@ The retired Companion (at commit `51129bab`) decoded the banks the same way and 
 ## Open questions
 
 - **Sample naming.** Whether the per-sample `PSMP` tag ever differs, and what other values the tools that wrote
-  the banks used there. The loader never reads it. Falsifier: a bank with another value that still plays.
+  the banks used there. The loader (`CPCSoundManager__LoadSampleBank`, `0x00517d00`, `onslaught-decomp` `src/pcsoundmanager.cpp:897`) executes `mb.Read(&version, 4)` for every sample and discards the value without checking it. Falsifier: a bank with another value that still plays.
 - **Lower-quality conversion.** The exact conversion to 22,050 and 11,025 Hz. Falsifier: the matched conversion
   routine against a decoded sample.

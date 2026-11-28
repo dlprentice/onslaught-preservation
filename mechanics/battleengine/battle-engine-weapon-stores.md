@@ -40,8 +40,8 @@ The loader `0x00510800` reads the file. `CBattleEngineData::Initialise`
 (`0x0040f741-0x0040f75b`, `references/Onslaught/BattleEngineDataManager.cpp:55-59`). `Load` (`0x0040f980`)
 reads each store's heat flag into configuration `+0x70+4n` and its value into
 `+0x88+4n` (`0x0040fee8-0x0040ff0e`, `references/Onslaught/BattleEngineDataManager.cpp:357-362`). `CBattleEngine::Init`
-(`0x0040572f-0x0040577f`, `references/Onslaught/BattleEngine.cpp:303-312`) and `UpdateConfiguration`
-(`0x0040c650`, `references/Onslaught/BattleEngine.cpp:2923-2932`) clear overheat and start ammo stores full and heat stores
+(`0x0040572f-0x0040577f`, `references/Onslaught/BattleEngine.cpp:303-313`) and `UpdateConfiguration`
+(`0x0040c650`, `references/Onslaught/BattleEngine.cpp:2923-2933`) clear overheat and start ammo stores full and heat stores
 at 0.
 
 ## Spending and cooling
@@ -335,7 +335,7 @@ retail executable and real saves were not used as runtime outputs.
 
 The complete JetPart helper bodies and their actual caller transports were
 re-read from the same pristine specimen, against pinned source
-`references/Onslaught/BattleEngineJetPart.cpp:638–1089`. These results qualify the earlier prose:
+`references/Onslaught/BattleEngineJetPart.cpp:638–1090`. These results qualify the earlier prose:
 
 - Jet GetCurrentWeapon (`00412610`) walks from index zero, mutates cursor `+8`
   and returns null for an absent selection. It **does not repair the selected
@@ -493,7 +493,7 @@ initializer arguments and predicate and routing paths. Private evidence:
 SHA-256 `68ce70188a87fb5448ae9ee668d1778d3895218d49a679ac350368d955b31923`,
 plus `control-binding-bodies-v1.json` and the Player caller packet in that
 owner. This pass did not launch the game, inspect current settings or measure
-input cadence. Source comparisons use `references/Onslaught/Controller.cpp:148,258–315,443–486`,
+input cadence. Source comparisons use `references/Onslaught/Controller.cpp:148,256–318,443–487`,
 `references/Onslaught/PCController.h:21–26`, `references/Onslaught/PCController.cpp:80–84` and `references/Onslaught/Player.cpp:391–400` at source commit
 `5352a81cdb838b145a57f7febc5d9fc4b0129ebb` (the snapshot named in the September 27
 walker recheck); raw retail dispatch decides where they differ.

@@ -183,9 +183,9 @@ So FMV-unlocked goodies are set by the FMV path rather than by kill counts or gr
 This historical internal-source table includes controller mappings such as the two camera bindings in
 [PCController.cpp](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/PCController.cpp)
 and game-level shortcuts; the other rows have not been individually rechecked here.
-The [retail-matching PC defaults](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/PCController.cpp#L20-L68)
+The [retail-matching PC defaults](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/PCController.cpp#L20-L70)
 instead map `F` to free-camera toggle and `A` to free-camera strafe left; default `Space` transforms the Battle
-Engine when gameplay permits. The retail [free-camera action](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/game.cpp#L2671-L2697)
+Engine when gameplay permits. The retail [free-camera action](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/game.cpp#L2671-L2699)
 checks cheat 4, normally enabled by `Aurore` in the career name. The internal rows below are not a general retail key list.
 
 | Key | Function | Notes |
@@ -501,7 +501,7 @@ CCareer::Update() called
 
 **Key Behaviors:**
 
-1. **GAME_STATE_LEVEL_WON only**: progression updates trigger only on level victory. A loss runs only the goodie-state recalculation (`references/Onslaught/Career.cpp:382-385` at the pin), with no change to slots, kill totals, rankings or node completion. Whether a loss changes the saved goodie bytes is not measured here.
+1. **GAME_STATE_LEVEL_WON only**: progression updates trigger only on level victory. A loss runs only the goodie-state recalculation (`references/Onslaught/Career.cpp:382-386` at the pin), with no change to slots, kill totals, rankings or node completion. Whether a loss changes the saved goodie bytes is not measured here.
 
 2. **Rankings only improve**: If current save has A-rank (0.8) and you finish with B-rank (0.6), the save retains A-rank. Rankings never decrease.
 
@@ -620,7 +620,7 @@ Note: Retail file offsets use the true view mapping `file_off = 0x0002 + career_
 
 ### PC Volume Curve (CPCSoundManager)
 
-The retained source converts the master volume in `CSoundManager::SetMasterVolume` (`references/Onslaught/SoundManager.cpp:156-173` at the pin). On non-PS2 targets it maps a linear 0-1 setting `v` to `1 - tan((1 - v) * 1.38) / tan(1.38)`; the career keeps the linear setting. On PS2 the value is used unchanged. The music volume (`CMusic::SetVolume`, `references/Onslaught/Music.cpp:557-572`) uses the same expression, scaled to 0-127.
+The retained source converts the master volume in `CSoundManager::SetMasterVolume` (`references/Onslaught/SoundManager.cpp:156-173` at the pin). On non-PS2 targets it maps a linear 0-1 setting `v` to `1 - tan((1 - v) * 1.38) / tan(1.38)`; the career keeps the linear setting. On PS2 the value is used unchanged. The music volume (`CMusic::SetVolume`, `references/Onslaught/Music.cpp:557-573`) uses the same expression, scaled to 0-127.
 
 - The mapping is concave: its output lies above the linear line across (0, 1), about 0.43 at a 0.1 setting and 0.84 at 0.5.
 - The pin has no `CPCSoundManager::SetVolume()`. The PC channel volume comes from the attenuated event volume in `pcsoundmanager.cpp`.

@@ -150,9 +150,9 @@ not just format names:
 - the PC AYA member envelope (`u32le compressed length` plus zlib member,
   repeated to EOF), with the author's unproved 1 MiB engine-limit explanation
   and fixed 1 MiB/4 MiB implementation buffers
-  (`AyaFileUncompressor.cs:7-20,36-87`);
+  (`AyaFileUncompressor.cs:7-20,36-88`);
 - the CMSH root offsets, 300-byte mesh name, texture and part counts, CMST and
-  MSHT/TEXB ordering (`AyaModelImporter.cs:11-38,136-178`);
+  MSHT/TEXB ordering (`AyaModelImporter.cs:11-41,136-178`);
 - current/base part transforms, hierarchy/count fields, fixed 32-byte part
   names, and the optional record order (`AyaModelImporter.cs:186-399`);
 - all named part tags required by the brief, including the corpus-absent
@@ -313,7 +313,7 @@ That earlier drop contained related but non-distinctive architecture:
 - `CChunkReader::GetNext` reads four tag bytes and four size bytes, while
   `Read` bounds reads against that size (`references/Onslaught/chunker.cpp:151-195`);
 - ten source lines contain literal `meshtex\\` paths, including default mesh
-  textures (`references/Onslaught/DXEngine.cpp:207-218`), but there are zero
+  textures (`references/Onslaught/DXEngine.cpp:207-221`), but there are zero
   `meshtex%` and zero `dxtntextures` strings;
 - Direct3D `A1R5G5B5`/`A8R8G8B8`, FVF, and triangle-strip identifiers occur in
   ordinary renderer code (`references/Onslaught/DXEngine.cpp:511-524`);

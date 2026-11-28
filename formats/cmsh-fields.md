@@ -2,7 +2,7 @@
 
 Status: active format contract — the PC loader's complete chunk grammar and every stored record layout
 Date: 2026-10-16
-Last updated: 2026-11-06 (count-free Verdict and Specimen, the collision grid stated as parsed with its unpacking open, and the primitive-type numbering stated explicitly; earlier, 2026-10-29: the `TEXB` name field: its terminator and the loader's suffix rule; the chained meshes counted as meshes, not files; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (corrected on-disk PBKE field order in the Grammar block to u32 height mask, i16 × 3 vertex indices, i16 search stamp per CPolyBucket::Load 0x004d59f0 / onslaught-decomp src/PolyBucket.cpp:735-738; earlier: 2026-11-06 count-free Verdict and Specimen, the collision grid stated as parsed with its unpacking open, and the primitive-type numbering stated explicitly; earlier, 2026-10-29: the `TEXB` name field: its terminator and the loader's suffix rule; the chained meshes counted as meshes, not files; earlier: links updated for the onslaught-preservation layout)
 Verdict: every installed PC mesh file parses to its exact final byte under the grammar below, with exactly
 one tag in every grammar slot. Every stored record is the loader's in-memory object image, with the sizes
 given in the grammar and the Records section.
@@ -136,7 +136,7 @@ collision grid:
         [if present == 1]  PBET (wrapper), PBSQ  i32 n, then i16 triangle indices × n
     PLQT  i32 triangle_count
     PBFK  (header only)
-    × triangle_count:  PBKE  i16 × 3 vertex indices, i16 search stamp, u32 height mask
+    × triangle_count:  PBKE  u32 height mask, i16 × 3 vertex indices, i16 search stamp
     PBPN  i32 vertex_count
     × vertex_count:    PBPP  i16 × 3 packed position
 ```
@@ -157,7 +157,7 @@ Cited loaders:
 - `CMeshPart::Deserialize`, `0x004b27a0`
 - `CMeshPart::ReadBoundingBox`, `0x004b3180`
 - `CDXMeshVB::Load`, `0x0054e160`
-- the collision grid's loader, `0x004d59f0`
+- `CPolyBucket::Load` (the collision grid's loader), `0x004d59f0` (`onslaught-decomp` `src/PolyBucket.cpp:735-738` for `PBKE`)
 - the chunk reader's `GetNext`, `Read` and `Skip`, at `0x00423910`, `0x00423960` and `0x00423990`
 
 ## Records

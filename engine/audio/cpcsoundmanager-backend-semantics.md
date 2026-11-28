@@ -22,7 +22,7 @@ named it `CPCSoundManager__Init`). Its complete body is `[0x005169b0,0x00516ec4)
 1,300 bytes, SHA-256
 `db30b041040db86e32370676d6ab9ea4f6769fdff61811704a20a804363871f8`.
 The wave-reader allocation, device setup, primary-buffer format and listener
-acquisition identify the counterpart at pinned `pcsoundmanager.cpp:36–109`
+acquisition identify the counterpart at pinned `pcsoundmanager.cpp:36–110`
 (source commit `c3d8ac464259942b83fa8aa7f867c856e77b734d`, the README's pin). The embedded
 retail allocation line 229 belongs to this operation. In the pinned version,
 line 229 falls inside `PlaySound`; that numeric coincidence was a misleading

@@ -13,7 +13,7 @@ Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.origina
 
 The kill types are the five saved categories, indices 0 to 4 (Aircraft, Vehicles, Emplacements, Infantry and Mechs, in the order of the offset table below), an end marker at index 5, and two runtime-only counters at indices 6 and 7 (A-grades and S-grades). The enumeration is in `Player.h` ([pinned source, lines 27-38](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/Player.h#L27-L38)).
 
-**Only indices 0-4 are saved to the .bes file.** Indices 6-7 are "virtual" counters used at runtime for grade-based goodie unlock checks. They're calculated on the fly by counting grades in the save, NOT stored as counters. In `CGoodieData::GetMethod` ([`FEPGoodies.cpp`, lines 92-101](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPGoodies.cpp#L92-L101), pinned source), index 6 counts A-grades, index 7 counts S-grades, and every other index is read from the save file.
+**Only indices 0-4 are saved to the .bes file.** Indices 6-7 are "virtual" counters used at runtime for grade-based goodie unlock checks. They're calculated on the fly by counting grades in the save, NOT stored as counters. In `CGoodieData::GetMethod` ([`FEPGoodies.cpp`, lines 92-105](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPGoodies.cpp#L92-L105), pinned source), index 6 counts A-grades, index 7 counts S-grades, and every other index is read from the save file.
 
 ---
 

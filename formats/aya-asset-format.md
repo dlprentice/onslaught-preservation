@@ -1,7 +1,7 @@
 # AYA Asset Format
 
 Status: active — AYA asset format notes (PC and Xbox envelopes and payloads); partly superseded for record layouts, which cmsh-fields.md and cmsh-mesh.md own
-Last updated: 2026-11-06 (citations added or marked unverified; CPOS, CORI, CAMD and CCUS labels aligned with the settled notes; tag catalog marked partial, with the collision-grid tags added; BONS size corrected to the retail reader's request, with its absence from the corpus stated)
+Last updated: 2026-11-28 (aligned VHFM, PBKT, and on-disk PBKE field order with cmsh-fields.md, cmsh-cpos-cori-identity.md, and byte-matched CPolyBucket::Load; earlier: 2026-11-06 citations added or marked unverified; CPOS, CORI, CAMD and CCUS labels aligned with the settled notes; tag catalog marked partial, with the collision-grid tags added; BONS size corrected to the retail reader's request, with its absence from the corpus stated)
 Summary: how AYA asset files are framed (PC chunked zlib, Xbox raw tagged stream), the tagged payload vocabulary for meshes and textures, and the known extractor bugs; current record layouts are in cmsh-fields.md.
 
 ## Overview
@@ -109,14 +109,14 @@ This catalog is partial: [cmsh-fields.md](cmsh-fields.md) reads more mesh-stream
 | `PRNT` | Parent part reference | 4 bytes (uint32) |
 | `NMIC` | Next part in chain | 4 bytes (uint32) |
 | `BBOX` | Bounding box | Origin + axis + valid + radius (**appears TWICE - bug!**) |
-| `VHFM` | Vertex frame data | Animation data |
+| `VHFM` | Virtual-frame → hierarchy-frame map ([cmsh-fields.md](cmsh-fields.md), [cmsh-cpos-cori-identity.md](cmsh-cpos-cori-identity.md)) | `numVFrames × 1 byte` (each in `[0, numHFrames)`) |
 | `HORI` | Orientation frames | `numHFrames x 48 bytes` (3 vectors/frame) |
 | `HPOS` | Position frames | `numHFrames x 16 bytes` (1 vector/frame) |
 | `HFOV` | FOV frames | `numHFrames x 4 bytes` (floats) |
 | `BONE` | Bone indices | `numBones x 4 bytes` |
 | `BONW` | Bone weights | `numPVert x 4 x numBones bytes` |
 | `BONS` | Bone skinning | `numPVert x 12 bytes` (three i32 per vertex; absent from the 213-file corpus) |
-| `PBKT` | Unknown (skipped) | Variable size |
+| `PBKT` | `CPolyBucket` collision-grid wrapper ([cmsh-fields.md](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays); skipped by extractor) | Header only (wraps `CPBT` and `PB*` collision-grid subchunks below) |
 | `CPOS` | Derived model-space composition cache, not an independent animation track ([cmsh-cpos-cori-identity.md](cmsh-cpos-cori-identity.md)) | Variable size |
 | `CORI` | Derived model-space composition cache, not an independent animation track ([cmsh-cpos-cori-identity.md](cmsh-cpos-cori-identity.md)) | Variable size |
 | `REFR` | Part reference | 4 bytes - enables mesh instancing |
@@ -136,7 +136,7 @@ This catalog is partial: [cmsh-fields.md](cmsh-fields.md) reads more mesh-stream
 | `PBFK` | Collision triangle-table header | Header only |
 | `PBCS` | Collision grid cell present flag | i32 per cell |
 | `PBSQ` | Triangle-index list of one grid cell | i32 count, then i16 indices |
-| `PBKE` | Collision triangle: three vertex indices, search stamp, height mask | i16 × 3 indices, i16 stamp, u32 mask |
+| `PBKE` | Collision triangle: height mask, three vertex indices, search stamp (on-disk order; in-memory `CPolyBucketTriangle` order is indices, stamp, mask) | On disk: `u32` mask, then `i16 × 3` indices, then `i16` stamp (`CPolyBucket::Load` `0x004d59f0`, `onslaught-decomp` `src/PolyBucket.cpp:735-738`) |
 | `PBPN` | Collision vertex count | i32 |
 | `PBPP` | Collision vertex: three packed signed 16-bit values | i16 × 3 |
 

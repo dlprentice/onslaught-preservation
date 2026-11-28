@@ -61,12 +61,12 @@ Besides weapons, the engine calls `Damage` on itself and others:
   between its velocity and the ground normal, with no source and the shield flag false, so the hit goes to life and not
   to shields. It does nothing while the engine is dying (it explodes instead), while it stands on an object, or in walker
   state during a dash. It applies only above a speed of 0.2 outside walker state (jet and both morphing states) or 0.4 in walker
-  state, and then the velocity is scaled by `1 - cos²`; below that speed, in jet state only, the velocity is multiplied by 0.9. Evidence: SOURCE, `references/Onslaught/BattleEngine.cpp:2949-2992`, the same text
+  state, and then the velocity is scaled by `1 - cos²`; below that speed, in jet state only, the velocity is multiplied by 0.9. Evidence: SOURCE, `references/Onslaught/BattleEngine.cpp:2949-2997`, the same text
   in the decompilation; MEASURED for the call itself: the complete retail `DeclareOnGround` was identified as the caller
   of slot 40 with a computed amount, a null source, a false shield flag and -1.
 - **Thruster scorch.** With thrusters on, the engine damages every unit within a radius of 4 that is not itself, whose
   height is above the engine's height minus 2 and whose distance is under 2.5, by `0.2 / distance`, with the shield flag
-  true and no mesh part. Evidence: SOURCE, `references/Onslaught/BattleEngine.cpp:1726-1744`; the retail agreement of this
+  true and no mesh part. Evidence: SOURCE, `references/Onslaught/BattleEngine.cpp:1726-1751`; the retail agreement of this
   loop was not separately checked.
 
 ## The Battle Engine's order

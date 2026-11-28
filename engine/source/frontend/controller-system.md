@@ -152,10 +152,10 @@ controller site uses either directed rounding mode or that a player saw a differ
 **Source/internal mapping:** This table describes the pinned internal
 [PCController.cpp](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/PCController.cpp),
 not the Steam PC defaults.
-The [retail-matching binding table](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/PCController.cpp#L20-L68)
+The [retail-matching binding table](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/PCController.cpp#L20-L70)
 maps `F` to the free-camera toggle and `A` to free-camera strafe left; its default `Space` binding is the
 Battle Engine's walker/jet transformation. The first sixteen game controls can be remapped. Retail's
-[game action](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/game.cpp#L2671-L2697)
+[game action](https://github.com/dlprentice/onslaught-decomp/blob/6c434449dcc595a3ab7a99c4154d666e49ba8695/src/game.cpp#L2671-L2699)
 checks cheat 4, normally enabled by `Aurore` in the career name, before toggling the camera (the cheat indices are
 in [IsCheatActive](../../../mechanics/cheats/IsCheatActive.md#known-cheat-indices) and the gate in the
 [free-camera Aurore-gate bypass](../../../platforms/patches/free-camera-aurore-gate-bypass-patch.md#toggle-gate)).

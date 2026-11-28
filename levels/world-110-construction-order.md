@@ -32,7 +32,7 @@ Start in the [player-start contract](world-110-player-start-admission.md).
 ## From a Level 100 win to World 110
 
 - **The win.** `LevelWon()` (`IScript::LevelWon` `0x005381e0`) calls
-  `CGame::DeclareLevelWon` (`0x0046f2f0`, `references/Onslaught/game.cpp:2384-2411`). Past game state 3
+  `CGame::DeclareLevelWon` (`0x0046f2f0`, `references/Onslaught/game.cpp:2384-2412`). Past game state 3
   (playing) it does nothing. Otherwise it:
   - stops controller vibration;
   - sets state 5 (won);

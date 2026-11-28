@@ -29,7 +29,7 @@ MissionScript Goodie indices are one-based: `script index = save index + 1`. Scr
 
 - Patch only a real copied baseline; never synthesize a save or write in place.
 - Preserve every byte outside explicitly selected displayable Goodie dwords.
-- Goodies `71..73` have source unlock hooks and shipped texture resources, but retail `get_goodie_number` (`0x0045cb80`, identical to `FEPGoodies.cpp:393-437`) produces no wall cell for them (top-row navigation moves from `70` to `74`; see [goodies-system.md](goodies-system.md)).
+- Goodies `71..73` have source unlock hooks and shipped texture resources, but retail `get_goodie_number` (`0x0045cb80`, identical to `FEPGoodies.cpp:393-438`) produces no wall cell for them (top-row navigation moves from `70` to `74`; see [goodies-system.md](goodies-system.md)).
 - Goodie `232` maps to cutscene `33` and lacks a matching `goodie_232_res_PC.aya` in the checked PC archive set.
 - Goodie `228` is at `0x22D6`. The old `0x22D4` aligned-view value is not `mCareerInProgress`; that flag is at file offset `0x248A`.
 

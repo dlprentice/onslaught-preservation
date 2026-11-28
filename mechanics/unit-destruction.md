@@ -49,17 +49,17 @@ describes it instead of repeating a placeholder name. Dying and shutdown flags a
 Stuart's published `CThing` has the simple version, and the units depart from it.
 
 - `CThing::StartDieProcess` sets `TF_DYING` and calls `AddShutdownEvent` at once; it returns false if the thing is
-  already dying (`references/Onslaught/thing.cpp:193-203`).
+  already dying (`references/Onslaught/thing.cpp:193-204`).
 - `CThing::AddShutdownEvent` does nothing if `TF_DECLARED_SHUTDOWN` is set; otherwise it sets that flag and queues
   event `SHUTDOWN` (2000, `thing.h:35`) for the next frame (`NEXT_FRAME` is -1.0, `eventmanager.h:14`;
   `thing.cpp:183-190`).
 - `CComplexThing` wraps both: `StartDieProcess` calls the mission script's `StartedDying` after the base succeeds
   (`thing.cpp:728-738`), and `AddShutdownEvent` calls the script's `Died`, deletes the script object and clears the
   pointer before the base does its work (`thing.cpp:711-724`).
-- The `SHUTDOWN` event reaches `CThing::HandleEvent`, which calls the virtual `Shutdown` (`thing.cpp:159-177`);
+- The `SHUTDOWN` event reaches `CThing::HandleEvent`, which calls the virtual `Shutdown` (`thing.cpp:159-180`);
   `CComplexThing::HandleEvent` first calls the script's `Shutdown` if a script is still attached and the game is not past
-  the playing state (`thing.cpp:674-687`). `CThing::Shutdown` removes the thing from the world and deletes it
-  (`thing.cpp:102-111`).
+  the playing state (`thing.cpp:678-687`). `CThing::Shutdown` removes the thing from the world and deletes it
+  (`thing.cpp:102-112`).
 
 The decompiled `CUnit::StartDieProcess` calls neither base version: it sets `TF_DYING` itself and, as the sections below
 show, schedules nothing. That is why every unit class needs its own removal route.
@@ -152,7 +152,7 @@ script-shutdown call is skipped.
 
 ## Removal: `SHUTDOWN` and `CUnit::Shutdown`
 
-Evidence: the decompiled `CUnit::Shutdown`, plus `thing.cpp:102-111, 633-647` for the base versions.
+Evidence: the decompiled `CUnit::Shutdown`, plus `thing.cpp:102-112, 633-647` for the base versions.
 
 `CUnit::Shutdown` stops the unit's sounds, deletes its weapons, removes each spawner from the unit's list and deletes
 it, applies the child rule from `ReleaseChildren` again (children of a dying parent get `StartDieProcess`, others
@@ -167,7 +167,7 @@ it (step 3 above). `CComplexThing::Shutdown` removes the name-registry entry and
 **What the declared flag changes.** None of these functions (nor `Unit.cpp`'s) tests `TF_DECLARED_SHUTDOWN`, so a unit
 queued by `Remove`, which does not set the flag, is deleted the same way. The flag matters in one place:
 `CActor::AddMoveEvent`, which re-queues the unit's next move after each one, queues nothing once the flag is set
-(`references/Onslaught/actor.cpp:213-226`; the decompilation's `actor.cpp` has the same body). A unit sent through
+(`references/Onslaught/actor.cpp:213-227`; the decompilation's `actor.cpp` has the same body). A unit sent through
 `AddShutdownEvent` therefore gets no further move events after the declaration (one already queued may still run),
 while a unit sent through `Remove` keeps being moved on every update until its `SHUTDOWN` arrives: nominally 10 updates
 for a ground vehicle and 1 for a pod or cannon, by the delay arithmetic below. The loop is

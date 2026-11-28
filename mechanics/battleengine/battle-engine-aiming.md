@@ -17,7 +17,7 @@ Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.origina
 prefix `48876552`.
 
 Retail `HandleAutoAim` (`0x0040b6d0`) and `UpdateAutoAim` (`0x0040b120`) follow
-`references/Onslaught/BattleEngine.cpp:2446-2613` and `references/Onslaught/BattleEngine.cpp:2366-2443` in order and gates. The event cadence
+`references/Onslaught/BattleEngine.cpp:2446-2614` and `references/Onslaught/BattleEngine.cpp:2366-2443` in order and gates. The event cadence
 and draws are in the
 [final-wave contract](../../levels/level100-final-drone-wave.md#crosshair-and-auto-aim-refresh).
 Battle Engine fields (`references/Onslaught/BattleEngine.h:406-416`):

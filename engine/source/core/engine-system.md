@@ -1,7 +1,7 @@
 # Engine System
 
 Status: active — source overview with a bounded retail initialization recheck
-Last updated: 2026-11-28 (corrected retail verification of CCareer+0x249C mInvertJetYAxis and +0x24A4 mInvertYAxis against onslaught-decomp: 0x00407540 CBattleEngine::UpdateMouseLookAngles reads +0x24A4, and 0x004d3110 CPlayer::ReceiveButtonAction reads +0x24A4 when IsWalkerOnGroundOrObject() is true and +0x249C otherwise; corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected PC/Xbox sound heap sizes to 30.53 MiB / 32,012,288 bytes and 6.45 MiB / 6,600 KiB per DXMemoryManager.cpp:94,96 and exact KiB/MiB thing-heap/write-buffer figures; earlier: corrected retail verification of CCareer+0x249C mInvertJetYAxis and +0x24A4 mInvertYAxis against onslaught-decomp: 0x00407540 CBattleEngine::UpdateMouseLookAngles reads +0x24A4, and 0x004d3110 CPlayer::ReceiveButtonAction reads +0x24A4 when IsWalkerOnGroundOrObject() is true and +0x249C otherwise; corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
 Summary: engine architecture references and re-derived Engine initialization,
 resource and shutdown identities; remaining source descriptions are not retail acceptance.
 Evidence: MEASURED — September 27 pristine instructions and RTTI; the older
@@ -99,10 +99,10 @@ Platform selection is compile-time via preprocessor:
 
 | Buffer | PC | Xbox/Console |
 |--------|-----|--------------|
-| Write buffer | 2 MB | 10 KB |
-| Sound heap | ~30.7 MB | 6.6 MB |
-| Thing heap (debug) | 10 MB | 10 MB |
-| Thing heap (release) | 3.5 MB | 3.5 MB |
+| Write buffer (`DXMemBuffer.cpp:22-26`) | 2 MiB (`2 * 1024 * 1024`; retail allocates 1 MiB) | 10 KiB (`10 * 1024`) |
+| Sound heap (`DXMemoryManager.cpp:94,96`) | 30.53 MiB (`30 * 1024 * 1025 + 512 * 1024` = 32,012,288 bytes / 32.01 MB decimal) | 6.45 MiB (`6600 * 1024` = 6,758,400 bytes / 6,600 KiB) |
+| Thing heap, debug (`MemoryManager.h:18`) | 10,000 KiB (~9.77 MiB) | 10,000 KiB (~9.77 MiB) |
+| Thing heap, release (`MemoryManager.h:20`) | 3,500 KiB (~3.42 MiB) | 3,500 KiB (~3.42 MiB) |
 
 The PC version has significantly more memory available for buffered I/O and audio, while the console versions are constrained by hardware limits.
 

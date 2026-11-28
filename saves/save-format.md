@@ -80,7 +80,7 @@ offset = 0x1F46 + 4 * save_index
 ```
 
 Indices 0–70 and 74–232 are the rows the Goodies wall shows: its mapper
-(`0x0045cb80`, identical to `FEPGoodies.cpp:393-437`) never produces 71–73,
+(`0x0045cb80`, identical to `FEPGoodies.cpp:393-438`) never produces 71–73,
 though `UpdateGoodieStates` can mark them new. Reserved rows must remain
 unchanged.
 

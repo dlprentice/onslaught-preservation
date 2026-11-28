@@ -90,7 +90,7 @@ Retail never passes it:
 - The behaviour table the device enumeration builds (`0x00529c21`, `0x00529cf8`,
   `0x00529dd2`, `0x00529ea9`) holds only `0x50`, `0x40`, `0x80` and `0x20`. None of them has
   bit `0x2`.
-- The source adds `FPU_PRESERVE` only under `_DEBUG` (`references/Onslaught/d3dapp.cpp:338-340`).
+- The source adds `FPU_PRESERVE` only under `_DEBUG` (`references/Onslaught/d3dapp.cpp:338-341`).
 
 The event time itself is `fl32(frame × 0.05f)` (`CEventManager.cpp.md` (in the decompilation notes, not yet published), `0x0044b600`) and does
 not depend on the precision mode: the product fits in 48 bits, so it is rounded once. As a C#
@@ -207,7 +207,7 @@ Maintainer evidence:
 ## Rotation and pitch use the yaw-right binding
 
 Fresh complete-body inspection also identifies `00413660` and `004136e0` as
-the source's Rotate and Pitch (`references/Onslaught/BattleEngineWalkerPart.cpp:347–355`), called
+the source's Rotate and Pitch (`references/Onslaught/BattleEngineWalkerPart.cpp:347–356`), called
 through the walker receiver at `004d337b` and `004d3390`. Their stack arguments
 are consumed as floating-point operands, not converted from integers.
 

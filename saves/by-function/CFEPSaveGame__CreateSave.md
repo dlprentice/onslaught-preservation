@@ -24,7 +24,7 @@ therefore invisible to this caller's decision. A short item write returns one
 and does not select that success branch. This caller conclusion is static;
 the new native experiment executes only the complete slot adapter, not this
 dialog, the complete menu transaction or real filesystem effects. Source
-`FEPSaveGame.cpp:432–463` supports the branch correspondence, not whole-body
+`FEPSaveGame.cpp:432–499` supports the branch correspondence, not whole-body
 equivalence. The earlier summary follows.
 
 ## Status

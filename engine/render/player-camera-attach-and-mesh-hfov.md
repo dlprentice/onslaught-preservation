@@ -348,7 +348,7 @@ implementation. Shared table membership does not prove exclusive source-body
 ownership.
 
 The constructor at `0x0041ad30` matches the adjacent source calls at
-`Camera.cpp:819–839`: Prepare first, then current position at `0x0041ad80`,
+`Camera.cpp:819–840`: Prepare first, then current position at `0x0041ad80`,
 then old position at `0x0041ad8b`. Those calls use slots 0 and 2 and pass
 ESP-relative result addresses. The mechanized witness establishes local
 receiver/argument transport under normal ABI and valid-storage premises; it
@@ -397,7 +397,7 @@ A separate **static** dependency matters when consuming these identities:
 `CViewPointCamera::GetPos` at `0x00419ec0` has a cached return path. On its
 recomputation path it first copies the previous cached value at `this+0x2c`
 to `this+0xa0`; `GetOldPos` at `0x0041a1c0` reads that latter value. The copies
-at `0x00419f0d–0x00419f20` match `Camera.cpp:472–500`. Calling current and
+at `0x00419f0d–0x00419f20` match `Camera.cpp:472–502`. Calling current and
 old getters in a different order can therefore sample different cache states.
 The constructor's call order must not be replaced by an assumption that every
 getter is pure. Complete cache/time behavior still needs a focused original-code

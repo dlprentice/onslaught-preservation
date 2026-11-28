@@ -1,7 +1,7 @@
 # AYA Chunk Reference
 
 Status: active — quick reference for AYA resource archive chunk IDs
-Last updated: 2026-11-28 (corrected VSDS description from Xbox-only to PC/Xbox vertex shaders deserialized via CVertexShader::DeserializeAll per onslaught-decomp; earlier: 2026-11-06 ENGN moved under ERES; BONS, CAMD and CCUS labels aligned with the settled notes; provenance line removed)
+Last updated: 2026-11-28 (aligned VHFM, PBKT, CPOS, and CORI descriptions with cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: corrected VSDS description from Xbox-only to PC/Xbox vertex shaders deserialized via CVertexShader::DeserializeAll per onslaught-decomp; earlier: 2026-11-06 ENGN moved under ERES; BONS, CAMD and CCUS labels aligned with the settled notes; provenance line removed)
 Summary: Resource archive chunk IDs and top-level chunk lookup.
 
 Known chunk IDs (partial list) found in Onslaught .aya resource files. The mesh-stream tags that this list omits, such as the collision-grid and emitter tags, are in [cmsh-fields.md](cmsh-fields.md).
@@ -47,16 +47,16 @@ Known chunk IDs (partial list) found in Onslaught .aya resource files. The mesh-
 | PRNT | MESP | Parent part index |
 | NMIC | MESP | Next mesh in chain index |
 | BBOX | MESP | Bounding box (written twice) |
-| VHFM | MESP | Vertex/hierarchy frame mapping |
+| VHFM | MESP | Virtual-frame → hierarchy-frame map (1 byte per virtual frame, selects hierarchy pose; [cmsh-fields.md](cmsh-fields.md)) |
 | HORI | MESP | Hierarchy orientation frames |
 | HPOS | MESP | Hierarchy position frames |
 | HFOV | MESP | Hierarchy FOV frames |
 | BONE | MESP | Bone indices |
 | BONW | MESP | Bone weights per vertex |
 | BONS | MESP | Bone skinning (extractor name; no BONS occurs in the 213-file mesh corpus, see [cmsh-matrix-palette-skinning.md](cmsh-matrix-palette-skinning.md)) |
-| PBKT | MESP | Part bucket (skip by size) |
-| CPOS | MESP | Current position (skip by size) |
-| CORI | MESP | Current orientation (skip by size) |
+| PBKT | MESP | `CPolyBucket` collision-grid wrapper (wraps `CPBT` and `PB*` subchunks; skipped by extractor; [cmsh-fields.md](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays)) |
+| CPOS | MESP | Derived model-space position composition cache, indexed by virtual frame (skipped by extractor; [cmsh-cpos-cori-identity.md](cmsh-cpos-cori-identity.md)) |
+| CORI | MESP | Derived model-space orientation composition cache, indexed by virtual frame (skipped by extractor; [cmsh-cpos-cori-identity.md](cmsh-cpos-cori-identity.md)) |
 | REFR | MESP | Reference to another part's geometry |
 | PMVB | MESP | Part mesh vertex buffer |
 

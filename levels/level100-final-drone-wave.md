@@ -327,7 +327,7 @@ configured jet weapon with no career gate (`references/Onslaught/BattleEngineJet
 (`references/Onslaught/BattleEngine.cpp:1330-1476`); its Actor multiplier is 1 (vtable `0x005d89c4` slot
 24 is `0x004de700`, returning 1.0), so that is every frame. `HandleLocks` returns
 at once while the current part is firing (`0x00414b30`) and otherwise follows
-`references/Onslaught/BattleEngine.cpp:586-760`, with these retail specifics:
+`references/Onslaught/BattleEngine.cpp:586-752`, with these retail specifics:
 
 - Every lock parameter comes from the weapon's current mode. Each getter rounds
   charge `+0x60` with `fistp`, divides by 100 with truncation and takes that

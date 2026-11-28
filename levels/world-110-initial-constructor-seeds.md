@@ -293,7 +293,7 @@ their exact hashes were measured directly. No retail process was opened.
 | Device environment `[0x52af00,0x52b754)` | 2,132 | `bf98f3c6884486a9f4d40fed2a60d1b21641ea622fa85eb2aaeddc99a1a60379` |
 
 Pinned GPL source `references/Onslaught/thing.cpp:28-86`, `references/Onslaught/InitThing.cpp:68-87`,
-`references/Onslaught/InitThing.h:76-109,360-369`, and `references/Onslaught/engine.h:22` supply the base lifecycle,
+`references/Onslaught/InitThing.h:72-110,366-370`, and `references/Onslaught/engine.h:22` supply the base lifecycle,
 initializer defaults and big-list threshold; Tree and MapWho sources are absent.
 
 The former test-only World110 `Simulation` route ran Level100's Setup against
@@ -927,7 +927,7 @@ nonempty membership; it does not justify an empty-world adapter. Other landers,
 later events and ready-on collision remain outside this result.
 
 CPlayer itself is allocated after World.Load returns, as pinned
-`references/Onslaught/game.cpp:700–718` and retail call/store sites `0x0046cea9/0x0046cf2d` show.
+`references/Onslaught/game.cpp:700–738` and retail call/store sites `0x0046cea9/0x0046cf2d` show.
 PostLoadProcess later assigns the engine and runs Player Init. A separate
 physical Player Thing must not be invented beside the Start-created engine.
 

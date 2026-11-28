@@ -309,7 +309,7 @@ Total size formula: `0x2514 + 0x20*N` with observed `N=16` in the Steam build (`
 
 ### AutoSave Behavior
 
-After successful load (`FEPLoadGame.cpp:196-212`; `CCareer::Load` takes `(char *source, bool suggest_next_level)`, with no buffer-size parameter — see [save-format.md](../../../saves/save-format.md#options-entries)):
+After successful load (`FEPLoadGame.cpp:196-213`; `CCareer::Load` takes `(char *source, bool suggest_next_level)`, with no buffer-size parameter — see [save-format.md](../../../saves/save-format.md#options-entries)):
 ```cpp
 if (CAREER.Load((char *)buffer, true)) {
     FRONTEND.SetAutoSave(CFrontEnd::AUTO_SAVE_NORMAL);  // Enable autosave
@@ -404,7 +404,7 @@ CFrontEnd : IController (base class - implements controller interface)
 ### Page Transition System
 
 Frontend pages use a state machine (`EFEPState`) for transitions. The states are derived
-each frame from the active page and the transition pair (`FrontEnd.cpp:680-691`).
+each frame from the active page and the transition pair (`FrontEnd.cpp:680-695`).
 The enum's header is absent from the pinned source drop; the retail values below
 are recovered from `CFrontEnd::Process` (`0x00466d8d..0x00466dba`, `src/FrontEndPage.h:45-51`
 in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)):

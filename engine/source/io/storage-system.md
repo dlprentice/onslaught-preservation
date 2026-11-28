@@ -1,7 +1,7 @@
 # Storage System
 
 Status: active — source map of the storage layer, with retail cross-checks
-Last updated: 2026-11-28 (aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
+Last updated: 2026-11-28 (corrected storage.cpp description to empty include-only file per storage.cpp:1-2 / storage.h:4-8, and corrected TCR 1.7-2-22 comment citation from XBoxMemoryCard.cpp line 322 to lines 323-324; earlier: aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
 Summary: the storage classes in Stuart's published source (the PC and Xbox implementations, buffers and the memory-card interface; the PS2 class is named but not in the drop), and how the Steam save's version word and size compare with them.
 
 ## Storage System (storage.cpp/h, DXMemBuffer.cpp/h, MemoryCard.h)
@@ -102,7 +102,7 @@ Xbox saves include a tamper-detection header:
 
 | File | Purpose |
 |------|---------|
-| `storage.cpp` | CStorage base implementation |
+| `storage.cpp` | Empty translation unit (`storage.cpp:1-2` only includes `Common.h` and `Storage.h`; `CStorage` in `storage.h:4-8` is an empty class) |
 | `storage.h` | CStorage class definition, platform #ifdefs |
 | `DXMemBuffer.cpp` | CDXMemBuffer PC/Xbox buffered I/O |
 | `DXMemBuffer.h` | CDXMemBuffer class definition |
@@ -406,9 +406,9 @@ bool Update() {
 **TCR 1.7-2-22**: Full memory units must be reported as unformatted.
 
 ```cpp
-// XBoxMemoryCard.cpp line 322
-// "Because of TCR 1.7-2-22 let's just pretend it's crap. Even though we've
-// written all the code to allow the user to go to the Dash and sort it out."
+// XBoxMemoryCard.cpp lines 323-324
+// "MU full. Because of TCR 1.7-2-22 let's just pretend it's crap. Even though we've written all the code to allow
+// the user to go to the Dash and sort it out."
 ```
 
 When an MU is completely full with no free space, the game reports it as "unformatted" rather than "full" to avoid confusing error messaging. Microsoft certification required this behavior.
@@ -464,7 +464,7 @@ PC has no header signature or icon - just raw data.
 
 | Line | Quote |
 |------|-------|
-| 322 | "Because of TCR 1.7-2-22 let's just pretend it's crap." |
+| 323-324 | "MU full. Because of TCR 1.7-2-22 let's just pretend it's crap." |
 | 1027 | "he's whipped the card out with ninja-like speed." |
 | 1239 | "sorry the fact either \| or \|\| (pun intended) would work is delightful." |
 | 1386 | "oh dear, couldn't mount this. Story of my life." |

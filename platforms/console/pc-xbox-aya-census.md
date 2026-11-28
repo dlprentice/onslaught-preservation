@@ -56,7 +56,7 @@ the surrounding ZIP deflates every member. After decoding, every file is fully
 accounted as contiguous `[4-byte tag][u32 payload length][payload]` records;
 the length excludes the eight-byte header. No gap, overlap, padding region,
 unknown top-level tag, or trailing byte was admitted. This matches the pinned
-writer in `references/Onslaught/chunker.cpp:56-80`.
+writer in `references/Onslaught/chunker.cpp:56-83`.
 
 The 301 paired IDs are 232 goodies, 66 numeric levels, and `base`, `frontend`,
 and `loading`:
@@ -78,7 +78,7 @@ dominant selection facts are PC `SnowLayer` and `LandscapeLight` (66 each),
 Xbox rain `_splash` (66), PC `f_samb` and two hanger-top textures (20 each),
 and the 17-pair battleship-detail substitution. Pinned source independently
 marks `LandscapeLight` as `RES_NOTONXBOX` in
-`references/Onslaught/engine.cpp:209-224`; the other names remain selection
+`references/Onslaught/engine.cpp:209-226`; the other names remain selection
 facts, not explanations of rendered behavior.
 
 ## Tag aggregate
@@ -131,7 +131,7 @@ The comparator labels 1,056 duplicate-name `TEXT` joins as ordered duplicates;
 
 No joined `TEXT` or `MESH` top-level payload has equal size or bytes. Source
 shows target-specific resource flags, texture-memory/mipmap decisions, and
-serialization in `ResourceAccumulator.cpp:351-582`. These facts establish
+serialization in `ResourceAccumulator.cpp:351-592`. These facts establish
 different storage forms. Without decoded dimensions, formats, mip extents,
 pixels, and mesh buffers, they establish nothing about visual quality.
 
@@ -140,7 +140,7 @@ Xbox-only `goodie_232` is a fully accounted 80-byte AYA with
 `f8c054abff14e7cb16d49d001dd69f6b1c5ac593963fef7991dcca744333bc63`;
 `GDIE` is exactly `GDAT`, size 8, number 232, type 2. Pinned source labels type
 2 `GT_FMV` and maps 232 to `cutscenes\33`
-(`FEPGoodies.h:11-18`; `FEPGoodies.cpp:801-836,952-968,1004-1148`). The marker
+(`FEPGoodies.h:11-18`; `FEPGoodies.cpp:801-837,952-970,1004-1149`). The marker
 does not prove gallery enumeration, unlock behavior, media presence, or a
 visible Xbox-exclusive feature.
 

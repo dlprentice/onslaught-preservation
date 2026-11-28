@@ -239,7 +239,7 @@ The complete callback `[0x0051f600,0x0051f666)` is 102 bytes, SHA-256
 `fecdbd8d9e28c4f63d197af85582e19191bc7267d12e2202580b12b81c15febc`.
 The common frontend caller at `0x00466dc4` dispatches slot 2 with one DWORD
 state argument: active 0, inactive 3, transitioning-from 2, transitioning-to 1.
-The surviving `references/Onslaught/FEPGoodies.h:56` and `references/Onslaught/FrontEnd.cpp:677–694` bind this interface
+The surviving `references/Onslaught/FEPGoodies.h:56` and `references/Onslaught/FrontEnd.cpp:677–695` bind this interface
 to `Process`, replacing the earlier `ProcessInput` interpretation. The pinned
 source lacks the Options implementation and base-page header; this does not
 recover an original field name or its complete implementation.

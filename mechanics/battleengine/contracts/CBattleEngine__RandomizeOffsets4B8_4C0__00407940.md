@@ -5,7 +5,7 @@ Last updated: 2026-11-06 (the unreproduced RNG end values marked; the source pin
 Summary: float threshold, replacement shake fields, separate engine/cockpit RNG and the retail no-op rumble boundary.
 Evidence: MEASURED — complete pristine bodies/callers/constants and 41 isolated original-code cases; SOURCE — pinned BattleEngine counterpart; no rendered or device acceptance.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
-Source File: `references/Onslaught/BattleEngine.cpp:1094–1115`, commit `c3d8ac464259942b83fa8aa7f867c856e77b734d` | Binary: BEA.exe, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`
+Source File: `references/Onslaught/BattleEngine.cpp:1094–1116`, commit `c3d8ac464259942b83fa8aa7f867c856e77b734d` | Binary: BEA.exe, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`
 
 > Address: `0x00407940`
 

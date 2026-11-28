@@ -5,7 +5,7 @@ complete released PS2 material-binding population, and a bounded PC/Xbox/PS2
 material-identity join; position and linked-shader normal skinning laws are
 closed while animation/general scene import remain partial
 Date: 2026-08-28
-Last updated: 2026-11-06 (Verdict made count-free; frozen Toolkit rebuild copy labelled; public names for the mesh loader and vertex-buffer builder; BBOX question narrowed; earlier: corrected the number of files containing chained meshes; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned VHFM description in the tag census table from "vertex" to "virtual-frame → hierarchy-frame map" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 Verdict made count-free; frozen Toolkit rebuild copy labelled; public names for the mesh loader and vertex-buffer builder; BBOX question narrowed; earlier: corrected the number of files containing chained meshes; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all PC mesh streams frame and their complete tag population is
 counted; the PS2 shelf closes its complete mesh and material-binding population
 across its unique AYA identities (counts in the body); a three-platform join
@@ -74,7 +74,7 @@ numbers are not comparable to the older 5,494-chunk shallow summary:
 | `IBUF` / `MMPT` / `TEXR` / `VBUF` | 2,593 each | 213 | per piece: u16 strip indices / six counts / six texture-layer slots / vertices |
 | `CHLD` / `PRNT` | 1,296 / 3,561 | 155 each | hierarchy relations |
 | `REFR` | 388 | 44 | the part a reference part (type 6) draws |
-| `VHFM` / `HORI` / `HPOS` | 3,774 each | 213 | vertex/orientation/position frame lanes |
+| `VHFM` / `HORI` / `HPOS` | 3,774 each | 213 | virtual-frame → hierarchy-frame map / hierarchy orientation / hierarchy position frame lanes |
 | `CPOS` | 3,736 | 213 | derived model-space position cache, indexed by virtual frame |
 | `CORI` | 2,514 | 213 | derived model-space orientation cache, indexed by virtual frame |
 | `HFOV` | 17 | 17 | camera (type 4) field-of-view frames |

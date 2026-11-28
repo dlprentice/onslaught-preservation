@@ -2,7 +2,7 @@
 
 Status: active — quick reference for engine singleton and subsystem ownership
 
-Last updated: 2026-11-28 (corrected CDXEngine render signatures/ownership, TREES.Render() line citation DXEngine.cpp:855, and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
+Last updated: 2026-11-28 (corrected SYSTEM/CSystem header to absent System.h / onslaught-decomp src/System.h, window title expression to ToTCHAR("Battle Engine Aquila") per ltshell.cpp:786, and PCLTShell::MainLoop signature/guard to int PCLTShell::MainLoop() with if (SYSTEM.Init()) per ltshell.cpp:541-576; earlier: corrected CDXEngine render signatures/ownership, TREES.Render() line citation DXEngine.cpp:855, and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
 
 Summary: Engine singleton and subsystem ownership lookup.
 
@@ -124,9 +124,9 @@ source: `ltshell.h:52-56` selects `CD3DApplication` normally and
 
 ### Window Title
 
-The window title is set to "Battle Engine Aquila":
+The window title is set to `"Battle Engine Aquila"` (`ltshell.cpp:786`; `onslaught-decomp` `src/ltshell.cpp:937`):
 ```cpp
-m_strWindowTitle = _T("Battle Engine Aquila");
+m_strWindowTitle = ToTCHAR("Battle Engine Aquila");
 ```
 
 ---
@@ -157,24 +157,31 @@ The rendering engine singleton. Handles per-viewpoint scene rendering (`DXEngine
 
 ## SYSTEM (CSystem)
 
-**Header:** `game.h`
+**Header:** `System.h` (included at `ltshell.cpp:7`; absent from the pinned source drop — neither pinned `game.h` nor `onslaught-decomp` `src/game.h` declares `CSystem`/`SYSTEM`, and `onslaught-decomp` defines `class CSystem` and `extern CSystem SYSTEM;` in `src/System.h:7-17`)
 
 The game system controller singleton. Manages the main game loop lifecycle.
 
 ### Key Methods
 
-- `Init()` - Initialize game systems
-- `Run()` - Main game loop
-- `Shutdown()` - Clean up resources
+- `BOOL Init()` - Initialize game systems
+- `SINT Run()` - Main game loop
+- `void Shutdown()` - Clean up resources
 
 ### Main Loop Location
 
+In `ltshell.cpp:541-576` (`PCLTShell::MainLoop` returns `int` and guards `Run()`/`Shutdown()` on `SYSTEM.Init()` at lines `545-554`):
+
 ```cpp
-void PCLTShell::MainLoop()
+int PCLTShell::MainLoop()
 {
-    SYSTEM.Init();
-    SYSTEM.Run();      // Contains the actual game loop
-    SYSTEM.Shutdown();
+    if (SYSTEM.Init())
+    {
+        // console command/heap setup omitted
+        SYSTEM.Run();      // Contains the actual game loop
+        SYSTEM.Shutdown();
+        Cleanup3DEnvironment();
+    }
+    // ...
 }
 ```
 

@@ -17,7 +17,7 @@ This name correction does not revalidate the burst-body or runtime claims below.
 ## Identity
 - Body `[0x005069f0,0x005078ab]` (both ends inclusive), 3,772 bytes ending in `ret` (`c3`); raw pristine-body SHA-256 `124b166f80acecc01ae2bf18b876c7c1202015aea1ba2b8303414fde973f8e5d`, recomputed 2026-09-25.
 - Callers: `CWeapon__HandleEvent` (`0x005069b6`) and `CWeapon__Fire` (`0x00506010`, callsite `0x00506143`, formerly `ProjectileBurst__SpawnFromPercentBucketFallback`).
-- Three Battle Engine callees had analysis names that described them poorly and were renamed on 2026-09-26: `CBattleEngine__WeaponFired` (was `CanSpawnBurstForResolvedEntry`), `CBattleEngine__RecoilWeapon` (was `RandomizeBurstOffsetsAndAccumulateRange`) and `CBattleEngine__AddShockShake` (was `RandomizeOffsets4B8_4C0`). `CBattleEngine__DisplayLock` is the source name (`BattleEngine.cpp:980-993`): it tests whether the weapon is the current part's weapon. The asin helper `0x0055dcb0` is `CRT__AsinDispatch_ST0`.
+- Three Battle Engine callees had analysis names that described them poorly and were renamed on 2026-09-26: `CBattleEngine__WeaponFired` (was `CanSpawnBurstForResolvedEntry`), `CBattleEngine__RecoilWeapon` (was `RandomizeBurstOffsetsAndAccumulateRange`) and `CBattleEngine__AddShockShake` (was `RandomizeOffsets4B8_4C0`). `CBattleEngine__DisplayLock` is the source name (`BattleEngine.cpp:980-994`): it tests whether the weapon is the current part's weapon. The asin helper `0x0055dcb0` is `CRT__AsinDispatch_ST0`.
 
 ## Calling convention
 `__thiscall` with the firing `CWeapon` in `ecx` (kept in `ebp`), no stack arguments, one `ret`. Returns in `eax`.

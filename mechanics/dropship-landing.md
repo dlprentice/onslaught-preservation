@@ -154,7 +154,7 @@ Traced by the research pass, not re-derived here:
   when the game state (`0x008a9ac0`) is at most 3 and the thing has a mission script
   (`+0x74`), it calls the script's slot 2 (`0x00533810`), which runs the script's
   `shutdown()` ("Lander Escaped"; IScript in the decompilation notes, not yet published).
-  This matches `references/Onslaught/thing.cpp:677-683`. The thing's own shutdown follows.
+  This matches `references/Onslaught/thing.cpp:678-687`. The thing's own shutdown follows.
   - For a `CDropship` that shutdown is slot 2, `0x00447100`. It removes the craft from the
     landing grid (`0x0050b020` on `0x00855090`), then calls `0x00402d30`.
 - **Reported by the rebuild** (their byte reads, not re-derived here):

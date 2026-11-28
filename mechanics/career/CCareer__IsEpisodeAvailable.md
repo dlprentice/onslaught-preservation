@@ -11,7 +11,7 @@ Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`
 - **Verified vs Source:** Yes (the retail body in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/Career.cpp:1743-1758` matches the pinned source switch table and its `mComplete` checks)
 
 ## Purpose
-Campaign episode availability check used exclusively by `CCareer::UpdateGoodieStates()` (episodes `1..8`, `references/Onslaught/Career.cpp:904-1020`; `onslaught-decomp` `src/Career.cpp:953-1069`) to gate `SET_GOODIE_INSTRUCTION(...)`, revealing Goodie unlock hints (`GS_INSTRUCTIONS`, state `1`). It has zero callers in `CFEPMultiplayer` or any multiplayer code.
+Campaign episode availability check used exclusively by `CCareer::UpdateGoodieStates()` (episodes `1..8`, `references/Onslaught/Career.cpp:904-1026`; `onslaught-decomp` `src/Career.cpp:953-1075`) to gate `SET_GOODIE_INSTRUCTION(...)`, revealing Goodie unlock hints (`GS_INSTRUCTIONS`, state `1`). It has zero callers in `CFEPMultiplayer` or any multiplayer code.
 
 ## Signature
 

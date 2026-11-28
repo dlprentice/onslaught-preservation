@@ -562,7 +562,7 @@ guide below.
 ## Pre-run, pan and the first rendered frame
 
 - **Pre-run.** `RestartLoopRunLevel` calls `CGame::Update` while the game state is 1
-  (`0x0046e040-0x0046e05d`, `references/Onslaught/game.cpp:2063-2071`). It skips the loop only when
+  (`0x0046e040-0x0046e05d`, `references/Onslaught/game.cpp:2063-2073`). It skips the loop only when
   `0x00662dd4` (resource building) is set.
   - Each pass is a whole update: the frame counter, `AdvanceTime` (`0x0046eb5d`),
     each controller's `Flush`, the event flush (`0x0046ebce`) and

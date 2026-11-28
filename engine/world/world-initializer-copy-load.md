@@ -65,7 +65,7 @@ some version arguments as `int`.)
 Skipped fields are not cleared by these routines. Constructor/default state
 must therefore be considered separately when reconstructing world loading.
 
-The base loader `0x0040e280` matches `InitThing.h:170–356`:
+The base loader `0x0040e280` matches `InitThing.h:170–357`:
 
 | Signed version | Base load path |
 | --- | --- |
@@ -90,7 +90,7 @@ serialized versions are used by shipping levels.
 | Sphere `0x0048dcc0` | Four-byte radius always |
 
 Spawner `0x0048ce00` **inlines** the base load. Its additional arms use signed
-thresholds `16/20/21/22/24/27/33/43`, matching `InitThing.h:454–619`.
+thresholds `16/20/21/22/24/27/33/43`, matching `InitThing.h:454–620`.
 The oldest arm reads a fixed 256-byte spawn-unit name; later arms read a
 NUL-terminated one. Versions 23–27 also read the **base** spawn script at
 `+0x2ac`; only versions above 43 read the derived spawner script at `+0x4d0`.

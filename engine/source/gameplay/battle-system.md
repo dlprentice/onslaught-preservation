@@ -1,7 +1,7 @@
 # Battle Engine System
 
 Status: active — source analysis of the Battle Engine classes, with the god-mode and save links
-Last updated: 2026-11-28 (corrected Barrel Roll, Loop, and Walker Dash activation from same-direction double-tap to opposite-direction flick/hard press per BattleEngineJetPart.cpp and BattleEngineWalkerPart.cpp; corrected save-format.md god-flag citation from "rows 37-38" to offsets 0x2496 and 0x249A; earlier: 2026-11-06 class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
+Last updated: 2026-11-28 (corrected mWalkerPart and mJetPart declarations from by-value members to pointer members per BattleEngine.h:434-435 and onslaught-decomp src/BattleEngine.h:448-449; earlier: corrected Barrel Roll, Loop, and Walker Dash activation from same-direction double-tap to opposite-direction flick/hard press per BattleEngineJetPart.cpp and BattleEngineWalkerPart.cpp; corrected save-format.md god-flag citation from "rows 37-38" to offsets 0x2496 and 0x249A; earlier: 2026-11-06 class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
 Summary: the Battle Engine classes, transformation states, god-mode flags, damage flow and configuration data as written in Stuart's pinned source; runtime claims stay with their dated notes and open questions.
 Evidence: SOURCE — the pinned Battle Engine source files, cited by name and line; the god-mode runtime notes linked below are dated and have no archived capture.
 
@@ -36,12 +36,12 @@ The deep inheritance chain reflects the game's object-oriented design, with each
 
 ### Composition Pattern
 
-The Battle Engine uses composition for its dual-mode (walker/jet) mechanics:
+The Battle Engine uses composition via pointer members (`BattleEngine.h:432-435`; `onslaught-decomp` `src/BattleEngine.h:446-449`) for its dual-mode (walker/jet) mechanics:
 
 ```cpp
-CBattleEngineWalkerPart mWalkerPart;  // Ground movement component
-CBattleEngineJetPart    mJetPart;      // Flight physics component
-CActiveReader<CPlayer>  mPlayer;       // Player association
+CActiveReader<CPlayer>         mPlayer;      // Player association
+class CBattleEngineWalkerPart* mWalkerPart;  // Ground movement component
+class CBattleEngineJetPart*    mJetPart;     // Flight physics component
 ```
 
 This allows mode-specific code to be cleanly separated while sharing the core CBattleEngine state.

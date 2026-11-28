@@ -13,7 +13,7 @@ PC demo `BEA.exe`, SHA-256
 ## September 27 event-queue correction
 
 The original acquisition body at `004e0fb0`, 134 bytes ending at `004e1036`,
-matches pinned `SoundManager.cpp:598–643` (`GetSoundEvent`). Its complete body
+matches pinned `SoundManager.cpp:598–644` (`GetSoundEvent`). Its complete body
 SHA-256 is `06b229d0953eeb7e50593f775d7f60efe4ab40a8b59732bbf6e06fad6562258b`.
 The source's parameter name `insertattop` must not be taken literally:
 

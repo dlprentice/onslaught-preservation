@@ -149,13 +149,13 @@ nine other names. The released resource builder explicitly budgets Xbox texture 
 drops the largest eligible texture first, and gives `meshtex\be_texb.tga` an
 early-drop special case in
 `references/Onslaught/ResourceAccumulator.cpp:389-470`, specifically
-`:433-441`. This source explains a builder mechanism; the serialized census
+`:433-442`. This source explains a builder mechanism; the serialized census
 establishes which retail rows changed.
 
 The 25 DXT1-to-code-3 rows are exactly five sky-cube faces in each of resources
 331, 332, 710, 741, and 742. Source identifies the cube names at
-`ResourceAccumulator.cpp:208-228`, then conditionally disables their
-compression when the Xbox texture budget permits at `:472-496`. The census
+`ResourceAccumulator.cpp:210-229`, then conditionally disables their
+compression when the Xbox texture budget permits at `:472-497`. The census
 proves 32-bit Xbox storage geometry for these rows, not decoded color parity or
 better visual quality.
 

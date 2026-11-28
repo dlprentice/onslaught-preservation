@@ -79,7 +79,7 @@ common fields not projected individually by Core.
 Pinned `references/Onslaught/InitThing.h:112-130` names the common
 `CInitThing` position, Euler-orientation, script/name, target, allegiance, and
 active fields. Its version-greater-than-45 loader at lines 318-356 fixes their
-serialized order for this version-50 world. `references/Onslaught/InitThing.h:791-830` then names
+serialized order for this version-50 world. `references/Onslaught/InitThing.h:791-831` then names
 the derived `CStartInitThing` tail and loads `mPlaneMode` followed by
 `mPlayerNumber`; its constructor defaults are plane mode false and player 1.
 
@@ -162,7 +162,7 @@ The pristine function is `[0x004d3080, 0x004d30c5)`, 69 bytes, SHA-256
 `17f1f2e24aa271c93f1a223b7ad871f34487e91d4e1e640c37056cb112593a10`.
 For valid objects it first rebinds the player's Battle Engine reader, then the
 engine's player reader. If the complete player [God](../mechanics/cheats/god-mode.md) dword is nonzero, it calls
-the source-correlated vulnerability policy (`references/Onslaught/Player.cpp:261-264`) with raw `0`, then infinite energy
+the source-correlated vulnerability policy (`references/Onslaught/Player.cpp:261-265`) with raw `0`, then infinite energy
 with raw `1`. There is no non-God reset arm.
 
 `RetailPlayerBattleEngineAssignment` (`rebuild/OnslaughtRebuild.Core/RetailPlayerBattleEngineAssignment.cs` in [onslaught-godot](https://github.com/dlprentice/onslaught-godot))
@@ -359,7 +359,7 @@ embedded engine initializer, then selects configuration ID `0x008a9bb8` for
 effective player 1 or `0x008a9bbc` otherwise. These globals are
 `CGame +0x11c/+0x120/+0x124`, corresponding to frontend settings in pinned
 `references/Onslaught/game.h:63-72`. `CGame::CGame` at `0x0046c210` and
-`references/Onslaught/game.cpp:216-224` initialize them to zero. That proves fresh-game defaults;
+`references/Onslaught/game.cpp:216-234` initialize them to zero. That proves fresh-game defaults;
 it does not prove the values after a frontend selection.
 
 The engine initializer's configuration word is embedded `+0x3c0`, hence
@@ -390,7 +390,7 @@ PostLoadProcess directly reads Start `+0x7c` at `0x0046d0d3`; the source's
 stores its number, sets both view modes to 1, zeros seven stats and five kill
 counts, and copies a complete God dword. The player-1 read at `0x004d27f3`
 is runtime `0x00662ab4`, corresponding to the admitted career-container word
-at `0x2496`; pinned `references/Onslaught/Player.cpp:24-34,247-265` supplies the source bridge.
+at `0x2496`; pinned `references/Onslaught/Player.cpp:24-34,247-266` supplies the source bridge.
 This does not execute the later God-policy virtuals or `CPlayer::Init`'s
 camera/host-time work.
 

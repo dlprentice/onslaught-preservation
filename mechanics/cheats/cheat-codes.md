@@ -95,8 +95,8 @@ December 2025 say every campaign level opened.
 
 ### `V3R5IOF`: nothing known
 
-The retail table decodes to `V3R5IOF`. The internal source's entry at this index is `V3R5ION`, with the comment "Show
-version number" (`FEPSaveGame.cpp`, lines 543-563 of the [pinned source](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPSaveGame.cpp#L543-L563)),
+The retail table decodes to `V3R5IOF`. The internal source's entry at this index is `V3R5ION` (line 551), with the comment "Show
+version number" (`FEPSaveGame.cpp`, lines 543-565 of the [pinned source](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/FEPSaveGame.cpp#L543-L565)),
 and the published source has no caller for it either: its only call to `IsCheatActive` is the Goodies one. The retail
 spelling differs in the last letter, and no retail caller is known, so a version display is a hypothesis about the
 internal build, not something this page can say retail does. What would settle it is in the open questions.
@@ -118,8 +118,8 @@ item on again, and whether water or other hazards bypass the protection, are ope
 
 Read from `CGame::ReceiveButtonAction`, in the case for the free-camera toggle button. With cheat 4 on, the case switches
 the free camera on or off for every player that exists; with it off, the button does nothing. The published source has
-no such gate there (`game.cpp`, the `if (1)` in the `BUTTON_TOGGLE_FREE_CAMERA` case, lines 2587-2590 of the
-[pinned source](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/game.cpp#L2587-L2590)),
+no such gate there (`game.cpp`, the `if (1)` at line 2590 in the `BUTTON_TOGGLE_FREE_CAMERA` case, lines 2587-2615 of the
+[pinned source](https://github.com/dlprentice/Onslaught/blob/c3d8ac464259942b83fa8aa7f867c856e77b734d/game.cpp#L2587-L2615)),
 and the decompilation records it as a retail difference. So in retail the debug camera is a cheat, and in the internal
 build it was always available.
 

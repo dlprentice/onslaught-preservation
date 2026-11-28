@@ -1,7 +1,7 @@
 # CMSH `CPOS` / `CORI` identity — settled from the bytes
 
 Status: settled for the CPOS/CORI cache identity; the fields under Not decoded remain open
-Last updated: 2026-11-06 (PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
 Summary: `CPOS` and `CORI` are a derived model-space composition cache, not an independent animation track.
 Evidence class: static byte decode of user-supplied retail `.msh.aya` inputs.
 Nothing was launched. No retail file was modified.
@@ -75,9 +75,9 @@ Two further byte facts fix the interpretation:
 - Before this update, [`aya-asset-format.md`](aya-asset-format.md) called them
   "Unknown (skipped)". Skipping is correct; "unknown" is now resolved, and that file
   now gives the same identity.
-- That file still describes `VHFM` as "Vertex frame data". It is the
+- Before this update, [`aya-asset-format.md`](aya-asset-format.md) also described `VHFM` as "Vertex frame data". It is the
   virtual-frame → hierarchy-frame map: one byte per virtual frame, valued in
-  `[0, hFrames)`, per part.
+  `[0, hFrames)`, per part, and that file now says so.
 
 ## Record layout, as measured
 

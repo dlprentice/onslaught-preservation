@@ -37,7 +37,7 @@ The exact 52-byte `CGenericActiveReader__SetReader` body
 `[0x00401000,0x00401034)` (SHA-256
 `5540848cb8c7cd9fd46fc6a2d068b76527166c61510dd33c36b2c4dc1e41dca2`)
 does same-target return, unlink-old, store-new, then register-new, matching
-`references/Onslaught/activereader.cpp:8-21`. `this+0x10` is the distinct
+`references/Onslaught/activereader.cpp:8-22`. `this+0x10` is the distinct
 runtime caller-supplied retained-target gate; its only proved nonzero producer
 is the hierarchy-propagation path, which supplies literal `1`. `this+0x14` is a
 construction-fixed fast-reuse gate: base initialization writes `1`, five PC

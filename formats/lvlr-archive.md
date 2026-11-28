@@ -96,7 +96,7 @@ The fixed prefix geometry is `LVLR@0:size4`, `TARG@12:size4`,
 `references/Onslaught` commit `c3d8ac464259942b83fa8aa7f867c856e77b734d`
 corroborates the PC-host builder schedule: `ResourceAccumulator.cpp:324-347`
 writes the prefix, `:504-592` emits stable filtered texture then mesh runs, and
-`:627-697` writes the six numeric tail owners in this order. This does not prove
+`:627-698` writes the six numeric tail owners in this order. This does not prove
 that decoders require the order or that the pinned source is the exact
 historical production revision.
 
@@ -196,7 +196,7 @@ censused above.
 
 ## Cross-platform filename and materialization routing
 
-Pinned `ResourceAccumulator.cpp:158-205` (SHA-256
+Pinned `ResourceAccumulator.cpp:158-206` (SHA-256
 `4f78480aeb6caae9854295ae09a9b322a7a83264da3f3e19a95723505414f1b2`)
 defines one five-way filename grammar, reproduced by PC retail/demo, both mapped
 Xbox retail families, and all three PS2 executables:

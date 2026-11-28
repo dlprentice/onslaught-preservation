@@ -44,7 +44,7 @@ campaign graph: [`save-format.md`](save-format.md)
 (last updated 2026-10-22) records `+0x00` as "the link type/state (`0`, `1`, or
 observed alternate-parent value `2`)", and `struct-layouts.md` (archived research record, not published) names
 it `COMPLETE_BROKEN`. The enum is source-backed —
-`references/Onslaught/Career.h:58-62` declares `ECNLinkType` with
+`references/Onslaught/Career.h:58-63` declares `ECNLinkType` with
 `CN_NOT_COMPLETE`, `CN_COMPLETE`, `CN_COMPLETE_BROKEN`, written at
 `Career.cpp:508` inside `CCareer::ReCalcLinks` (`Career.cpp:423`).
 
