@@ -2,7 +2,7 @@
 
 Status: active static contract
 Date: 2026-07-25
-Last updated: 2026-11-28 (aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected 0x004DAFF0 CRound__GetExplosionUnknown34 and 0x004DB090 CRound__GetExplosionRadius ownership/contracts and aligned CRound and UPhysicsManager names across Sections 3.1–3.3 and 6.2 with onslaught-decomp; aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
 Summary: which record offset each round, weapon-mode, explosion and weapon value id writes, the damage chain for the tutorial rounds, and what stays open.
 Evidence: MEASURED — RTTI descriptors, vtable slots and apply bodies read from the pristine specimen, and the value ids present in the shipped `default physics.dat`; runtime sections cite their own captures, except sections 3.2.1 and 3.2.2, whose receipts are unavailable publicly; INFERRED where marked.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; `data/default physics.dat` SHA-256 `e1fb3dedbeb29b4b4151da2c8cbbdc940b716b1a2321e1d6a9ba1542c74ada14`.
@@ -158,7 +158,7 @@ off that pointer line up with the table above:
   `config+0x50` (`CRoundBeam`) at `0x004db2bd` selects how the second factor
   is computed. So the check is not a time × speed = range product; its
   factors are not traced here.
-- `CRound__SetTarget` (`0x004daab0`; section 3.3 labels it `CRound__SetTargetReaderIfAllowed`) and
+- `CRound__SetTarget` (`0x004daab0`, earlier `CRound__SetTargetReaderIfAllowed`) and
   `CRound__SelectBestTargetReaderAndSyncAimState` (`0x004dac90`) both gate target
   acquisition when the `CRoundSeek` field (`+0x48`) is nonzero or **`CRoundDamage`
   (`+0x1c`) is negative**: the repair-weapon case (`Repair Pulse Gun` exists in the same
@@ -167,8 +167,8 @@ off that pointer line up with the table above:
   (`CRoundTorpedo`), `+0x70` (`CRoundMissile`), `+0xa0`, `+0xa4`
   (`CRoundTreeCollision`), `+0x8c` (`CRoundRadius`), `+0x98` (`CRoundLength`),
   `+0x58` (`CRoundGridOfFear`). All but `+0xa0` are value ids in the table
-  above. `+0xa0` and `+0x9c` have no value id: `CRoundData__CreateAndRegisterByName`
-  (`0x0042ffa0`) sets `+0x9c` to 1 only for a round named `"Stream Laser"`
+  above. `+0xa0` and `+0x9c` have no value id: `UPhysicsManager__AddRound`
+  (`0x0042ffa0`, earlier `CRoundData__CreateAndRegisterByName`) sets `+0x9c` to 1 only for a round named `"Stream Laser"`
   (`0x00625944`, compared from `0x00430031`, stores `0x00430073`/`0x0043007b`)
   and `+0xa0` to 1 only for `"Gill-M Breath"` (`0x00625934`, from `0x00430084`,
   stores `0x004300b9`/`0x004300c1`); every other round gets 0.
@@ -185,7 +185,7 @@ do not assert that the stripped retail linker retained an original symbol.
 | ---: | --- | --- | ---: | --- |
 | 0 | `0x004D9910` -> `0x004D97F0` | `CRound__HandleEvent` | 1,078 | Switches on `event+4`: 4000 creates/schedules the configured launch path, 4001 updates impact state and conditionally dies, 4002 spawns the configured projectile then clears `+0x120` and dies, 4003 selects/synchronizes the target reader; other events delegate to `CActor__HandleEvent`. |
 | 2 | `0x004D8DC0` -> `0x004D8CA0` | `CRound__Shutdown` | 121 | Removes optional grid-of-fear/reader registrations, clears the particle/effect link and active reader, then delegates to `CComplexThing__Shutdown`. |
-| 7 | `0x004D8290` -> `0x004D8170` | `CRound__GetClassNameString` | 6 | Returns the literal class string `CRound`; the independently linked demo returns the same string from its relocated address. |
+| 7 | `0x004D8290` -> `0x004D8170` | `CRound___GetClassName` | 6 | Returns the literal class string `CRound`; the independently linked demo returns the same string from its relocated address. |
 | 15 | `0x004D82A0` -> `0x004D8180` | `CRound__GetMaxVelocity` | 43 | Calls the round's gravity virtual; returns `160.0f` when gravity is nonzero, otherwise returns configured `CRoundVelocity` from `roundConfig+0x2c`. |
 | 16 | `0x004D8AC0` -> `0x004D89A0` | `CRound__GetRadius` | 28 | Returns `CRoundRadius + CRoundVelocity * 0.05f * 0.5f`: the authored radius plus half of one established 20 Hz movement step. |
 | 38 | `0x004D8320` -> `0x004D8200` | `CRound__SetThingType` | 15 | Stores the caller mask OR `0x80000007`, retaining the inherited thing/complex-thing/actor bits plus the ammunition bit. |
@@ -293,17 +293,17 @@ changes rather than claimed original source symbols.
 | --- | --- | ---: | --- |
 | `0x004D81E0` -> `0x004D80C0` | `CRound__ctor` | 164 | Constructs the complex/actor bases, installs the `CRound` primary/render tables, links the effect handle, stores round data at `+0xf0`, seeds time/state fields, and clears reader/launch fields. |
 | `0x004D8350` -> `0x004D8230` | `CRound__scalar_deleting_dtor` | 32 | Calls the teardown body, conditionally frees on deleting-destructor flag bit 0, and returns the receiver. |
-| `0x004D8370` -> `0x004D8250` | `CRound__ShutdownAndDetachReaders` | 151 | Detaches both reader cells, removes the particle/effect owner link, then destroys the actor base. |
+| `0x004D8370` -> `0x004D8250` | `CRound__dtor` | 151 | Detaches both reader cells, removes the particle/effect owner link, then destroys the actor base. |
 | `0x004D8410` -> `0x004D82F0` | `CRound__Init` | 1,591 | Copies round-init aim/data fields, selects beam versus ordinary collision setup, initializes `CActor`, schedules event 4000, registers optional fear-grid tracking, and starts target selection. |
 | `0x004D8A50` -> `0x004D8930` | `CCollisionSeekingRound__scalar_deleting_dtor` | 32 | Runs the collision-seeking-round teardown and conditionally frees the object. |
-| `0x004DAAB0` -> `0x004DA990` | `CRound__SetTargetReaderIfAllowed` | 159 | Gates target assignment on seek/negative-damage configuration, optionally removes the old reader, binds the new reader, and updates the global tracked-round set. |
-| `0x004DAB50` -> `0x004DAA30` | `CRound__RemoveActiveReaderById` | 77 | Removes owner-monitor/global-set registrations and clears the active target reader. |
-| `0x004DABA0` -> `0x004DAA80` | `CRound__FindNearbyHostileWithinProjectileRadius` | 240 | Scans MapWho within `CRoundJumpRange`, rejects the current target and flag-ineligible entries, and returns the first candidate whose center lies inside the configured radius. |
+| `0x004DAAB0` -> `0x004DA990` | `CRound__SetTarget` | 159 | Gates target assignment on seek/negative-damage configuration, optionally removes the old reader, binds the new reader, and updates the global tracked-round set. |
+| `0x004DAB50` -> `0x004DAA30` | `CRound__ReleaseTarget` | 77 | Removes owner-monitor/global-set registrations and clears the active target reader. |
+| `0x004DABA0` -> `0x004DAA80` | `CRound__FindTargetNear` | 240 | Scans MapWho within `CRoundJumpRange`, rejects the current target and flag-ineligible entries, and returns the first candidate whose center lies inside the configured radius. |
 | `0x004DAC90` -> `0x004DAB70` | `CRound__SelectBestTargetReaderAndSyncAimState` | 852 | Scores eligible readers in round-local aim space, applies seek-angle/polarity and allegiance gates, binds the best reader, writes aim state, and schedules event 4003. |
-| `0x004DAFF0` -> `0x004DAED0` | `FearGridTrackedObject__LookupFearWeightByArchetype` | 152 | Matches the tracked object's round-data name against the preset list and returns entry scalar `+0x34`, otherwise zero/default. |
-| `0x004DB090` -> `0x004DAF70` | `CRound__GetPresetScalarByConfigName` | 152 | Performs the parallel name lookup and returns entry scalar `+0x38`, otherwise zero/default. |
+| `0x004DAFF0` -> `0x004DAED0` | `CRound__GetExplosionUnknown34` | 152 | Looks up the round's explosion name (`mData->mUnknown08`, i.e., `CRoundExplosion` at `+0x08`) via `UPhysicsManager::GetExplosion` and returns `CExplosionData::mRadius` (`+0x34`), or `0` if not found. |
+| `0x004DB090` -> `0x004DAF70` | `CRound__GetExplosionRadius` | 152 | Looks up the round's explosion name (`mData->mUnknown08`, i.e., `CRoundExplosion` at `+0x08`) via `UPhysicsManager::GetExplosion` and returns `CExplosionData::mDamage` (`+0x38`), or `0` if not found. |
 | `0x004DB150` -> `0x004DB030` | `CRound__SpawnConfiguredProjectile` | 1,185 | Chooses a nearby target or randomized ground point, creates the configured projectile, builds its round-init payload, and dispatches its init virtual. |
-| `0x004DB630` -> `0x004DB510` | `CRound__ArmProjectileAndSpawnTrailEffect` | 541 | For the unarmed torpedo branch, marks launch state, clamps height, normalizes/scales velocity from `CRoundSpeed`, replaces the effect link, creates the configured trail, and synchronizes its transform/time. |
+| `0x004DB630` -> `0x004DB510` | `CRound__ArmProjectileAndSpawnTrailEffect` | 541 | For the unarmed torpedo branch, marks launch state, clamps height, normalizes/scales velocity from `CRoundVelocity`, replaces the effect link, creates the configured trail, and synchronizes its transform/time. |
 
 All thirteen independently linked demo bodies again decode with identical
 instruction boundaries, mnemonics, operands after relocation normalization,
@@ -494,7 +494,7 @@ effective distance `d`, damage `D`, and explosion time `T`, retail computes
 distinct PC demo after relocation normalization.
 
 The missing factory join is now resolved. `CRound__Hit` passes mode `3` to
-`CRound::ProcessImpactExplosionAndEffects`; jump-table mode 3 reaches
+`CRound__Unknown4d9f30` (`0x004D9F30`, earlier `CRound::ProcessImpactExplosionAndEffects`); jump-table mode 3 reaches
 `0x004DA502`, reads `CRoundExplosion` from `roundData+0x08`, resolves its
 ordinal in `0x008553F8`, calls
 `UPhysicsManager::SpawnExplosion` (`0x0050ff10`, earlier `CWorldPhysicsManager::CreateExplosion`) at `0x004DA521`, and invokes the new

@@ -1,7 +1,7 @@
 # DXTrees.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS and identified 0x00854e6c as CVertexShader::mSoftware controlling D3DUSAGE_SOFTWAREPROCESSING per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (identified 0x009cc160/0x009cc190 as DXTrees.obj file-static ID_FMATRIX/ZERO_FVECTOR, corrected CRTTree__Init -hidetail gate, CDXImposter__AddQuad name, SetMipFilterNone(0), DeviceObject::mNext, and MAP_WHO global; aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS and identified 0x00854e6c as CVertexShader::mSoftware controlling D3DUSAGE_SOFTWAREPROCESSING per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
 Summary: the fast tree batch: two card buffers built from the map, how a destroyed tree is hidden, and the fast/close selection facts the rebuild uses.
 Evidence: MEASURED — pristine instructions; the fast/close selection section is the rebuild-cited part.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -27,11 +27,11 @@ note:
   `g_MeshQualityDistance`, or while the tree is falling. The image value at
   `0x006321A0` is `30.0`; boot options can overwrite it from
   `defaultoptions.bea` OptionsTail `+0x0C`. A max-quality options snapshot kept by the maintainer
-  (maintainer evidence, not published; persisted user state, not shipped data), read on 2026-07-22, stores `70.0` (`0x428C0000`) there. The separate capability
-  branch in `CRTTree__Init` writes `45.0`.
+  (maintainer evidence, not published; persisted user state, not shipped data), read on 2026-07-22, stores `70.0` (`0x428C0000`) there. In `CRTTree__Init`,
+  `CLIPARAMS.mHiDetailMode` (`0x00662f10`, CLI `-hidetail`) overrides it to `45.0`.
 - `CRTTree__RenderImposter` (`0x004DD850`) queues
   `CDXImposter__Render` (`0x00543300`) outside that boundary.
-  The helper calls `CDXImposter__BuildQuadGeometry` six times: four faces whose
+  The helper calls `CDXImposter__AddQuad` (`0x00542f90`, earlier `CDXImposter__BuildQuadGeometry`) six times: four faces whose
   basis advances by about `-π/2`, then two faces tilted by `+π/2` and `+3π/2`.
   Serialized half-extents are scaled by `0.99`. The exact six atlas cells and
   extents for every Level 100 pine are recorded in the
@@ -48,8 +48,7 @@ note:
   greater-or-equal comparison. The close mesh pass uses anisotropic stage-zero
   minification, linear mip filtering, max anisotropy `4`, and a `-1` mip bias. That bias is unverified here: the
   [default render-state note](d3d-default-render-state-block.md), section 7, says sampler-setter writes of the mip LOD bias are discarded before the device, and no other path that sets it for this pass is named. The cheapest falsifier is a controlled capture of the device's bias during that pass.
-  The fast batch uses point min/mag and alpha reference `8`; its mip filter
-  setting is not established here.
+  The fast batch uses point min/mag, alpha reference `8`, and `SetMipFilterNone(0)` (`0x00551480`, setting stage-0 `D3DSAMP_MIPFILTER` to `D3DTEXF_NONE`, restored afterward by `SetMipFilterByGlobalToggle(0)` at `0x00551420`).
   The observed `0x008554FC = 1` chooses its unlit white-factor `MODULATE2X`
   branch before active Level 100 fog.
 
@@ -80,15 +79,15 @@ All are members with the receiver in ECX. Slot 1 of the `CDXTrees` vtable (`0x00
 
 ### CDXTrees
 
-**Size:** ~0x14 bytes (estimated)
+**Size:** 0x14 bytes (`TREES` at `0x009cc148`)
 
 | Offset | Type | Name | Notes |
 |--------|------|------|-------|
 | 0x00 | void* | vtable | Points to 0x005e59d8 |
-| 0x04 | ??? | ??? | Inherited from base class |
-| 0x08 | CVBufTexture* | m_pTreeBuffer1 | Main tree vertex buffer |
-| 0x0C | CVBufTexture* | m_pTreeBuffer2 | Secondary tree vertex buffer |
-| 0x10 | int | m_nTreeCount | Number of trees in buffers |
+| 0x04 | DeviceObject* | mNext | Inherited from `DeviceObject` |
+| 0x08 | CVBufTexture* | mVBuf | Main standing-card vertex buffer |
+| 0x0C | CVBufTexture* | mUnknownVBuf | Secondary horizontal-card vertex buffer (height-gated) |
+| 0x10 | SINT | mNumTrees | Number of trees in buffers |
 
 ### Vtable (0x005e59d8)
 
@@ -246,9 +245,10 @@ note for the individual falling-tree path.
 | Address | Usage |
 |---------|-------|
 | 0x00854e6c | `CVertexShader::mSoftware` (`bool`): selects `D3DUSAGE_SOFTWAREPROCESSING` vs `0` buffer usage in `SetVBFormat`/`SetIBFormat` (not vertex format) |
-| 0x00704290 | Quadtree level pointers |
-| 0x009cc160 | Matrix data for rendering |
-| 0x009cc190-19c | Render parameters |
+| 0x00704290 | `MAP_WHO` (`CMapWho` spatial quadtree global) |
+| 0x009cc148 | `TREES` (`CDXTrees` singleton, `0x14` bytes) |
+| 0x009cc160 | `ID_FMATRIX` (`DXTrees.obj` file-static 48-byte `FMatrix`, `0x009cc160..0x009cc18f`, passed to `RENDERINFO.SetWorld`) |
+| 0x009cc190 | `ZERO_FVECTOR` (`DXTrees.obj` file-static 16-byte `FVector`, `0x009cc190..0x009cc19f`, `X`/`Y`/`Z` at `0x009cc190..0x009cc198`, passed to `RENDERINFO.SetWorld(ZERO_FVECTOR, ID_FMATRIX)` right before `DXWater.obj`'s `WATER_USE_SHADER` at `0x009cc1a0`) |
 
 ## Callers
 

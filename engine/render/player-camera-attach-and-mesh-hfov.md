@@ -1,7 +1,7 @@
 # The player camera, the cockpit attach, and what `HFOV` means
 
 Status: active — partial September 27 recheck; earlier sections remain inherited evidence
-Last updated: 2026-11-28 (aligned 0x00550b10 to CRenderInfo__SetProjection and 0x004b1a40 to CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x004b27a0 CMeshPart__Deserialize, 0x004dbff0 CRTCutscene__GetMovieCameraPosition, 0x004b0fb0 CMeshPart__GetWorldTransforms, 0x00550b10 CRenderInfo__SetProjection, and 0x004b1a40 CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
 Summary: original camera/projection findings, with a bounded recheck of position
 identities and aggregate result transport appended below. Other earlier claims
 were not reverified by that recheck.
@@ -159,8 +159,8 @@ render thing's slot-2 virtual. It sets no matrices.
 ## 3. `HFOV` is loaded, and what it means
 
 There is **no `HFOV` string and no `HFOV` 4CC immediate anywhere in the image** —
-but the mesh chunk reader is positional, not tag-driven. `CMeshPart__LoadFromStream`
-(`0x004b27a0`) calls `CChunkReader__GetNext` and reads immediately, comparing the
+but the mesh chunk reader is positional, not tag-driven. `CMeshPart__Deserialize`
+(`0x004b27a0`, earlier `CMeshPart__LoadFromStream`) calls `CChunkReader__GetNext` and reads immediately, comparing the
 returned tag in only two places, against the literals `'HORI'` at `0x00630038`
 and `'CORI'` at `0x0063000c` (both present in the image as plain ASCII). The
 keyframe block is:
@@ -200,7 +200,7 @@ inside mesh code gives exactly one *reader* outside load/init/clone/free:
 004dc0bc  MOV [ECX], EAX                  ; *out_fov
 ```
 
-inside `CRTCutscene__BuildCurrentFrameOutputs` — the `GetMovieCameraPosition`
+inside `CRTCutscene__GetMovieCameraPosition` (`0x004dbff0`, earlier `CRTCutscene__BuildCurrentFrameOutputs`) — the `GetMovieCameraPosition`
 virtual. Its caller is `CMovieCamera__GetZoom` (`0x0041a630`):
 
 ```
@@ -227,14 +227,14 @@ and `CBattleEngine::mZoom` is what reaches `CRenderInfo__SetProjection`.
 
 ## 4. `CPOS` / `CORI` are loaded and then overwritten
 
-`CMeshPart__LoadFromStream` reads the file's `CPOS` into `+0x104`
+`CMeshPart__Deserialize` reads the file's `CPOS` into `+0x104`
 (`0x10 * [0x118]`, allocation name `Meshes/%s/Part %d/Position cache`) and,
 guarded by a `'CORI'` tag compare, the file's `CORI` into `+0x108`
 (`0x30 * [0x118]`, `.../Orientation cache`).
 
 `CMesh__Load` then calls `CMeshPart__BuildCache` (`0x004b1a40`) at
 `0x004a96dc`. That function **reallocates both arrays** and refills them from
-`CMCMech__BuildInterpolatedPoseAndAnchor` for every cached frame — the composed
+`CMeshPart__GetWorldTransforms` (`0x004b0fb0`, earlier `CMCMech__BuildInterpolatedPoseAndAnchor`) for every cached frame — the composed
 hierarchy pose. It also short-circuits them away entirely when the local
 transform is identity (`+0x120`) or the local position is zero (`+0x11c`).
 

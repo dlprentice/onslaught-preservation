@@ -1,7 +1,7 @@
 # Patch-surface PE mapping (pristine specimen)
 
 Status: active — BSS versus file-backed VAs for this image
-Last updated: 2026-10-22 (private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00662F10 CLIPARAMS.mHiDetailMode, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
 Summary: `file offset = VA − 0x400000` is only valid inside a section's
 raw range. `.data` VirtualSize is far larger than SizeOfRawData, so most
 runtime globals (including `g_bGodModeEnabled`, the mapping table, and
@@ -66,13 +66,13 @@ Same BSS class (not file-patchable):
 | `0x00662564` | `GetGoodieState` view (same table as `0x00662560`) | — |
 | `0x008AA51C` | `HighlightHudPart` dword table | — |
 | `0x008A9D9C` | `Rand` / `GetFloatRand` RNG object | — |
-| `0x006FADC8` | `GetMapHeight` world | — |
+| `0x006FADC8` | `MAP` (`CMap` singleton, `GetMapHeight` receiver; distinct from `WORLD` `CWorld` at `0x00855090`) | — |
 | `0x008551C0` / `0x00855228` | `GetNumUnits` allegiance tables | — |
-| `0x00855090` | `InitVariable` / `PlayCutscene` lookup `this` | — |
+| `0x00855090` | `WORLD` (`CWorld` singleton; `InitVariable` / `PlayCutscene` lookup `this`) | — |
 | `0x00672FC8` | `PostEvent` / `Shutdown` event-manager `this` | — |
-| `0x00662F10` | `CRTTree__Init` 45.0 override flag | 2 |
-| `0x009C7558` | `SetQualityLevel` lod-table dest | 6 |
-| `0x00809598` | occupancy bitplane scratch | — |
+| `0x00662F10` | `CLIPARAMS.mHiDetailMode` (`-hidetail`; gates `CRTTree__Init` 45.0 override) | 2 |
+| `0x009C7558` | `SHADOWS.mBlobShadowFadeDist` (`cg_BlobShadowFadeDist`, written by `CRTMesh__SetQualityLevel`) | 6 |
+| `0x00809598` | `COccupancyGrid::sEnabled` (`static BOOL` enable flag) | — |
 
 Several rows above were added in later additions. The rule for them is the
 same: never promote those VAs to a file row; patch the `.text` store or the
@@ -91,8 +91,9 @@ qword — they are not BSS):
 
 Shared, do not value-patch: UpdateLOD shift 60/28/12 at
 `0x005DB538` / `0x005DBE34` / `0x005DB4E8`; the other 0.03f
-at `0x005D87C0` (20 refs). FOGEND dest is `this+0xE20` on
-the engine object, not a global.
+at `0x005D87C0` (20 refs). `FOGEND` dest is `mFogEnd` at `+0xE20` on
+`CRenderInfo` (`RENDERINFO` BSS singleton at `0x009C65C0`, i.e. `0x009C73E0`),
+not on `ENGINE` (`CDXEngine`).
 
 Weather dests `0x00660188` / `8C` / `90` / `98..A4` are
 **file-backed** `.data` (before `0x00661000`) but ship as zero
@@ -101,7 +102,7 @@ are not BSS; they are also not useful as file-data patches.
 Patch the init `mov` or the IScript `fstp`.
 
 `g_MeshQualityDistance` `0x006321A0`, `cg_meshlodbias`
-`0x00631E88`, and scale `0x00630E0C` are file-backed and ship
+`0x00631E88`, and `TRAIL_DETAIL` `0x00630E0C` are file-backed and ship
 non-zero, but `CRTMesh__SetQualityLevel` / `CRTTree__Init`
 overwrite them. Patch those writers (distance already rowed;
 lod-bias / scale stores now rowed too). Impostor / debris /

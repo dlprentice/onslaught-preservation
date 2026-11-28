@@ -1,7 +1,7 @@
 # `CRound::Hit`, configured explosion creation, and `CExplosion::Hit`
 
 Status: active, bounded semantic contract
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CUnit::Damage, CExplosion__Hit, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — pristine retail bytes, strict RTTI/vtables, exact data
 records, dated static exports, replicated runtime carriers, and independent
 PC-demo normalized bodies; SOURCE — pinned `CThing`/init layouts and virtual
@@ -77,7 +77,7 @@ Direct writes and ordered consequences visible in this body are:
   targets;
 - an optional owner callback when the target newly becomes dying (`+0x2c` bit `0x4`, `TF_DYING`, `references/Onslaught/thing.h:43-45`; the shutdown flag is bit `0x1`, tested by `AddShutdownEvent` at `0x004f43d4`);
 - impact-material sound and
-  `CRound::ProcessImpactExplosionAndEffects(...,3,...)`;
+  `CRound__Unknown4d9f30(...,3,...)` (`0x004D9F30`, earlier `CRound::ProcessImpactExplosionAndEffects`);
 - for `CRoundBeam`, set `this+0x2C` bit 4 and schedule event `2000` at current
   time plus `0.1` (`fadd [0x005d85c0]` = `0x3dcccccd`, `0x004d8d64`); otherwise, when `CRoundFire` is clear, dispatch projectile
   virtual slot 50 (the existing `StartDieProcess` family).
@@ -203,7 +203,7 @@ then `CWorldPhysicsManager__CreateExplosion`) is `UPhysicsManager__SpawnExplosio
 ## Exact round-to-explosion creation edge
 
 The creation edge is now recovered. `CRound::Hit` calls
-`CRound::ProcessImpactExplosionAndEffects` at `0x004D8D45` with impact mode
+`CRound__Unknown4d9f30` (`0x004D9F30`, earlier `CRound::ProcessImpactExplosionAndEffects`) at `0x004D8D45` with impact mode
 `3`. The pristine four-entry jump table at `0x004DAA04` is:
 
 | Mode | Target |

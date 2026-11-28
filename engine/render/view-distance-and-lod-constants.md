@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, CRTTree__Init CLIPARAMS.mHiDetailMode -hidetail gate, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -42,17 +42,20 @@ depth is **2048.0** on PC (the 256 for a PS2 variant is not sourced here: the pi
 | `cg_debrisfadestart` | `0x00628300` | 15.0 |
 | `cg_debrisfadeend` | `0x00628304` | 20.0 |
 
-**`g_MeshQualityDistance` (`0x006321a0`) is the object/tree draw-cull distance.**
-Default in `.data` is **30.0**. `CRTMesh__SetQualityLevel` rewrites it by quality
-level:
+**`g_MeshQualityDistance` (`TREE_MESH_DISTANCE` at `0x006321a0`) is the object/tree draw-cull distance.**
+Default in `.data` is **30.0**. `CRTMesh__SetQualityLevel` (`0x004dd6b0`) rewrites five
+quality-level globals/tweaks: `TREE_MESH_DISTANCE` (`0x006321a0`), `MESH_LOD_BIAS`
+(`cg_meshlodbias`, `0x00631e88`), `TRAIL_DETAIL` (`0x00630e0c`), `SHADOWS.mBlobShadowFadeDist`
+(`cg_BlobShadowFadeDist`, `0x009c7558`, blob-shadow fadeout distance — not a LOD table),
+and `LANDSCAPE_LOWRES_GEOM` (`0x008aa990`):
 
-| level | distance | lod bias | scale | lod table |
-| ---: | ---: | ---: | ---: | ---: |
-| 0 | **10.0** | 3.0 | 0.1 | 15.0 |
-| 1 | **30.0** | 1.0 | 1.0 | 30.0 |
-| 2 | **70.0** | 0.3 | 2.0 | 40.0 |
+| level | `TREE_MESH_DISTANCE` (`0x006321a0`) | `MESH_LOD_BIAS` (`0x00631e88`) | `TRAIL_DETAIL` (`0x00630e0c`) | `SHADOWS.mBlobShadowFadeDist` (`0x009c7558`) | `LANDSCAPE_LOWRES_GEOM` (`0x008aa990`) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | **10.0** | 3.0 | 0.1 | 15.0 | 1.0 |
+| 1 | **30.0** | 1.0 | 1.0 | 30.0 | 0 |
+| 2 | **70.0** | 0.3 | 2.0 | 40.0 | 0 |
 
-`CRTTree__Init` then writes `g_MeshQualityDistance = 45.0` in a separate capability branch. Trees cull with
+`CRTTree__Init` (`0x004dd7b0`) then overrides `TREE_MESH_DISTANCE` (`g_MeshQualityDistance`) to `45.0` when `CLIPARAMS.mHiDetailMode` (`0x00662f10`, CLI `-hidetail`) is nonzero. Trees cull with
 `dist^2 - g_MeshQualityDistance^2 <= 0`; dynamic unit passes use
 `(g_MeshQualityDistance + 10.0)^2`. The value is persisted to the options tail.
 
@@ -79,7 +82,7 @@ with shifts 60/28/12. No divergence found.
 
 ## Fog render states
 
-`CDXEngine`/`CRenderInfo` fog fields: start `+0xe1c`, end `+0xe20`, enable
+`CRenderInfo` (`RENDERINFO` BSS singleton at `0x009c65c0`) fog fields: start `+0xe1c`, end `+0xe20`, enable
 `+0x2ec`, density `+0x2f0`, flushed as `D3DRS_FOGENABLE/FOGSTART/FOGEND/FOGDENSITY`
 (`0x1c/0x24/0x25/0x26`). Defaults set at init: **enable = 1, start = 0.0,
 end = 10.0**. Density comes from `MAP.GetFogDensity()` at render time.

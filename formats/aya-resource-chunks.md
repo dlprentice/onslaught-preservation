@@ -1,7 +1,7 @@
 # AYA Chunk Reference
 
 Status: active — quick reference for AYA resource archive chunk IDs
-Last updated: 2026-11-06 (ENGN moved under ERES; BONS, CAMD and CCUS labels aligned with the settled notes; provenance line removed)
+Last updated: 2026-11-28 (corrected VSDS description from Xbox-only to PC/Xbox vertex shaders deserialized via CVertexShader::DeserializeAll per onslaught-decomp; earlier: 2026-11-06 ENGN moved under ERES; BONS, CAMD and CCUS labels aligned with the settled notes; provenance line removed)
 Summary: Resource archive chunk IDs and top-level chunk lookup.
 
 Known chunk IDs (partial list) found in Onslaught .aya resource files. The mesh-stream tags that this list omits, such as the collision-grid and emitter tags, are in [cmsh-fields.md](cmsh-fields.md).
@@ -21,7 +21,7 @@ Known chunk IDs (partial list) found in Onslaught .aya resource files. The mesh-
 | LNDS | 0x53444E4C | Landscape data |
 | SURF | 0x46525553 | Surface/terrain data |
 | SSHD | 0x44485353 | Static shadows |
-| VSDS | 0x53445356 | Vertex shaders (Xbox) |
+| VSDS | 0x53445356 | Vertex shaders (PC and Xbox; retail PC deserializes via `CVertexShader::DeserializeAll`, see [lvlr-archive.md](lvlr-archive.md)) |
 | PLAT | 0x54414C50 | Platform-specific data |
 | PMIB | 0x42494D50 | Patch manager index buffers |
 | DMKR | 0x524B4D44 | Damage markers |

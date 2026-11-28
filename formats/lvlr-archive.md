@@ -3,7 +3,7 @@
 Status: active format contract — complete outer/tag census; most payload schemas
 remain owner-specific or open
 Date: 2026-08-28
-Last updated: 2026-11-06 (pin, Goodie MESH and PS2 name corrections, PS2 path wording, the terminal Goodie's cutscene 33 rule sourced; PS2 loader digests fixed 2026-10-29; detail in Git)
+Last updated: 2026-11-28 (aligned retail PC outer-dispatcher delegate names for IMPS, SURF, SSHD, PMIB, and DMKR to onslaught-decomp and corrected TEXT/ERES vocabulary labels; earlier: 2026-11-06 pin, Goodie MESH and PS2 name corrections, PS2 path wording, the terminal Goodie's cutscene 33 rule sourced; PS2 loader digests fixed 2026-10-29; detail in Git)
 Verdict: all 301 streams and 23,884 top-level tags are accounted for; the
 numeric WRES Unit/Feature instance join and released PS2 texture-page runtime
 boundary are bounded, while most other payload schemas and world dependencies
@@ -153,26 +153,25 @@ enforced by this loader.
 | `AYAD` | Reads and compares five `u32` ABI guards. A mismatch only formats a stack-local message in this body; it then skips the sixth word and any extension. |
 | `TEXT` | Calls `CDXTexture__Deserialize` for each occurrence. |
 | `MESH` | Calls `CMesh__Deserialize` for each occurrence. |
-| `IMPS` | Calls `CDXImposter__Deserialize`. |
+| `IMPS` | Calls `CDXImposter__DeserializeAll` (`0x00543d90`). |
 | `LNDS` | Skips the payload on PC. |
-| `SURF` | Calls `CDXSurf__CreateSurfaceArray`. |
-| `ERES` | Calls `CEngine__Deserialize`. |
-| `SSHD` | Calls `CStaticShadows__LoadAll`. |
-| `WRES` | Calls `CWorld__Deserialize`. |
+| `SURF` | Calls `CDXSurf__Deserialize` (`0x00556490`). |
+| `ERES` | Calls `CEngine__Deserialize` (`0x0044a6e0`). |
+| `SSHD` | Calls `CStaticShadows__DeserializeAll` (`0x004ee8a0`). |
+| `WRES` | Calls `CWorld__Deserialize` (`0x0050b780`). |
 
 The complete comparison-chain vocabulary is
 `LVLR,TARG,AYAD,MESH,TEXT,ERES,WRES,IMPS,LNDS,VSDS,PLAT,SURF,SSHD,PMIB,DMKR,GDIE`.
 That comparison order is implementation structure, not required stream order.
-The five non-numeric delegates are `VSDS -> CVertexShader__DeserializeAll`,
-`PLAT -> CPCPlatform__Deserialize`,
-`PMIB -> CDXPatch__LoadFromFile`, `DMKR -> CDamage__CreateTextureBuffer`, and
-`GDIE -> CFEPGoodies__Deserialise`; unknown tags are traced and skipped.
+The five non-numeric delegates are `VSDS -> CVertexShader__DeserializeAll` (`0x005042f0`),
+`PLAT -> CPCPlatform__Deserialize` (`0x00515b10`),
+`PMIB -> CDXPatchManager__DeserializeAll` (`0x00550750`), `DMKR -> CDamage__DeserializeAll` (`0x00441000`), and
+`GDIE -> CFEPGoodies__Deserialise` (`0x0045c870`); unknown tags are traced and skipped.
 
 The 2026-09-27 [reader/dispatcher recheck](../engine/source/io/chunker-system.md)
 re-derives this caller and all twelve consumer transports from pristine bytes.
-Other consumer labels above remain identifiers for locating the saved analysis;
-their concrete class spellings and complete payload semantics are not all
-established by dispatch. In particular, PMIB targets the source PATCHMANAGER
+Consumer names above follow [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (superseding earlier pre-decomp labels such as `CDXImposter__Deserialize`, `CDXSurf__CreateSurfaceArray`, `CStaticShadows__LoadAll`, `CDXPatch__LoadFromFile`, and `CDamage__CreateTextureBuffer`);
+complete payload semantics are not all established by dispatch alone. In particular, PMIB targets the source PATCHMANAGER
 object route, and DMKR targets damage-resource bulk loading. A patch-instance
 label or texture-buffer label must not substitute for those caller contracts.
 
@@ -442,10 +441,10 @@ top-level chunks:
 | `LVLR` | 301 | four-byte resource-format version 103 |
 | `TARG` | 301 | four-byte PC target value 1 |
 | `AYAD` | 301 | six-word ABI/static-shadow guard tuple |
-| `TEXT` | 18,857 | context-dependent texture/text resource |
+| `TEXT` | 18,857 | texture resource (`CDXTexture__Deserialize`; not text/string loading) |
 | `MESH` | 3,492 | embedded mesh resource |
 | `GDIE` | 232 | Goodie/gallery archive owner |
-| `ERES` | 66 | numeric-level entity resources |
+| `ERES` | 66 | numeric-level engine resources (`CEngine__Deserialize`; earlier misexpanded as "entity resources") |
 | `IMPS` | 66 | imposter resources |
 | `LNDS` | 66 | landscape/terrain owner |
 | `SSHD` | 66 | static-shadow owner |

@@ -1,7 +1,7 @@
 # CFEPSaveGame__IsCheatActive
 
 Status: mixed — inherited cheat reference with scoped autoconfig identity correction
-Last updated: 2026-11-28 (corrected Goodies caller from CFEPGoodies::Initialize 0x0045c870 to CFEPGoodies::Process 0x0045d7e0 for indices 0 and 5; earlier: 2026-11-06 Specimen line added, source pin set to the README commit, return type stated as a boolean, callers not surveyed are marked as such; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-28 (aligned receiver class, parameter table, and algorithm to CFEPSaveGame::IsCheatActive reading this->mSaveGameName per onslaught-decomp; corrected Goodies caller from CFEPGoodies::Initialize 0x0045c870 to CFEPGoodies::Process 0x0045d7e0 for indices 0 and 5; earlier: 2026-11-06 Specimen line added, source pin set to the README commit, return type stated as a boolean, callers not surveyed are marked as such; earlier: removed private-evidence references and decompiler-style code)
 Summary: retain the retail early-return behavior while separating autoconfig-test and developer-mode fields.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `references/Onslaught/FEPSaveGame.cpp` at `c3d8ac464259942b83fa8aa7f867c856e77b734d` | Binary: pristine BEA.exe.original.backup, SHA-256 74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750
@@ -27,27 +27,26 @@ not supply the retail field identity by analogy.
 Private `<maintainer evidence>/test-runs/cli-startup-20260919/selector-neighbors.json`
 binds the complete enclosing bodies. This function's `[00465490,0046552b)`
 bytes have SHA-256 `39aaeea83c1a3635708e30f6329e68af2435b9c4b7904f62d0d62b4e195dc4fe`.
-The function is a member taking the cheat index and returning a boolean (a 32-bit value). The remaining historical cheat effects
-and receiver-class interpretation below were not revalidated by this correction.
+The function is a member taking the cheat index and returning a boolean (a 32-bit value). The September 19 check alone did not revalidate receiver-class ownership, which [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (`src/FEPSaveGame.cpp:590-606`) subsequently byte-matched as `BOOL CFEPSaveGame::IsCheatActive(int cheatno)`.
 
 ## Status
-- **Signature:** as above, without a proven concrete receiver class.
-- **Verified vs Source:** Partially (mechanism confirmed, codes differ from source)
+- **Signature:** `BOOL CFEPSaveGame::IsCheatActive(int cheatno)` (`__thiscall`; receiver in `ECX` is `CFEPSaveGame*`, reading `this->mSaveGameName`).
+- **Verified vs Source:** Partially (mechanism and `CFEPSaveGame` ownership confirmed; retail code table and early-return flags differ from source)
 
 ## Purpose
 
-XOR-decrypts cheat codes stored in the binary and checks if the current save game name contains the specified cheat code. This is the core function that enables all cheat code functionality in the PC port.
+XOR-decrypts cheat codes stored in the binary and checks if the current save game name (`CFEPSaveGame::mSaveGameName`) contains the specified cheat code. This is the core function that enables all cheat code functionality in the PC port.
 
 ## Historical source-shaped signature
 
-Earlier notes modelled it as a `CCareer` member (receiver in ECX) taking `int cheatIndex` and returning a boolean.
+Earlier notes mistakenly modelled this function as a `CCareer` member (receiver in `ECX`); `CCareer` does not store the save name. In both `references/Onslaught/FEPSaveGame.cpp` and byte-matched `onslaught-decomp` (`src/FEPSaveGame.cpp:590-606`), the receiver is `CFEPSaveGame*`.
 
 ## Parameters
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| this (ECX) | CCareer* | Pointer to career instance (contains save name) |
-| cheatIndex | int | Index into cheat table (0-5 known in retail BEA.exe) |
+| this (ECX) | `CFEPSaveGame*` | Pointer to front-end save-game page instance (stores `mSaveGameName`) |
+| cheatno | `int` | Index into cheat table (0-5 known in retail BEA.exe) |
 
 ## Return Value
 
@@ -72,7 +71,7 @@ Earlier notes modelled it as a `CCareer` member (receiver in ECX) taking `int ch
      decrypted[i] = encrypted[i] ^ key[i]  for i in [0..keyLen)
    - Remaining bytes in the 0x100-byte block are ignored
 
-5. Get current save name from CCareer
+5. Convert `this->mSaveGameName` (`WCHAR[]` on `CFEPSaveGame`) to `char*` via `FromWCHAR`
 
 6. Use strstr(saveName, decryptedCode)
    - If found (non-NULL), return TRUE

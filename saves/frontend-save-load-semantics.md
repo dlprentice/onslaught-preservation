@@ -1,7 +1,7 @@
 # Frontend save/load and PC persistence semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (aligned CCareer__SaveAndMarkInProgress name per onslaught-decomp; corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected 0x005d04ec attribution to MSVC CRT _wcsicmp and aligned CCareer__SizeOfSaveGame and CPCMemoryCard__ReadSave/WriteSave names; aligned CCareer__SaveAndMarkInProgress name per onslaught-decomp; corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — complete pristine retail bodies, retained frontend source,
 PC-platform call targets, released cheat-table bytes and callers, and
 normalized-identical PC demo twins; UNKNOWN — destructive/fault-injected runtime
@@ -62,8 +62,8 @@ wide save name into the save page and virtual-keyboard state, moves the edit
 cursor to the end, and validates that the selected storage device is present
 and formatted.
 
-It allocates exactly `CCareer::GetSaveSize()` bytes, reads the selected `.bes`
-file through `PCPlatform__ReadSaveFile`, and calls `CCareer::Load` with flag
+It allocates exactly `CCareer::SizeOfSaveGame()` (`0x00421430`, earlier `CCareer::GetSaveSize`) bytes, reads the selected `.bes`
+file through `CPCMemoryCard__ReadSave` (`0x00515080`, earlier `PCPlatform__ReadSaveFile`), and calls `CCareer::Load` with flag
 `1`. A zero read result followed by a successful career load advances the
 frontend, marks autosave state, and—when `0x0082b5b0` is zero—writes every byte of the
 original read buffer (the file's volumes, bindings and tail included) as the default-options file, through `CFEPOptions__WriteDefaultOptionsFile`; see [`by-function/CFEPLoadGame__DoLoad.md`](by-function/CFEPLoadGame__DoLoad.md). Career rejection receives a
@@ -73,7 +73,7 @@ manager free path.
 
 This confirms a clean service boundary: the retained shared flow calls
 `MEMORYCARD.ReadSave`, while the PC executable performs the same policy through
-`PCPlatform__ReadSaveFile` and PC storage queries.
+`CPCMemoryCard__ReadSave` and PC storage queries.
 The concrete implementation and its corrected `CPCMemoryCard` ownership are
 recovered in the
 [`CPCMemoryCard` PC save-backend crosswalk](cpcmemorycard-pc-save-backend-semantics.md).
@@ -86,12 +86,13 @@ career-in-progress state, reacts to storage-device changes, computes the exact
 career buffer size, and enforces a maximum of 4,095 existing saves before
 creation.
 
-Existing names are enumerated and compared with
-`CFEPSaveGame__WideStrCaseInsensitiveCompare`. An existing name without
+Existing names are enumerated and compared with the MSVC CRT function
+`_wcsicmp` (`0x005d04ec`, earlier misattributed as a game method
+`CFEPSaveGame__WideStrCaseInsensitiveCompare`). An existing name without
 overwrite authorization opens the overwrite question. Once authorized, the
 function creates the file record, allocates an exact career-sized buffer,
 serializes through `CCareer__SaveAndMarkInProgress` (`0x004213c0`, earlier `CCareer__SaveWithFlag`), and writes with
-`PCPlatform__WriteSaveFile`. The released result paths distinguish success,
+`CPCMemoryCard__WriteSave` (`0x00514f80`, earlier `PCPlatform__WriteSaveFile`). The released result paths distinguish success,
 existing file, removal/no file, full storage, and the save-count limit; partial
 failures delete the newly created file where required and refresh the count.
 Success updates frontend/autosave state and marks the virtual-keyboard name as

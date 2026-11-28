@@ -1,7 +1,7 @@
 # `CCareer` released PC save-format semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 and aligned CCareer::SaveAndMarkInProgress, CCareer::WriteOptions, CCareer::ReadOptions, and CFEPLoadGame::StartLoad against byte-matched onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 and aligned CCareer::SizeOfSaveGame, CCareer::SaveAndMarkInProgress, CCareer::WriteOptions, CCareer::ReadOptions, and CFEPLoadGame::StartLoad against byte-matched onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
 Evidence: MEASURED — complete pristine retail bodies and instruction streams,
 the supported 10,004-byte save specimen, retained `CCareer` source, typed
 frontend callers, and normalized-identical PC demo twins; UNKNOWN —
@@ -47,7 +47,7 @@ than inferred from one decompiler rendering.
 | `0x24BE` | `0x20 * N` | One raw 32-byte record for each active current option-table entry. |
 | `0x24BE + 0x20*N` | `0x56` | PC graphics, controls, language, display-profile, and audio tail. |
 
-`CCareer::GetSaveSize` computes the same layout rather than returning a fixed
+`CCareer::SizeOfSaveGame` (`0x00421430`, earlier `CCareer::GetSaveSize`) computes the same layout rather than returning a fixed
 literal:
 
 ```text

@@ -1,7 +1,7 @@
 # Widescreen Patch Analysis
 
 Status: historical external-patch analysis; guard-byte section withdrawn 2026-07-28
-Last updated: 2026-11-28 (corrected Region 3 0x00129696 from INT3 padding to BuildDeviceList jne rel32 low byte; fixed owner_fn attributions for Regions 1-2 and 6-11 against onslaught-decomp, 0x005E4AF0 4/3 vs 0x005D8BC4 0.75f aspect constants, and cave 0x005D7F9D BackBufferHeight/BackBufferWidth division order; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
+Last updated: 2026-11-28 (corrected Regions 13-28 code-cave size to 131 changed bytes across a 585-byte span and distinguished 0xCC INT3 padding in Regions 12-17 from 0x00 .text section-tail zero padding in Regions 18-28 past VirtualSize 0x1D6F9D; corrected Region 3 0x00129696 from INT3 padding to BuildDeviceList jne rel32 low byte; fixed owner_fn attributions for Regions 1-2 and 6-11 against onslaught-decomp, 0x005E4AF0 4/3 vs 0x005D8BC4 0.75f aspect constants, and cave 0x005D7F9D BackBufferHeight/BackBufferWidth division order; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
 Summary: the 28-region `BEA_Widescreen.exe` diff and what each region does.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -32,7 +32,7 @@ Canonical machine-readable region table:
 The widescreen patch uses a classic **code cave** technique:
 
 1. **Hook Points**: Original instructions are replaced with 5-byte JMP instructions
-2. **Code Caves**: New code is injected into unused padding areas (originally 0xCC INT3 bytes)
+2. **Code Caves**: New code is injected into unused `.text` padding areas — `0xCC` (INT3) inter-function padding (Regions 12–17, 61 changed bytes) and `0x00` `.text` section-tail zero padding past `VirtualSize` `0x1D6F9D` up to `SizeOfRawData` `0x1D7000` (Regions 18–28, 87 changed bytes)
 3. **Trampolines**: After executing new code, jumps back to continue original flow
 4. **Data Storage**: New float constants for aspect ratio calculations stored in data section
 
@@ -88,8 +88,8 @@ The widescreen patch uses a classic **code cave** technique:
 
 ### Regions 13-28: Code Cave Cluster (0x001D7DB5 - 0x001D7FFD)
 - **Heading addresses**: file offsets. **VA**: 0x005D7DB5 - 0x005D7FFD
-- **Size**: ~600 bytes of new code
-- **Location**: Padding area after .text section code
+- **Size**: 131 changed bytes spread across a 585-byte span (`0x005D7DB5`–`0x005D7FFD` inclusive): 44 bytes in Regions 13–17 (`0x005D7DB5`–`0x005D7F3C`) overwriting `0xCC` INT3 padding, and 87 bytes in Regions 18–28 (`0x005D7F9D`–`0x005D7FFD`) overwriting `0x00` `.text` section-tail zero padding past `.text` `VirtualSize` `0x1D6F9D` up to `SizeOfRawData` `0x1D7000` (bytes that remain `0x00` in the new code do not appear as diff regions)
+- **Location**: Inter-function `0xCC` padding and `.text` section-tail `0x00` zero padding
 - **Contains**:
   - Aspect ratio calculation routines
   - Width/height ratio computation
@@ -188,7 +188,7 @@ What survives of the old summary:
 ## Technical Notes
 
 1. **Same file size**: Patch reuses existing padding, no section expansion needed
-2. **Code caves**: Uses 0xCC (INT3) padding bytes common in MSVC-compiled code
+2. **Code caves**: Uses both `0xCC` (INT3) inter-function padding (Region 12 and Regions 13–17) and `0x00` `.text` section-tail zero padding past `VirtualSize` `0x1D6F9D` (Regions 18–28, 87 of the 131 changed bytes in the tail cluster)
 3. **FPU heavy**: Aspect ratio math uses x87 FPU instructions (D8-DF opcodes)
 4. **Config integration**: Reads `ALLOW_WIDESCREEN_MODES` from game config
 5. **Runtime calculation**: Aspect ratio computed from actual screen dimensions

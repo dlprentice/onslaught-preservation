@@ -1,7 +1,7 @@
 # DXFrontEndVideo.cpp - Function Mappings
 
 Status: active — static function map
-Last updated: 2026-11-28 (corrected CDXFrontEndVideo::Open preload/sound_track parameter labels, InitVideo MaxTextureWidth/MaxTextureHeight cap, and ENGINE.GetDefaultTexture()->GetTexture() fallback; fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (corrected BinkOpenDirectSound parameter to IDirectSound* cast to U32; corrected CDXFrontEndVideo::Open preload/sound_track parameter labels, InitVideo MaxTextureWidth/MaxTextureHeight cap, and ENGINE.GetDefaultTexture()->GetTexture() fallback; fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
 Summary: front-end Bink video playback: the `CDXFrontEndVideo` object, its double-buffered textures, open,
 update and render, and the neighbouring `CDXGame` and `CBinkOpenThread` entries that used to be mistaken for
 its base class.
@@ -388,7 +388,7 @@ The game uses RAD Game Tools' Bink video codec (binkw32.dll) for FMV playback.
 | BinkSetVolume | (hBink, track, volume) | Set audio volume |
 | BinkSetSoundTrack | (tracks, trackIDs) | Configure audio |
 | BinkSetSoundSystem | (open, param) | Set sound output |
-| BinkOpenDirectSound | (hwnd) | DirectSound output |
+| BinkOpenDirectSound | (param) | DirectSound output callback passed to `BinkSetSoundSystem`; takes an `IDirectSound*` cast to `U32` (`SOUND.GetDirectSound()`), or `0` |
 
 **BINK handle (partial):**
 

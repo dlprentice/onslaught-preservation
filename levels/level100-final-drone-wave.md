@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the
@@ -235,8 +235,8 @@ The desired pitch `+0xec` comes from the fire-control refresh, not the Move. Wit
 an AI target and a current weapon, mode and round, the refresh stores the solver
 result at `0x004fb302`. The solver `0x005094b0` takes its no-gravity branch
 (`0x00509529-0x00509557`) when the round's `CRoundGravity` `+0x3c` is zero or its
-beam or torpedo flag is set. `CRoundData__CreateAndRegisterByName`
-(`0x0042ffa0`) defaults all three to zero (`0x004300fc`, `0x0043011f`,
+beam or torpedo flag is set. `UPhysicsManager__AddRound`
+(`0x0042ffa0`, earlier `CRoundData__CreateAndRegisterByName`) defaults all three to zero (`0x004300fc`, `0x0043011f`,
 `0x00430108`) and none of the Blaster, SAT 1 or Pulse Bolt Medium records sets
 them. The pitch is therefore asin(dz/|d|) from the Unit position `+0x1c`
 (`CCannon` slot 113 is `0x00405eb0`, a copy of `+0x1c`), or 0.0 when |d| is 0.

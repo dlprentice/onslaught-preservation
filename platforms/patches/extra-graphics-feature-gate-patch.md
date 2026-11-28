@@ -1,7 +1,7 @@
 # Extra Graphics Feature Gate Patch
 
 Status: byte-verified copied-executable patch note — the visible graphics effect is not measured
-Last updated: 2026-11-06 (header added; copy-only apply steps; function name from the public naming table)
+Last updated: 2026-11-28 (corrected five baseline tweak default-value patch VAs from +0x02 to +0x00 and attributed 0x00528AA0 to CTweakSLONG__ctor per onslaught-decomp; earlier: 2026-11-06 header added; copy-only apply steps; function name from the public naming table)
 Summary: changing the `GEFORCE_FX_POWER` tweak default from `0` to `1` in a copied retail `BEA.exe`, with the related `cardid.txt` bypass and the limits of the evidence.
 Evidence: MEASURED — byte verification and a bounded copied-game launch and capture, as the Scope section states; the visible graphics effect is not measured.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -44,8 +44,9 @@ This bypasses the startup call into `LoadCardId`.
 
 ## Why This Location
 
-Disassembly at `0x004CDD40` shows tweak registration for string `GEFORCE_FX_POWER`
-(string VA `0x00631174`) through `CD3DApplication` tweak-registration path (`0x00528AA0`).
+Disassembly at `0x004CDD40` (`GEFORCE_FX_POWER__init`, 29 bytes) shows tweak registration for string `GEFORCE_FX_POWER`
+(string VA `0x00631174`) through `CTweakSLONG__ctor` (`0x00528AA0`, `__thiscall CTweakSLONG::CTweakSLONG(char *name, int value)`).
+Because `__thiscall` pushes `value` first (right-to-left), the 2-byte `push imm8` (`6A 00`/`6A 01`) is at offset `+0x00` of each 29-byte dynamic initializer, while `+0x02` is the 5-byte `push offset "<name>"` string pointer.
 The immediate `push` value becomes the default stored for that tweak object.
 
 So:
@@ -66,11 +67,11 @@ This changes default behavior without requiring `cardid.txt` vendor/device match
 
 The key graphics-related tweak defaults are registered in code and already default to enabled-friendly values in retail:
 
-- `LANDSCAPE_LIGHTING` at `0x00544692`: `push 1`
-- `EXTRA_GEFORCE_FX_FEATURES` at `0x0054FB62`: `push 1`
-- `GEFORCE_PARTICLE_FOG` at `0x0054FB92`: `push 1`
-- `SRT_ENABLE` at `0x00551E92`: `push 1`
-- `DISABLE_SNOW` at `0x00554F52`: `push 0` (snow not forcibly disabled)
+- `LANDSCAPE_LIGHTING` at `0x00544690` (`LANDSCAPE_LIGHTING__init`): `push 1`
+- `EXTRA_GEFORCE_FX_FEATURES` at `0x0054FB60` (`EXTRA_GEFORCE_FX_FEATURES__init`): `push 1`
+- `GEFORCE_PARTICLE_FOG` at `0x0054FB90` (`GEFORCE_PARTICLE_FOG__init`): `push 1`
+- `SRT_ENABLE` at `0x00551E90` (`SRT_ENABLE__init`): `push 1`
+- `DISABLE_SNOW` at `0x00554F50` (`DISABLE_SNOW__init`): `push 0` (snow not forcibly disabled)
 
 The outlier relevant to feature gating is `GEFORCE_FX_POWER` at `0x004CDD40`, which defaults to `0` unless patched.
 

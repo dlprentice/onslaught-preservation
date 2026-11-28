@@ -1,7 +1,7 @@
 # Display Settings & Screen Mode Analysis
 
 Status: mixed — retained display evidence with scoped parser and options-callback corrections
-Last updated: 2026-11-28 (corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
+Last updated: 2026-11-28 (corrected 0x009c7c54/0x009c7c56 to SHADOWS.mShadows/mBlobShadows, resolved 0x00527d00 as CRenderMethod::Set unrelated to CReconnectInterface, and named CTweakSLONG and options-detail helpers; corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
 Summary: display/settings reference; bounded options/device execution remains distinct from real driver and full-menu acceptance.
 Source File: pinned `references/Onslaught/d3dapp.cpp` and `references/Onslaught/CLIParams.cpp`
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -52,21 +52,17 @@ open.
 - `LoadCardId` takes the path of `cardid.txt`, parses its
   Version/Vendor/Device/range/tweak rows against the current adapter record, scans the global CVar list
   at `0x0089c018`, logs `Setting tweak`, and calls the matched CVar's setter.
-- An unnamed routine links a CVar record into the list at `0x0089c018`; it takes the name and the initial value
+- `CTweakSLONG__ctor` (`0x00528aa0`) constructs a `CTweakSLONG` and links it (via `CTweak__ctor` at `0x00528690`) into the list at `0x0089c018`; it takes the name and the initial value
   (`RET 0x8`).
-- An unnamed routine rounds its float argument and stores the integer at `this+0x0c` (`RET 0x4`).
-- An unnamed routine takes one argument and calls the receiver's first virtual only
+- `CTweakSLONG__Set` (`0x00528ad0`) converts its float argument to `int` and stores the integer at `this+0x0c` (`RET 0x4`).
+- `CTweakSLONG__SetDefault` (`0x00528b00`) takes one integer argument and calls the receiver's `Set` virtual (slot 0) only
   when `this+0x0c == -1`.
 
 The exact `cardid.txt` grammar, the CVar layout and runtime Direct3D behaviour remain open.
 
 ### Options detail and tweak path
 
-Four unnamed routines (their names are not in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)), the unnamed function at `0x00527d00` and the `CTweak`
-constructor and destructors form one static display/options path: the landscape detail globals
-`0x009c7c54`/`0x009c7c56`, tree quality forwarded to `CRTMesh__SetQualityLevel`, the MSAA label fallback
-`0xd4`, and the `-landscape0/-landscape1/-landscape2` command-line setters. Runtime options-menu, tweak and
-device behaviour remain open. The function at `0x00527d00` is not attributed to a class here: onslaught-decomp names that address `CRenderMethod__Set`, so whether it is a `CReconnectInterface` virtual is an open question.
+In [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), the options-detail menu handlers (`CShadowDetail__SetValue`/`GetValue` at `0x004ceef0`/`0x004cef30`, `CTreeDetail__SetValue`/`GetValue` at `0x004cef50`/`0x004cef60`, and `CMultiSample__GetChoiceText` at `0x004cf8e0`), `CRenderMethod__Set` (`0x00527d00`), and the `CTweak` constructor/destructor (`0x00528690`/`0x005286b0`) form one static display/options path: the shadow-detail globals `SHADOWS.mShadows` (`cg_Shadows`, `0x009c7c54`) and `SHADOWS.mBlobShadows` (`0x009c7c56`) (not landscape detail globals), tree quality forwarded to `CRTMesh__SetQualityLevel`, the MSAA label fallback string id `0xd4`, and the `-landscape0/-landscape1/-landscape2` command-line calls to `LANDSCAPE_METHOD.Set(...)`. Runtime options-menu, tweak and device behaviour remain open. `0x00527d00` is byte-matched as `CRenderMethod__Set` (vtable `0x005e4a80`, base `CTweak`), unrelated to `CReconnectInterface` (vtable `0x005e4a64`, base `IController`).
 
 ### Direct3D application shell (0x00528f80-0x0052cd20)
 
