@@ -1,9 +1,9 @@
 # Career Graph (Nodes + Links) and Safe Unlocking
 
 Status: active reference for career-save edits
-Last updated: 2026-11-28 (updated Status header after the 2026-11-21 Companion retirement; earlier: 2026-11-06 function names set to the function-name table; write precondition added to the unlock steps; unpublished save labelled)
+Last updated: 2026-11-28 (fixed level_structure line span from Career.cpp:24-60 to Career.cpp:24-75 covering all 43 rows; updated Status header after the 2026-11-21 Companion retirement; earlier: 2026-11-06 function names set to the function-name table; write precondition added to the unlock steps; unpublished save labelled)
 Summary: how the campaign graph (nodes, links and base-world survivor bitmaps) sits in the fixed-size Steam save, and how to unlock missions without corrupting it.
-Evidence: SOURCE-INFORMED from the pinned `Career.cpp`/`Career.h` with retail cross-references; on 2026-09-25 the retail career table at `0x00623e28` was compared word for word with `Career.cpp:24-60` and matched.
+Evidence: SOURCE-INFORMED from the pinned `Career.cpp`/`Career.h` with retail cross-references; on 2026-09-25 the retail career table at `0x00623e28` was compared word for word with `Career.cpp:24-75` and matched.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
 This doc describes how the campaign graph is represented inside the fixed-size Steam `.bes` save and what to change to unlock missions **without** corrupting the career structure.

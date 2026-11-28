@@ -38,7 +38,7 @@ void CCareer::SetSlot(int num, BOOL val) {
 ## Cheat Detection (FEPSaveGame.cpp)
 
 ```cpp
-// references/Onslaught/FEPSaveGame.cpp:544-565
+// references/Onslaught/FEPSaveGame.cpp:545-565
 BOOL CFEPSaveGame::IsCheatActive(int cheatno) {
     // strstr = substring match ANYWHERE in mSaveGameName (converted via FromWCHAR)
     return strstr(mungedname, cheatname[cheatno]) != NULL;

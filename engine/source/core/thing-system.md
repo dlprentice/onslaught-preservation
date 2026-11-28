@@ -1,7 +1,7 @@
 # Thing System
 
 Status: historical — source analysis
-Last updated: 2026-11-28 (corrected kill-tracking signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270, corrected CInitThing Save/Load signatures per InitThing.h:138-142,170-172, fixed CMEMBUFFER read flow and MT_INIT_THING/mThingHeap source files; earlier: 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
+Last updated: 2026-11-28 (added missing 9th THING_FLAGS enumerator TF_REMOVED_UNIT_TYPE = 256 per pinned thing.h:51 and onslaught-decomp src/thing.h:81; earlier: corrected kill-tracking signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270, corrected CInitThing Save/Load signatures per InitThing.h:138-142,170-172, fixed CMEMBUFFER read flow and MT_INIT_THING/mThingHeap source files; 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
 Summary: the `CThing` class hierarchy, its flags and init structures as written in Stuart's source.
 
 > Analysis from thing.cpp/h and InitThing.cpp/h - December 2025
@@ -70,7 +70,7 @@ base, with ABI alignment 4.
 
 ## THING_FLAGS Bitmask
 
-Flags stored in `CThing::mFlags` (16-bit short):
+Flags stored in `CThing::mFlags` (16-bit short; `references/Onslaught/thing.h:41-52`, `onslaught-decomp` `src/thing.h:71-82`):
 
 | Flag | Value | Purpose |
 |------|-------|---------|
@@ -82,6 +82,7 @@ Flags stored in `CThing::mFlags` (16-bit short):
 | `TF_MARKED_OBJECTIVE` | 32 | Marked as mission objective |
 | `TF_IS_BIG_THING` | 64 | Optimization flag for large objects |
 | `TF_SLIDE` | 128 | Enable sliding on collision |
+| `TF_REMOVED_UNIT_TYPE` | 256 | Unit has already been removed from world behaviour-type unit counters (see [unit-destruction.md](../../../mechanics/unit-destruction.md)) |
 
 **Usage Examples:**
 ```cpp

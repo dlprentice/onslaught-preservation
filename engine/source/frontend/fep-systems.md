@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (fixed Career.h:133 PC stub line citation for CCareer::SizeOfSaveGame() and retail EFEPState enum values FEPS_ACTIVE=0/FEPS_TRANSITIONING_TO=1/FEPS_TRANSITIONING_FROM=2/FEPS_INACTIVE=3 per onslaught-decomp FrontEndPage.h:45-51; fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (completed EFrontEndPage table with slot numbers, FEP_UNKNOWN/FEP_NUM_PAGES/FEP_TRANSITION/FEP_NONE, and retail PC slot 19 FEP_SCREEN_POS vs source FEP_CONTROLLER per onslaught-decomp src/FrontEndPage.h:11-42; fixed CGame::IsMultiplayer span to game.cpp:4011-4018 and clarified platform save-limit table; earlier: fixed Career.h:133 PC stub line citation for CCareer::SizeOfSaveGame() and retail EFEPState enum values FEPS_ACTIVE=0/FEPS_TRANSITIONING_TO=1/FEPS_TRANSITIONING_FROM=2/FEPS_INACTIVE=3 per onslaught-decomp FrontEndPage.h:45-51; fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, and CSystem__Init name against pinned references/Onslaught and onslaught-decomp; campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -260,11 +260,11 @@ public:
 
 #### Platform Constants
 
-| Constant | Value | Platform |
-|----------|-------|----------|
-| `MAX_MEMORY_CARD_SAVES` | 4096 | Xbox limit (from MemoryCard.h) |
-| `MAX_PC_SAVES` | N/A | Unlimited (file system) |
-| `SAVE_GAME_SIZE` | ~10004 | Steam retail observed (not guaranteed cross-build/platform) |
+| Item | Value | Platform / provenance |
+|------|-------|-----------------------|
+| `MAX_MEMORY_CARD_SAVES` | 4096 | Source `#define` (`MemoryCard.h:8`; also `onslaught-decomp` `src/MemoryCard.h:8`) |
+| PC retail save-creation cap | 4,095 existing saves | Retail check (`numsaves > 4095` in `CFEPSaveGame::CreateSave`, not a separate `MAX_PC_SAVES` `#define`) |
+| Observed Steam `.bes` size | 10,004 bytes (`0x2714`) | Steam retail observed (`0x2514 + 0x20 * N` with `N=16`; not a source `SAVE_GAME_SIZE` `#define`) |
 
 Xbox had a hard limit of 4096 saves due to memory card constraints. The retail Windows build does not remove that limit: its save-creation path enforces a maximum of 4,095 existing saves before creation (measured in the retail bodies; see [frontend save/load semantics](../../../saves/frontend-save-load-semantics.md)).
 
@@ -367,33 +367,37 @@ CFrontEnd : IController (base class - implements controller interface)
 
 ### Frontend Pages (EFrontEndPage)
 
-Complete enumeration of all frontend page types:
+`FrontEndPage.h` is absent from Stuart's pinned source drop, though `FrontEnd.cpp` uses every page enumerator and sentinel below (`FrontEnd.cpp:104-138,276,1310`). The complete enumeration and slot values are recovered from retail `CFrontEnd::Init` (`0x004662a0`) in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/FrontEndPage.h:11-42`. Retail PC replaces Stuart's `FEP_CONTROLLER` (`FrontEnd.cpp:128,791`) at slot `19` with `FEP_SCREEN_POS` (`CFEPScreenPos`, `src/FrontEndPage.h:10,32`):
 
-| Page | Purpose |
-|------|---------|
-| `FEP_MAIN` | Main menu screen |
-| `FEP_DEVELOPMENT` | Development/debug menu |
-| `FEP_COMMON` | Common UI elements |
-| `FEP_BE_CONFIG` | Battle Engine configuration |
-| `FEP_WINGMEN` | Wingmen selection screen |
-| `FEP_BRIEFING` | Mission briefing screen |
-| `FEP_DEBRIEFING` | Post-mission results |
-| `FEP_LEVEL_SELECT` | Campaign level selection |
-| `FEP_GOODIES` | Unlockables gallery |
-| `FEP_DEVSELECT` | Storage device selection (Memory Card / HDD; `CFEPDevSelect`) |
-| `FEP_LOADGAME` | Load game screen |
-| `FEP_SAVEGAME` | Save game screen |
-| `FEP_INTRO` | Game intro sequence |
-| `FEP_MULTIPLAYER` | Multiplayer menu |
-| `FEP_MULTIPLAYER_START` | Multiplayer match setup |
-| `FEP_OPTIONS` | Options/settings menu |
-| `FEP_CREDITS` | Credits screen |
-| `FEP_CONTROLLER` | Controller configuration |
-| `FEP_VIRTUAL_KEYBOARD` | On-screen keyboard (console) |
-| `FEP_DIRECTORY` | Directory browser |
-| `FEP_E3_LEVEL_SELECT` | E3 demo level selection |
-| `FEP_LANGUAGE_TEST` | Language/localization testing |
-| `FEP_DEMOMAIN` | Demo main menu |
+| Value | Page | Purpose |
+|------:|------|---------|
+| `0` | `FEP_MAIN` | Main menu screen |
+| `1` | `FEP_DEVELOPMENT` | Development/debug menu |
+| `2` | `FEP_COMMON` | Common UI elements |
+| `3` | `FEP_BE_CONFIG` | Battle Engine configuration |
+| `4` | `FEP_WINGMEN` | Wingmen selection screen |
+| `5` | `FEP_BRIEFING` | Mission briefing screen |
+| `6` | `FEP_DEBRIEFING` | Post-mission results |
+| `7` | `FEP_LEVEL_SELECT` | Campaign level selection |
+| `8` | `FEP_GOODIES` | Unlockables gallery |
+| `9` | `FEP_DEVSELECT` | Storage device selection (Memory Card / HDD; `CFEPDevSelect`) |
+| `10` | `FEP_LOADGAME` | Load game screen |
+| `11` | `FEP_SAVEGAME` | Save game screen |
+| `12` | `FEP_INTRO` | Game intro sequence |
+| `13` | `FEP_VIRTUAL_KEYBOARD` | On-screen keyboard (console) |
+| `14` | `FEP_DIRECTORY` | Directory browser |
+| `15` | `FEP_MULTIPLAYER_START` | Multiplayer match setup |
+| `16` | `FEP_MULTIPLAYER` | Multiplayer menu |
+| `17` | `FEP_OPTIONS` | Options/settings menu |
+| `18` | `FEP_CREDITS` | Credits screen |
+| `19` | `FEP_SCREEN_POS` (retail PC) / `FEP_CONTROLLER` (pinned source) | Screen-position page (`CFEPScreenPos`) in retail PC; controller configuration in Stuart's pinned `FrontEnd.cpp:128,791` |
+| `20` | `FEP_E3_LEVEL_SELECT` | E3 demo level selection |
+| `21` | `FEP_LANGUAGE_TEST` | Language/localization testing |
+| `22` | `FEP_DEMOMAIN` | Demo main menu |
+| `23` | `FEP_UNKNOWN` | Fallback/sentinel page (`CFrontEnd::Init` fills every `mPages[]` slot with `&mFEPUnknown` first, `FrontEnd.cpp:104-105,138`) |
+| `24` | `FEP_NUM_PAGES` | Page array count (`CFrontEnd::mPages[FEP_NUM_PAGES]`, `Frontend.h:216`) |
+| `-1` | `FEP_TRANSITION` | Sentinel assigned to `mActivePage` during page transitions (`FrontEnd.cpp:276,588`; retail `CFrontEnd::SetPage` `0x00466ae3`) |
+| `-2` | `FEP_NONE` | Destination sentinel passed when no transition is active (`FrontEnd.cpp:1310,1314,1333`; retail `CFrontEnd::Render` `0x00468364`) |
 
 ---
 
@@ -470,7 +474,7 @@ This "press to join" system is common in console games and ensures the correct c
 | 850-899 | Multiplayer levels | Versus, co-op, skirmish modes covered by `CGame::IsMultiplayer` |
 | 900-905 | Race levels | Unlockable via goodies; outside the range `CGame::IsMultiplayer` checks |
 
-**Multiplayer Detection (`game.cpp:4011-4017`):**
+**Multiplayer Detection (`game.cpp:4011-4018`):**
 ```cpp
 BOOL CGame::IsMultiplayer() {
     if (mCurrentlyRunningLevel > 849 && mCurrentlyRunningLevel < 900) return TRUE;
@@ -478,7 +482,7 @@ BOOL CGame::IsMultiplayer() {
 }
 ```
 
-In retail, `CGame__IsMultiplayer` at `0x004725d0` reads `mCurrentlyRunningLevel` at `CGame+0x2a0` (`game.cpp:4011-4017`, read on line 4014) and checks the exact `850..899` range. Treat any `900-905` race/frontend behavior as separate from this CGame helper until separately read back.
+In retail, `CGame__IsMultiplayer` at `0x004725d0` reads `mCurrentlyRunningLevel` at `CGame+0x2a0` (`game.cpp:4011-4018`, read on line 4014) and checks the exact `850..899` range. Treat any `900-905` race/frontend behavior as separate from this CGame helper until separately read back.
 
 ---
 

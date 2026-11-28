@@ -316,7 +316,7 @@ That earlier drop contained related but non-distinctive architecture:
   textures (`references/Onslaught/DXEngine.cpp:207-218`), but there are zero
   `meshtex%` and zero `dxtntextures` strings;
 - Direct3D `A1R5G5B5`/`A8R8G8B8`, FVF, and triangle-strip identifiers occur in
-  ordinary renderer code (`references/Onslaught/DXEngine.cpp:510-524`);
+  ordinary renderer code (`references/Onslaught/DXEngine.cpp:511-524`);
 - the resource builder/reader uses target-specific `.aya` resource names and
   the same generic `CChunkReader` architecture
   (`references/Onslaught/ResourceAccumulator.cpp:200-210,800-850`).

@@ -358,7 +358,7 @@ unchanged. It copies clamped position, Euler words and allegiance into the
 embedded engine initializer, then selects configuration ID `0x008a9bb8` for
 effective player 1 or `0x008a9bbc` otherwise. These globals are
 `CGame +0x11c/+0x120/+0x124`, corresponding to frontend settings in pinned
-`references/Onslaught/game.h:63-73`. `CGame::CGame` at `0x0046c210` and
+`references/Onslaught/game.h:63-72`. `CGame::CGame` at `0x0046c210` and
 `references/Onslaught/game.cpp:216-224` initialize them to zero. That proves fresh-game defaults;
 it does not prove the values after a frontend selection.
 
@@ -423,7 +423,7 @@ for zero plane mode, or jet state 3 and zero shields otherwise. These are
 supported initialization writes, not proof of final state after nested Init.
 
 Review of the **complete** 2,858-byte engine Init and pinned
-`references/Onslaught/BattleEngine.cpp:63-351` leaves these dependencies:
+`references/Onslaught/BattleEngine.cpp:63-353` leaves these dependencies:
 
 - walker/jet construction and weapon configuration; two render meshes, emitter
   enumeration and the LegMotion-dependent motion controller;

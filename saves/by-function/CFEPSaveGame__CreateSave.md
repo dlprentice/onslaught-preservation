@@ -1,7 +1,7 @@
 # CFEPSaveGame__CreateSave
 
 Status: mixed — September 27 result branch rechecked; earlier entry-flow summary retains its limits
-Last updated: 2026-11-28 (replaced disproven pre-decomp EnumerateSaveFiles_* labels and unnamed 0x00514960 with CPCMemoryCard::GetCardInfo/GetNumSaves/GetSaveName/CreateSave/GetSaveSize per cpcmemorycard-pc-save-backend-semantics.md and onslaught-decomp; earlier: 2026-11-06 callee names set to the function-name table; specimen moved into the header; the mapping status dated)
+Last updated: 2026-11-28 (confirmed retail MCE_* return codes and MEMTYPE_SCRATCHPAD buffer allocation against onslaught-decomp src/FEPSaveGame.cpp and src/MemoryCard.h; earlier: replaced disproven pre-decomp EnumerateSaveFiles_* labels and unnamed 0x00514960 with CPCMemoryCard::GetCardInfo/GetNumSaves/GetSaveName/CreateSave/GetSaveSize per cpcmemorycard-pc-save-backend-semantics.md and onslaught-decomp; 2026-11-06 callee names set to the function-name table; specimen moved into the header; the mapping status dated)
 Summary: explicit save checks the slot adapter's result, but that adapter discards a close error after a complete item write.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `references/Onslaught/FEPSaveGame.cpp` | Binary: pristine `BEA.exe.original.backup`
@@ -28,7 +28,7 @@ dialog, the complete menu transaction or real filesystem effects. Source
 equivalence. The earlier summary follows.
 
 ## Status
-- **Verified vs Source:** Partial (logic matches; return/error codes still being mapped)
+- **Verified vs Source:** Behavior-level verified against [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (`src/FEPSaveGame.cpp:327-575` and `src/MemoryCard.h:12-20`): control flow and numeric `MCE_*` error codes match `references/Onslaught/FEPSaveGame.cpp` (with retail PC adding `SaveAndMarkInProgress`, `gSaveFromOptions`, and `CPCMemoryCard` file-backed storage)
 
 ## Signature
 
@@ -47,8 +47,8 @@ Frontend Save Game menu handler that creates/overwrites a save slot (when allowe
 - If space is insufficient and overwrite is not allowed, shows a delete/overwrite prompt path.
 - Locates an existing save with the same name via `CPCMemoryCard__GetSaveName` (`0x00514a80`, earlier `EnumerateSaveFiles_2`) + string compare, recording the existing slot index.
 - Selects a slot / resolves overwrite rules via `CPCMemoryCard__CreateSave(device, save_name, &slot, allowed_overwrite)` (`0x00514be0`, earlier `EnumerateSaveFiles_Main`).
-- On success (`res == 0`):
-  1. allocates `buf` for `size` bytes (the allocator has no name in the function table)
+- On success (`res == MCE_SUCCESS`, `0`):
+  1. allocates `buf` for `size` bytes (`new (MEMTYPE_SCRATCHPAD) BYTE[buffersize]` in `onslaught-decomp` `src/FEPSaveGame.cpp:469`)
   2. `CCareer__SaveAndMarkInProgress(&CAREER, buf)` (sets `mCareerInProgress` before dumping)
   3. `CPCMemoryCard__WriteSave(device, slot, save_name, buf, size)`
   4. Shows success/failure UI message boxes and updates frontend state.
@@ -56,5 +56,5 @@ Frontend Save Game menu handler that creates/overwrites a save slot (when allowe
 
 ## Notes / Open Questions
 
-- The save/create/write result codes appear to mirror the source build’s `MCE_*` enum (`MCE_SUCCESS`, `MCE_FILEEXISTS`, `MCE_CARDFULL`, `MCE_TOO_MANY_SAVES`, `MCE_NOFILE`, etc.), but the exact numeric mapping in the PC retail build is not fully confirmed as of 2026-10-22.
+- Byte-matched retail PC (`onslaught-decomp` `src/MemoryCard.h:12-20`, `src/FEPSaveGame.cpp:447-541`) confirms the exact `MCE_*` numeric codes from Stuart's source: `MCE_SUCCESS = 0`, `MCE_FAILURE = 1`, `MCE_NOCARD = 2`, `MCE_UNFORMATTED = 3`, `MCE_CORRUPT = 4`, `MCE_CARDFULL = 5`, `MCE_FILEEXISTS = 6`, `MCE_NOFILE = 7`, `MCE_TOO_MANY_SAVES = 8`.
 - This PC port implements the console-shaped `MEMORYCARD.*` interface via `CPCMemoryCard` backed by `savegames\\<name>.bes` files (see [`CPCMemoryCard__WriteSave`](../cpcmemorycard-pc-save-backend-semantics.md)), rather than console memory-card hardware.

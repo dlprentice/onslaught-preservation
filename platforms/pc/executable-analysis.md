@@ -1,7 +1,7 @@
 # Executable Analysis (BEA.exe)
 
 Status: active reference
-Last updated: 2026-11-06 (save-map names follow the decompilation, named attributions removed, function count method stated)
+Last updated: 2026-11-28 (corrected DLL import list to the exact 14 imported DLLs in retail BEA.exe, separating ogg.dll/vorbis.dll and removing false WSOCK32.DLL networking entry; updated CCareer__SaveAndMarkInProgress description per SaveWithFlag.md and onslaught-decomp; earlier: 2026-11-06 save-map names follow the decompilation, named attributions removed, function count method stated)
 Summary: the retail `BEA.exe`: PE identity, hashes, size, DLL imports, Direct3D 9 and branding.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -25,16 +25,26 @@ Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766
 
 ## Key DLL Dependencies
 
+Retail `BEA.exe` imports exactly **14 DLLs** (in PE import-descriptor order, verified against [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `config/link-inputs.sha256:12-26` and `notes/link-reconstruction.md:46,300,574`):
+
 | DLL | Purpose |
 |-----|---------|
-| BINKW32.DLL | Bink Video (cutscenes) |
-| D3D9.DLL | Direct3D 9 graphics |
-| DINPUT8.DLL | DirectInput 8 controls |
-| DSOUND.DLL | DirectSound audio |
-| OGG/VORBIS.DLL | Ogg Vorbis codec |
-| ZLIB.DLL | Compression |
-| AVIFIL32.DLL | AVI handling |
-| WSOCK32.DLL | Networking |
+| `KERNEL32.dll` | Win32 core OS, threads, file I/O, timing |
+| `USER32.dll` | Windowing, messages, cursor, dialogs |
+| `GDI32.dll` | GDI surfaces and bitmap font support |
+| `ADVAPI32.dll` | Registry and Win32 system services |
+| `WINMM.dll` | Multimedia timers (`timeGetTime`) |
+| `DSOUND.dll` | DirectSound 8 audio |
+| `AVIFIL32.dll` | AVI stream writing (`AVIStreamWrite`) |
+| `binkw32.dll` | Bink Video cutscenes (shipped alongside `BEA.exe`, see [game-binaries.md](game-binaries.md)) |
+| `zlib.dll` | zlib 1.1.4 compression (shipped alongside `BEA.exe`) |
+| `ogg.dll` | libogg bitstream framing (shipped alongside `BEA.exe`) |
+| `vorbis.dll` | libvorbis audio codec (shipped alongside `BEA.exe`) |
+| `VERSION.dll` | File version queries (`GetFileVersionInfo*` / `VerQueryValueA`) |
+| `d3d9.dll` | Direct3D 9 graphics |
+| `DINPUT8.dll` | DirectInput 8 controls |
+
+Retail `BEA.exe` does **not** import `WSOCK32.DLL` (or any other Winsock DLL) and has no Winsock/networking code; an earlier version of this table listed `WSOCK32.DLL` in error and conflated `ogg.dll` and `vorbis.dll` into one row. Two further DLL name strings (`comdlg32.dll` and `MSVFW32.dll`) survive in `.idata$6` with zero import descriptors and zero imported functions (unimported linker remnants of dropped AVI-recorder code, see `onslaught-decomp` `notes/link-reconstruction.md:574`).
 
 ---
 
@@ -43,7 +53,7 @@ Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766
 | Address | Function | Description |
 |---------|----------|-------------|
 | 0x00421350 | CCareer__Save | Serializes career to buffer |
-| 0x004213c0 | CCareer__SaveAndMarkInProgress | Serializes career to buffer (retail save path helper; flag behavior still being mapped) |
+| 0x004213c0 | CCareer__SaveAndMarkInProgress | Sets `mCareerInProgress = TRUE` (`this+0x2488`) and runs `Save(dest)` (inlined in retail; see [CCareer__SaveAndMarkInProgress](../../saves/by-function/CCareer__SaveWithFlag.md) and `onslaught-decomp` `src/Career.cpp:1454-1460`) |
 | 0x00421200 | CCareer__Load | Deserializes buffer to career (`flag=0`: boot/defaultoptions path, applies Sound/Music and options entries/tail globals; `flag!=0`: career `.bes` load, preserves pre-load Sound/Music and skips options entries/tail apply) |
 | 0x00421430 | CCareer__SizeOfSaveGame | Calculates dynamic save size |
 | 0x00420b10 | CCareer__WriteOptions | Writes `0x56` bytes of globals/options tail state |

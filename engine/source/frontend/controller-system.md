@@ -1,7 +1,7 @@
 # Controller System
 
 Status: active — mixed source reference and bounded retail evidence
-Last updated: 2026-11-28 (corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; earlier: 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected pinned-source BUTTON_LEFT1_FOR_TOGGLE/BUTTON_RIGHT1_FOR_TOGGLE pad indices to buttons 6 and 7 per PCController.cpp:73-74, noted retail PC EJoyButtonPushType values 10-17 per onslaught-decomp src/Controller.h:36-43, and fixed ltshell.cpp:1058-1068 span; earlier: corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
 Summary: controller architecture and retail differences; the keyboard queries
 and POV neutral comparison were rechecked on September 26, while other sections
 retain their own dated evidence and limitations. The September 27 joystick and
@@ -234,20 +234,28 @@ The controller uses a **virtual button abstraction** layer. Physical inputs (key
 
 ### Input Push Types
 
-The mapping system supports multiple input detection modes:
+The mapping system supports multiple input detection modes (`EJoyButtonPushType`; `0..9` in pinned `references/Onslaught/Controller.h:57-69`, extended to `10..17` in retail PC per [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/Controller.h:22-44`):
 
-| Type | Constant | Behavior |
-|------|----------|----------|
-| `BUTTON_ON` | 0 | True while held |
-| `BUTTON_ONCE` | 1 | True on first press only |
-| `BUTTON_RELEASE` | 2 | True on release |
-| `BUTTON_REPEAT` | 3 | Auto-repeat while held |
-| `ANALOGUE_PLUS` | 4 | Analog stick positive direction |
-| `ANALOGUE_MINUS` | 5 | Analog stick negative direction |
-| `ANALOGUE_PLUS_ACT_AS_BUTTON_REPEAT` | 6 | Analog as repeating button (positive) |
-| `ANALOGUE_MINUS_ACT_AS_BUTTON_REPEAT` | 7 | Analog as repeating button (negative) |
-| `KEY_ONCE` | 8 | Keyboard single press |
-| `KEY_ON` | 9 | Keyboard held state |
+| Type | Constant | Behavior | Scope |
+|------|----------|----------|-------|
+| `BUTTON_ON` | 0 | True while held | Pinned source + retail |
+| `BUTTON_ONCE` | 1 | True on first press only | Pinned source + retail |
+| `BUTTON_RELEASE` | 2 | True on release | Pinned source + retail |
+| `BUTTON_REPEAT` | 3 | Auto-repeat while held | Pinned source + retail |
+| `ANALOGUE_PLUS` | 4 | Analog stick positive direction | Pinned source + retail |
+| `ANALOGUE_MINUS` | 5 | Analog stick negative direction | Pinned source + retail |
+| `ANALOGUE_PLUS_ACT_AS_BUTTON_REPEAT` | 6 | Analog as repeating button (positive) | Pinned source + retail |
+| `ANALOGUE_MINUS_ACT_AS_BUTTON_REPEAT` | 7 | Analog as repeating button (negative) | Pinned source + retail |
+| `KEY_ONCE` | 8 | Keyboard single press | Pinned source + retail |
+| `KEY_ON` | 9 | Keyboard held state | Pinned source + retail |
+| `KEY_RELEASE` | 10 | Keyboard key release | Retail PC only |
+| `MOUSE_AXIS_PLUS_ANY` | 11 | Mouse axis positive (without per-input lock) | Retail PC only |
+| `MOUSE_AXIS_MINUS_ANY` | 12 | Mouse axis negative (without per-input lock) | Retail PC only |
+| `MOUSE_AXIS_PLUS` | 13 | Mouse axis positive | Retail PC only |
+| `MOUSE_AXIS_MINUS` | 14 | Mouse axis negative | Retail PC only |
+| `MOUSE_BUTTON_ON` | 15 | Mouse button held | Retail PC only |
+| `MOUSE_BUTTON_ONCE` | 16 | Mouse button single press | Retail PC only |
+| `MOUSE_BUTTON_RELEASE` | 17 | Mouse button release | Retail PC only |
 
 ### Controller Configurations (1-4)
 
@@ -276,8 +284,8 @@ The source code uses numeric button indices that map to standard PC gamepad layo
 | 3 | Y / Triangle | Help, Menu back |
 | 4 | LB / L1 | Change weapon (alternate) |
 | 5 | RB / R1 | Fire/charge weapon (alternate) |
-| 6 | LT / L2 | Change weapon |
-| 7 | RT / R2 | Fire/charge weapon |
+| 6 | LT / L2 | Change weapon, `BUTTON_LEFT1_FOR_TOGGLE` |
+| 7 | RT / R2 | Fire/charge weapon, `BUTTON_RIGHT1_FOR_TOGGLE` |
 | 8 | Select/Back | Select button |
 | 9 | Start | Afterburner (held) |
 | 10 | L3 | - |
@@ -287,7 +295,7 @@ The source code uses numeric button indices that map to standard PC gamepad layo
 | 14 | D-Pad Down | Menu down, Zoom out |
 | 15 | D-Pad Left | Config down |
 
-The cheat combo is L1 and R1 held together (see [Cheat Combo Detection](#cheat-combo-detection)). The typical layout above numbers them as buttons 4 and 5, and the trigger rows (6 and 7) do not carry it.
+In pinned `references/Onslaught/PCController.cpp:73-74`, the two toggle buttons checked by the frontend cheat combo (`BUTTON_LEFT1_FOR_TOGGLE` and `BUTTON_RIGHT1_FOR_TOGGLE`; see [Cheat Combo Detection](#cheat-combo-detection)) are bound to joypad buttons **6** and **7** (not buttons 4 and 5, which only carry alternate weapon-change and gun-pod bindings on lines 83-86). Retail PC replaces the pad combo with both Shift keys (`DIK_LSHIFT` + `DIK_RSHIFT` in `onslaught-decomp` `src/Controller.cpp:695`).
 
 ### Analog Stick Constants
 
@@ -317,7 +325,7 @@ above, whose only tests are the `±1.0` clamp and a sign gate at exactly `0.0`
 
 Consequence: **retail's look axis has no dead zone.** Its floor is a quantum —
 the cursor displacement is an integer pixel count (`0x0089BDA8`/`0x0089BDA4`
-are `int`, fed from `WM_MOUSEMOVE` in `ltshell.cpp:1058-1067`), so at the image's
+are `int`, fed from `WM_MOUSEMOVE` in `ltshell.cpp:1058-1068`), so at the image's
 untouched sensitivity of `7.0` the reachable axis is the lattice
 `{0, ±30, ±61, ±91, …}` permille and nothing lies between zero and thirty.
 
@@ -366,10 +374,10 @@ playback remains the gate before claiming a reproducible natural combat chain.
 
 ### Cheat Combo Detection
 
-The controller implements a shoulder button combo (`LEFT1` + `RIGHT1` on pads in the pinned source, or both Shift keys in retail `CController::DoMappings`) that sends `BUTTON_FRONTEND_CHEAT` (`45`):
+The controller implements a dual-button combo (`BUTTON_LEFT1_FOR_TOGGLE` + `BUTTON_RIGHT1_FOR_TOGGLE`, bound to joypad buttons 6 and 7 in pinned `PCController.cpp:73-74`, or both Shift keys in retail `CController::DoMappings`, `onslaught-decomp` `src/Controller.cpp:695`) that sends `BUTTON_FRONTEND_CHEAT` (`45`):
 
 ```cpp
-// From Controller.cpp DoMappings()
+// From Controller.cpp:399-410 DoMappings()
 #ifdef E3BUILD
 if (IsButtonSet(BUTTON_LEFT1_FOR_TOGGLE) &&
     IsButtonSet(BUTTON_RIGHT1_FOR_TOGGLE) &&
@@ -384,8 +392,8 @@ if (IsButtonSet(BUTTON_LEFT1_FOR_TOGGLE) &&
 }
 ```
 
-- **Normal builds**: Hold L1+R1 simultaneously (pads in source; both Shift keys in retail PC)
-- **E3 Build**: L1+R1 + push both sticks outward (harder to trigger accidentally)
+- **Normal builds**: Hold `BUTTON_LEFT1_FOR_TOGGLE` + `BUTTON_RIGHT1_FOR_TOGGLE` simultaneously (joypad buttons 6 and 7 in pinned `PCController.cpp:73-74`; both Shift keys in retail PC)
+- **E3 Build**: Same pair plus pushing both sticks outward (harder to trigger accidentally)
 
 Despite its name, `BUTTON_FRONTEND_CHEAT` does **not** open a text-input screen and has nothing to do with save-name cheat codes (`!EVAH!`, `105770Y2`, `MALLOY`, `TURKEY`, `Maladim`, etc., which are substrings in the loaded career save name checked by `CFEPSaveGame::IsCheatActive`). In `FrontEnd.cpp`, `CFrontEnd::ReceiveButtonAction` toggles `mAllLevelsCheatActive` (unread in retail; under `E3BUILD` in source it toggles `GAME.mSupervisorMode` between `FEP_LEVEL_SELECT` and `FEP_INTRO`) and forwards the button to the active page, where only `CFEPDebriefing::ButtonPressed` reacts by setting a 0.1-second fast-forward timer (see [cheat-codes.md](../../../mechanics/cheats/cheat-codes.md#a-button-that-is-named-like-a-cheat)).
 

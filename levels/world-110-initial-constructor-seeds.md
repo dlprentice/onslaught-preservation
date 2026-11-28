@@ -2,7 +2,7 @@
 
 Status: accepted authored-data and bounded Unit static admission; the rebuild code it describes was
 retired on 2026-09-26 (see "Rebuild pointers")
-Last updated: 2026-11-28 (aligned 0x417190 CBuilding__Init, CWorld__Load, and CWorldMeshList__SpawnUnused per onslaught-decomp; earlier: 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (fixed pinned source line spans including Career.cpp:24-75 for all 43 level_structure rows, Career.cpp:93-111 for CCareerNode::Blank, thing.cpp:28-86, InitThing.cpp:68-87, and game.cpp:910-935; earlier: aligned 0x417190 CBuilding__Init, CWorld__Load, and CWorldMeshList__SpawnUnused per onslaught-decomp; 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
 Summary: Static admission of World 110's 40 serialized initial-object rows and of the bounded Unit, tree, Building and Feature construction inputs they feed, as the retired rebuild stage handled them; no runtime construction was observed.
 Verdict: until 2026-09-26, [Core](../INDEX.md#terms) admitted all 40 exact World-110 RLWD initial-object rows as one
 immutable ordered seed projection with closed type-specific tails. These are
@@ -292,7 +292,7 @@ their exact hashes were measured directly. No retail process was opened.
 | Startup precision request `[0x560cb1,0x560cc3)` | 18 | `38dcf78aa3dab9d5e661a8e7fbaabcbab0399decb645b9d088bed196a65eef42` |
 | Device environment `[0x52af00,0x52b754)` | 2,132 | `bf98f3c6884486a9f4d40fed2a60d1b21641ea622fa85eb2aaeddc99a1a60379` |
 
-Pinned GPL source `references/Onslaught/thing.cpp:27-89`, `references/Onslaught/InitThing.cpp:68-86`,
+Pinned GPL source `references/Onslaught/thing.cpp:28-86`, `references/Onslaught/InitThing.cpp:68-87`,
 `references/Onslaught/InitThing.h:76-109,360-369`, and `references/Onslaught/engine.h:22` supply the base lifecycle,
 initializer defaults and big-list threshold; Tree and MapWho sources are absent.
 
@@ -967,17 +967,17 @@ to World 110 is which of those rows survived. Pristine specimen `74154bfa…7750
 static reads, 2026-09-25; pinned `references/Onslaught/Career.cpp` and `references/Onslaught/game.cpp` agree where cited.
 
 - **Career table.** The retail level table at `0x00623e28` equals
-  `references/Onslaught/Career.cpp:24-60`. Row 0 is (world 100, lower child node 1 = world 110, no
+  `references/Onslaught/Career.cpp:24-75`. Row 0 is (world 100, lower child node 1 = world 110, no
   higher child, base world to update on primary completion 110, none on
   secondary). A fresh career marks every base thing as existing
-  (`CCareerNode::Blank`, `references/Onslaught/Career.cpp:91-109`: every bitmap word `0xffffffff`,
+  (`CCareerNode::Blank`, `references/Onslaught/Career.cpp:93-111`: every bitmap word `0xffffffff`,
   288 bits per node).
 - **Survivor list.** During a base load the ordinary Init loop appends one entry
   per BSWD row, in serialized order, to the world's base list at `world+0xc0`:
   a reader to the new object (`0x0050d015`), or a null entry for a skipped row
   (`0x0050d061`). The list index is therefore the BSWD row index.
 - **Level end.** `CGame::RestartLoopRunLevel` calls `FillOutEndLevelData`
-  (`0x0046d470`, at `0x0046e1cb`; `references/Onslaught/game.cpp:910-936`). Entry *i* becomes alive
+  (`0x0046d470`, at `0x0046e1cb`; `references/Onslaught/game.cpp:910-935`). Entry *i* becomes alive
   when its reader is non-null and the object's dying bit (`+0x2c` bit 2) is
   clear, otherwise dead.
 - **Career update.** Back in the front end, `CFrontEnd::Init` calls

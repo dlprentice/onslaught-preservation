@@ -156,7 +156,7 @@ persist through career/options files.
 
 `references/Onslaught/PCEngine.h:19` is `class CPCEngine : public CEngine`, exactly as `CDXEngine` is at `DXEngine.h:22`.
 
-This is not cosmetic. The table below lists `CPCEngine`'s own members over the abstract base, not features it adds on top of CDXEngine. A reader porting water reflections or the PatchManager LOD ladder must not go looking for CDXEngine behaviour underneath them. (Under `_DIRECTX` the pinned drop selects `CDXEngine`, not `CPCEngine` — `engine.h:229-233`.)
+This is not cosmetic. The table below lists `CPCEngine`'s own members over the abstract base, not features it adds on top of CDXEngine. A reader porting water reflections or the PatchManager LOD ladder must not go looking for CDXEngine behaviour underneath them. (Under `_DIRECTX` the pinned drop selects `CDXEngine`, not `CPCEngine` — `engine.h:229-232`.)
 
 ### PC-Specific Features (CPCEngine's own, not inherited from CDXEngine)
 

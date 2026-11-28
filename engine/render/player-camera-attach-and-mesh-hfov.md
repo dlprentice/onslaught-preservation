@@ -122,7 +122,7 @@ slot 0). Disassembled:
           ...       pos.Z -= bbox.Z
 ```
 
-matching `Camera.cpp:41-56` in the pinned reference source exactly. For the
+matching `Camera.cpp:42-57` in the pinned reference source exactly. For the
 Battle Engine the camera position is `mPos` with **no offset of any kind**, and
 `CThingCamera::GetOrientation` returns the thing's orientation unchanged.
 

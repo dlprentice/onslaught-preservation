@@ -578,7 +578,7 @@ guide below.
 - **After the pre-run.** These run before any frame is rendered, and none reaches a
   shared-stream draw:
   - every unit in `0x008550d0` starts its looping noise (`0x004f99b0`, the GPL
-    source's `StartPlayingInitNoise`, `references/Onslaught/game.cpp:1414-1420`);
+    source's `StartPlayingInitNoise`, `references/Onslaught/game.cpp:1415-1420`);
   - the level music starts when `0x00662dcc` is set (`0x0046e0ba`);
   - the loading screen is switched off (`0x0046e0c7`).
   Then `MainLoop` starts. Each pass runs `Update` (`0x0046efd7`) before `Render`, so

@@ -1,7 +1,7 @@
 # Class Hierarchies
 
 Status: active — quick reference for the source class hierarchy and thing types
-Last updated: 2026-11-06 (the absent CMonitor and CUnit definitions and the Direct3D 9 import stated; the IsA correction reduced to one sentence; the fork fetch step linked; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28 (fixed CThing declaration citation from forward declaration thing.h:63 to DECLARE_MULTI_INTERFACE_CLASS at thing.h:65; earlier: 2026-11-06 the absent CMonitor and CUnit definitions and the Direct3D 9 import stated; the IsA correction reduced to one sentence; the fork fetch step linked; earlier: links updated for the onslaught-preservation layout)
 Source: class relationships read from Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md).
 Summary: Source class hierarchy and thing-type lookup.
 
@@ -16,7 +16,7 @@ CMonitor (observer pattern)
                           └── CBattleEngine (player mech)
 ```
 
-`CMonitor` and `CUnit` have no definition in the pinned drop: `Monitor.h` and a unit header are absent, and `event.h:9` only forward-declares `CMonitor`. The `CUnit` link under `CActor` and the `CMonitor` link above `CThing` follow the synthesis's inheritance spine ([synthesis](stuart-source-synthesis.md#gameplay-inheritance-spine)). `thing.h:63` names no `CMonitor` base for `CThing` (only `IAudibleThing` and `IRenderableThing`), and `BattleEngine.h:72` names `CUnit` as the base of `CBattleEngine` through a macro whose definition is absent. The tree shows the intended hierarchy, not a checked one.
+`CMonitor` and `CUnit` have no definition in the pinned drop: `Monitor.h` and a unit header are absent, and `event.h:9` only forward-declares `CMonitor`. The `CUnit` link under `CActor` and the `CMonitor` link above `CThing` follow the synthesis's inheritance spine ([synthesis](stuart-source-synthesis.md#gameplay-inheritance-spine)). `thing.h:65` (`DECLARE_MULTI_INTERFACE_CLASS(CThing, IAudibleThing, IRenderableThing)`) names no `CMonitor` base for `CThing` (only `IAudibleThing` and `IRenderableThing`; `thing.h:63` is only the forward declaration `class CThing ;`), and `BattleEngine.h:72` names `CUnit` as the base of `CBattleEngine` through a macro whose definition is absent. The tree shows the intended hierarchy, not a checked one.
 
 ## Engine Chain
 

@@ -241,7 +241,7 @@ Levels are identified as multiplayer based on their world number:
 ### Detection Logic
 
 ```cpp
-// game.cpp:4011-4017
+// game.cpp:4011-4018
 BOOL CGame::IsMultiplayer() {
     if (mCurrentlyRunningLevel > 849 && mCurrentlyRunningLevel < 900) return TRUE;
     return FALSE;

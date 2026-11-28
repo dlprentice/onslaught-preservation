@@ -455,7 +455,7 @@ This explains why directly applying source code logic to Steam saves requires ca
 | `PCPlatform.cpp` | PC implementation - fonts, timing, input, registry |
 | `PCPlatform.h` | CPCPlatform class, key code constants |
 | `d3dapp.cpp` | CD3DApplication implementation (1929 lines) |
-| `d3dapp.h` | Class definition, data structures (217 lines) |
+| `d3dapp.h` | Class definition, data structures (216 lines) |
 | `D3DRes.h` | Menu resource IDs (referenced, not provided) |
 | `DX.H` | Platform routing (includes d3dapp.h for PC) |
 
@@ -483,10 +483,10 @@ owner or a free-list role.
 
 | Retail wrapper | DeviceObject slot | Independently distinguished source identity |
 | --- | --- | --- |
-| `0x005126f0` | 1 | `PCLTShell::InitDeviceObjects`, `ltshell.cpp:807–841`; literal at `0x0063dde8`, matching input-buffer allocation and active-flag writes |
-| `0x00512990` | 2 | `PCLTShell::RestoreDeviceObjects`, `ltshell.cpp:850–864`; shell slot 9 is called after device reset by `0x0052b760` |
-| `0x005129f0` | 3 | `PCLTShell::InvalidateDeviceObjects`, `ltshell.cpp:869–879`; shell slot 5 is called before reset by the same caller |
-| `0x00512b30` | 4 | `PCLTShell::DeleteDeviceObjects`, `ltshell.cpp:885–909`; clears/frees the same input-buffer fields, releases input objects and clears the active flag |
+| `0x005126f0` | 1 | `PCLTShell::InitDeviceObjects`, `ltshell.cpp:807–842`; literal at `0x0063dde8`, matching input-buffer allocation and active-flag writes |
+| `0x00512990` | 2 | `PCLTShell::RestoreDeviceObjects`, `ltshell.cpp:850–863`; shell slot 9 is called after device reset by `0x0052b760` |
+| `0x005129f0` | 3 | `PCLTShell::InvalidateDeviceObjects`, `ltshell.cpp:869–878`; shell slot 5 is called before reset by the same caller |
+| `0x00512b30` | 4 | `PCLTShell::DeleteDeviceObjects`, `ltshell.cpp:885–907`; clears/frees the same input-buffer fields, releases input objects and clears the active flag |
 
 Each inspected list dispatch supplies `ECX=node`, loads its vtable from `[node]`,
 pushes no explicit argument and advances through `[node+4]`. Ordinary callee
@@ -581,7 +581,7 @@ in ECX. The body itself reads neither argument nor receiver. Call pairs at
 use the result in texture diagnostics and dimension products divided by eight.
 This identifies the BPP helper role; it does not measure actual GPU allocation.
 
-Pinned `ltshell.h:330` and `ltshell.cpp:1723–1737` name `PCLTShell::GetBPP`.
+Pinned `ltshell.h:330` and `ltshell.cpp:1723–1738` name `PCLTShell::GetBPP`.
 The first source condition includes an un-compared `D3DFMT_Q8W8V8U8` term.
 That enum is 63, so the expression always takes the 32 result under the
 [documented Direct3D definition](https://learn.microsoft.com/en-us/windows/win32/direct3d9/d3dformat).

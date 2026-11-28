@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28 (clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; earlier: 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28 (fixed blank-boundary and truncated pinned-source line ranges across engine/audio/music/resource/memory/shell/CLI citations; earlier: clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -508,7 +508,7 @@ semantically grouped totals are larger. Other important selectors include
 The `DX*` layer is not Xbox-only:
 
 - `DX.H:5-13` routes PC to `ltshell.h` and Xbox to `XBOXDX.h`.
-- `engine.h:229-233` selects `CDXEngine` whenever `_DIRECTX` is defined.
+- `engine.h:229-232` selects `CDXEngine` whenever `_DIRECTX` is defined.
 - `DXEngine.cpp:7` owns the `_DIRECTX` body and contains explicit PC branches
   beginning at line 99.
 - `Frontend.h:298-302` selects `CDXFrontEnd` under `_DIRECTX`;
@@ -619,7 +619,7 @@ WinMain / PCLTShell
 - `game.cpp:246-409`: game initialization, event/script/particle/fear-grid
   setup, initial state, and three-second pre-run event;
 - `game.cpp:624-760`: resource/archive/world/player/controller load order;
-- `game.cpp:1260-1825`: restart, level run, viewports, and render coordinator;
+- `game.cpp:1260-1833`: restart, level run, viewports, and render coordinator;
 - `game.cpp:1836-2293`: model update, pause/audio behavior, interpolated render
   loop, timing/catch-up, and base-time repair.
 
@@ -648,12 +648,12 @@ The source favors one process-wide owner per major service, selected by target:
 
 | Global | Source type/selection | Role |
 | --- | --- | --- |
-| `GAME` | `CDXGame` under `_DIRECTX`, `CPS2Game` otherwise (`game.h:417-426`) | lifecycle, level, players, state, fixed update/render |
+| `GAME` | `CDXGame` under `_DIRECTX`, `CPS2Game` otherwise (`game.h:417-427`) | lifecycle, level, players, state, fixed update/render |
 | `ENGINE` | `CDXEngine` under `_DIRECTX`, `CPS2Engine` otherwise (`engine.h:229-239`) | viewports, scene/render coordination |
-| `PLATFORM` | `CPCPlatform`, `CPS2Platform`, or `CXBOXPlatform` (`Platform.h:40-54`) | system timer, input, fonts, process/flip/quit |
-| `FRONTEND` | `CDXFrontEnd` under `_DIRECTX`, PS2 alternative (`Frontend.h:298-304`) | frontend state machine and page ownership |
-| `SOUND` | PC/PS2/Xbox sound-manager implementation (`SoundManager.h:279-294`) | effects, samples, listener and device state |
-| `MUSIC` | PC/PS2/Xbox music implementation (`Music.h:108-122`) | song/playlist/fade state |
+| `PLATFORM` | `CPCPlatform`, `CPS2Platform`, or `CXBOXPlatform` (`Platform.h:40-55`) | system timer, input, fonts, process/flip/quit |
+| `FRONTEND` | `CDXFrontEnd` under `_DIRECTX`, PS2 alternative (`Frontend.h:298-302`) | frontend state machine and page ownership |
+| `SOUND` | PC/PS2/Xbox sound-manager implementation (`SoundManager.h:280-295`) | effects, samples, listener and device state |
+| `MUSIC` | PC/PS2/Xbox music implementation (`Music.h:109-124`) | song/playlist/fade state |
 | `EVENT_MANAGER` | `CEventManager` (`eventmanager.h:90`) | fixed-time scheduling |
 | `CAREER` | `CCareer` (`Career.h:211`) | campaign graph and persistent state |
 | `MEM_MANAGER` | DirectX or PS2 memory manager (`MemoryManager.h:429-439`) | custom heap routing |
@@ -1708,9 +1708,9 @@ not equivalent to leaving the normal follow camera active after player death.
 
 `CEngine` is the platform-neutral owner of cameras, viewports, landscape,
 water, lights, sky cube, global meshes, hit/cloak textures, render toggles, and
-resource serialization (`engine.h:55-225`). It is not a complete renderer by
+resource serialization (`engine.h:56-227`). It is not a complete renderer by
 itself. The active `_DIRECTX` branch includes `DXEngine.h` and declares the
-global `CDXEngine ENGINE` (`engine.h:228-233`).
+global `CDXEngine ENGINE` (`engine.h:229-232`).
 
 Two sibling implementations exist in the drop:
 
@@ -1746,8 +1746,8 @@ PreRender → Render(viewpoint...) → PostRender
 CDXEngine::ShutDown → CEngine::Shutdown
 ```
 
-The base initializer is at `engine.cpp:104-191`; the DirectX extension is at
-`DXEngine.cpp:150-202`; resource resolution is at `engine.cpp:194-224` and
+The base initializer is at `engine.cpp:104-190`; the DirectX extension is at
+`DXEngine.cpp:150-204`; resource resolution is at `engine.cpp:194-224` and
 `DXEngine.cpp:207-221`; teardown is at `engine.cpp:69-100` and
 `DXEngine.cpp:90-110`.
 
@@ -1899,7 +1899,7 @@ cooperation, and configures a stereo 44,100 Hz, 16-bit primary buffer
   language-dependent flag is active;
 - reads PCM through the absent `CWaveSoundRead`;
 - creates mono, 44,100 Hz, 16-bit secondary buffers
-  (`pcsoundmanager.cpp:151-223`).
+  (`pcsoundmanager.cpp:151-222`).
 
 The source carries commented-out DirectSound3D listener/buffer updates.
 Its live PC path sets pan, caps pitch multiplication at 1.0, sets frequency
@@ -1942,7 +1942,7 @@ The drop defines:
 - queued fade-to-zero track changes;
 - per-frame target-volume motion in steps of five;
 - automatic next/random/selection behavior when a device track finishes
-  (`Music.h:8-106`, `Music.cpp:111-303,306-455`).
+  (`Music.h:8-106`, `Music.cpp:111-302,306-456`).
 
 The selection table is finite:
 
@@ -1953,7 +1953,7 @@ The selection table is finite:
 | Tutorial | track 3 |
 | Stealth / in-game | demo track 0; otherwise `(rand() >> 8) % 8`, with 7 remapped to 9 |
 
-See `Music.cpp:460-548`. Non-Xbox directory loading requests both `mp3` and
+See `Music.cpp:460-553`. Non-Xbox directory loading requests both `mp3` and
 `wav`; Xbox requests `wma` (`:366-382`). The saved normalized music volume is
 converted to the device's 0..127 domain using
 `1 - tan((1-vol)*1.38)/tan(1.38)` on non-PS2 targets
@@ -2031,7 +2031,7 @@ negative formatted numbers.
 The `LVLR` version written and required is 103. `AYAD` records the compile-time
 sizes of `CTEXTURE`, `CMesh`, `CMeshPart`, `CHeightField`, and (non-PS2)
 `CVertexShader`, plus the source static-shadow switch
-(`ResourceAccumulator.cpp:43-55,322-353,870-943`). A same-version file can
+(`ResourceAccumulator.cpp:43-54,322-353,870-944`). A same-version file can
 still be ABI-incompatible if those source object sizes differ.
 
 The top-level tag vocabulary emitted or recognized by the supplied code is:
@@ -2070,13 +2070,13 @@ downsampling, shadow palette, swizzling, and paging inhibition
 (`ResourceAccumulator.h:18-31`). On Xbox level builds, the accumulator
 repeatedly drops a mip from the largest eligible texture until its computed
 texture budget fits, with `meshtex\be_texb.tga` deliberately selected first
-when applicable (`ResourceAccumulator.cpp:388-493`).
+when applicable (`ResourceAccumulator.cpp:389-497`).
 
 ### Buffered file I/O
 
 `CStorage` itself is an empty target selector whose actual `PCStorage`,
 `PS2Storage`, and `XBOXStorage` implementations are all absent
-(`storage.h:4-24`). The concrete I/O present in the DirectX branch is
+(`storage.h:4-25`). The concrete I/O present in the DirectX branch is
 `CDXMemBuffer`:
 
 - default read block: 64 KiB;
@@ -2128,12 +2128,12 @@ The memory layer is a segregated, tagged heap rather than ordinary untracked
   and dumps;
 - `CDXMemoryManager` routes selected types to general, sound, thing,
   texture-data, vertex-buffer-data, and temporary heaps
-  (`MemoryManager.h:200-375`, `MemoryManager.cpp:249-1612`,
+  (`MemoryManager.h:200-371`, `MemoryManager.cpp:249-1616`,
   `DXMemoryManager.cpp:27-392`).
 
 `USE_THING_HEAP` gives 10,000 KiB in debug and 3,500 KiB otherwise, with 200
 KiB “nearly full” and 10 KiB “full” thresholds
-(`MemoryManager.h:11-29`). The DirectX manager routes weapons, AI,
+(`MemoryManager.h:12-30`). The DirectX manager routes weapons, AI,
 active-readers, navigation, explosions, guides, collisions, deletion callback
 lists, general volumes, render things, motion controllers, and map-who entries
 to that heap (`DXMemoryManager.cpp:104-132`).
@@ -2162,7 +2162,7 @@ The supplied low-level containers explain many source idioms:
 - `CArray<T>` owns a resizable heap array;
 - `CSArray<T,N>` is inline fixed storage;
 - `COSet<T>` layers entry count and iterator state over `CArray`
-  (`Array.h:11-92`);
+  (`Array.h:11-90`);
 - `GenericSPtrSet` is a linked pointer set with an optional fixed node pool,
   dynamic overflow nodes, add/append/remove/contains/index, and iterator
   wrappers (`SPtrSet.h`, `SPtrSet.cpp`);
@@ -2181,7 +2181,7 @@ and source copy behavior can affect event and gameplay results.
 `PCLTShell::MainLoop` (`ltshell.cpp:489-575`). The shell owns the D3D8 window
 and device, DirectInput keyboard/joysticks, up to four joypads, force feedback,
 render-state mirrors, screenshots, and system-message dispatch
-(`ltshell.h:10-286`, `ltshell.cpp:579-1820`).
+(`ltshell.h:10-286`, `ltshell.cpp:579-1819`).
 
 `CPCPlatform` adapts game-facing process/flip, timing, input, rumble, viewport,
 font-resource, prompt, and registry operations (`PCPlatform.cpp:22-506`). Its
@@ -2191,11 +2191,11 @@ registry owner is:
 HKEY_CURRENT_USER\Software\Lost Toys\Battle Engine Aquila
 ```
 
-and the source uses a volatile key (`PCPlatform.cpp:464-501`). Registry
+and the source uses a volatile key (`PCPlatform.cpp:464-503`). Registry
 behavior is source-lineage evidence only until matched against Steam.
 
 `CCLIParams` has 40 ordinary data members before target/dev/demo conditional
-members (`CLIParams.h:9-64`). Its raw-string parser has nominal storage for 30
+members (`CLIParams.h:10-69`). Its raw-string parser has nominal storage for 30
 space-separated 256-byte parameter rows, but its guards permit writes to
 `parms[30]` and `parms[*][256]`; these are dimensions, not safe accepted
 limits. It has no quote/escape grammar and walks one large case-insensitive
@@ -2206,7 +2206,7 @@ is not a supported retail launch contract.
 
 `d3dapp.*` and `EditorD3DApp.*` provide mutually guarded parallel D3D8
 framework bases; `PCLTShell` chooses between them under `EDITORBUILD2`
-(`ltshell.h:52-57`, `ltshell.cpp:48-53`). `InitThing.cpp` similarly contains
+(`ltshell.h:52-57`, `ltshell.cpp:48-52`). `InitThing.cpp` similarly contains
 both normal factory/initialization work and editor-only Save/Load work. A
 single guarded region must never be used to label an entire unit
 “editor-only.” Conversely, `CEditorD3DApp::Run` begins inside a block comment
@@ -2225,7 +2225,7 @@ intent selectively, not evidence that Steam executes the same defect.
 | `engine.cpp:648-695` | engine resources nest an `ENGN` chunk, count 7, seven map textures, then `MAP` | preserve nested framing when reading this source format |
 | `DXEngine.cpp:869-878` | selected DX body draws ordinary water only when `mRenderReflections` is false and contains no replacement reflection render call there | selected source reflection toggle can suppress water; old `PCEngine` reflection code is not the active lane |
 | `DXEngine.cpp:1315,1336` | viewport copies use `sizeof(mCurrentViewpoint)` rather than `sizeof(mCurrentViewport)` | only four bytes are copied in the source text; do not silently call that retail behavior |
-| `FEPGoodies.cpp:393-435,1906-1949` | the grid omits valid indices 71..73 and emits 232 for a 232-entry transition array | last-FMV selection can access one past the source array; recover retail behavior before copying the topology |
+| `FEPGoodies.cpp:393-438,1906-1949` | the grid omits valid indices 71..73 and emits 232 for a 232-entry transition array | last-FMV selection can access one past the source array; recover retail behavior before copying the topology |
 | `SoundManager.cpp:669-756` | one bubble-sort pass orders events, then PC admits three quarters of device channels—24 of 32 | priority/channel behavior needs its own parity test |
 | `SoundManager.cpp:1495-1535` | empty SFX lines can underflow `line[strlen(line)-1]`; names are copied into fixed fields with `strcpy` | use bounded, validated parsing |
 | `pcsoundmanager.cpp:25-30` | `mWavData` allocated with `new[]` is released through scalar `delete` macro | source memory-management defect; never reproduce it |
@@ -2241,8 +2241,8 @@ intent selectively, not evidence that Steam executes the same defect.
 | `DXMemBuffer.cpp:318-327` | `mCRCDataUpTo` increments even when the disabled CRC path leaves it null | undefined source pointer arithmetic; no semantic behavior to preserve |
 | `DXMemBuffer.cpp:599-605` | write close calls `fclose(mCRCFile)` without a null guard | handle optional sidecars safely |
 | `MemoryManager.cpp:371-391,568-603` | heap initialization shifts the `malloc` pointer to align it, later frees the shifted pointer, and records pre-alignment `aSize` as free size | replace the allocator; its ownership pointer and statistics are unsound |
-| `MemoryManager.cpp:1147-1151` | `CMemoryHeap::FreeAll` is a false-returning stub | it supplies no reclamation contract |
-| `MemoryManager.cpp:1573-1610` | `FindLargestFree` dereferences the initial free node; `FindSmallestFree` returns null with its algorithm commented | diagnostic/query names overstate implementation |
+| `MemoryManager.cpp:1147-1150` | `CMemoryHeap::FreeAll` is a false-returning stub | it supplies no reclamation contract |
+| `MemoryManager.cpp:1573-1616` | `FindLargestFree` dereferences the initial free node; `FindSmallestFree` returns null with its algorithm commented | diagnostic/query names overstate implementation |
 | `DXMemoryManager.cpp:93` | PC sound heap size is `30*1024*1025 + 512*1024` | exact source value is 32,012,288 bytes ≈ 30.53 MiB and strongly resembles a 1025 typo |
 | `DXMemoryManager.cpp:151-159` | shutdown closes the default heap and only Xbox texture heap, not dump/thing/sound heaps | source teardown is incomplete |
 | `DXMemoryManager.cpp:221-243` | `DoesExist` returns true for an invalid header and deliberately null-dereferences a freed valid block | never port this predicate; current safe identity must own validity |
@@ -2251,7 +2251,7 @@ intent selectively, not evidence that Steam executes the same defect.
 | `Array.h:11-49` | dynamic array resizing is raw byte reallocation; release indexing is unchecked | safe only for very narrow types; managed containers intentionally supersede it |
 | `Array.h:21` | assignment copies exactly the destination's current size without resizing or checking the source | do not preserve this asymmetric out-of-range copy contract |
 | `CLIParams.cpp:85-135,390-404` | fixed token arrays, no quoting, unchecked value increments, unbounded argv concatenation | current launch parsing must be bounded and explicit |
-| `ltshell.cpp:1089-1105,1259-1260` | joystick callback writes `pJoystick[mJoypads]` before later clamping count to four | more than four devices can overwrite the source array |
+| `ltshell.cpp:1089-1107,1259-1260` | joystick callback writes `pJoystick[mJoypads]` before later clamping count to four | more than four devices can overwrite the source array |
 | `ltshell.cpp:1213-1310` | ordinary startup rejects zero joypads outside selected dev/resource modes | source internal-PC input assumptions are not a Steam/rebuild UX contract |
 
 Other source facts in the same category include x86 pointer-to-`UINT`

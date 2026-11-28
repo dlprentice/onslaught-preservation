@@ -317,7 +317,7 @@ Player weapons against a 1.0-life drone:
 
 Aquila Prototype's jet list is Mech Vulcan Cannon then Missile Pod (configuration
 offsets `0x340`, `0x353`). `CBattleEngineJetPart::ResetConfiguration` creates every
-configured jet weapon with no career gate (`references/Onslaught/BattleEngineJetPart.cpp:976-1000`), and
+configured jet weapon with no career gate (`references/Onslaught/BattleEngineJetPart.cpp:977-1002`), and
 `LevelScript.msl` disables the Missile Pod only in the abort handler (`:357`).
 
 ### Missile Pod locks

@@ -1,7 +1,7 @@
 # CCareer__GetGradeForWorld
 
 Status: active function note
-Last updated: 2026-11-28 (aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added, band table made half-open to match the source, placeholder named, pasted code described in words; earlier: removed private-evidence references)
+Last updated: 2026-11-28 (corrected caller attribution to Career.cpp Goodie unlock checks rather than mission select, and expanded GetGradeFromRanking citation from Career.cpp:1178-1195 to 1178-1202; earlier: aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; 2026-11-06 Specimen line added, band table made half-open to match the source, placeholder named, pasted code described in words; earlier: removed private-evidence references)
 Summary: `GRADE` (earlier `CCareer__GetGradeForWorld`) at `0x0041c330`: the letter grade for one world.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
@@ -42,7 +42,7 @@ output byte and returns that pointer. Stuart's source declares the same helper a
 `CGrade GRADE(int world_num)`, returning the grade by value.
 
 ## Grade Calculation
-From the source (`references/Onslaught/Career.cpp:1178-1195`, `CCareer::GetGradeFromRanking`): a ranking of exactly 1 gives S; zero or less gives E; any other ranking gives D minus the rounded-down value of four times the ranking, so the letters run D, C, B and A as the ranking rises from zero to just below 1.
+From the source (`references/Onslaught/Career.cpp:1178-1202`, `CCareer::GetGradeFromRanking`): a ranking of exactly 1 gives S; zero or less gives E; any other ranking gives D minus the rounded-down value of four times the ranking, so the letters run D, C, B and A as the ranking rises from zero to just below 1.
 
 | Grade | Float Range |
 |-------|-------------|
@@ -55,8 +55,8 @@ From the source (`references/Onslaught/Career.cpp:1178-1195`, `CCareer::GetGrade
 
 ## Notes
 - Retail helper writes one grade byte into `out_grade` and returns `out_grade`
-- Source-equivalent role matches `GRADE(int world_num)` (returns `CGrade` by value)
-- Used by mission select screen for grade display
+- Source-equivalent role matches `GRADE(int world_num)` (returns `CGrade` by value; when the world is not complete it passes `-9999` to `GetGradeFromRanking`, yielding `'E'`, `onslaught-decomp` `src/Career.cpp:689-705`)
+- Called exclusively inside `Career.cpp` (directly and via `GRADE_OR_EVO`) by `CCareer::UpdateGoodieStates` to evaluate Goodie grade requirements; the mission select screen (`CFEPLevelSelect::Render`, `onslaught-decomp` `src/FEPLevelSelect.cpp:372-382`) reads `node->mRanking` directly and calls `CCareer::GetGradeFromRanking` instead
 
 ## Related Functions
 - [CCareer__GetGradeFromRanking](CCareer__GetGradeFromRanking.md) - Core conversion logic
