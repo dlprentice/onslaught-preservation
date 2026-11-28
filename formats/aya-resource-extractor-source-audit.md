@@ -3,7 +3,7 @@
 Status: active source/history/removed-release audit; format claims remain bounded by
 current corpus and retail evidence
 Date: 2026-08-22
-Last updated: 2026-11-28 (updated collision and skinning follow-ups to reflect the current static contracts)
+Last updated: 2026-11-28 (synced contract classification tally and TEXB lane consumer evidence with aya-resource-extractor-contract.tsv and cmsh-fields.md; earlier: updated collision and skinning follow-ups to reflect the current static contracts)
 Verdict: **Stuart intentionally published the extractor implementation and its
 reverse-engineered format assumptions. Nothing in the removed release proves
 that original Battle Engine Aquila source was published. No extra named
@@ -168,8 +168,8 @@ not just format names:
   static object, no bone/animation export, incomplete model coverage, PC-only
   operation, and untested Steam equivalence (`README.md:14-35`).
 
-The 92-row contract classifies **24 currently corroborated**, **39 current-tool
-stronger**, **19 export-only**, **6 unknown**, **1 extractor-only**, and **3
+The 92-row contract classifies **25 currently corroborated**, **40 current-tool
+stronger**, **19 export-only**, **4 unknown**, **1 extractor-only**, and **3
 contradicted** claims. Every first-party parsing/export assumption identified in
 all 40 routines has a row; no row is unclassified.
 
@@ -206,14 +206,14 @@ all 40 routines has a row; no row is unclassified.
    [mesh-resource contract](../engine/render/mesh-resource-render-static-contract.md#serialized-bone-payload-dimensions--september-30).
    No new shipped asset or successful runtime load was inspected; rebuild parser
    support remains separate work.
-7. **Several comments remain hypotheses.** TEXB's first 20 bytes are not proved
-   “used region and scale”; serialized skipped words are not proved pointers;
+7. **Several comments remain hypotheses.** Serialized skipped words are not proved pointers;
    repeated BBOX is not proved an exporter bug; and the guncrab memory-saving
    story is an example, not universal ownership evidence.
-8. **The part chain and animation frame count have retail consumers.** The mesh-part loader
+8. **The part chain, animation frame count, and TEXB lanes have retail consumers.** The mesh-part loader
    resolves the `NMIC` index through `CMesh::GetPart` into `mNextMeshPartInChain`. The
    `CMSP+0xB4` field is `mNumAFrames`, which controls the number of position sets read.
-   See [`src/mesh.h:150–156`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mesh.h#L150-L156), [`src/MeshPart.cpp:1494–1527`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1494-L1527).
+   `TEXB`'s leading payload is five `f32` lanes (`mTextureBlend`, `mTextureU`, `mTextureV`, `mTextureUScale`, `mTextureVScale`) of `CMST.mFrames` values each (20 bytes only when `mFrames == 1`), read by `CMesh::Deserialize` and applied to `MESH_ALPHA` and texture UV offset/scale in `CDXMeshVB::Render` (`0x0054d530`); PC texture-mode composition in `Activate` remains open.
+   See [`src/mesh.h:150–156`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mesh.h#L150-L156), [`src/MeshPart.cpp:1494–1527`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1494-L1527), [`src/mesh.cpp:1716–1725`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mesh.cpp#L1716-L1725), and [`src/DXMeshVB.cpp:700–724`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXMeshVB.cpp#L700-L724).
 9. **Legacy texture lookup is incomplete.** The extractor tries only
    `A1R5G5B5` then `A8R8G8B8`; the measured shelf has five source-format suffixes ([aya-asset-format.md](aya-asset-format.md#path-convention)).
    Current shelf indexing is stronger than manufacturing two-name precedence.

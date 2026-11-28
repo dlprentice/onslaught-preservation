@@ -2,7 +2,7 @@
 
 Status: active bounded animation, position-skinning, and authored-usage contract
 Date: 2026-08-23
-Last updated: 2026-11-28 (aligned CRTCutscene__GetMovieCameraPosition name per onslaught-decomp; earlier: 2026-11-21 replaced private example output path with generic placeholder)
+Last updated: 2026-11-28 (resolved CMSP+0xB4 mNumAFrames loader/renderer consumers against onslaught-decomp; earlier: aligned CRTCutscene__GetMovieCameraPosition name per onslaught-decomp; earlier: 2026-11-21 replaced private example output path with generic placeholder)
 Verdict: the loose CMSH meshes store part tracks with pose tables, frame maps, bone arrays and camera field-of-view values, as the sections below measure. Most numeric LVLR `MESH` rows join by authored name to loose meshes, and the rest each own an anonymous embedded CMSH. The WRES/physics join connects each definition-bearing placement it covers to exactly one named level row and one loose CMSH. The loose MSL files contain active `PlayAnimation*` calls, and the calls that join to placements through script strings are described below. The focused matrix-palette pass additionally closes the released position blend. These remain storage and authored-reference contracts, not proof that every named track is scheduled or rendered.
 Evidence: MEASURED — `tools/cmsh_animation_usage_census.py` parsed and
 hash-verified 213 meshes, 66 numeric LVLR archives, 733 MSL files, and
@@ -79,11 +79,7 @@ all 129 all-closing placements are active, but so are 1,142 non-closing and
 2,758 static placements. Active state alone therefore does not generalize the
 Level 100 playback decision.
 
-`CMSP+0xB4` (`aFrames`) probably counts the position sets of the older mesh format's
-per-vertex position array: the grammar multiplies that array by it ([cmsh-fields.md](cmsh-fields.md#grammar)).
-That meaning is not established. The loader reads the array only when the part has positions of
-its own, and no installed PC part does. Its value population here is **0=1,987, 1=1,760, 2=27**,
-which refutes a simple visible-key-count label (see [Open questions](#open-questions-and-cheapest-falsifiers)).
+`CMSP+0xB4` (`aFrames`, `CMeshPart::mNumAFrames` at [`src/mesh.h:156`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/mesh.h#L156)) counts the per-vertex position sets of the older mesh format: `CMeshPart::Deserialize` (`0x004b27a0`, [`src/MeshPart.cpp:1428, 1495–1500`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1428-L1500)) passes it to `InitMemory` and reads `mNumAFrames` arrays of `mNumPVertices` vectors when `mNumPVertices > 0` ([cmsh-fields.md](cmsh-fields.md#grammar)), and [`CMeshRenderer::RenderPart`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshRenderer.cpp#L277) and [`CDXMeshRenderer`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXMeshRenderer.cpp#L369) check `mNumAFrames > 1`. Because every installed PC part has `mNumPVertices == 0`, the loader reads no position-set chunk on PC. Its value population here is **0=1,987, 1=1,760, 2=27**, which refutes a simple visible-key-count label.
 
 The format stores no frame rate as such. Each animation mode in the mesh's `CAMD` table
 stores a rate: the share of the mode played per game tick. The game ticks at 20 Hz, so a
@@ -256,9 +252,6 @@ The test file has 47 test methods at commit 843c86e. The 37 synthetic tests cove
   during one mesh load, then join each 0x24-byte record to the frame interval the
   render-frame path selects. A name lookup alone does not locate the table's
   serialized owner.
-- **`aFrames`:** join `CMSP+0xB4` to the exact `CMeshPart__Deserialize` branch
-  and one downstream reader; its current distribution refutes a simple visible-
-  key-count label.
 - **Remaining skinning:** obtain a raw 48-byte runtime VB comparison and observe
   one infantry draw. Position weights, typed palette order, released normal
   dataflow, and the two Sentinel runtime instances are closed by the two focused

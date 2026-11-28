@@ -1,7 +1,7 @@
 # Rendering
 
 Status: active — folder index
-Last updated: 2026-11-28 (corrected the battle-line renderer summary)
+Last updated: 2026-11-28 (aligned DXBattleLine and DXPalletizer folder-index summaries)
 Summary: Render resources, trees, patches, palettes, particles, view distance, LOD constants and the default Direct3D state.
 
 ## Folders
@@ -15,7 +15,7 @@ Summary: Render resources, trees, patches, palettes, particles, view distance, L
 | Document | Summary |
 | --- | --- |
 | [DXBattleLine.cpp Function Mappings](DXBattleLine.md) | the HUD battle-line renderer: its texture-backed object, terrain heightmap sampling, mesh triangulation, marker vertices and three fallback render methods. |
-| [DXPalletizer.cpp - Function Mappings](DXPalletizer.md) | the nine-function octree colour quantiser that converts 32-bit textures to 8-bit palettised ones, its node layout, nearest-colour rule and console swizzle tables. |
+| [DXPalletizer.cpp - Function Mappings](DXPalletizer.md) | the nine-function octree colour quantiser that converts 32-bit BGRA textures to 8-bit palettised ones, its node layout, nearest-colour rule and PS2 GS swizzle tables. |
 | [DXParticleTexture.cpp Function Mappings](DXParticleTexture.md) | the particle-texture objects, their global list, and the engine-side particle bundle helpers that create, restore, render and destroy them. |
 | [DXPatchManager.cpp](DXPatchManager.md) | retained patch-manager analysis; the Engine shutdown receiver is re-derived from pristine bytes, while other historical claims remain to audit. |
 | [DXTrees.cpp - Function Mappings](DXTrees.md) | the fast tree batch: two card buffers built from the map, how a destroyed tree is hidden, and the fast/close selection facts the rebuild uses. |

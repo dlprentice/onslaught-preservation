@@ -1,7 +1,7 @@
 # CMSH `CPOS` / `CORI` identity — settled from the bytes
 
 Status: settled for the CPOS/CORI cache identity; the fields under Not decoded remain open
-Last updated: 2026-11-28 (aligned the PBKT sibling with the collision-grid loader and unpacking evidence; earlier: updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned the CMSP+0xB4 mNumAFrames sibling with CMeshPart::Deserialize and the PBKT sibling with the collision-grid loader and unpacking evidence; earlier: updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
 Summary: `CPOS` and `CORI` are a derived model-space composition cache, not an independent animation track.
 Evidence class: static byte decode of user-supplied retail `.msh.aya` inputs.
 Nothing was launched. No retail file was modified.
@@ -112,8 +112,8 @@ offset from the part origin.
 - The fourth float in each `HORI` / `CORI` row. Zero on the meshes inspected
   closely, non-zero elsewhere; no consumer identified.
 - The fourth float in each `HPOS` / `CPOS` record.
-- `aFrames` (`CMSP+0xB4`), which takes values 0, 1 and 2 across the 3,774 parts
-  of the corpus with no chunk confidently associated with it.
+- `aFrames` (`CMSP+0xB4`, `CMeshPart::mNumAFrames`), which takes values 0, 1 and 2 across the 3,774 parts
+  of the corpus. Retail `CMeshPart::Deserialize` ([`src/MeshPart.cpp:1428, 1495–1500`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1428-L1500)) uses it as the count of per-vertex position sets read when `mNumPVertices > 0`, and [`CMeshRenderer::RenderPart`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshRenderer.cpp#L277) and [`CDXMeshRenderer`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXMeshRenderer.cpp#L369) check `mNumAFrames > 1`; because every installed PC part has `mNumPVertices == 0`, no position-set chunk is emitted in the PC corpus.
 - `PBKT`, the collision-grid wrapper consumed by `CPolyBucket::Load`. The [collision-grid contract](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays)
   records the array layouts and the `PBPP` unpacking formula. The runtime comparison is still open.
 - Whether the released engine *plays* any given static-object track

@@ -253,7 +253,7 @@ CDataType                    (base class)
 | 0x0052f570 | CThingPtrDataType__dtor | Unregisters the reader from the monitored thing when present |
 
 The `mThing` member is a non-owning `CActiveReader<CThing>`. It registers with the thing's `CMonitor`,
-which clears the reader on shutdown or destruction. See [`src/MissionScript/DataType.h:165–181`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/DataType.h#L165-L181), [`src/activereader.h:15–40`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/activereader.h#L15-L40), [`src/Monitor.h:21–34`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.h#L21-L34), [`src/Monitor.cpp:9–29`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.cpp#L9-L29).
+which clears the reader on shutdown or destruction. See [`src/MissionScript/DataType.h:165–181`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MissionScript/DataType.h#L165-L181), [`src/activereader.h:11–41`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/activereader.h#L11-L41), [`src/Monitor.h:21–34`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.h#L21-L34), [`src/Monitor.cpp:9–30`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/Monitor.cpp#L9-L30).
 
 The `0x0052f430` row's earlier labels (`CStringDataType__Print`, then `CThingPtrDataType__Print`) are recorded in the [Name corrections](#name-corrections--2026-07-28) table above.
 
@@ -303,6 +303,7 @@ All data types use `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation with:
    - `+0x40` = `GetThing()`
    - `+0x44` = `GetPosition()`
    - `+0x48` = `Clone()`
+   - `+0x4c` = `GetType()`
 
 3. **Exception handling** - All functions set up SEH (Structured Exception Handling) via ExceptionList manipulation
 

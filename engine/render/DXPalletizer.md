@@ -31,7 +31,7 @@ The argument types and layout are in the published [`src/DXPalletizer.h:9–75`]
 
 ## Overview
 
-DXPalletizer builds a colour tree from 32-bit BGRA pixels and outputs 8-bit indices with an RGBA palette. See [`src/DXPalletizer.cpp:258–274`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L258-L274) and [`src/DXPalletizer.cpp:314–331`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L314-L331).
+DXPalletizer builds a colour tree from 32-bit BGRA pixels and outputs 8-bit indices with an RGBA palette. See [`src/DXPalletizer.h:10–16`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.h#L10-L16), [`src/DXPalletizer.cpp:258–275`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L258-L275), [`src/DXPalletizer.cpp:298`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L298), [`src/DXPalletizer.cpp:314–331`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L314-L331) and [`src/DXPalletizer.cpp:355–370`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L355-L370).
 
 The system uses:
 - **Octree data structure** - 16-entry child nodes (2^4 for RGBA bit levels)
@@ -73,7 +73,7 @@ The system uses:
    quantisation and then fills that half with darkened colours.
 6. Exports the palette with the PS2 GS CLUT block swizzle when the final palette has 256 entries and either
    `swizzle` or `swizzle_palette` is set. The twelfth parameter, `swizzle_palette`, can request this independently
-   of index swizzling. See [`src/DXPalletizer.cpp:254–256`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L254-L256) and [`src/DXPalletizer.cpp:325–369`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L325-L369).
+   of index swizzling. See [`src/DXPalletizer.cpp:254–256`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L254-L256) and [`src/DXPalletizer.cpp:325–370`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L325-L370).
 
 **Memory allocations:**
 - Line 0xee (238): Octree root node - 0x54 bytes
@@ -146,7 +146,7 @@ Takes the palette buffer.
 **Algorithm:**
 - Recursively walks octree
 - For each node with assigned index (index >= 0):
-  - Writes RGBA colour to `paletteBuffer[index * 4]`
+  - Writes RGBA colour to `palette[mIndex]` (byte offset `mIndex * 4`)
 - Iterates all 16 children recursively
 
 ---
@@ -188,7 +188,7 @@ Takes the width, the height, the source indexed pixels and the output buffer.
 **Algorithm:**
 - Validates dimensions are powers of 2 (up to 1024)
 - Copies up to 128×64 source texels at a time into a 128×64 workspace and calls `CDXPalletizer::SwizzleBlock` on it.
-- Copies the corresponding swizzled region to the destination. See [`src/DXPalletizer.cpp:499–565`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L499-L565).
+- Copies the corresponding swizzled region to the destination. See [`src/DXPalletizer.cpp:499–568`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L499-L568).
 
 ---
 
@@ -199,7 +199,7 @@ Takes the width, the height, the source indexed pixels and the output buffer.
 Takes the block width (up to 128), the block height (up to 64), the source block and the output block. Processes 16×16 sub-blocks when both dimensions are at least 16, or falls back to 4-row strips using the small-texture swizzle table when width or height is below 16.
 
 The block swizzle uses `sBlock8` for destination block coordinates, `sBlockOrder` for source block order,
-`sColumnSwizzle` within blocks and `sSmallSwizzle` for the four-row path. See [`src/DXPalletizer.cpp:406–486`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L406-L486).
+`sColumnSwizzle` within blocks and `sSmallSwizzle` for the four-row path. See [`src/DXPalletizer.cpp:406–492`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXPalletizer.cpp#L406-L492).
 
 ---
 
@@ -264,7 +264,7 @@ CDXPalletizer__Palletize
 ## Related Files
 
 `CDXLandscape::BuildTextureCache` (`0x00547860`) is the sole retail caller. It builds the PS2 landscape
-texture cache with 256 palette entries and index swizzling enabled. See [`src/DXLandscape.cpp:1610–1653`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXLandscape.cpp#L1610-L1653).
+texture cache with 256 palette entries and index swizzling enabled. See [`src/DXLandscape.cpp:1610–1661`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXLandscape.cpp#L1610-L1661).
 
 ---
 
