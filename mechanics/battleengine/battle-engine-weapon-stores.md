@@ -1,7 +1,7 @@
 # Battle Engine weapon stores, charge and firing state
 
 Status: active static contract for the rebuild's player weapons
-Last updated: 2026-11-06 (player-visible effects moved to open questions; source commits named at each citation; pinned-source citations name `references/Onslaught/`; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (corrected pinned source line citations for weapon charge/fire routing to Player.cpp:391–400, PCController.h:21–26, and PCController.cpp:80–84; earlier: 2026-11-06 player-visible effects moved to open questions; source commits named at each citation; pinned-source citations name `references/Onslaught/`; earlier: neutral evidence wording)
 Summary: the Aquila's ammo and heat stores, when a shot spends them, cooling, the
 Missile Pod and Pulse Cannon Pod charge law, what an empty store blocks, and what
 `IsFiring` counts.
@@ -494,7 +494,7 @@ SHA-256 `68ce70188a87fb5448ae9ee668d1778d3895218d49a679ac350368d955b31923`,
 plus `control-binding-bodies-v1.json` and the Player caller packet in that
 owner. This pass did not launch the game, inspect current settings or measure
 input cadence. Source comparisons use `references/Onslaught/Controller.cpp:148,258–315,443–486`,
-`references/Onslaught/PCController.h:21`, `references/Onslaught/PCController.cpp:80` and `references/Onslaught/Player.cpp:390` at source commit
+`references/Onslaught/PCController.h:21–26`, `references/Onslaught/PCController.cpp:80–84` and `references/Onslaught/Player.cpp:391–400` at source commit
 `5352a81cdb838b145a57f7febc5d9fc4b0129ebb` (the snapshot named in the September 27
 walker recheck); raw retail dispatch decides where they differ.
 

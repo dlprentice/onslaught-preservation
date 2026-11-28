@@ -185,7 +185,7 @@ and returns that patch; returns null when the pool is exhausted.
 
 ## Vtables
 
-### CDXPatch vtable at 0x005e5114
+### CLandscapeVB (formerly CDXPatch) vtable at 0x005e5114
 
 Per `onslaught-decomp` (`config/classes.tsv`), `CLandscapeVB` at `0x005e5114` has exactly 5 slots (`+0x00`..`+0x10`):
 

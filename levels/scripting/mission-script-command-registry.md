@@ -173,7 +173,7 @@ The suffixes on current evidence:
 
 The correction is therefore the five-row replacement with the registry's script-facing vocabulary. It does not claim that every old suffix described an absent mechanism. Under the naming convention, `WithPriority` still loses to the shipped Tier-2 command names.
 
-### `CMessage__ctor_base` recovered — and it settles the voice question
+### `CMessage__ctor` (earlier `CMessage__ctor_base`) recovered — and it settles the voice question
 
 `0x004B6E50` (`CMessage::CMessage(WCHAR *name, WCHAR *text, int string_id, float delay, CThing *speaker, CScheduledEvent *event, int priority)`), 191 bytes, `ret 0x1c` — **seven stack arguments** plus `this`.
 Each is stored to a fixed field:

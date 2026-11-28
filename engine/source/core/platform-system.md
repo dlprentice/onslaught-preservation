@@ -1,7 +1,7 @@
 # Platform System
 
 Status: mixed — source architecture with bounded retail corrections
-Last updated: 2026-11-06 (source-only labels, dated attribution, a duplicate table and banners corrected; god-mode persistence follows the god-mode account; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (fixed CPCPlatform::InitFonts() line range citation from PCPlatform.cpp:77–131 to PCPlatform.cpp:82–129; earlier: 2026-11-06 source-only labels, dated attribution, a duplicate table and banners corrected; god-mode persistence follows the god-mode account; earlier: research-campaign records and decompiler-style code removed)
 Summary: platform source reference with bounded retail font, device lifecycle, window-message and shell-helper corrections.
 Evidence: MEASURED — static pristine font/device-lifecycle bodies, strings, callers and RTTI; SOURCE — the pinned platform implementation elsewhere below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256
@@ -247,7 +247,7 @@ The game was designed for GeForce 3 hardware (the first GPU with programmable ve
 
 ## Font System
 
-The pinned source initializes six font slots (`PCPlatform.cpp:77–131`). The
+The pinned source initializes six font slots (`PCPlatform.cpp:82–129`). The
 retail initializer `0x005155e0`, `CPCPlatform__InitFonts`, initializes four and
 unconditionally clears the two Xbox slots. Its complete 457-byte body ends at
 `0x005157a9`, SHA-256

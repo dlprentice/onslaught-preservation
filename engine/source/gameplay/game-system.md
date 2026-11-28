@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-28 (corrected CGame::IsMultiplayer, DEBUG_TIMERECORDS/PROFILE_FN, and the game.cpp:715-738 controller-config loop against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
+Last updated: 2026-11-28 (clarified FMV Goodie ID ranges: goodies[200..231] are the 32 default CGoodieData() rows while FMV grid cells get_goodie_number(x, 2) select 201-232 and 200 is the last Concept Art cell; corrected CGame::IsMultiplayer, DEBUG_TIMERECORDS/PROFILE_FN, and the game.cpp:715-738 controller-config loop against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -114,7 +114,7 @@ The game loop directly interfaces with the career system at several critical poi
 |----------|------|---------|
 | Line 319 | `mSlots = CAREER.GetSlots()` | Load tech slot state |
 | Line 737 | `CAREER.GetControllerConfigurationNum(i)` | Per-player controller config |
-| Lines 1139-1143 | FMV goodie unlocking | Auto-unlock goodies when watching cutscenes |
+| Lines 1132-1143 | FMV goodie unlocking | Auto-unlock goodies when playing cutscenes |
 
 ### Tech Slot Loading (Line 319)
 
@@ -166,12 +166,13 @@ FMV (Full Motion Video) goodies are automatically unlocked when watching cutscen
 
 | Goodie ID Range | Content |
 |-----------------|---------|
-| 200-231 | The 32 default/movie descriptor rows, which the FMV grid cells select (valid descriptor indices run 0-231) |
-| 232 | Not a valid descriptor: the grid emits it for its last FMV cell, one past the 232-entry arrays |
+| 200 | Last Concept Art cell on the Goodies grid (`get_goodie_number(122, 3) = 122 + 78 = 200`), though `goodies[200]` is the first of the 32 default `CGoodieData()` rows (`goodies[200..231]`) in `FEPGoodies.cpp` |
+| 201-231 | First 31 FMV grid cells (`get_goodie_number(x, 2) = x + 201` for `x = 0..30`, retail `0x0045cb80`), indexing the remaining 31 default `CGoodieData()` rows in the 232-entry descriptor array (`0-231`) |
+| 232 | Last FMV grid cell (`get_goodie_number(31, 2) = 232`, cutscene 33); sits one past the 232-entry `goodies[]`/`goodietransition[]` arrays (not a valid descriptor row) |
 
-### Auto-Unlock Logic (Lines 1139-1143)
+### Auto-Unlock Logic (Lines 1132-1143)
 
-When an FMV finishes, the source sets the goodie id to the FMV number plus 200, with FMV 33 mapped to id 232. If that goodie is neither new nor old, it sets the goodie to `GS_NEW` and increments the pending extra-goodies counter (`references/Onslaught/game.cpp:1132-1143` at the pin). The grid's id mapping is in [the synthesis](../stuart-source-synthesis.md).
+Before playing an FMV (`FMV.PlayFullscreen` at line 1150), the source sets the goodie id to the FMV number plus 200, with FMV 33 mapped to id 232. If that goodie is neither new nor old, it sets the goodie to `GS_NEW` and increments the pending extra-goodies counter (`references/Onslaught/game.cpp:1132-1143` at the pin). The grid's id mapping is in [the synthesis](../stuart-source-synthesis.md).
 
 So FMV-unlocked goodies are set by the FMV path rather than by kill counts or grades.
 

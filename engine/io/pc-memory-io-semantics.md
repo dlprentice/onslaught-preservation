@@ -1,7 +1,7 @@
 # PC memory-buffer and allocation-service semantic recovery
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-06 (retail sidecar, munge and ReadString claims aligned with DXMemBuffer.md; writer buffer difference enumerated; Summary label)
+Last updated: 2026-11-28 (corrected SetNextReadBufferSize 0x00547d40 sole caller to CXBOXAsyncCache::Run 0x00539ca0 for Goodies async loading in CFEPGoodies, rather than mission script loading; earlier: 2026-11-06 retail sidecar, munge and ReadString claims aligned with DXMemBuffer.md; writer buffer difference enumerated; Summary label)
 Evidence: SOURCE — pinned `DXMemBuffer` and `DXMemoryManager` implementations;
 MEASURED — complete pristine retail bodies, Win32/zlib calls, heap routing,
 constants, headers, and normalized-identical PC demo twins; UNKNOWN
@@ -56,8 +56,14 @@ serve particle-loader close and unwind paths.
 The released read-buffer size law differs materially from source. Retained
 `SetNextReadBufferSize(0)` chooses 64 KiB and otherwise stores the caller's
 cluster-aligned size. Retail/demo instead choose 1 MiB for zero and round every
-nonzero request upward to a whole 1 MiB boundary. Mission asynchronous loading
-is an observed caller of this released policy.
+nonzero request upward to a whole 1 MiB boundary. In
+[onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), the sole
+caller of `CDXMemBuffer::SetNextReadBufferSize` (`0x00547d40`) in the retail
+binary is `CXBOXAsyncCache::Run` (`0x00539ca0`, `src/XBOXAsyncCache.cpp:34,36`),
+invoked only by `CFEPGoodies` (`src/FEPGoodies.cpp:1247`,
+`mGoodieLoader.LoadFile(name, 5*1024*1024)`) for Goodies asynchronous loading —
+not mission script loading (which is synchronous via `CWorld::LoadScripts`
+`0x0050ac70`; see [missionscript-iscript-static-contract.md](../../levels/scripting/missionscript-iscript-static-contract.md)).
 
 Write-open allocates a 1 MiB buffer, creates/truncates the output, and formats a
 `.crc` name without opening or writing that sidecar. The released writer's buffer

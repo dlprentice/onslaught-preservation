@@ -1,7 +1,7 @@
 # Engine System
 
 Status: active — source overview with a bounded retail initialization recheck
-Last updated: 2026-11-28 (corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected retail verification of CCareer+0x249C mInvertJetYAxis and +0x24A4 mInvertYAxis against onslaught-decomp: 0x00407540 CBattleEngine::UpdateMouseLookAngles reads +0x24A4, and 0x004d3110 CPlayer::ReceiveButtonAction reads +0x24A4 when IsWalkerOnGroundOrObject() is true and +0x249C otherwise; corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
 Summary: engine architecture references and re-derived Engine initialization,
 resource and shutdown identities; remaining source descriptions are not retail acceptance.
 Evidence: MEASURED — September 27 pristine instructions and RTTI; the older
@@ -234,7 +234,7 @@ These correspond to carrier-based missions where the Battle Engine starts on a m
 
 ## What IS Saved (in CCareer, NOT Engine)
 
-In the Steam build analyzed for this repo, these settings map to CCareer-region offsets below (entries marked pending still require full retail-path verification):
+In the Steam build analyzed for this repo, these settings map to the CCareer-region offsets below (verified against [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/Career.h:217-223`, `src/Career.cpp:221-225`, `src/BattleEngine.cpp:1117-1175`, and `src/Player.cpp:329-337`):
 
 | Setting | CCareer offset (file offset = +2) | Type | Default |
 |---------|--------|------|---------|
@@ -242,8 +242,8 @@ In the Steam build analyzed for this repo, these settings map to CCareer-region 
 | `mMusicVolume` | 0x2490 | float (raw IEEE-754) | 0.9f |
 | Player 1 god flag, `CCareer::mIsGod[0]` | 0x2494 | int/bool (raw 0/1 observed) | 0 |
 | Player 2 god flag, `CCareer::mIsGod[1]` | 0x2498 | int/bool (0 in the tracked gold save) | 0 |
-| Invert Y (Flight/Jet), players 1 and 2 | 0x249C | int/bool array[2] (Steam: `0=Off`, non-zero=On; verified in `0x00407540`) | (varies) |
-| Invert Y (Walker), players 1 and 2 | 0x24A4 | int/bool array[2] (Steam: `0=Off`, non-zero=On; verification pending on walker path) | (varies) |
+| Invert Y (Flight/Jet), players 1 and 2 (`mInvertJetYAxis[2]`) | 0x249C | int/bool array[2] (Steam: `0=Off`, non-zero=On; read in `CPlayer::ReceiveButtonAction` `0x004d3110` at `0x004d31d3` when `IsWalkerOnGroundOrObject()` is false) | 0 |
+| Invert Y (Walker / mouse-look), players 1 and 2 (`mInvertYAxis[2]`) | 0x24A4 | int/bool array[2] (Steam: `0=Off`, non-zero=On; read in `CBattleEngine::UpdateMouseLookAngles` `0x00407540` and in `CPlayer::ReceiveButtonAction` `0x004d3110` at `0x004d31d3` when `IsWalkerOnGroundOrObject()` is true) | 0 |
 
 **Note**: These are `CCareer` members, not `CEngine` members. In the retail `.bes` file, CCareer bytes begin at `file + 2` (true dword view), so file offsets are `file_off = 0x0002 + career_off`. The historical 4-byte-aligned view can make small ints *appear* shifted (`0x00010000`), but that is a misaligned view.
 

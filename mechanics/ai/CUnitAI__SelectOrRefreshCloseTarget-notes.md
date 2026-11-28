@@ -1,17 +1,17 @@
 # CUnitAI__SelectOrRefreshCloseTarget_004ff710
 
-> Address: `0x004ff710`
+> Address: `0x004ff710` (`CUnitAI__Unknown11` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp); virtual slot 11)
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-28 (aligned rival CUnitAI functions 0x004ffdd0 CUnitAI__Unknown4ffdd0 and 0x004ffe00 CUnitAI__NewSweep plus CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CUnitAI__Unknown11 0x004ff710 and CUnitAI__Unknown4 0x004ff4f0 plus rival CUnitAI functions 0x004ffdd0 CUnitAI__Unknown4ffdd0 and 0x004ffe00 CUnitAI__NewSweep and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
-Summary: exact PC transaction/scoring law, corresponding PC-demo/Xbox/PS2
+Summary: exact PC transaction/scoring law for `CUnitAI__Unknown11` (`0x004ff710`, earlier `CUnitAI__SelectOrRefreshCloseTarget_004ff710`), corresponding PC-demo/Xbox/PS2
 virtual-suite bodies, and replicated Level 521 (Versus The Hive, shared with level 522; see [the level inventory](../../levels/level-inventory.md)) call-context behavior. The
 function ran 86 times on 50 receivers; 41 gap-free returns were pointer-shaped
 (outside the module image and above the small-integer band), seven of them non-null
 heap-shaped values, which is not proof of pointed-to RTTI or ownership; every call was
-nested in `CUnitAI__UpdateTargetSupportAndFireFlags_004ff4f0` on the same receiver.
+nested in `CUnitAI__Unknown4` (`0x004ff4f0`, earlier `CUnitAI__UpdateTargetSupportAndFireFlags_004ff4f0`) on the same receiver.
 Evidence: MEASURED — independently decoded pristine instructions and console
 bodies establish static branch/order correspondence; two serialized read-only
 replays over the retained Level-521 take2 trace establish only the bounded
@@ -21,13 +21,14 @@ runtime call/return envelope.
 
 - The per-function contract moved to the decompilation notes (not yet published; see
   [DECOMP-BOUND.md](../../DECOMP-BOUND.md)).
+- In [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), `0x004ff710` is `CUnitAI__Unknown11` (virtual slot 11).
 - Body `[0x004ff710,0x004ffb57]`, 1,096 bytes; pristine-body SHA-256
   `e4f2106e542daa0af8b3f92409641169e35f6c7a573c73956693545756703d05`.
 - ABI: a member with the receiver in ECX, no stack arguments and a pointer-sized result. The static body has a bare `RET`;
   runtime carries the receiver in `ECX` and the return bits in `EAX`. The
   pointer is intentionally untyped; no concrete unit/reader class is inferred.
 - Runtime caller site is uniquely `0x004ff702`, eight bytes before the recorded
-  end of `CUnitAI__UpdateTargetSupportAndFireFlags_004ff4f0`.
+  end of `CUnitAI__Unknown4` (`0x004ff4f0`, earlier `CUnitAI__UpdateTargetSupportAndFireFlags_004ff4f0`).
 
 ## Exact transaction and scoring law
 

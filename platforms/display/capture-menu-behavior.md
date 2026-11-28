@@ -1,7 +1,7 @@
 # Capture/Menu Behavior Analysis
 
 Status: active dated finding (2026-03-01)
-Last updated: 2026-11-06 (a relayed chat recollection removed; Evidence and Specimen lines added; function name aligned with the naming table)
+Last updated: 2026-11-28 (corrected menu command IDs IDM_TOGGLESTART and IDM_ABOUT against pinned d3dapp.cpp:772, EditorD3DApp.cpp:742, and ltshell.cpp:1012; earlier: 2026-11-06 a relayed chat recollection removed; Evidence and Specimen lines added; function name aligned with the naming table)
 Summary: why the windowed build's File and Capture menu entries usually appear to do nothing.
 Evidence: INFERRED overall: MEASURED for the import-table and symbol lines, SOURCE for the menu routing;
 the no-op explanation is inference, and the open questions below say what would settle it.
@@ -35,9 +35,9 @@ Editor parity exists in `references/Onslaught/EditorD3DApp.cpp:758-803` with the
 
 | Menu Command | Source Mapping | Status | Evidence |
 |---|---|---|---|
-| `File > Go/stop` | `IDM_GO` case exists but is commented out | Visible, no active handler | `references/Onslaught/d3dapp.cpp:772`, `references/Onslaught/EditorD3DApp.cpp:742` |
+| `File > Go/stop` | `IDM_TOGGLESTART` case exists but is commented out | Visible, no active handler | `references/Onslaught/d3dapp.cpp:772`, `references/Onslaught/EditorD3DApp.cpp:742` |
 | `File > Single step` | `IDM_SINGLESTEP` case exists but is commented out | Visible, no active handler | `references/Onslaught/d3dapp.cpp:778`, `references/Onslaught/EditorD3DApp.cpp:748` |
-| `File > About...` | `IDM_HELP_ABOUT` handled in shell path | Explicit no-op/defer behavior in this source drop | `references/Onslaught/ltshell.cpp:1012`, `references/Onslaught/ltshell.cpp:1070` |
+| `File > About...` | `IDM_ABOUT` handled in shell path | Explicit no-op/defer behavior in this source drop | `references/Onslaught/ltshell.cpp:1012`, `references/Onslaught/ltshell.cpp:1070` |
 | `File > Change device...` | `IDM_CHANGEDEVICE` | Active handler path | `references/Onslaught/d3dapp.cpp:788-799` |
 | `File > Exit` | `IDM_EXIT` | Active handler path | `references/Onslaught/d3dapp.cpp:813-816` |
 | `Capture > Options` | `IDM_CAPTUREOPTIONS -> CCAPTURE::ShowCaptureOptions` | Routed, implementation source missing | `references/Onslaught/d3dapp.cpp:820-822` |

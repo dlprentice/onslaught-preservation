@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (fixed Career.h:133 PC stub line citation for CCareer::SizeOfSaveGame() and retail EFEPState enum values FEPS_ACTIVE=0/FEPS_TRANSITIONING_TO=1/FEPS_TRANSITIONING_FROM=2/FEPS_INACTIVE=3 per onslaught-decomp FrontEndPage.h:45-51; fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, CSystem__Init name, and CGame::IsMultiplayer line citation game.cpp:4011-4017 against pinned references/Onslaught and onslaught-decomp; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -285,7 +285,7 @@ Xbox had a hard limit of 4096 saves due to memory card constraints. The retail W
 ### Save Size Calculation
 
 ```cpp
-// Career.cpp:1151-1163 (#if TARGET != PC; on TARGET == PC, Career.h:138 stubs it to return 0)
+// Career.cpp:1151-1163 (#if TARGET != PC; on TARGET == PC, Career.h:133 stubs it to return 0 in pinned references/Onslaught, inside #else lines 128-134; onslaught-decomp src/Career.h:136)
 int CCareer::SizeOfSaveGame() {
     int retval = sizeof(CCareer) + sizeof(SWORD);
     // sizeof(CCareer) = 0x24B4 (9,396 bytes) in pinned references/Onslaught/Career.h
@@ -399,17 +399,18 @@ Complete enumeration of all frontend page types:
 
 ### Page Transition System
 
-Frontend pages use a state machine for transitions. The states are derived
+Frontend pages use a state machine (`EFEPState`) for transitions. The states are derived
 each frame from the active page and the transition pair (`FrontEnd.cpp:680-691`).
-The enum's header is not in the partial source, so the values below are
-unverified:
+The enum's header is absent from the pinned source drop; the retail values below
+are recovered from `CFrontEnd::Process` (`0x00466d8d..0x00466dba`, `src/FrontEndPage.h:45-51`
+in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)):
 
 | State | Value | Description |
 |-------|-------|-------------|
-| `FEPS_INACTIVE` | 0 | Page is not visible |
-| `FEPS_ACTIVE` | 1 | Page is fully visible and interactive |
+| `FEPS_ACTIVE` | 0 | Page is fully visible and interactive |
+| `FEPS_TRANSITIONING_TO` | 1 | Page is fading in |
 | `FEPS_TRANSITIONING_FROM` | 2 | Page is fading out |
-| `FEPS_TRANSITIONING_TO` | 3 | Page is fading in |
+| `FEPS_INACTIVE` | 3 | Page is not visible |
 
 **SetPage(page, time)** (`FrontEnd.cpp:563-592`; retail `CFrontEnd__SetPage`
 `0x00466ae0` takes `(int page, int time)`):

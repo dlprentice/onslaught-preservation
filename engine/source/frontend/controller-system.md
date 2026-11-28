@@ -1,7 +1,7 @@
 # Controller System
 
 Status: active — mixed source reference and bounded retail evidence
-Last updated: 2026-11-28 (corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; earlier: 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; earlier: 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
 Summary: controller architecture and retail differences; the keyboard queries
 and POV neutral comparison were rechecked on September 26, while other sections
 retain their own dated evidence and limitations. The September 27 joystick and
@@ -260,7 +260,7 @@ The game supports 4 controller layouts, switchable in options. Each configuratio
 | 3 | Strafe + Forward/Back | Yaw + Pitch | Button 1 | Button 2 |
 | 4 | Yaw + Pitch | Strafe + Forward/Back | Button 1 | Button 2 |
 
-**Retail evidence (Steam build, Feb 2026):** UI/control-hint rendering in `0x0047fb50` checks `mControllerConfigurationNum[1]` against `3` and `4`, consistent with configs where Morph/Landing-Jets bindings are swapped (and thus prompt mapping differs).
+**Retail evidence (Steam build, verified in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/HelpText.cpp:43,75-76`):** UI/control-hint rendering in `CHelpTextDisplay::Render` (`0x0047fb50`) checks `CAREER.GetControllerConfigurationNum(0)` (`mControllerConfigurationNum[0]`, Player 1) against `3` and `4`, consistent with configs where Morph/Landing-Jets bindings are swapped (and thus prompt mapping differs).
 
 **Configuration -1**: Applies to ALL configurations (shared bindings like debug keys, menu navigation).
 

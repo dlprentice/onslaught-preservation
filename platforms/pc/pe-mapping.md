@@ -1,7 +1,7 @@
 # Patch-surface PE mapping (pristine specimen)
 
 Status: active — BSS versus file-backed VAs for this image
-Last updated: 2026-11-28 (clarified 0x00662AB4 first-cut g_bGodModeEnabled as CAREER.mIsGod[0]; clarified that 0x00662F10 CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (aligned 0x006321A0 to TREE_MESH_DISTANCE and noted 0x00679EC1 gAllCheatsEnabled per onslaught-decomp; clarified 0x00662AB4 first-cut g_bGodModeEnabled as CAREER.mIsGod[0]; clarified that 0x00662F10 CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
 Summary: `file offset = VA − 0x400000` is only valid inside a section's
 raw range. `.data` VirtualSize is far larger than SizeOfRawData, so most
 runtime globals (including `g_bGodModeEnabled`, the mapping table, and
@@ -49,7 +49,7 @@ Same BSS class (not file-patchable):
 | `0x00662AB4` | `g_bGodModeEnabled` (`CAREER.mIsGod[0]`, Player 1 god flag; Player 2 `mIsGod[1]` is at `0x00662AB8`) | 1 |
 | `0x00662DD0` | water-death conjunct (not `0x00662DF4`) | 10 |
 | `0x00662DF4` | claimed `g_bDevModeEnabled`; file-flat bytes are UTF-16 `scen` in `.rsrc` | 39 |
-| `0x00679EC1` | `g_bAllCheatsEnabled` | — |
+| `0x00679EC1` | `g_bAllCheatsEnabled` (`gAllCheatsEnabled` in `onslaught-decomp`) | — |
 | `0x00672E20` | FillOut ranking destination | — |
 | `0x0089C800` | script pause stop-flag | — |
 | `0x008A9AC0` | `g_GameState` | — |
@@ -101,7 +101,7 @@ and are written again by the init block at `0x00404A20`. They
 are not BSS; they are also not useful as file-data patches.
 Patch the init `mov` or the IScript `fstp`.
 
-`g_MeshQualityDistance` `0x006321A0`, `cg_meshlodbias`
+`TREE_MESH_DISTANCE` (`0x006321A0`, earlier `g_MeshQualityDistance`), `cg_meshlodbias`
 `0x00631E88`, and `TRAIL_DETAIL` `0x00630E0C` are file-backed and ship
 non-zero, but `CRTMesh__SetQualityLevel` / `CRTTree__Init`
 overwrite them. Patch those writers (distance already rowed;
