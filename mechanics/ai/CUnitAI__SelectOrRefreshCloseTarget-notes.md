@@ -3,7 +3,7 @@
 > Address: `0x004ff710`
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-06 (specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned Random__NextLCGAbs to CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact PC transaction/scoring law, corresponding PC-demo/Xbox/PS2
@@ -89,7 +89,7 @@ independently raises the selected primary to index-6 `config[0x17C]`
 `CUnitIndiscriminate` owns `config+0x128`; its serialized scalar is normalized
 to zero/one. When nonzero, each candidate that already passed all three helper
 gates and the strict range test consumes one shared gameplay-stream draw and
-uses `(Random__NextLCGAbs() % 65536) / 8192` as primary. This arm bypasses the
+uses `(CSeedUniformRandomNumberStream__Next() % 65536) / 8192` as primary. This arm bypasses the
 `IsAThreat()` call and `CUnitIgnoreThreats` read, the category ladder, **and the
 component floor** before joining the primary comparison. The PC retail/demo,
 paired Xbox, and three PS2 bodies all carry that bypass and conversion. Their RNG bodies

@@ -1,7 +1,7 @@
 # Display Settings & Screen Mode Analysis
 
 Status: mixed — retained display evidence with scoped parser and options-callback corrections
-Last updated: 2026-11-06 (function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
+Last updated: 2026-11-28 (corrected CD3DApplication vtable base to 0x005e4ab4 and m_bWindowed offset/type to +0x32e44 BOOL per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
 Summary: display/settings reference; bounded options/device execution remains distinct from real driver and full-menu acceptance.
 Source File: pinned `references/Onslaught/d3dapp.cpp` and `references/Onslaught/CLIParams.cpp`
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -70,8 +70,7 @@ device behaviour remain open. The function at `0x00527d00` is not attributed to 
 
 ### Direct3D application shell (0x00528f80-0x0052cd20)
 
-The `CD3DApplication` vtable is at `0x005e4ad0` and includes `CD3DApplication__Create` and
-`CD3DApplication__MsgProc`.
+The 14-slot `CD3DApplication` vtable starts at `0x005e4ab4` (`0x005e4ad0` is slot 7, `FinalCleanup`, mid-vtable) and includes `CD3DApplication__Create` (slot 11) and `CD3DApplication__MsgProc` (slot 12).
 
 - `CD3DApplication__ctor` (`0x00528f80`) sets the global application pointer `0x0089c0f4`, initialises ten
   adapter-info blocks, installs the vtable, clears the device, window, ready and timer fields, and sets
@@ -163,7 +162,7 @@ configuration flow.
 
 | Offset | Type | Field | Description |
 |--------|------|-------|-------------|
-| 0x32e64 | bool | m_bWindowed | 0=fullscreen, non-zero=windowed |
+| 0x32e44 | BOOL | m_bWindowed | 0=fullscreen, non-zero=windowed (`m_d3dpp` starts at `+0x32e58`, so `+0x32e64` is `m_d3dpp.BackBufferCount`) |
 | 0x330bc | DWORD | m_dwCreationWidth | Requested render width |
 | 0x330c0 | DWORD | m_dwCreationHeight | Requested render height |
 

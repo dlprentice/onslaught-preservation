@@ -1,7 +1,7 @@
 # Mesh, resource, and render static contract
 
 Status: active static map
-Last updated: 2026-11-06 (pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
+Last updated: 2026-11-28 (aligned 0x004b31f0 to CMeshPart__ReducePolys per onslaught-decomp; earlier: 2026-11-06 pin labels, code expressions, receipt labels and corpus names corrected; earlier: retired AppCore/WinUI tools in the past tense; neutral evidence wording)
 Summary: specimen-bound rendering and collision contracts, with bounded corrections to arithmetic association, float stores and ordered admission.
 Evidence: MEASURED — specimen instructions, whole-section/[relocation](README.md#glossary) matches and bounded native calculations and buffer comparisons; older slices were not reverified in this pass.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -543,7 +543,7 @@ pointer, interface pointer and selected mesh number together at a real render in
 
 ## Polygon side-normal magnitude — October 1
 
-Within `CMeshPart::OptimizePolygons` at `0x004b31f0`, the neighbouring-face
+Within `CMeshPart__ReducePolys` at `0x004b31f0`, the neighbouring-face
 normal's magnitude calculation at `0x004b3727`–`0x004b3745` adds Y² and Z²
 before X², takes the square root, and stores float32. The former reconstruction
 added X² and Y² first. This is a rounding distinction, even though the real-number

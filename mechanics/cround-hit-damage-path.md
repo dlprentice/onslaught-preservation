@@ -1,7 +1,7 @@
 # `CRound::Hit`, configured explosion creation, and `CExplosion::Hit`
 
 Status: active, bounded semantic contract
-Last updated: 2026-11-11 (a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CUnit::Damage, CExplosion__Hit, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, and CHLCollisionDetector methods; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
 Evidence: MEASURED — pristine retail bytes, strict RTTI/vtables, exact data
 records, dated static exports, replicated runtime carriers, and independent
 PC-demo normalized bodies; SOURCE — pinned `CThing`/init layouts and virtual
@@ -103,7 +103,7 @@ slots, and 2,127 distinct virtual targets. Structural vtable pairing maps
 retail `CRound::Hit` `0x004D8AE0` to demo `0x004D89C0`. Both functions are
 734 bytes and 228 instructions. After normalizing relocated calls, globals,
 and strings, their instruction sequences have zero differences. The mapped
-`CBattleEngine::Hit`, `CBattleEngine::Damage`, and `CUnit::ApplyDamage` bodies
+`CBattleEngine::Hit`, `CBattleEngine::Damage`, and `CUnit::Damage` (`0x004F9A90`, earlier `CUnit::ApplyDamage`) bodies
 in this chain likewise have zero normalized instruction differences. This is
 independent-build evidence that the retail result is not an isolated
 address-label fit.
@@ -185,7 +185,7 @@ The exact proof is
 The result was accepted only after a 16-rule probe refuter survived; the
 full-replay selector is 15,037 bytes / SHA-256
 `268b13a12de25fe5d6a648f17dd72699a441f968d8fef1d3d632c79b8edfccf1`.
-The function keeps the address-suffixed name `CExplosion__VFunc_39_0044bf10`.
+In `onslaught-decomp` this function is `CExplosion__Hit` (earlier analysis used the address-suffixed name `CExplosion__VFunc_39_0044bf10`).
 
 This is a bounded internal-call carrier proof, not a complete
 `CExplosion::Hit` envelope. It does not observe the function entry, its return,
@@ -194,11 +194,11 @@ receiver, or the Level 100 Warehouse. The multi-gigabyte traces are bound by
 their retained wrapper hashes and current sizes rather than rehashed by this
 proof. No game, trace or executable was mutated.
 
-The existing function named `CWorldPhysicsManager__CreatePickup` at
-`0x0050FF10` is not a pickup factory. Its success path allocates exactly
-`0x94` bytes, calls `CComplexThing`'s base constructor, clears `+0x90`, and
-installs the strict `CExplosion` vtables `0x005E4454` and `0x005E43DC`.
-The bounded semantic name is therefore `CWorldPhysicsManager__CreateExplosion`.
+The function at `0x0050FF10` (earlier misnamed `CWorldPhysicsManager__CreatePickup`,
+then `CWorldPhysicsManager__CreateExplosion`) is `UPhysicsManager__SpawnExplosion` in
+`onslaught-decomp`. Its success path allocates exactly `0x94` bytes, calls
+`CComplexThing`'s base constructor, clears `+0x90`, and installs the strict
+`CExplosion` vtables `0x005E4454` and `0x005E43DC`.
 
 ## Exact round-to-explosion creation edge
 
@@ -216,11 +216,11 @@ The creation edge is now recovered. `CRound::Hit` calls
 Thus the exact mode used by `CRound::Hit` reaches the factory arm. That arm:
 
 1. reads the configured `CRoundExplosion` name from `roundData+0x08`;
-2. calls `ExplosionDefinition::FindIndexByName` at `0x004DAA20`, which scans
+2. calls `UPhysicsManager__GetExplosionIndex` at `0x004DAA20` (earlier `ExplosionDefinition::FindIndexByName`), which scans
    the registered explosion-definition list `0x008553F8` by record name at
    `+0x30` and returns its ordinal or `-1`;
-3. passes that ordinal to `CWorldPhysicsManager::CreateExplosion` at
-   `0x004DA521`;
+3. passes that ordinal to `UPhysicsManager__SpawnExplosion` (`0x0050FF10`, called at
+   `0x004DA521`);
 4. derives a position/direction and creator/allegiance payload from the round,
    collision report, and owner state; and
 5. invokes the new object's virtual slot 9 at `0x004DA670`, which strict RTTI
@@ -286,11 +286,11 @@ The base init at `0x00426150` encodes the response fields and sets ready bit
 `0x400`. Because this explosion explicitly clears
 `mStartCollideOnNextFrame`, `CCSPersistentThing::Init` does not clear that bit
 or schedule delayed event `3000`; it immediately calls
-`CHLCollisionDetector::ScanNeighborSectorsAndDispatchCollisions @ 0x00480A30`.
+`CHLCollisionDetector::Init @ 0x00480A30` (earlier `CHLCollisionDetector::ScanNeighborSectorsAndDispatchCollisions`).
 The detector scans the surrounding 3x3 MapWho sectors, excludes the component
 itself, applies both slot-8 masks, and sends each surviving pair to
-`DispatchCollisionEventForPair @ 0x00480ED0`. An already-overlapping pair is
-handled synchronously by `HandleCollisionEnter @ 0x00480C90`, which invokes
+`CHLCollisionDetector::ScheduleCollisionCheck @ 0x00480ED0` (earlier `DispatchCollisionEventForPair`). An already-overlapping pair is
+handled synchronously by `CHLCollisionDetector::CheckCollision @ 0x00480C90` (earlier `HandleCollisionEnter`), which invokes
 the current component's slot 6. The shared slot-6 body requires ready bit
 `0x400`, resolves the collision volumes, and terminally calls owner slot 39
 (`Hit`) on both participating `CThing` objects. One of those owners is the new

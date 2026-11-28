@@ -1,7 +1,7 @@
 # CEventManager__AddEvent_AtTime
 
 Status: active bounded contract
-Last updated: 2026-11-06 (raw instruction bytes removed, the triple defined, a fragment completed, the source commit named, unpublished receipts marked; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28 (aligned caller names to onslaught-decomp: CAnimation__HandleEvent and CUnitAI__Unknown9; earlier: 2026-11-06 raw instruction bytes removed, the triple defined, a fragment completed, the source commit named, unpublished receipts marked; earlier: research-campaign records removed; findings unchanged)
 Summary: specimen-bound static scheduler contract plus two retained Level-100
 runtime queue envelopes. Two gap-free calls with distinct caller/payload
 identities insert equal-time reused events into one priority-0 ring list in FIFO
@@ -91,10 +91,10 @@ reuse.
   `CGenericActiveReader__SetReader @ 0x00401000`, and the ring-list append
   helper at `0x004e5b20`.
 - Selected path A is called at `0x0040477a` from
-  `CAnimation__VFunc_0_00404750`; selected path B at `0x00401b41` from
+  `CAnimation__HandleEvent` (`0x00404750`); selected path B at `0x00401b41` from
   `CActor__HandleEvent`. These are distinct caller families and payloads.
 - The different-time control is called at `0x004fef33` from
-  `CUnitAI__VFunc_9_004fec60`.
+  `CUnitAI__Unknown9` (`0x004fec60`).
 - The full retained-trace target census records 12,973 call/entry pairs and raw
   returns; 11,325 returns are validated gap-free. That is a trace-bound census,
   not a whole-program caller census.

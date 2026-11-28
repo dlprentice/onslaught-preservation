@@ -2,7 +2,7 @@
 
 Status: accepted authored-data and bounded Unit static admission; the rebuild code it describes was
 retired on 2026-09-26 (see "Rebuild pointers")
-Last updated: 2026-11-06 (retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x417190 to CBuilding__Init per onslaught-decomp; earlier: 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
 Summary: Static admission of World 110's 40 serialized initial-object rows and of the bounded Unit, tree, Building and Feature construction inputs they feed, as the retired rebuild stage handled them; no runtime construction was observed.
 Verdict: until 2026-09-26, [Core](../INDEX.md#terms) admitted all 40 exact World-110 RLWD initial-object rows as one
 immutable ordered seed projection with closed type-specific tails. These are
@@ -410,7 +410,7 @@ now records the iceberg profiles, actual mesh/collision bounds and occupancy
 contract. It does not claim those six can initialize before earlier eligible rows.
 
 The normal Building wrapper is primary-table `0x5d8eb4` slot 9,
-`CBuilding__VFunc_9_00417190`. It sets initializer collision kinds to 2 and
+`CBuilding__Init` (`0x00417190`). It sets initializer collision kinds to 2 and
 ORs mask `0x08000020`; `init+0x8c` receives `(profile+0x13c == 0)`. It creates
 the destructible-segment controller at Building `+0x178` and its motion
 controller at Thing `+0x70`, then calls shared Unit Init at `0x41727d`.

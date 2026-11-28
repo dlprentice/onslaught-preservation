@@ -1,12 +1,12 @@
 # Terrain draw — texture-stage flags, and the falsification of both settings
 
 Status: active dated finding
-Last updated: 2026-11-06 (state 15 labelled ALPHATESTENABLE, as the CDXTrees__Render call sets it; the closing gain stated as 1.40x; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CDXHud__ctor, PCLTShell__SetModulate, PCLTShell__ForceModulate, PCLTShell__ForceTS, PCLTShell__SRS, CDXBitmapFont__DrawTextScaled; earlier: 2026-11-06 state 15 labelled ALPHATESTENABLE, as the CDXTrees__Render call sets it; the closing gain stated as 1.40x; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
 Summary: the one unmodelled texture-stage choice in the terrain draw, and the measurements that falsify both of its settings.
 
 > Verdict: `CDXLandscape__RenderTerrain` has exactly **one** unmodelled degree of
-> freedom, `D3DStateCache__SetSlotMode4or5`, which selects `D3DTOP_MODULATE` or
-> `D3DTOP_MODULATE2X` from a single global. **Both settings are falsified by
+> freedom, `PCLTShell__SetModulate` (`0x00513af0`, earlier `D3DStateCache__SetSlotMode4or5`), which selects `D3DTOP_MODULATE` or
+> `D3DTOP_MODULATE2X` from a single global (`USE_MODULATE_2X.mValue` at `0x008554fc`). **Both settings are falsified by
 > measurement.** `MODULATE` bounds the draw's output at or below the macro texel;
 > retail measures 1.40x it. `MODULATE2X` on stage 0 was built and captured and
 > measures 1.855 / 1.753 / 1.502 against retail's 1.400 / 1.295 / 1.075 — a 33 to
@@ -36,8 +36,8 @@ Image base `0x00400000`;
 
 ## 1. `CDXEngine__InitLandscapeTextureTables` @ `0x00542740` is a thunk
 
-Two instructions: it forwards `ECX` to the base-init helper currently labelled
-`0x00481400` and returns it. It sets no render state, creates no texture, and
+In `onslaught-decomp`, `0x00542740` is `CDXHud__ctor` (earlier mislabelled `CDXEngine__InitLandscapeTextureTables`).
+Two instructions: it forwards `ECX` to `CHud__ctor` (`0x00481400`) and returns it. It sets no render state, creates no texture, and
 touches no landscape colour. Eliminated outright.
 
 ## 2. `CDXLandscape__RenderTerrain` @ `0x00545590` — complete stage-argument census
@@ -46,7 +46,7 @@ The body's only texture-stage colour arguments are, by `D3DTSS` id:
 
 | `D3DTSS` id | meaning | values used |
 | --- | --- | --- |
-| 1 | `COLOROP` | `4` (`MODULATE`) raw, or via `SetSlotMode4or5`, or `1` (`DISABLE`) |
+| 1 | `COLOROP` | `4` (`MODULATE`) raw, or via `PCLTShell__SetModulate`, or `1` (`DISABLE`) |
 | 2 | `COLORARG1` | `2` = `D3DTA_TEXTURE` only |
 | 3 | `COLORARG2` | `0` = `D3DTA_DIFFUSE` (stage 0) or `1` = `D3DTA_CURRENT` (stages 1-3) |
 | 4 | `ALPHAOP` | `1` (`DISABLE`) or `2` (`SELECTARG1`) |
@@ -56,8 +56,8 @@ The body's only texture-stage colour arguments are, by `D3DTSS` id:
 
 Consequently, and against the specific candidates the previous pass named:
 
-- **No `D3DRS_TEXTUREFACTOR`.** `RenderState_Set` is `SetRenderState` — confirmed
-  by `CDXTrees__Render`'s `RenderState_Set(0x13,5)` / `(0x14,6)` / `(0x1b,0)` /
+- **No `D3DRS_TEXTUREFACTOR`.** `PCLTShell__SRS` (`0x00513bc0`, earlier `RenderState_Set`) is `SetRenderState` — confirmed
+  by `CDXTrees__Render`'s `PCLTShell__SRS(0x13,5)` / `(0x14,6)` / `(0x1b,0)` /
   `(0x0f,1)` = `SRCBLEND=SRCALPHA`, `DESTBLEND=INVSRCALPHA`,
   `ALPHABLENDENABLE=0`, `ALPHATESTENABLE=1`. `RenderTerrain` never issues state
   `0x3c`.
@@ -79,7 +79,7 @@ Consequently, and against the specific candidates the previous pass named:
 
 ## 3. The one unmodelled degree of freedom
 
-`D3DStateCache__SetSlotMode4or5` @ `0x00513af0`:
+`PCLTShell__SetModulate` @ `0x00513af0` (earlier `D3DStateCache__SetSlotMode4or5`):
 
 ```
 0x00513af0   MOV EAX, [0x008554fc]
@@ -87,7 +87,7 @@ Consequently, and against the specific candidates the previous pass named:
 
 It stores the value in the cached-state dword at `0x008557f4` for that stage
 (stages are `0x1e` dwords apart) and calls device vtable `+0x10c` with
-`(slot, 1, value)`. `D3DStateCache__SetStateRaw` @ `0x00513870` stores into the
+`(slot, 1, value)`. `PCLTShell__ForceTS` @ `0x00513870` (earlier `D3DStateCache__SetStateRaw`) stores into the
 per-stage state array at `0x008557f0` (`0x1e` dwords per stage, entry
 `state_id`) through the same vtable slot, so
 `0x008557f4` is `state_id == 1` and the helper is exactly
@@ -104,28 +104,28 @@ flag is zero, so the flag is the only thing that can lift any stage above 1x.
 
 Two independent corroborations of the semantics:
 
-- `CDXFont__DrawTextScaled` @ `0x00540010`, at `0x0054034c` and `0x005403ac`,
+- `CDXBitmapFont__DrawTextScaled` @ `0x00540010` (earlier `CDXFont__DrawTextScaled`), at `0x0054034c` and `0x005403ac`,
   takes the `0x008554fc == 0` branch to **double the vertex colour in
   software** — `(argb >> 0xf) & 0x1fe`, `(argb >> 7) & 0x1fe`, `(argb & 0xff) * 2`,
   each clamped to `0xff` — and skips that doubling entirely when the flag is set.
   The flag means "the hardware will do the 2x for me".
 - `CDXTrees__Render` @ `0x0055aa10`, at `0x0055ab4f`, uses `SELECTARG1` on the
   zero branch and `TEXTUREFACTOR = 0xFFFFFFFF` + `COLORARG2 = D3DTA_TFACTOR` +
-  `SetSlotMode4or5` on the non-zero branch. That is the only `TFACTOR` use in the
+  `PCLTShell__SetModulate` on the non-zero branch. That is the only `TFACTOR` use in the
   landscape/tree render path, and it is not on terrain.
 
 ### The flag has no absolute writer
 
-`0x008554fc` lies in the **uninitialised tail of `.data`** (`pe_read_va.py`
+`0x008554fc` (`USE_MODULATE_2X.mValue`, field `+0x0c` of `USE_MODULATE_2X` at `0x008554f0`) lies in the **uninitialised tail of `.data`** (`pe_read_va.py`
 refuses it). An exhaustive whole-file scan for the little-endian encoding of the
 address `0x008554fc` returns exactly six occurrences, and every one is a read:
 
 | VA | instruction | function |
 | --- | --- | --- |
-| `0x00513af1` | `MOV EAX,[0x008554fc]` | `D3DStateCache__SetSlotMode4or5` |
-| `0x00513b61` | `MOV EAX,[0x008554fc]` | `D3DStateCache__ForceSlotMode4or5` |
-| `0x0054034e` | `MOV EDX,[0x008554fc]` | `CDXFont__DrawTextScaled` |
-| `0x005403ae` | `MOV EDX,[0x008554fc]` | `CDXFont__DrawTextScaled` |
+| `0x00513af1` | `MOV EAX,[0x008554fc]` | `PCLTShell__SetModulate` |
+| `0x00513b61` | `MOV EAX,[0x008554fc]` | `PCLTShell__ForceModulate` |
+| `0x0054034e` | `MOV EDX,[0x008554fc]` | `CDXBitmapFont__DrawTextScaled` |
+| `0x005403ae` | `MOV EDX,[0x008554fc]` | `CDXBitmapFont__DrawTextScaled` |
 | `0x00545650` | `CMP [0x008554fc],EBP` | `CDXLandscape__RenderTerrain` |
 | `0x0055ab50` | `MOV EAX,[0x008554fc]` | `CDXTrees__Render` |
 

@@ -1,7 +1,7 @@
 # The per-node terrain colour light is absent from the PC path
 
 Status: active dated finding
-Last updated: 2026-11-06 (header and specimen line in the repository's form, with the specimen SHA-256; byte sum corrected, MAP! residue stated, Reproduce in python3 form; earlier: private evidence paths generalised for the onslaught-preservation layout, 2026-10-22)
+Last updated: 2026-11-28 (corrected 0x0047ef20 CHeightField__GetExtents ownership and +0x20 read path, and aligned pre-decomp function names to onslaught-decomp; earlier: 2026-11-06 header and specimen line in the repository's form, with the specimen SHA-256; byte sum corrected, MAP! residue stated, Reproduce in python3 form; earlier: private evidence paths generalised for the onslaught-preservation layout, 2026-10-22)
 Summary: a precise negative: no baked landscape texture cache ships or loads, and the per-node coloured light array does not exist in any shipped heightfield; no source changed.
 
 Date: 2026-07-26
@@ -20,7 +20,7 @@ measured between retail's terrain and the macro cache
 
 ## 1. The shape that was being chased
 
-`CDXEngine__GenerateLandscapeCacheTileChunk` @ `0x00541f50` is a real coloured
+`CHeightField__GetCacheTexels` @ `0x00541f50` (earlier `CDXEngine__GenerateLandscapeCacheTileChunk`) is a real coloured
 per-node terrain light. Its receiver is a `CHeightField` (it reads `+0x1038`,
 `+0x10c4`, `+0x10c8` — the same fields `CHeightField__Load` populates), and:
 
@@ -71,13 +71,13 @@ little-endian operand yields **exactly one reference each**:
 
 | String VA | Sole reference | Enclosing function |
 | --- | --- | --- |
-| `0x00650f24` | `0x00547895` | `CDXEngine__BuildLandscapeTextureCache` @ `0x00547860` |
+| `0x00650f24` | `0x00547895` | `CDXLandscape__BuildTextureCache` @ `0x00547860` |
 | `0x00650ef8` | `0x005478b8` | same |
 
-Both are passed to the buffer-open helper at `0x0055e490` with mode string
+Both are passed to `fopen` at `0x0055e490` with mode string
 `0x0063316c` = `"wb"` — write-binary. There is no read path.
 
-`CDXEngine__BuildLandscapeTextureCache` is itself **unreachable**:
+`CDXLandscape__BuildTextureCache` (earlier `CDXEngine__BuildLandscapeTextureCache`) is itself **unreachable** in the shipped PC binary:
 
 - Zero `E8`/`E9` relative call or jump targets in `.text` resolve to
   `0x00547860` (full linear scan of `0x00401000..0x005d7f9d`).
@@ -87,7 +87,7 @@ Both are passed to the buffer-open helper at `0x0055e490` with mode string
   opens with a `__chkstk` prologue (`mov eax, 0x1062c; call 0x0055def0`), so it
   is not entered by fallthrough.
 
-It is the sole caller of `CDXEngine__GenerateLandscapeCacheTileChunk`
+It is the sole caller of `CHeightField__GetCacheTexels`
 (one relative call at `0x00547975`, no absolute references). So the per-node
 colour interpolation above is dead in the shipped PC executable.
 
@@ -121,20 +121,15 @@ not frame-relative gives 288 sites; the only one on a heightfield-shaped
 receiver is:
 
 ```
-0047e87d  mov  dword ptr [edx + 0x20], 0     ; CHeightField__ResetCoreBuffersAndFlags
+0047e87d  mov  dword ptr [edx + 0x20], 0     ; CHeightField__ctor
 ```
 
-reached from `CHeightField__Constructor` @ `0x00490e10` (call at `0x00490e13`).
-`CHeightField__DeserializeMapAndInitResources` @ `0x00491060` — the whole PC
+reached from `CMap__ctor` @ `0x00490e10` (call at `0x00490e13`).
+`CMap__Deserialize` @ `0x00491060` — the whole PC
 load path — calls `CHeightField__Load`, then the `CMixerMap` chunk read at
 `0x0089bd80`, then the mixer/detail/water setters, and never touches `+0x20`.
 
-Readers of `CHeightField+0x20` in the image: the dead chunk generator above, and
-nothing else. (`0x0047ef20`, named `CHeightField__RecomputeGridExtentsAndHeightRange`,
-is called only from `CDXBattleLine__UpdateHeightmap` @ `0x0053a390` and
-`CDXBattleLine__BuildMesh` @ `0x0053a5e0`, is gated on `[ecx+0x10] == 0xcaa24af0`,
-and walks a float at element `+0` — it is a battle-line object, not the
-heightfield.)
+Readers of `CHeightField+0x20` in the image: the dead chunk generator above (`CHeightField__GetCacheTexels`), and the uncached branch of `CHeightField__GetExtents` @ `0x0047ef20` (earlier `CHeightField__RecomputeGridExtentsAndHeightRange`). `CHeightField__GetExtents` is called on `MAP` (the global `CHeightField`, not a battle-line object; see [`../DXBattleLine.md`](../DXBattleLine.md)) from `CDXBattleLine__UpdateHeightmap` @ `0x0053a390` and `CDXBattleLine__BuildMesh` @ `0x0053a5e0`. Its uncached path runs only when `CHeightField+0x10` (`mWaterLevel`) equals the sentinel `-5318008.f` (`0xcaa24af0`), in which case it walks a stride-6 float grid rooted at `CHeightField+0x20` (`mUnknown20`) to compute extents and height range — not terrain colour lighting, and never populated because `+0x20` is null in all 67 shipped heightfields.
 
 ## 5. Level 100 has no unread coloured asset either
 

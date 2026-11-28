@@ -1,7 +1,7 @@
 # PC demo versus PC retail
 
 Status: active, measured cross-build evidence over the dated 2026-08-11 census
-Last updated: 2026-11-06 (the census date corrected to 2026-08-11, the placeholder path replaced, the resource 201 header written as header id and mode field)
+Last updated: 2026-11-28 (aligned retail function names to onslaught-decomp: CUnit::Damage, CFMV__ReceiveButtonAction, CFEPIntro__Render, CDXFMV__Play; earlier: 2026-11-06 the census date corrected to 2026-08-11, the placeholder path replaced, the resource 201 header written as header id and mode field)
 Evidence: MEASURED — exact executable/archive hashes, independently recounted
 MSVC RTTI/vtables, a 2,127-target virtual census, a conservative 8,086-row
 cross-build function-address map, and exact multi-range, opcode-factory, and
@@ -154,7 +154,7 @@ proximity alone:
    regions and the continuous compiler-unwind suffix.
 6. A global call-edge and body-overlap audit refuted three weak short-body
    matches. Unanimous call targets corrected them. Strict RTTI then displaced
-   one remaining interior-suffix match for `CFMV__VFunc_3_004656e0`.
+   one remaining interior-suffix match for `CFMV__ReceiveButtonAction` (`0x004656E0`).
 7. The one clean compiler-unwind delta transition was decoded on both sides;
    214 additional bodies survived exact instruction-shape comparison, while
    the ambiguous non-unwind transition candidates stayed out.
@@ -239,7 +239,7 @@ Known high-value pairs include:
 | `0x004D8AE0 CRound::Hit` | `0x004D89C0` | 734 bytes / 228 instructions; zero normalized differences |
 | `0x0040A890 CBattleEngine::Damage` | `0x0040A940` | 917 bytes / 233 instructions; zero normalized differences |
 | `0x00407350 CBattleEngine::Hit` | `0x004073F0` | 380 bytes / 114 instructions; zero normalized differences |
-| `0x004F9A90 CUnit::ApplyDamage` | `0x004F9B50` | 2,586 bytes / 771 instructions; zero normalized differences |
+| `0x004F9A90 CUnit::Damage` | `0x004F9B50` | 2,586 bytes / 771 instructions; zero normalized differences |
 | `0x0044BF10 CExplosion::Hit` | `0x0044BF90` | 479 bytes / 152 instructions; zero normalized differences |
 
 These pairs corroborate the current retail address/body identities; they do
@@ -253,9 +253,9 @@ vtable census are:
 | Retail -> demo | Retail name | Retail body | Normalized differences |
 | --- | --- | ---: | ---: |
 | `0x004568A0 -> 0x004568C0` | `CFEPDebriefing__ButtonPressed` | 139 B / 47 instructions | 22 instructions / 66 bytes |
-| `0x004656E0 -> 0x00465730` | `CFMV__VFunc_3_004656e0` | 41 B / 11 instructions | 11 instructions / 31 bytes |
-| `0x0051B840 -> 0x0051BB10` | `CFEPIntro__VFunc_5_0051b840` | 1,577 B / 446 instructions | 257 instructions / 743 bytes |
-| `0x0053F190 -> 0x0053F7A0` | `CDXFMV__VFunc_11_0053f190` | 949 B / 267 instructions | 164 instructions / 549 bytes |
+| `0x004656E0 -> 0x00465730` | `CFMV__ReceiveButtonAction` | 41 B / 11 instructions | 11 instructions / 31 bytes |
+| `0x0051B840 -> 0x0051BB10` | `CFEPIntro__Render` | 1,577 B / 446 instructions | 257 instructions / 743 bytes |
+| `0x0053F190 -> 0x0053F7A0` | `CDXFMV__Play` | 949 B / 267 instructions | 164 instructions / 549 bytes |
 
 All four were marked `full_demo_decode=false` by the original vtable census.
 That label remains an accurate description of that instrument: its demo side

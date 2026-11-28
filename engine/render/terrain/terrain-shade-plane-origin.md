@@ -1,7 +1,7 @@
 # Terrain shade plane — origin, ownership, and axis order
 
 Status: active dated finding
-Last updated: 2026-11-06 (build path reduced to the file name; the shade-index offset of onslaught-godot's tool, the texel and cell zero shares stated, and the frame of the 61,930-pixel triple noted as unstated; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names and texcache.tex path to onslaught-decomp; earlier: 2026-11-06 build path reduced to the file name; the shade-index offset of onslaught-godot's tool, the texel and cell zero shares stated, and the frame of the 61,930-pixel triple noted as unstated; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
 Summary: the terrain lighting-index plane is map data read verbatim from the `MMAP` chunks, with its ownership and axis order.
 
 > Verdict: the terrain lighting-index plane is **map asset data read verbatim from
@@ -46,8 +46,8 @@ returns **four**, all in `.text`:
 | VA | meaning |
 | --- | --- |
 | `0x0047f0dd` | `MOV EDX,[0x0089bd80]` — the blit's mixer-slot table read |
-| `0x00490f46` | `MOV ECX,0x0089bd80` in `CHeightField__ShutdownAndDestroyMixerMap` → `CMixerMap__Destroy` |
-| `0x004910dd` | `MOV ECX,0x0089bd80` in `CHeightField__DeserializeMapAndInitResources` → `CMixerMap__Init` |
+| `0x00490f46` | `MOV ECX,0x0089bd80` in `CMap__Shutdown` → `CMixerMap__Destroy` |
+| `0x004910dd` | `MOV ECX,0x0089bd80` in `CMap__Deserialize` → `CMixerMap__Init` |
 | `0x00523180` | 11-byte static initializer: `MOV dword ptr [0x0089bd80],0; RET` |
 
 So `0x0089bd80` is a global `CMixerMap` instance and `0x0089bd84` is its second
@@ -68,7 +68,7 @@ member. Nothing else in the binary can reach the plane.
 frees it. **No writer exists.** The plane is the `MSHD` payload that trails the
 4,096 `MCEL` records in `MMAP`, byte for byte.
 
-The load order in `CHeightField__DeserializeMapAndInitResources` @ `0x00491060`
+The load order in `CMap__Deserialize` @ `0x00491060`
 is `CHeightField__Load(this, reader)` then `CMixerMap__Init` on the global mixer map at `0x0089bd80`,
 and `CEngine__Deserialize` reaches it with `MOV ECX,0x006fadc8` at `0x0044a72b` —
 the same global height field the blit passes as its receiver
@@ -156,12 +156,12 @@ retail at saturation is not identified by this pass and was not invented.
 
 ## 6. Eliminated: the second, coloured terrain lighting path
 
-`CDXEngine__GenerateLandscapeCacheTileChunk` @ `0x00541f50` lights terrain from
+`CHeightField__GetCacheTexels` @ `0x00541f50` (earlier `CDXEngine__GenerateLandscapeCacheTileChunk`) lights terrain from
 a per-node RGB colour at height-field descriptor `+0x20`, record stride `0x18`,
 colour at `+8`, bilinearly interpolated, applied as `byte * (c*256 + 0x400) >> 16`.
 It is a genuine coloured terrain light and the reconstruction has no analogue —
-but its **only** caller is `CDXEngine__BuildLandscapeTextureCache` @ `0x00547860`,
-which writes `ps2data/LandscapeTextureCache.tex`. It is an offline PS2 asset
+but its **only** caller is `CDXLandscape__BuildTextureCache` @ `0x00547860` (earlier `CDXEngine__BuildLandscapeTextureCache`),
+which writes `ps2data\LandscapeTextureCache\texcache.tex` (and `texcache.dir`). It is an offline PS2 asset
 tool, not the PC runtime, and it is therefore not the source of the measured
 gain.
 

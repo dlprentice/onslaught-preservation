@@ -1,7 +1,7 @@
 # CUnitAI__Update
 
 Status: active PC retail/demo static contract with deterministic rebuild boundary
-Last updated: 2026-11-06 (frozen-copy citation, reference-only type and test project named, confidence scale replaced by words; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28 (aligned caller/callee names to onslaught-decomp: CUnitAI__Unknown9 and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 frozen-copy citation, reference-only type and test project named, confidence scale replaced by words; earlier: research-campaign records removed; findings unchanged)
 Summary: exact branch, side-effect, random-consumption, return-delay, and event-3000 scheduling contract for shared `CUnitAI` virtual slot 3 at `0x004fef40`.
 Evidence: MEASURED — pristine retail instructions and constants were independently decoded; the complete PC demo body and its event-3000 caller reproduce the same normalized instruction stream; no runtime or console equivalence is claimed.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -35,13 +35,13 @@ the deterministic reconstruction boundary, not in the retail ABI.
 
 - The x87 result is the delay used by the enclosing event-3000 handler, not an
   angle and not an opaque “float-like” result.
-- `CUnitAI__VFunc_9_004fec60` calls slot 3 at `0x004feefd`, optionally discards its result in favor of positive zero, adds event-manager time without an intervening float store, then stores the absolute due time once as float32.
+- `CUnitAI__Unknown9` (`0x004fec60`) calls slot 3 at `0x004feefd`, optionally discards its result in favor of positive zero, adds event-manager time without an intervening float store, then stores the absolute due time once as float32.
 - That caller schedules event `3000` (`0x0bb8`) to the same AI at start-of-frame priority `0`, with null data, and passes its incoming scheduled-event pointer as the reuse object. It does not allocate a fresh event for the ordinary cadence loop.
 - Retail caller `[0x004fec60,0x004fef40)` is 736 bytes / 229 instructions, raw SHA-256 `31974fd1b8d3abc3adc6d2ba0e3007478b5113af8c936caf9221dc5e89927911`. Demo `[0x004fed10,0x004feff0)` is raw SHA-256 `c86710170e63bffce43deedd2b4d66277039e2e05ad557a163b52ec8ca359fab`; both normalize to `7afed8ca31a90a7030131f9bb29429f9599702e949ddf7c576396041649e1216` with identical 229-instruction shape.
 
 ## Globals read/written
 
-The body consumes the shared gameplay RNG through `Random__NextLCGAbs`; its
+The body consumes the shared gameplay RNG through `CSeedUniformRandomNumberStream__Next` (`0x004de8d0`); its
 enclosing caller reads event-manager time and schedules through the event
 manager. No direct mutable-global store is established in slot 3. Its owned
 writes are the AI jitter/target fields `this+0x34`, `+0x48..+0x5c`, reader and
@@ -59,7 +59,7 @@ This arm requires owner virtual `+0x150` to return nonzero and deletion-aware re
 If profile `[[owner+0x164]+0x19c]` is nonzero:
 
 1. Call target virtual `+0x168`, writing the four-float target point at `this+0x34`.
-2. Consume four shared `Random__NextLCGAbs` results in order.
+2. Consume four shared `CSeedUniformRandomNumberStream__Next` results in order.
 3. Store `this+0x48` and `this+0x54` as `float32(low16 * 0x3523d70a + 0x3d23d70a)`, i.e. approximately `0.04 + low16*(0.04/65536)`.
 4. For draws three and four independently negate `+0x48` / `+0x54` only when `low16/65536` is strictly greater than `0.5`; equality at `32768` does not negate.
 5. Store `+0x4c=+0x48`, `+0x50=-+0x48`, `+0x58=+0x54`, and `+0x5c=-+0x54`; rotate the target-relative vector through the local Euler matrix; then call `CUnit__ForwardAimTransformAndAttachTargetReader` using a fresh read of `this+0x0c`.
@@ -92,7 +92,7 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 ## Floating-point and random law
 
 - The shipped constants are exact float32 bits: jitter step `0x3523d70a`, jitter base `0x3d23d70a`, unit step `0x37800000`, double step `0x38000000`, half `0x3f000000`, pitch bias `0x3dcccccd`, short base `0x3fc00000`, and long base `0x40400000`.
-- The repeated `and eax,0x8000ffff` plus sign fix-up is MSVC's signed remainder-by-65536 lowering. `Random__NextLCGAbs` sign-normalizes its ordinary output, so observed samples are the low 16 bits; the exact lowering remains relevant at the `INT_MIN` edge.
+- The repeated `and eax,0x8000ffff` plus sign fix-up is MSVC's signed remainder-by-65536 lowering. `CSeedUniformRandomNumberStream__Next` sign-normalizes its ordinary output, so observed samples are the low 16 bits; the exact lowering remains relevant at the `INT_MIN` edge.
 - PC retains the fire and idle delay expressions on x87. The Win32 process precision control is 53 bits, so a binary64 intermediate reproduces these sums for float32 operands. Rounding pitch bias before adding manager time is observably wrong: manager time bits `0x4192430b` and pitch bits `0x3f2924b6` produce due bits `0x419858fd`; float-rounding the pitch sum first produces `0x419858fe`.
 - The caller's preceding aim-convergence path sets a local flag that discards the slot-3 delay and schedules at current manager time. Slot 3 still performs its complete branch and consumes its branch-specific random results before that override.
 
@@ -101,7 +101,7 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 - The fire-support aim-refresh path reloads `this+0x0c` before its indirect
   virtual call but has no null recovery; a concurrent/stage-local null value
   would fault.
-- `Random__NextLCGAbs` normally returns a sign-normalized value, while the
+- `CSeedUniformRandomNumberStream__Next` normally returns a sign-normalized value, while the
   compiler's signed remainder lowering retains a distinct `INT_MIN` edge.
 - Profile pointers, owner pointers, and virtual results are trusted. Corrupt
   pointers or non-finite virtual pitch values have no accepted bounded witness.

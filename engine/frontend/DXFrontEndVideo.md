@@ -1,7 +1,7 @@
 # DXFrontEndVideo.cpp - Function Mappings
 
 Status: active — static function map
-Last updated: 2026-11-28 (fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (corrected CDXFrontEndVideo::Open preload and sound_track parameter labels; fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
 Summary: front-end Bink video playback: the `CDXFrontEndVideo` object, its double-buffered textures, open,
 update and render, and the neighbouring `CDXGame` and `CBinkOpenThread` entries that used to be mistaken for
 its base class.
@@ -146,17 +146,17 @@ Function names follow onslaught-decomp's published function table (`config/funct
 |----------|-------|
 | Address | 0x005412e0 |
 | Name | `CDXFrontEndVideo__Open` |
-| Interface | Member with the receiver in ECX; takes `video_path` (string), `fallback_width` (int), `fallback_height` (int), `open_flags` (int), `async_open` (int), `callback_cookie` (int); returns nothing |
+| Interface | Member with the receiver in ECX; takes `video_path` (string), `fallback_width` (int), `fallback_height` (int), `preload` (BOOL), `async_open` (BOOL), `sound_track` (int); returns nothing |
 | Returns | void |
 
 **Purpose:** Opens a video file for playback using the Bink library.
 
 **Key Operations:**
-- Calls RADSetMemory to configure memory allocation
-- Stores dimensions (this+0x20, this+0x24)
-- Handles async loading via thread
-- Copies filename to global buffers
-- Calls InitVideo() for synchronous loading
+- Calls `RADSetMemory` to configure memory allocation
+- Stores dimensions (`this+0x20`, `this+0x24`) and sound track (`mSoundTrack` at `this+0x28`)
+- If async and the worker thread is already busy, queues `sPendingName`, `sPendingPreload`, and `sPendingSoundTrack` and returns
+- Copies filename to `sBinkOpenThread.mFileName` / `mName` and sets `mPreload` and `mSoundTrack` before starting async or sync open
+- Calls `InitVideo()` for synchronous loading
 
 **Related Strings:**
 - Uses global filename buffer at 0x008a9834

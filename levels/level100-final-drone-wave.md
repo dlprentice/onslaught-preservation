@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-06 (pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the
@@ -114,7 +114,7 @@ the rebuild's materialized static-world manifest (`<maintainer evidence>`, `17d6
   `0x008550b0`. `SpawnThing` then calls `CreateSquad` with the Target Drone's selector
   8 (behaviour 9); the squad jump table (`0x0050f5bc`/`0x0050f5c8`) returns null, so
   the drone has no squad. Its `SetAllegiance(ENEMY)` reaches
-  `CUnit::SetFactionForHierarchy` (`0x004fd830`), which removes it from both lists and,
+  `CUnit__SetAllegiance` (`0x004fd830`), which removes it from both lists and,
   because it has no squad, appends it to `0x008550c0`.
 
 ### Original-code control
@@ -123,7 +123,7 @@ This control was run as `python -P <maintainer evidence>/test-runs/level100-fina
 and it passed **16 cases**. The script and its receipts are kept privately, so a public reader
 cannot rerun this control. A reader can check the cited source at the pinned commit and the
 specimen hash in the header against their own copy of the game. The ELF executes unchanged script `SetAllegiance`,
-`SetFactionForHierarchy`, CSPtrSet add/remove, the close-target scan `0x004ff710`,
+`CUnit__SetAllegiance`, CSPtrSet add/remove, the close-target scan `0x004ff710`,
 its state and side gates, `SetReader` and monitor registration at their retail
 addresses; feasibility, capability and support helpers are recording stubs. Cases
 cover squad-less relisting, squad members not relisted, allegiance 6 and 2, a
@@ -139,7 +139,7 @@ the list, allegiance and selection transaction only.
 ### Fire-control control
 
 Every turret mesh enables Unit fire control. `CUnit::Init` inspects the weapon's
-`Gun*` emitter part (`CMesh::FindPartField40ByNameAndOwner`, `0x004aa820`, returns
+`Gun*` emitter part (`CMesh__GetEmitterSubpart`, `0x004aa820`, returns
 emitter `+0x40` for a name and selector) and climbs its parent links (`+0x98`, set
 from the file's parent index by the mesh loader at `0x004a730a-0x004a7313`) when
 profile `+0xbc` is positive (`CUnitTurretTurnRate` stores it at `0x00432b17`). A part
@@ -166,7 +166,7 @@ This control was run as `python -P <maintainer evidence>/test-runs/level100-fina
 and it passed **21 cases** (its script and receipts are kept privately, as above). The ELF runs the unchanged inspection range
 `[0x004f889a,0x004f89fb)` with its jump table, the emitter lookup, CRT `stricmp`,
 `_strnicmp` and `_strncmp` (C-locale fast path supplied), the refresh body and
-`Random__NextLCGAbs` against part and emitter structures built from the three
+`CSeedUniformRandomNumberStream__Next` against part and emitter structures built from the three
 shipped meshes by the repository parser; the Euler constructor and `AddEvent` are
 recording stubs. Controls cover zero turn rate, a missing `GunB` emitter, the Pulse
 `GunB` chain (turret without barrel), a capitalised `Barrel` and `Turret`, an
@@ -203,7 +203,7 @@ Cannons use Actor multiplier 4 (`CCannon` vtable `0x005e24dc` slot 24 is
 `0x0050e940`, returning 4.0), so a full MOVE runs every fourth frame, phased by the
 Actor Init draw (`CActor::Init`; in the decompilation notes, not yet published); let
 M = 4.0. `CCannon` Move (slot 66, `0x0041b370`) reaches
-`CUnit::UpdateMotionAttachmentsAndEffects` (`0x004fa8d0`) through `0x0047c970`.
+`CUnit__Move` (`0x004fa8d0`) through `0x0047c970`.
 Each call:
 
 1. Saves turret yaw `+0xe0` to `+0xe4` and barrel pitch `+0xe8` to `+0xf0`
@@ -281,7 +281,7 @@ branch and the hit arithmetic.
 - **Draws.** Three per round at launch, as for every round, including the SAT
   (inaccuracy 0).
 - **Damage.** `CRound::Hit` passes the raw `CRoundDamage` word to the target's slot
-  40, and `CPlane` routes it to `ApplyDamage`, which stores life with `fst`. The
+  40, and `CPlane` routes it to `CUnit::Damage` (`0x004f9a90`), which stores life with `fst`. The
   Target Drone dies when the x87 result is below 0. With 0.2 Blaster hits on 1.0,
   life runs `3f4ccccd`, `3f19999a`, `3eccccce`, `3e4ccccf`, then `33000000` (2⁻²⁵):
   the drone survives five hits and dies on the sixth.
@@ -298,8 +298,7 @@ Missile Launcher (Forseti Missile 2.0 plus `Micro Missile Hit` radius 1.0 damage
 15/s, turn 0.04887, seek 3, seek delay 0.1, seek angle 0.785, life 10; reload 10,
 range 20–80, yaw tolerance 0.349). Explosions scale as `((R − d) × D) / R`
 ([round hit](../mechanics/cround-hit-damage-path.md)).
-`CUnit::ApplyDamage` scales only deploy states and weakpoint parts
-(`CUnit::ApplyDamage`; in the decompilation notes, not yet published).
+`CUnit::Damage` (`0x004f9a90`) scales only deploy states and weakpoint parts.
 
 Player damage routes through `CBattleEngine::Damage` (`references/Onslaught/BattleEngine.cpp:2127-2240`).
 Jet movement zeroes shields every update (`references/Onslaught/BattleEngineJetPart.cpp:499`), so jet

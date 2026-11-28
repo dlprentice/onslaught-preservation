@@ -3,7 +3,7 @@
 > Address: `0x004ff4f0`
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-06 (specimen roles and status words stated in plain words, Core and Level 521 defined, Specimen line added; the GetSquadNB source is named by its pinned call sites; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x00445900 caller name to CDiveBomberAI__Unknown9 per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, Specimen line added; the GetSquadNB source is named by its pinned call sites; earlier: research-campaign records and decompiler-style code removed)
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact branch-specific reader transactions, ordered prerequisite/final
@@ -24,7 +24,7 @@ replay was preregistered with exact positive and dark controls, reached the wrap
 - ABI: a member with the receiver in ECX, no stack arguments and no result. Runtime carries the receiver in `ECX`;
   EAX at return is residual and has no scalar return meaning.
 - Runtime caller census: 167 calls from `CUnitAI__Update` site `0x004fef4a`;
-  two from `CDiveBomberAI__VFunc_9_00445900` at `0x004459c9` and
+  two from `CDiveBomberAI__Unknown9` (`0x00445900`) at `0x004459c9` and
   `0x004459f5`.
 - The previously missing hottest static edge is measured at runtime:
   ff4f0 calls `CUnitAI__SelectOrRefreshCloseTarget_004ff710` only at

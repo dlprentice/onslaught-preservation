@@ -1,7 +1,7 @@
 # Named waypoint paths: loading, start node and following
 
 Status: active static contract for the rebuild's Level 100 and World 110
-Last updated: 2026-11-11 (pointer to the path-following commands page; earlier: landing craft rows corrected, test and seeds sources stated, sampler wording without a public commit, unpublished function name marked; earlier: private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28 (aligned CWaypointManager__Load and CWaypoint__Init to onslaught-decomp; earlier: 2026-11-11 pointer to the path-following commands page; earlier: landing craft rows corrected, test and seeds sources stated, sampler wording without a public commit, unpublished function name marked; earlier: private evidence paths generalised for the onslaught-preservation layout)
 Summary: how the loader builds each named waypoint path, which node `FollowWaypointWait`
 starts from, and how following advances and ends. It also gives the resulting routes
 for the units that follow paths from their authored positions.
@@ -17,7 +17,7 @@ What `FollowWaypoint` and `FollowWaypointWait` check, order and log, and what en
 
 ## Loading
 
-`CWorld::LoadWorld` calls `CWaypointManager::LoadWaypoints` (`0x00505ae0`) with the
+`CWorld::LoadWorld` calls `CWaypointManager__Load` (`0x00505ae0`) with the
 level pass's per-row thing array. It reads a uint16 path count, then each path
 (`0x00505960`):
 - For file version 33 or later (Level 100 and World 110 are version 50), a path has a
@@ -30,7 +30,7 @@ level pass's per-row thing array. It reads a uint16 path count, then each path
 - Before version 33, an ordinal counted along the global waypoint list `0x00855120`
   instead (`0x00505a4c-0x00505aa4`).
 
-A waypoint (`CWaypoint::InitAndLink` (in the decompilation notes, not yet published), `0x005057b0`):
+A waypoint (`CWaypoint__Init`, `0x005057b0`):
 - has collision mask −1;
 - joins `0x00855120`;
 - binds its row's target as its next node, `+0x3c` (`0x005057f9-0x00505803`).
@@ -45,7 +45,7 @@ smaller z is higher.
 2. `CThing::Init` (`0x004f353b-0x004f3559`): slot 49 returns 0 (it may not go under
    water). When the water level `0x006fbdfc` is below z, z becomes the water level.
    Only z is stored.
-3. `InitAndLink` (`0x005057d4-0x005057f6`) samples again. When the sample is below z,
+3. `CWaypoint__Init` (`0x005057d4-0x005057f6`) samples again. When the sample is below z,
    it samples once more and stores that result into z.
 
 The result is the highest of the authored z, the ground and the water level. Step 3

@@ -1,9 +1,9 @@
 # DXBattleLine.cpp Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc and remaining 0x005e4f64 vtable slots to onslaught-decomp; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
-Summary: the HUD battle-line renderer: its texture-backed object, terrain heightmap sampling, mesh
-triangulation, marker vertices and three-pass render.
+Last updated: 2026-11-28 (separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, Render mutually exclusive fallback methods, INFLUENCEMAP global 0x0067a748, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
+Summary: the HUD battle-line renderer: its non-virtual 0x80-byte controller, owned 0x158-byte CBLTexture,
+terrain heightmap sampling, mesh triangulation, fallback render methods, dynamic overlay and player markers.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
 > Debug source path string for `DXBattleLine.cpp`: `0x00650324`.
@@ -21,7 +21,7 @@ Ten helpers this note uses were unnamed in earlier analysis and now carry names:
 
 ## Overview
 
-CDXBattleLine is a DirectX rendering class that visualizes the "battle line" on the HUD - the tactical map showing territory control and unit positions. It inherits from CTexture and manages heightmap sampling, BattleLine mesh construction, marker vertex updates, and multi-pass rendering.
+`CDXBattleLine` is a non-virtual DirectX rendering class (`0x80` bytes, no vtable, no `CTexture` inheritance; owned by `CHud` at `+0x30`) that visualizes the "battle line" on the HUD — the tactical radar showing territory control and unit positions. It owns a separate `0x158`-byte `CBLTexture` (`mInfluenceTexture` at `+0x04`, derived from `CDXTexture` / `CTexture` / `DeviceObject`, vtable `0x005e4f64`) for the influence colour ramp, a 128×128 heightmap `CDXTexture` (`mHeightTexture` at `+0x08`), marker textures, triangulated mesh buffers, and a dynamic overlay vertex buffer.
 
 `CDXBattleLine__BuildMesh` allocates and uses a separate 0x18-byte `CTriangulate` work object, so the
 helper island at `0x004f7170..0x004f7940` belongs to `CTriangulate`, not to `CDXBattleLine`:
@@ -41,58 +41,60 @@ and `0x00414d35`; it walks the battle-line list `0x00855140` and the influence/d
 `0x0053a140` is a one-instruction `JMP 0x00556d90` thunk into the `CDXTexture` destructor; the authority table names the thunk `CBLTexture__dtor`. The overlay append
 helper takes three stack arguments (`RET 0xc`).
 
-Runtime battle-line rendering and teardown, the exact `CDXBattleLine`/`CDXSurf` list and vertex layouts and
-source-body identity remain open.
+Runtime battle-line rendering and teardown and original source-file spelling remain open.
 
 ## Class Structure
 
 ### Vtable at 0x005e4f64
 
+Per `onslaught-decomp` (`config/classes.tsv` and `src/BattleLine.h`), vtable `0x005e4f64` belongs to **`CBLTexture`** (`0x158` bytes; bases `CDXTexture@0x0`, `CTexture@0x8`, `DeviceObject@0x0`), which `CDXBattleLine` owns via `mInfluenceTexture` at `+0x04` (allocated via `CDXMemoryManager__Alloc` `0x005490e0` with memory type `2` / `MEMTYPE_TEXTURE`). Earlier versions of this note conflated `CBLTexture` with `CDXBattleLine`.
+
 | Offset | Address | Function | Notes |
 |--------|---------|----------|-------|
-| 0x00 | 0x0053a120 | CBLTexture__scalar_deleting_dtor | Proven slot 0 only |
-| 0x04 | 0x0053a010 | CBLTexture__InitDeviceObjects | Calls InitMipLevels / UpdateHeightmap through a trampoline |
-| 0x08 | 0x0053a040 | CBLTexture__RestoreDeviceObjects | JMP to `0x00557060` (CDXTexture__RestoreDeviceObjects) |
-| 0x0C | 0x005572c0 | CDXTexture__InvalidateDeviceObjects | Inherited-looking |
+| 0x00 | 0x0053a120 | CBLTexture__scalar_deleting_dtor | Slot 0 |
+| 0x04 | 0x0053a010 | CBLTexture__InitDeviceObjects | Calls `CDXTexture__InitDeviceObjects`, then `InitMipLevels` and `UpdateHeightmap` on `HUD.mBattleLine` |
+| 0x08 | 0x0053a040 | CBLTexture__RestoreDeviceObjects | JMP to `0x00557060` (`CDXTexture__RestoreDeviceObjects`) |
+| 0x0C | 0x005572c0 | CDXTexture__InvalidateDeviceObjects | Inherited |
 | 0x10 | 0x00558600 | CDXTexture__DeleteDeviceObjects | Inherited |
 | 0x14 | 0x00556e90 | CDXTexture__Init | Inherited |
-| 0x18 | 0x00556fc0 | CDXTexture__InitEmpty | Virtual call in Constructor |
+| 0x18 | 0x00556fc0 | CDXTexture__InitEmpty | Virtual call in `CDXBattleLine__Init` |
 | 0x1C | 0x00405930 | CThing__GetRenderSelected | Shared zero-returning stub |
 | 0x20 | 0x005593a0 | CDXTexture__Select | Inherited |
 
 ### Object Size
 
-- Size: 0x158 bytes (344 bytes)
-- Allocated via `CDXMemoryManager__Alloc` (`0x005490e0`) with allocation type 2
+- `CDXBattleLine`: `0x80` bytes (128 bytes), non-virtual (no vtable, no `CTexture` base)
+- `CBLTexture`: `0x158` bytes (344 bytes), allocated via `CDXMemoryManager__Alloc` (`0x005490e0`) with memory type `2` (`MEMTYPE_TEXTURE`)
 
 ### Member Offsets (Partial)
 
+`CDXBattleLine` layout (`0x80` bytes, per `onslaught-decomp` `src/BattleLine.h:56-80`):
+
 | Offset | Type | Name | Notes |
 |--------|------|------|-------|
-| 0x00 | vtable* | vtable | Points to 0x005e4f64 |
-| 0x04 | CTexture* | m_pBaseTexture | Line/gradient texture |
-| 0x08 | CTexture* | m_pOverlayTexture | Created in CDXBattleLine__InitResources |
-| 0x0C | CTexture* | m_pMarkerTexture | "hud\marker.tga" |
-| 0x14 | CTexture* | m_pBEMarkerTexture | "hud\V2\BattleEngineMarker.tga" |
-| 0x18 | int | m_nBaseOffset | Base offset for vertex data |
-| 0x1C | CIBuffer* | m_pIndexBuffer | Index buffer for mesh |
-| 0x20 | int | m_nTriCount | Triangle count from mesh |
-| 0x24 | byte | m_nState | State (2 = ready for rendering) |
-| 0x48 | float | m_fScaleX | X scale for marker positioning |
-| 0x4C | float | m_fScaleY | Y scale for marker positioning |
-| 0x50 | float | m_fOffsetX | X offset for marker positioning |
-| 0x54 | float | m_fOffsetY | Y offset for marker positioning |
-| 0x58 | int | m_overlayPulseBoost | Computed in CDXBattleLine__AddOverlayPoint |
-| 0x5C | int | m_overlayBufferLocked | Set/cleared around dynamic overlay VB lock |
-| 0x60 | int | m_overlayVertexCount | Reset by CDXBattleLine__Update; capped at 500 |
-| 0x64 | int | m_originX | First constructor argument |
-| 0x68 | int | m_originY | Second constructor argument |
-| 0x70 | CVBuffer* | m_pVertexBuffer | Vertex buffer for markers |
-| 0x74 | ? | m_pRenderTarget | Render target reference |
-| 0x78 | CVBuffer* | m_pDynamicVB | 500-vertex dynamic buffer |
-| 0x7C | void* | m_dynamicVBWriteCursor | Current write cursor after lock |
-| 0x1C (obj) | int | m_nVertexCount | Vertex count from mesh |
-| 0x1D (obj) | CIBuffer* | m_pMeshIB | Mesh index buffer |
+| 0x00 | `CTriangulate*` | `mTriangulate` | Triangulation work object |
+| 0x04 | `CBLTexture*` | `mInfluenceTexture` | Line/gradient texture (`0x158` bytes, vtable `0x005e4f64`) |
+| 0x08 | `CDXTexture*` | `mHeightTexture` | 128×128 A4R4G4B4 heightmap texture created in `CDXBattleLine__InitResources` |
+| 0x0C | `CDXTexture*` | `mMarkerTexture` | `"hud\marker.tga"` |
+| 0x10 | `CDXTexture*` | `mUnknown10` | Cleared in ctor and released in `CDXBattleLine__ShutDown` |
+| 0x14 | `CDXTexture*` | `mEngineMarkerTexture` | `"hud\V2\BattleEngineMarker.tga"` |
+| 0x18 | `FVector2*` | `mPoints` | Copied triangulated vertex positions (8 bytes per vertex) |
+| 0x1C | `int` | `mNumTriangles` | Triangle count from `mTriangulate` |
+| 0x20 | `int` | `mNumPoints` | Vertex count from `mTriangulate` |
+| 0x24 | `UBYTE` | `mUnknown24` | Set to `2` in `CDXBattleLine__PostLoadProcess` |
+| 0x48 | `float` | `mScaleX` | X scale mapping influence map to radar |
+| 0x4C | `float` | `mScaleY` | Y scale mapping influence map to radar |
+| 0x50 | `float` | `mOffsetX` | X offset for radar mapping |
+| 0x54 | `float` | `mOffsetY` | Y offset for radar mapping |
+| 0x58 | `int` | `mPulse` | Pulsing colour boost computed in `CDXBattleLine__AddOverlayPoint` |
+| 0x5C | `BOOL` | `mOverlayLocked` | Set/cleared around dynamic overlay VB lock |
+| 0x60 | `int` | `mNumOverlayPoints` | Reset by `CDXBattleLine__Update`; capped at 500 |
+| 0x64 | `int` | `mUnknown64` | First `Init` argument (`origin_x`, `-7`) |
+| 0x68 | `int` | `mUnknown68` | Second `Init` argument (`origin_y`, `14`) |
+| 0x70 | `CVBuffer*` | `mVB` | Dynamic vertex buffer for battle-line mesh (`SBattleLineVertex`, `0x20` bytes) |
+| 0x74 | `CIBuffer*` | `mIB` | Index buffer for battle-line mesh |
+| 0x78 | `CVBuffer*` | `mOverlayVB` | 500-vertex dynamic buffer for overlay points (`SBattleLinePoint`, `0x14` bytes) |
+| 0x7C | `SBattleLinePoint*` | `mOverlayData` | Current write cursor after locking `mOverlayVB` |
 
 ## Functions
 
@@ -100,15 +102,15 @@ source-body identity remain open.
 
 **Interface:** Member with the receiver in ECX; takes `origin_x` (int), `origin_y` (int); returns nothing
 
-Initializes the HUD battleline field block. `CHud__Init` passes ECX as the newly allocated field block, then stack constants `-7` and `14`; the function stores those values at `this+0x64/+0x68`, allocates the 0x158 texture-backed CDXBattleLine/CDXSurf object, installs vtable `0x005e4f64`, and creates the line texture as 128x1 or 128x128 based on hardware flags.
+Initializes the `0x80`-byte `CDXBattleLine` object. `CHud__Init` passes ECX as the newly allocated `CDXBattleLine` instance, then stack constants `-7` and `14`; the function stores those values at `this+0x64/+0x68`, allocates the `0x158`-byte `CBLTexture` stored at `this+0x04` (`mInfluenceTexture`), installs `CBLTexture` vtable `0x005e4f64`, and creates the influence texture as 128×1 or 128×128 A4R4G4B4 based on hardware flags.
 
 **Key Operations:**
-1. Stores `origin_x` at offset 0x64 and `origin_y` at offset 0x68
-2. Allocates CTexture via `CDXMemoryManager__Alloc` (`0x005490e0`, 0x158 bytes)
-3. Calls CTexture__ctor to initialize base class
-4. Sets the vtable to `0x005e4f64`
-5. Creates texture: 128x128 if (0x00888a90 & 0x20) || 0x0089c924, else 128x1
-6. Calls InitMipLevels to initialize texture mip levels
+1. Stores `origin_x` at offset `0x64` (`mUnknown64`) and `origin_y` at offset `0x68` (`mUnknown68`)
+2. Allocates `CBLTexture` via `CDXMemoryManager__Alloc` (`0x005490e0`, `0x158` bytes, `MEMTYPE_TEXTURE`)
+3. Calls `CDXTexture__ctor` (`0x00556cc0`) to initialize the `CDXTexture` base class
+4. Installs `CBLTexture` vtable `0x005e4f64` and stores the pointer at `this+0x04` (`mInfluenceTexture`)
+5. Calls `InitEmpty`: 128×128 if `(0x00888a90 & 0x20)` (`D3DPTEXTURECAPS_SQUAREONLY`) or `SQUARE_TEXTURES_ONLY.mValue` (`0x0089c924`), else 128×1 (`TEXFMT_A4R4G4B4`)
+6. Calls `CDXBattleLine__InitMipLevels` to fill the influence colour ramp across all mip levels
 
 **Called from:** CHud__Init (0x00481450)
 
@@ -145,8 +147,8 @@ Loads marker textures and creates vertex/index buffers for battle line rendering
 2. Allocates CVBuffer (0x2c bytes) for markers (offset 0x78)
 3. Creates dynamic vertex buffer (500 vertices, stride 0x14, flags 0x44)
 4. Finds "hud\V2\BattleEngineMarker.tga" texture (offset 0x14)
-5. Allocates overlay CTexture (0x158 bytes, offset 0x08)
-6. Creates 128x128 texture with mipmaps
+5. Allocates heightmap `CDXTexture` (`0x158` bytes, `mHeightTexture` at offset `0x08`)
+6. Creates 128×128 A4R4G4B4 texture (`InitEmpty(128, 128, TEXFMT_A4R4G4B4, 1, 0, 1)`)
 
 **Called from:** CHud__InitResources (0x00481650)
 
@@ -173,16 +175,15 @@ Sets up the battle line for rendering by setting state to 2 and rebuilding the m
 
 **Interface:** Receiver in ECX; no stack arguments; returns nothing
 
-Updates the heightmap data by sampling terrain at grid positions. Uses circular mask (radius 0x844 = 2116) to limit area.
+Updates `mHeightTexture` (`+0x08`) by sampling terrain across the radar disc using a circular mask of radius squared `46^2 = 2116` (`0x844`) centred at `(48, 48)`.
 
 **Key Operations:**
-1. Gets battle bounds from `CHeightField__GetExtents`
+1. Gets map extents from `CHeightField__GetExtents` (`0x0047ef20`)
 2. Calculates center and extent with 1.21x padding
-3. Iterates over grid (-0x30 to +0x30 in both axes)
-4. For each point in circular mask:
-   - Samples terrain height via 0x0047eb80
-   - Calculates intensity value (0-3 range)
-   - Writes to heightmap buffer as short values
+3. Iterates over the locked surface grid (`0..desc.Width-1` × `0..desc.Height-1`; the compiler rewrites the induction variables around `x - 48` and `y - 48` for the circle test `(x - 48)^2 + (y - 48)^2 < 46^2`)
+4. For each pixel inside the circular mask:
+   - Samples terrain height via `CHeightField__Collide` (`0x0047eb80`); if above water (`< area->mWaterLevel`), reads the surface normal via `CHeightField__Normal` (`0x0047ec60`), computes clamped intensity `c` in `0..3` from `int((n.X + n.Y) * 4.5f + 1.5f)`, and writes A4R4G4B4 `0xf000 + c * 0x111`; underwater pixels inside the circle get `0xf000`
+   - Pixels outside the circle get `0`
 
 **Called from:** BuildMesh (0x0053a5e0)
 
@@ -198,14 +199,14 @@ Builds the mesh for battle line rendering using triangulation and height data.
 1. Gets battle bounds and calculates mesh extents
 2. Calls UpdateHeightmap to sample terrain
 3. Allocates triangulation mesh via `CDXMemoryManager__Alloc` (`0x005490e0`, 0x18 bytes)
-4. Creates a CTriangulate work mesh via `CTriangulate__ctor` (0x400 capacity)
-5. Calculates scale/offset for coordinate mapping (offsets 0x48-0x54)
-6. Iterates through units at 0x0067a748, transforms positions
-7. Stores triangle/vertex counts (offsets 0x1C/0x20)
-8. Creates dynamic vertex buffer if needed (offset 0x1C obj)
-9. Allocates vertex position array (8 bytes per vertex)
-10. Creates index buffer via CIBuffer__Constructor
-11. Copies indices with triangle reordering
+4. Creates a `CTriangulate` work mesh via `CTriangulate__ctor` (0x400 capacity)
+5. Calculates scale/offset for coordinate mapping (offsets `0x48`–`0x54`)
+6. Iterates through influence nodes in `INFLUENCEMAP` (`0x0067a748`, `CInfluenceMap*`), transforms positions, and adds them via `CTriangulate__AddPoint`
+7. Stores triangle/vertex counts (`mNumTriangles` at `+0x1C`, `mNumPoints` at `+0x20`)
+8. Creates dynamic vertex buffer `mVB` (`+0x70`) if null (`mNumPoints` vertices, stride `0x20`, FVF `0x204`)
+9. Allocates `mPoints` (`+0x18`, `FVector2[mNumPoints]`, 8 bytes per vertex) and copies vertex coordinates
+10. Creates index buffer `mIB` (`+0x74`) via `CIBuffer__ctor` (`0x00488210`) and `CIBuffer__Create` (`mNumTriangles * 3`)
+11. Copies indices with triangle winding reordering (`mA, mC, mB`)
 
 CTriangulate calls:
 
@@ -224,15 +225,16 @@ CTriangulate calls:
 
 **Interface:** Receiver in ECX; no stack arguments; returns nothing
 
-Initializes mip levels for the battle line texture with gradient data.
+Initializes mip levels for `mInfluenceTexture` (`+0x04`) with A4R4G4B4 influence-colour data.
 
 **Key Operations:**
-1. Gets the texture from `CDXTexture__GetTexture` (0x00558690) and reads its mip-level count from it
+1. Gets the texture from `CDXTexture__GetTexture` (`0x00558690`) and reads its mip-level count
 2. For each mip level:
-   - Locks texture surface
-   - Fills with gradient values (-0x400 to -0xf70 range)
-   - Left half: -0x400 (darker)
-   - Right half: varies based on position
+   - Locks texture surface (`D3DLOCK_NOSYSLOCK`)
+   - Fills unsigned 16-bit A4R4G4B4 texels across `half = desc.Width >> 1`:
+     - Left half (`x < half`): `0xfc00` (opaque red)
+     - Center column (`x == half`): `0xf090` (opaque green)
+     - Right half (`x > half`): `0xf00c` (opaque blue)
 3. Unlocks texture
 
 **Called from:** CDXBattleLine__Init (0x0053a050)
@@ -243,13 +245,13 @@ Initializes mip levels for the battle line texture with gradient data.
 
 **Interface:** Member with the receiver in ECX; takes `hud_y` (float), `use_unit_marker_offsets` (int); returns nothing
 
-Updates the vertex buffer with marker positions for rendering.
+Updates the battle-line mesh vertex buffer `mVB` (`+0x70`) with current radar coordinates and influence U coordinates.
 
 **Key Operations:**
-1. Locks vertex buffer from offset 0x70
-2. Iterates 8 times with base offset, calls SetupVertex
-3. Iterates through unit list at 0x0067a748
-4. For each unit, calculates position and calls SetupVertex with intensity value
+1. Locks vertex buffer `mVB` at offset `0x70`
+2. Iterates 8 times over the border points with neutral `u = 0.50390625f`, calling `SetupVertex`
+3. Iterates through `INFLUENCEMAP->mNodes` (`0x0067a748`, `CInfluenceMap*`)
+4. For each influence node, computes `u = ip->mInfluence * 0.49f + 0.50390625f` and calls `SetupVertex`
 5. Unlocks vertex buffer
 
 `RET 0x8` and the two `CDXBattleLine__Render` callsites prove the `hud_y` / mode-flag stack pair.
@@ -262,16 +264,16 @@ Updates the vertex buffer with marker positions for rendering.
 
 **Interface:** `__cdecl`; takes `out_vertex` (float pointer), `screen_base_y` (float), `screen_offset_x` (float), `screen_offset_y` (float), `source_xy` (float pointer), `intensity` (float), `mode` (byte); returns nothing
 
-Sets up a single 0x20-byte marker vertex with position, texture coordinates, and intensity. Two `UpdateVertexBuffer` callsites push seven arguments and then add `ESP,0x1c`, confirming the cdecl shape.
+Sets up a single 0x20-byte `SBattleLineVertex` with position and two texture coordinate pairs. Two `UpdateVertexBuffer` callsites push seven arguments and then add `ESP,0x1c`, confirming the cdecl shape.
 
 **Key Operations:**
-1. Calculates world position from input position and offsets
-2. Sets Z=0.9, W=0.5 for clip space
-3. If mode == 0:
-   - Calculates texture coordinates from position (×0.0078125)
-   - Sets intensity value
-4. If mode != 0:
-   - Sets alternate UV mapping
+1. Calculates HUD screen position from input position and offsets
+2. Sets Z=0.9, RHW=0.5 for pre-transformed clip space
+3. If `colours == false`:
+   - Sets `(U0, V0) = (p->X / 128, p->Y / 128)` for `mHeightTexture`
+   - Sets `(U1, V1) = (u, 0)` for `mInfluenceTexture`
+4. If `colours == true`:
+   - Sets `(U0, V0) = (u, 0)` and `(U1, V1) = (0, 0)` for the method-0 fallback pass
 
 **Called from:** CDXBattleLine__UpdateVertexBuffer (0x0053aa40)
 
@@ -281,23 +283,20 @@ Sets up a single 0x20-byte marker vertex with position, texture coordinates, and
 
 **Interface:** Receiver in ECX; no stack arguments; returns nothing
 
-Main render function that draws the battle line with multiple passes.
+Main render function that draws the battle-line radar disc via one of three mutually exclusive `BATTLELINE_METHOD` fallback paths, then renders dynamic overlay markers and player Battle Engine sprites.
 
 **Key Operations:**
-1. Checks 0x0067a748 (unit list) exists
-2. Sets render states (0x009c68ac=0, 0x009c690d=1)
-3. Calculates Y position based on split-screen mode
-4. Calls UpdateVertexBuffer
-5. Renders in 3 passes (indices 0, 1, 2 via 0x00527cc0):
-   - Pass 0: Full battle line with stencil
-   - Pass 1: Masked area rendering
-   - Pass 2: Battle engine markers
-6. Each pass configures:
-   - Texture stages (`PCLTShell__SRS`/`0x00513bc0`, `0x00513820`)
-   - Sampler states (0x00513930)
-   - Alpha blending
-7. Renders markers for units at 0x008a9a98+0x2a4 range
-8. Uses 0x00555be0 for marker sprite rendering with rotation
+1. Returns early if `INFLUENCEMAP` (`0x0067a748`, `CInfluenceMap*`) is null
+2. Disables fog and saves/disables `D3DRS_ZENABLE`
+3. Calculates HUD Y position based on split-screen mode (`GAME.IsMultiplayer()`)
+4. Calls `UpdateVertexBuffer(y, false)`
+5. Selects one of three **mutually exclusive** render-method fallbacks via `BATTLELINE_METHOD.Try(2/1/0)` (`0x00527cc0`), with **no stencil test**:
+   - Method 2 (`Try(2)`): single two-stage multitexture draw (`mHeightTexture` on stage 0, `mInfluenceTexture` on stage 1 with `D3DTOP_MODULATEALPHA_ADDCOLOR`)
+   - Method 1 (`Try(1)`): two-draw single-stage fallback using Z-buffer masking (`mHeightTexture` with `ZFUNC=ALWAYS`, then `mInfluenceTexture` via `TEXCOORDINDEX=1` with `ZFUNC=LESSEQUAL`)
+   - Method 0 (`Try(0)`): two-draw fallback without stage-1/texcoord-1 switching (rebuilds `mVB` with `UpdateVertexBuffer(y, true)` so `mInfluenceTexture` reads UV0 with `MIPFILTER=NONE`)
+6. Restores texture stages (`PCLTShell__STS` `0x00513820`), sampler states (`PCLTShell__SSS_NoCache` `0x00513930`), and blend states (`PCLTShell__SRS` `0x00513bc0`)
+7. Calls `CDXBattleLine__RenderOverlay` (`0x0053b470`) when no message box is active
+8. After `RenderOverlay()`, iterates players `0..MAX_PLAYERS-1` (`GAME.GetPlayer(i)` from `CGame` at `0x008a9a98+0x2a4`) and renders each player's Battle Engine marker (`mEngineMarkerTexture`) via `CDXSpriteRenderer__DrawSprite` (`0x00555be0`) rotated by heading azimuth
 
 **Called from:** CHud__RenderBattleline (0x00487d10)
 
@@ -357,12 +356,12 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 
 | Address | Type | Name | Notes |
 |---------|------|------|-------|
-| 0x0067a748 | void* | g_pUnitList | Unit list for markers |
-| 0x00889010 | int | — | Render state flag |
-| 0x00888a90 | int | — | Hardware capability flags |
-| 0x0089c924 | int | — | Unknown render flag |
+| 0x0067a748 | `CInfluenceMap*` | `INFLUENCEMAP` | Global influence map (`mNodes` provides battle-line mesh points and influence values) |
+| 0x00889010 | int | `LT.m_bTextureCompressionDisabled` | Texture compression disable flag saved/restored around resource creation |
+| 0x00888a90 | int | `LT.m_d3dCaps.TextureCaps` | D3D texture capability flags (`0x20` = `D3DPTEXTURECAPS_SQUAREONLY`) |
+| 0x0089c924 | int | `SQUARE_TEXTURES_ONLY.mValue` | Square-textures-only tweak value (`SQUARE_TEXTURES_ONLY` at `0x0089c918`) |
 | 0x008a9d84 | void* | — | Render target/device |
-| 0x008a9a98 | int[] | — | Unit array base |
+| 0x008a9a98 | `CGame` | `GAME` | Global game instance (`mPlayers` at `+0x2a4`) |
 | 0x009c68ac | int | — | Z-buffer write flag |
 | 0x009c690d | byte | — | Alpha blend flag |
 
@@ -393,18 +392,22 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 ## Inheritance
 
 ```
-CTexture (0x158 bytes)
-  |
-  +-- CDXBattleLine
+DeviceObject (+0x00)   CTexture (+0x08)
+        \                 /
+         +-- CDXTexture (0x158 bytes)
+               |
+               +-- CBLTexture (0x158 bytes, vtable 0x005e4f64; owned by CDXBattleLine+0x04)
+
+CDXBattleLine (0x80 bytes, non-virtual; owns mInfluenceTexture -> CBLTexture*)
 ```
 
-The naming authority's class table gives the vtable named under Class Structure to `CBLTexture`, whose bases are `CDXTexture`, `CTexture` and `DeviceObject`. The class names this note uses (`CDXBattleLine`, `CDXSurf`) are not yet settled against that table, so the diagram above stays open until the class identity is settled.
+Per `onslaught-decomp` (`config/classes.tsv` and `src/BattleLine.h`), `CBLTexture` (vtable `0x005e4f64`, bases `CDXTexture@0x0; CTexture@0x8; DeviceObject@0x0`) is the `0x158`-byte influence texture object, while `CDXBattleLine` is a separate non-virtual `0x80`-byte class owned by `CHud` (`+0x30`) that holds `mInfluenceTexture` at `+0x04`.
 
 ## Notes
 
 1. The battle line is a tactical HUD element showing territorial control
 2. Uses triangulated mesh for terrain-following visualization
-3. Multiple render passes for different effects (outline, fill, markers)
+3. Three mutually exclusive fallback render methods (`battleline_method` 2, 1, 0), followed by dynamic overlay markers (`RenderOverlay`) and player Battle Engine sprites
 4. Supports split-screen multiplayer (position calculations)
-5. Unit markers rendered with rotation based on facing direction
-6. Hardware capability flags affect texture resolution (128x128 vs 128x1)
+5. Battle Engine markers rendered with rotation based on facing azimuth
+6. Hardware capability flags affect influence texture dimensions (128×128 vs 128×1)

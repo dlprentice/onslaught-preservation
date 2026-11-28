@@ -1,7 +1,7 @@
 # DXTrees.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-06 (names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
 Summary: the fast tree batch: two card buffers built from the map, how a destroyed tree is hidden, and the fast/close selection facts the rebuild uses.
 Evidence: MEASURED — pristine instructions; the fast/close selection section is the rebuild-cited part.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -197,7 +197,7 @@ Renders both prepared fast-tree buffers.
 **Key Features:**
 - Camera-elevation gate for the horizontal supplement (20.0-unit threshold)
 - Multiple render state changes for alpha blending
-- The primary buffer is drawn with `RenderIndexedNoValidate`, the horizontal one with `RenderIndexed`
+- The primary buffer is drawn with `CVBufTexture__DrawIndexed` (`0x005010e0`, arguments `(false, 0, 0)`), the horizontal one with `CVBufTexture__DWATS` (`0x00500fa0`, arguments `(false, 0, 0)`)
 
 ---
 
@@ -222,16 +222,15 @@ is the `CRTTree`, whose `+0x30` word is the tree's card index (written at
 ## Related Systems
 
 ### CVBufTexture
-Vertex buffer wrapper class with texture support. Key methods used:
-- `SetVBFormat(format, flags, stride, count, mode)`
-- `SetIBFormat(format, flags, size, mode)`
-- `SetPersist()`
-- `AddVertices(data, count)`
-- `AddIndices(data, count)`
-- `RenderIndexed(start, count, base, flags)`
-- `RenderIndexedNoValidate(start, count, flags)`
-- `LockRange(offset, size, ppData, flags)`
-- `Unlock()`
+Vertex buffer wrapper class with texture support (`VBufTexture.h` in `onslaught-decomp`). Key methods used:
+- `SetVBFormat(fvf, usage, stride, primtype, pool)` (`0x00500540`)
+- `SetIBFormat(format, usage, size, pool)` (`0x00500590`)
+- `SetPersist()` (`0x005005d0`)
+- `AddVertices(verts, count)` (`0x00500a10`)
+- `AddIndices(indices, count)` (`0x00500ac0`)
+- `DWATS(reset, numverts, numprims)` (`0x00500fa0`; validates the device first)
+- `DrawIndexed(reset, numverts, numprims)` (`0x005010e0`)
+- On the underlying `CVBuffer` (`mVB[mCurrentVB]`): `LockRange(offset, size, ppData, flags)` (`0x00500390`) and `Unlock()` (`0x005001e0`)
 
 ### CMapWho
 Quadtree-based spatial partitioning system. Used to find tree objects in world cells.

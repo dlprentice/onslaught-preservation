@@ -1,7 +1,7 @@
 # World 110 construction order, transition and first frames
 
 Status: active static contract for the rebuild's World 110
-Last updated: 2026-11-06 (runtime measurement disclosed, derived times separated, citation paths and links added)
+Last updated: 2026-11-28 (aligned Random__NextLCGAbs to CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
 Summary: how a Level 100 win leads to World 110, the order in which World 110's
 construction consumes the shared gameplay stream and queues events, what the first
 flush delivers and draws, and when the player gains control.
@@ -399,7 +399,7 @@ The level rows' deliveries:
 
 | Question | Cheapest falsifier |
 | --- | --- |
-| The whole static order above, from load through frame 2 | Log the return address of every `Random__NextLCGAbs` call on `0x008a9d9c`, and every `AddEvent` call, during a copied-runtime World 110 load and its first frames |
+| The whole static order above, from load through frame 2 | Log the return address of every `CSeedUniformRandomNumberStream__Next` call on `0x008a9d9c`, and every `AddEvent` call, during a copied-runtime World 110 load and its first frames |
 | Each squad's first target (row 16's margin is 2.6 points) | Log squad `+0xc4` after load |
 | Which arm each turret child, tank and fighter takes at its first think, and whether that think fires | The draw log above, or log AI `+0xc` and the owner's `+0x140`/`+0x1e8` at each first `0x004fef40` |
 | The collision-scan 2000s (members 2..n start on the squad point; tanks near landers and Turret 04) | Log `0x00480ed0` arguments during load |

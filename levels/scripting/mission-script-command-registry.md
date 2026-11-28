@@ -1,7 +1,7 @@
 # The Mission script-command registry, recovered from shipped data
 
 Status: active, bounded static registry recovery; boundary and metadata disposition updated
-Last updated: 2026-11-11 (pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
+Last updated: 2026-11-28 (corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
 Evidence: MEASURED — abstract interpretation of the stores in
 `ScriptCommandRegistry__InitBuiltins` against the pristine specimen,
 reconstructing the record array at `0x0064CE20` and reading its name/handler
@@ -140,17 +140,17 @@ script-facing command name rather than a C++ symbol.
 
 **Class 2 — the registry vocabulary superseded five descriptive names (5).**
 Before the renaming, five handlers named `IScript__PlaySound*` called no sound
-routine directly. Their callees are `CText__GetStringById`, `CMessage__ctor_base` and
-`CMessageBox__InsertQueuedMessageSortedAndMaybeAdvance`: they build a localized
+routine directly. Their callees are `CText__GetStringById`, `CMessage__ctor` (`0x004B6E50`, earlier `CMessage__ctor_base`) and
+`CMessageBox__AddMessage` (`0x004B7CA0`, earlier `CMessageBox__InsertQueuedMessageSortedAndMaybeAdvance`): they build a localized
 message and queue it. The two `…Wait` variants add `CEventManager__GetNextFreeEvent`
 and `CScheduledEvent__Set`.
 
-The queued message does reach audio. `Insert…SortedAndMaybeAdvance` calls
-`CMessageBox__VFunc_0_004B81D0`, which calls `CMessageBox__StartVoiceOrFallbackTextReveal`,
+The queued message does reach audio. `CMessageBox__AddMessage` calls
+`CMessageBox__HandleEvent` (`0x004B81D0`, earlier `CMessageBox__VFunc_0_004B81D0`), which calls `CMessageBox__StartMessage` (`0x004B7EA0`, earlier `CMessageBox__StartVoiceOrFallbackTextReveal`),
 which calls `CText__GetAudioNameById` and `CBinkOpenThread__StartAsync`. A message
 carries a voice line, and the message box starts it when the queue advances, so
 `PlaySound` is a defensible description of the **effect**. The queue is not script-only:
-`CUnit__ApplyDamage` and `CUnit__TriggerEffect` also insert queued messages. The
+`CUnit__Damage` (`0x004F9A90`, earlier `CUnit__ApplyDamage`) and `CUnit__TriggerEffect` also insert queued messages. The
 paragraphs in this class cover the immediate call layer only.
 
 | Idx | Registry command | Earlier name (2026-08-12) |
@@ -224,22 +224,27 @@ than assumed. Reading the boxed-value vtables directly:
 
 | Vtable | Installs in IScript.cpp | Slot `+0x30` | Arity |
 | --- | ---: | --- | --- |
-| `0x005E4EA4` | 15× | `CFloatDataType__VFunc_12_0052F290` | `ret 0` |
-| `0x005E4D50` | 12× | `SharedVFunc__ReturnZero_00405930` | `ret 0` |
-| `0x005E4B4C` | 8× | `SharedVFunc__ReturnZero_00405930` | `ret 0` |
-| `0x005E4DF8` | 7× | `SharedVFunc__ReturnZero_00405930` | `ret 0` |
-| `0x005E4AF8` | 5× | `SharedVFunc__ReturnField04_0052F540` | `ret 0` |
+| `0x005E4EA4` | 15× | `CFloatDataType__GetInt` (`0x0052F290`) | `ret 0` |
+| `0x005E4D50` | 12× | `CThing__GetRenderSelected` (`0x00405930`, COMDAT-folded zero-returning stub) | `ret 0` |
+| `0x005E4B4C` | 8× | `CThing__GetRenderSelected` (`0x00405930`, COMDAT-folded zero-returning stub) | `ret 0` |
+| `0x005E4DF8` | 7× | `CThing__GetRenderSelected` (`0x00405930`, COMDAT-folded zero-returning stub) | `ret 0` |
+| `0x005E4AF8` | 5× | `CThingPtrDataType__GetThing` (`0x0052F540`, COMDAT-folded field `+0x04` getter) | `ret 0` |
 
 **Every one takes zero stack arguments**, so the indirect `call [reg+0x30]` that
 halted the walk consumes nothing and the backward scan can safely pass it. The
 blocker was arity, and the arity is zero, as read from the vtables.
 
-It also identifies the boxed type: vtable `0x005E4EA4` is **`CFloatDataType`**,
-and it is the vtable the three characterized health natives install at `+0x00` of
-their allocated 0x18-byte return box. So `GetRealHealth`, `GetInitialHealth` and
-`SpawnersEmpty` return a **boxed float**, and `+0x30`/`+0x34` are its
-zero-argument accessors — consistent with health being a float and with
-`SpawnersEmpty` returning a float-encoded boolean.
+It also identifies the boxed types: vtable `0x005E4EA4` is **`CFloatDataType`**
+and vtable `0x005E4D50` is **`CBoolDataType`**, each an **8-byte** return box
+(`+0x00` vtable, `+0x04` value; see [`DataType.md`](DataType.md#layouts); the
+`0x18` = 24 argument passed to `CDXMemoryManager__Alloc` is the `MT_SCRIPT`
+memory-pool ID, not the allocation size). `GetRealHealth` (`0x005359D0`) and
+`GetInitialHealth` (`0x00535A30`) install `CFloatDataType` (`0x005E4EA4`) and
+return a **boxed float**, whereas `SpawnersEmpty` (`0x00535A90`) installs
+`CBoolDataType` (`0x005E4D50`) and returns a **boxed bool** (matching
+[`mission-script-command-signatures.tsv`](mission-script-command-signatures.tsv)
+index 73, `returnType=bool`). Slots `+0x30` (`GetInt`) and `+0x34` (`GetFloat`)
+are zero-argument accessors on `CDataType`.
 
 ### The seven-slot map, complete
 

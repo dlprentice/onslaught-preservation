@@ -1,7 +1,7 @@
 # Level 100 construction order: shared draws and queued events
 
 Status: active static contract for the Level 100 start of the Godot C# rebuild ([onslaught-godot](https://github.com/dlprentice/onslaught-godot))
-Last updated: 2026-11-06 (world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned CWaypoint__Init and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
 Summary: the order in which Level 100's construction consumes the shared gameplay
 random stream and queues events, from the base-world pines to the last level-world
 row, and what each event's first delivery draws.
@@ -213,7 +213,7 @@ neighbour scan; the scan's later-time 2000s are listed under
 | 21 (`U-17 Highside Transporter`) | `CDropship` | 2001; collision; draw (Actor); MOVE; 4003; animation 3000; 2003; AI 3000 |
 | 40 (`Air Trainer`) | `CPlane` | 2001; collision; draw (Actor); MOVE; 4003; guide 2000; guide 2001; 2003; AI 3000; animation 3000; draw |
 
-- **Waypoints.** `CWaypoint::InitAndLink` (`0x005057b0`) calls `CThing::Init`
+- **Waypoints.** `CWaypoint__Init` (`0x005057b0`) calls `CThing::Init`
   directly, so it binds no script, and its collision mask is −1.
 - **Script carriers.** `CLevelScriptThing::Init` (`0x004900d0`) also sets mask −1.
 - **Zones.** `CSphereTrigger::Init` (`0x004e5500`) sets mask `0x20`, so a zone
@@ -620,12 +620,12 @@ check that would settle it.
 | Question | Cheapest falsifier |
 | --- | --- |
 | Whether both influence 1000 chains persist, and the receiver's 0.03 delay (read from its initializer, not traced end to end) | Count hits on `0x0048bf0f` per second, and log the receiver's first 4000, in a copied runtime |
-| Whether this static order matches retail end to end, from the first pine draw through frame 2 | Log the return address of every `Random__NextLCGAbs` call on `0x008a9d9c` from level load through frame 2 in a copied runtime |
+| Whether this static order matches retail end to end, from the first pine draw through frame 2 | Log the return address of every `CSeedUniformRandomNumberStream__Next` call on `0x008a9d9c` from level load through frame 2 in a copied runtime |
 | What the response `0x004264a0` does in the first flush for the two overlapping pairs, including its virtual callees | Trace the response's virtual calls for `CBuilding`/`CGroundVehicle` and `CSphereTrigger`/`CBattleEngine` pairs, or read lane 1 in the draw log |
 | Which pairs the Battle Engine's and the units' first scans find, and their 2000 times | Recompute the scans with the Level 100 heightfield in the earlier [OnslaughtRebuild.Core](https://github.com/dlprentice/onslaught-godot/tree/main/rebuild/OnslaughtRebuild.Core), or log `0x00480ed0` arguments during load |
 | Whether the member position update (slot 20 at `0x004e6199`) or `AddMember`'s formation placement (`0x004e8730`) rescans collision | Static read of `CGroundVehicle` slot 20 and `0x004e8730` |
 | Whether a native run by the frame-1 inits reaches the shared generator: `PrimaryObjectiveFailed`, `DisableFlightMode`, `DisableWeapon`, `Deactivate`, `PlayCharMessageWait`, `SetAIState` | Direct-call reachability from each native's handler, or the draw log above |
 | The serialized row type of Level 100's squad rows 9 and 12, and so whether the `+0x84` = 1 branch applies to them | Read the type word of level-world rows 9 and 12 in the interpreted `100_RLWD` JSON (a static read) |
-| Whether 77 or 78 functions call `Random__NextLCGAbs` (the four groups above name 78 entries) | Count the distinct function names in the site list's function column |
+| Whether 77 or 78 functions call `CSeedUniformRandomNumberStream__Next` (the four groups above name 78 entries) | Count the distinct function names in the site list's function column |
 | The script on row 19, the fifth zone, and what it does with its zone | Read row 19's script name from the interpreted `100_RLWD` JSON, and that script's `init()` |
 | The source line for the four sweep draws of a `CUnitSweeping` profile in the AI constructor | Read the constructor's sweep branch in the pristine specimen and cite it by function and address |

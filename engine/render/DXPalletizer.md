@@ -1,7 +1,7 @@
 # DXPalletizer.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free per onslaught-decomp; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
+Last updated: 2026-11-28 (corrected CPalNode +0x04/+0x10 fields, SwizzleBlock page/block dimensions, and MAP.GetSun/GetAmbient globals at 0x006fbe44/0x006fbe54 per onslaught-decomp; aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
 Summary: the nine-function octree colour quantiser that converts 32-bit textures to 8-bit palettised ones, its
 node layout, nearest-colour rule and swizzle tables.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -50,7 +50,7 @@ The system uses:
 | 0x0054e950 | CPalNode__scalar_deleting_dtor | 116 | Recursively free octree node memory |
 | 0x0054ef70 | CDXPalletizer__FindNearestColour | 274 | Find closest palette entry using Manhattan distance |
 | 0x0054f380 | CDXPalletizer__SwizzleTexture | 575 | Swizzle texture into Morton-order blocks |
-| 0x0054f090 | CDXPalletizer__SwizzleBlock | 742 | Swizzle individual texture block (16x16 or smaller) |
+| 0x0054f090 | CDXPalletizer__SwizzleBlock | 742 | Swizzle one page/block (up to 128x64) in 16x16 sub-blocks, or 4-row strips when smaller than 16 |
 
 ---
 
@@ -86,12 +86,12 @@ Takes the colour bytes and the current bit depth, which starts at 7.
 
 | Offset | Field |
 | --- | --- |
-| `0x00` | colour bytes r, g, b, a (centre of the region) |
-| `0x04` | maximum bounds per channel (`0xFF` initially) |
-| `0x08` | pixel count in this region |
-| `0x0C` | leaf flag (1 for a leaf) |
-| `0x10` | node flags |
-| `0x14` | sixteen child node pointers (one per combination of the four channel bits) |
+| `0x00` | `CPalColour mColour` — colour bytes r, g, b, a (centre of the region) |
+| `0x04` | `SINT mIndex` — assigned palette entry index (initialised to `-1` / `0xFFFFFFFF`) |
+| `0x08` | `DWORD mCount` — pixel count in this region |
+| `0x0C` | `BOOL mLeaf` — leaf flag (`TRUE` for a leaf) |
+| `0x10` | `BOOL mAssigned` — assigned-index flag (`TRUE` once assigned or holding an assigned child) |
+| `0x14` | `CPalNode *mChildren[2][2][2][2]` — sixteen child node pointers (one per combination of the four channel bits) |
 
 **Algorithm:**
 - Walks down octree from MSB to LSB of each colour channel
@@ -196,7 +196,7 @@ Takes the width, the height, the source indexed pixels and the output buffer.
 
 **Swizzle individual texture block**
 
-Takes the block width (up to 128), the block height (up to 64), the source block and the output block.
+Takes the block width (up to 128), the block height (up to 64), the source block and the output block. Processes 16×16 sub-blocks when both dimensions are at least 16, or falls back to 4-row strips using the small-texture swizzle table when width or height is below 16.
 
 **Morton Order Tables:**
 - 0x00651ce0: 4x8 lookup table for Morton indices
@@ -213,8 +213,8 @@ Takes the block width (up to 128), the block height (up to 64), the source block
 | 0x00651960 | int[128] | Large texture swizzle table |
 | 0x00651c60 | int[] | Block index lookup table |
 | 0x00651ce0 | int[32] | Morton order lookup (4x8) |
-| 0x006fbe44 | uint | Palette scaling factor 1 |
-| 0x006fbe54 | uint | Palette scaling factor 2 |
+| 0x006fbe44 | DWORD | `MAP.GetSun()` (`CHeightField.mHFP.Sun`; read when darkening the second half of the palette) |
+| 0x006fbe54 | DWORD | `MAP.GetAmbient()` (`CHeightField.mHFP.Ambient`; read when darkening the second half of the palette) |
 
 ---
 

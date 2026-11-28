@@ -1,7 +1,7 @@
 # DXParticleTexture.cpp Function Mappings
 
 Status: active function reference; retained evidence limits apply
-Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, and CVBufTexture__DrawIndexed/DWATS names per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
 Summary: the particle-texture objects, their global list, and the engine-side particle bundle helpers that
 create, restore, render and destroy them.
 Evidence: MEASURED — static reads of the pristine instructions (identities, offsets, callsites and render-state values); the usage labels are INFERRED and runtime behaviour is UNKNOWN, as the sections say.
@@ -92,11 +92,11 @@ Factory function that retrieves an existing particle texture or creates a new on
    - Sets m_nLastBatchIndex to -1 (0xFFFFFFFF)
    - Copies full path to offset 0x00
    - Copies short name (after last '\\') to offset 0xC8
-   - Determines texture format based on type (2 or 5)
-   - Calls CDXTexture__FindTexture to get texture
-   - Calls CVBufTexture__GetOrCreate for vertex buffer
-   - Sets VB format: 0x142, 8 entries (the creation-time capacity), stride 0x18, 4 components
-   - Sets IB format: 0x65, 8 entries (the creation-time capacity), stride 2
+   - Determines texture format based on type (`TEXFMT_A4R4G4B4` = 5 for types 2–3, else `TEXFMT_R5G6B5` = 2)
+   - Calls `CDXTexture__FindTexture` with `path + 32` (skipping the 32-byte path prefix) to get texture
+   - Calls `CVBufTexture__GetOrCreate` for vertex buffer
+   - Sets VB format via `CVBufTexture__SetVBFormat`: FVF `0x142` (`D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1`), `D3DUSAGE` `0x8` (`D3DUSAGE_WRITEONLY`), stride `0x18`, primitive type `4` (`D3DPT_TRIANGLELIST`), pool `!CLAIM_WRITEONLY.mValue`
+   - Sets IB format via `CVBufTexture__SetIBFormat`: format `0x65` (`D3DFMT_INDEX16`), `D3DUSAGE` `0x8` (`D3DUSAGE_WRITEONLY`), size `2`, pool `!CLAIM_WRITEONLY.mValue`
    - Adds to head of linked list
 5. Returns pointer to object
 
@@ -131,20 +131,20 @@ Releases GPU resources for all particle textures without destroying the objects.
 Restores GPU resources for all particle textures after device reset. Recreates textures and shaders.
 
 **Key Operations:**
-1. Logs "CPT__RAS__" marker via `CDebugLog__AddMessage` (`0x00441740`)
+1. Logs `"CPT::RAS()"` marker via `CDebugLog__AddMessage` (`0x00441740`)
 2. Iterates through linked list at 0x009c64d0
 3. For each object:
    - Determines texture format (2 or 5) based on type
-   - Calls CDXTexture__FindTexture with the full path at this+0x00 (m_szFullPath)
-   - Calls CVBufTexture__GetOrCreate
-   - Sets VB format: 0x142, 0x208 entries (520, the restore-time capacity), stride 0x18, 4 components
-   - Sets IB format: 0x65, 0x208 entries (520, the restore-time capacity), stride 2
-4. If 0x009c648c and hardware supports (0x00888b20 > 0xffff01ff):
+   - Calls `CDXTexture__FindTexture` with `this+0x20` (`t->mName + 32`, skipping the 32-byte path prefix)
+   - Calls `CVBufTexture__GetOrCreate`
+   - Sets VB format via `CVBufTexture__SetVBFormat`: FVF `0x142` (`D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1`), `D3DUSAGE` `0x208` (`D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY`), stride `0x18`, primitive type `4` (`D3DPT_TRIANGLELIST`), pool `0` (`D3DPOOL_DEFAULT`)
+   - Sets IB format via `CVBufTexture__SetIBFormat`: format `0x65` (`D3DFMT_INDEX16`), `D3DUSAGE` `0x208` (`D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY`), size `2`, pool `0` (`D3DPOOL_DEFAULT`)
+4. If `EXTRA_GEFORCE_FX_FEATURES.mValue` (`0x009c648c`) and hardware supports (`0x00888b20 >= 0xffff0200`, `D3DPS_VERSION(2, 0)`):
    - Creates vertex shader "particleshader" at 0x009c646c
    - Creates pixel shader with ps_2_0 code at 0x009c6468
-5. Logs "CPT__RAS___end" marker
+5. Logs `"CPT::RAS() end"` marker
 
-The restore capacity (520 entries) is larger than the creation capacity (8 entries). This note does not establish why; the cheapest falsifier is a runtime capture of the buffers' size after a device restore.
+The second argument to `SetVBFormat` and `SetIBFormat` is a `D3DUSAGE` bitmask (`0x8` = `D3DUSAGE_WRITEONLY` in `Get` vs `0x208` = `D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY` in `RecreateAllSurfaces`), not a buffer entry capacity (`CVBufTexture` resizes its buffers dynamically from 1K). Earlier versions of this note misdecoded `0x8`/`0x208` as 8 vs 520 entries and `4` (`D3DPT_TRIANGLELIST`) as "4 components".
 
 **Called from:** Device restore handler (0x0051290e)
 
@@ -265,8 +265,8 @@ Instance method that renders this particle texture's geometry.
    - Type 3: Sets blend mode (0x13=2, 0x14=6)
 5. Resets m_nLastBatchIndex to -1
 6. Renders indexed geometry:
-   - If 0x009c64d4 (shader mode): CVBufTexture__RenderIndexedNoValidate
-   - Otherwise: CVBufTexture__RenderIndexed
+   - If `0x009c64d4` (`sShaderActive`): `CVBufTexture__DrawIndexed` (`0x005010e0`, arguments `(true, 0, 0)`)
+   - Otherwise: `CVBufTexture__DWATS` (`0x00500fa0`, arguments `(true, 0, 0)`)
 
 **Called from:** CDXParticleTexture__RenderAll (0x0054ff20) loop
 
@@ -276,10 +276,10 @@ Instance method that renders this particle texture's geometry.
 |---------|--------|-------|
 | 0x00651dcc | debug source path of `DXParticleTexture.cpp` | Debug path |
 | 0x00651ed0 | "particleshader" | Vertex shader name |
-| 0x00651ee0 | "vs_1_1 dcl_position v0 dcl_texco..." | Vertex shader source |
-| 0x00651e04 | "ps_2_0 dcl_2d s0 dcl_2d s1 dcl_v..." | Pixel shader source |
-| 0x00652110 | "CPT__RAS__" | RecreateAllSurfaces start marker |
-| 0x00651df4 | "CPT__RAS___end" | RecreateAllSurfaces end marker |
+| 0x00651ee0 | `"vs.1.1\n\ndcl_position v0\ndcl_texcoord v7..."` | Vertex shader source |
+| 0x00651e04 | `"ps_2_0\ndcl_2d s0\ndcl_2d s1\ndcl v0..."` | Pixel shader source |
+| 0x00652110 | `"CPT::RAS()"` | RecreateAllSurfaces start marker |
+| 0x00651df4 | `"CPT::RAS() end"` | RecreateAllSurfaces end marker |
 | 0x00651db4 | "GEFORCE_PARTICLE_FOG" | Hardware capability string |
 
 ## Related Globals
@@ -331,7 +331,7 @@ The blend factors in this table are the states each type sets (see the Render se
 1. **Factory Pattern**: CDXParticleTexture__Get implements a factory with caching via linked list
 2. **Device Lost Handling**: FreeAllSurfaces/RecreateAllSurfaces pattern for D3D device reset
 3. **Batch Rendering**: Multiple particles share textures, rendered in batches
-4. **Shader Support**: Optional pixel/vertex shaders for enhanced effects (ps_2_0, vs_1_1)
+4. **Shader Support**: Optional pixel/vertex shaders for enhanced effects (`ps_2_0`, `vs.1.1`)
 5. **Memory Management**: Uses `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation and `CDXMemoryManager__Free` (`0x00549220`) for release
 6. **String Storage**: Full path and short name stored for texture lookup
 
