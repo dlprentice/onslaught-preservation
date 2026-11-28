@@ -1,7 +1,7 @@
 # DXPatchManager.cpp
 
 Status: active — historical subsystem notes with scoped corrections below
-Last updated: 2026-11-06 (loader receiver and function names follow the decompilation; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (aligned 0x005490e0 to CDXMemoryManager__Alloc, 0x004d7200 to CResourceAccumulator__ReadResources, and 0x00500280/0x005002b0 to CVBuffer__InvalidateDeviceObjects/DeleteDeviceObjects per onslaught-decomp; earlier: 2026-11-06 loader receiver and function names follow the decompilation; reconstructed code and research-campaign records removed)
 Summary: retained patch-manager analysis; the Engine shutdown receiver is re-derived from pristine bytes, while other historical claims remain to audit.
 Source File: retail `DXPatchManager.cpp` label (implementation absent from pinned source); caller `references/Onslaught/DXEngine.cpp`
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -150,7 +150,7 @@ Pool of patches at a specific detail level. The decompilation names this helper 
 
 **Interface:** a `CDXPatchManager` member taking the chunk reader.
 
-**Called from:** CResourceAccumulator__ReadResourceFile (0x004d7200)
+**Called from:** CResourceAccumulator__ReadResources (0x004d7200)
 
 **Purpose:** Loads patch vertex data from a resource file during level loading.
 
@@ -187,8 +187,8 @@ and returns that patch; returns null when the pool is exhausted.
 +0x00: 0x00550320  (no function boundary recovered yet)
 +0x04: 0x0048f320  (CLandscapeVB__InitDeviceObjects)
 +0x08: 0x00500250  (CVBuffer method)
-+0x0C: 0x00500280  (CVBuffer__Release)
-+0x10: 0x005002b0  (CVBuffer__ReleaseManaged)
++0x0C: 0x00500280  (CVBuffer__InvalidateDeviceObjects)
++0x10: 0x005002b0  (CVBuffer__DeleteDeviceObjects)
 +0x14: 0x00619c40  (unknown)
 +0x18: 0x00551fb0  (destructor with free)
 +0x1C: 0x00405930  (unknown)
@@ -232,7 +232,7 @@ Vertex count per patch: `(grid step + 1)^2`
 
 | Address | Function | Line# | Context |
 |---------|----------|-------|---------|
-| 0x0055044d | CDXPatchManager__Init | 0x54 | OID__AllocObject call |
+| 0x0055044d | CDXPatchManager__Init | 0x54 | CDXMemoryManager__Alloc call |
 | 0x00550479 | CDXPatchManager__Init | 0x11 | Patch pool allocation |
 | 0x005504f4 | CDXPatchManager__Init | 0x11 | Patch pool allocation |
 | 0x0055057d | CDXPatchManager__Init | 0x11 | Patch pool allocation |
@@ -243,7 +243,7 @@ Vertex count per patch: `(grid step + 1)^2`
 
 1. **Not in Stuart's source:** DXPatchManager.cpp is likely a PC port addition or DirectX-specific implementation not present in the original console source.
 
-2. **Memory management:** Uses OID__AllocObject (0x005490e0) with allocation type 0x35 for all allocations.
+2. **Memory management:** Uses `CDXMemoryManager__Alloc` (`0x005490e0`) with allocation type 0x35 for all allocations.
 
 3. **Exception handling:** Multiple Unwind@* functions in exception handler chain for cleanup on allocation failure.
 
@@ -265,7 +265,7 @@ Vertex count per patch: `(grid step + 1)^2`
 | `0x00550430` | `CDXPatchManager__Init` | `CDXEngine__Init` calls it at `0x0053d6c3` with `800`, `300` and `90`. Allocates the pool table and three `0x50`-byte patch arrays, constructs the entries, creates grid vertex buffers for steps `2`, `4` and `8`, allocates 48 `CLandscapeTexture` entries and initialises three 16-texture mip groups. |
 | `0x005506e0` | `CDXPatchManager__Shutdown` | Destroys the pool table through `CDXLandscape__DestroyArrayWithCallback`, frees the count header, clears the pool pointer, releases the landscape-texture vector and clears its pointer. |
 | `0x00550730` | `CDXPatchManager__FreeData` | Reached from `0x005120cb`. Frees the data pointer at `+0x0c` through `CDXMemoryManager__Free` when it is set, then clears it. |
-| `0x00550750` | `CDXPatchManager__DeserializeAll` | `CResourceAccumulator__ReadResourceFile` calls it at `0x004d7875`. Reads `3x16` dwords into `+0x10` and a data count into `+0xd0` of the receiver, the manager (these offsets fit neither the 0x50-byte patch nor the 28-byte manager sized above, so they are unverified until the receiver is re-measured), allocates `count*2` bytes (DXPatchManager.cpp line `0x94`), reads 16-bit data into `+0x0c` and marks `+0x08` loaded. |
+| `0x00550750` | `CDXPatchManager__DeserializeAll` | `CResourceAccumulator__ReadResources` calls it at `0x004d7875`. Reads `3x16` dwords into `+0x10` and a data count into `+0xd0` of the receiver, the manager (these offsets fit neither the 0x50-byte patch nor the 28-byte manager sized above, so they are unverified until the receiver is re-measured), allocates `count*2` bytes (DXPatchManager.cpp line `0x94`), reads 16-bit data into `+0x0c` and marks `+0x08` loaded. |
 
 `0x0048f180` is `CLandscapeTexture__InvalidateTileMaskOrRefreshAll`.
 

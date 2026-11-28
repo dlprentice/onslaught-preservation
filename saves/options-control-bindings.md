@@ -205,7 +205,7 @@ Each entry is 8 dwords:
 | +0x04 | s32 | `entry_id` (sentinel `-1` terminates in-memory table scanned by `OptionsEntries__FindById`) |
 | +0x08 | u32 | slot0.field0 (often `0` for keyboard) |
 | +0x0C | u32 | slot0.device_code (category enum used by UI formatting) |
-| +0x10 | u32 | slot0.packed_key = `(vk<<16)|scan` |
+| +0x10 | u32 | slot0.packed_key = `(vk<<16)\|scan` |
 | +0x14 | u32 | slot1.field0 |
 | +0x18 | u32 | slot1.device_code |
 | +0x1C | u32 | slot1.packed_key |

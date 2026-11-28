@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-28 (corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
+Last updated: 2026-11-28 (corrected CGame::IsMultiplayer and DEBUG_TIMERECORDS/PROFILE_FN against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -236,8 +236,10 @@ Levels are identified as multiplayer based on their world number:
 ### Detection Logic
 
 ```cpp
-BOOL IsMultiplayerLevel(int worldNumber) {
-    return (worldNumber >= 850 && worldNumber <= 899);
+// game.cpp:4011-4017
+BOOL CGame::IsMultiplayer() {
+    if (mCurrentlyRunningLevel > 849 && mCurrentlyRunningLevel < 900) return TRUE;
+    return FALSE;
 }
 ```
 
@@ -409,10 +411,9 @@ Debug overlay showing:
 
 ### Time Recording System (DEBUG_TIMERECORDS)
 
-Performance profiling via `TIME_THIS_FUNCTION()` macro:
-- 1000 sample buffer (`TIMERECORDS`)
-- Tracks function execution time
-- Displayed via profiler overlay (P key)
+Frame-timing capture (`DXGame.cpp:30`, `PCGame.cpp:182`, `game.cpp:117`) and function profiling (`PROFILE_FN(...)`):
+- `TIMERECORDS`-entry ring buffer (`mTimeRecord[]`), dumped via `DumpTimeRecords()` / console command `dumptimerecords`
+- Function-level timing uses `PROFILE_FN(...)` (with `CProfiler`), displayed via the profiler overlay (`DRAW_PROFILE`)
 
 ---
 

@@ -28,11 +28,12 @@ from pathlib import Path
 
 PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-ce", "onslaught-decomp", "onslaught-godot", "onslaught-preservation",
                 "onslaught", "ayaresourceextractor", "dlprentice"}
-MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])")
+MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])", re.IGNORECASE)
 HEADER_FIELDS = (("Status", ("Status",)), ("Last updated", ("Last updated", "Date")), ("Summary", ("Summary", "Verdict")))
 LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|^\s*\[[^\]]+\]:\s*(\S+)")
 INLINE_CODE = re.compile(r"(`+)(?!`)(.*?)(?<!`)\1(?!`)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+UNDERSCORE_EMPH = re.compile(r"(?<!\w)(_{1,2})(?=\S)(.+?)(?<=\S)\1(?!\w)")
 
 
 def git(root: Path, *args: str) -> str:
@@ -41,7 +42,15 @@ def git(root: Path, *args: str) -> str:
 
 def slug(heading: str) -> str:
     text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    text = re.sub(r"[`*_~]", "", text).strip().lower()
+    parts: list[str] = []
+    pos = 0
+    for match in INLINE_CODE.finditer(text):
+        prose = text[pos:match.start()]
+        parts.append(UNDERSCORE_EMPH.sub(r"\2", prose))
+        parts.append(match.group(2))
+        pos = match.end()
+    parts.append(UNDERSCORE_EMPH.sub(r"\2", text[pos:]))
+    text = "".join(parts).strip().lower()
     text = unicodedata.normalize("NFKC", text)
     out = []
     for ch in text:
@@ -109,6 +118,9 @@ def check_links(root: Path, files: list[str], texts: dict[str, str]) -> list[str
                     continue
                 path_part, _, fragment = target.partition("#")
                 if path_part:
+                    if path_part.startswith("/"):
+                        problems.append(f"{name}:{number}: link must be relative, not root-relative: {target}")
+                        continue
                     resolved = (Path(name).parent / path_part).as_posix()
                     parts: list[str] = []
                     escaped = False
@@ -142,7 +154,7 @@ def check_content(files: list[str], texts: dict[str, str]) -> list[str]:
         for number, line in enumerate(texts[name].split("\n"), 1):
             if MACHINE_PATH.search(line):
                 problems.append(f"{name}:{number}: machine-local path (use <maintainer evidence>/… for a private receipt)")
-            for repo in re.findall(r"github\.com/dlprentice/([A-Za-z0-9_.-]+)", line):
+            for repo in re.findall(r"github\.com/dlprentice/([A-Za-z0-9_.-]+)", line, re.IGNORECASE):
                 if repo.lower().removesuffix(".git") not in PUBLIC_REPOS:
                     problems.append(f"{name}:{number}: link to a repository that is not a listed public repository")
     return problems
@@ -217,9 +229,14 @@ def self_test() -> int:
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         subprocess.run(["git", "init", "-q", str(root)], check=True)
-        (root / "a.md").write_text("# Title\n\nStatus: x\n\n## Real Heading\n\nsee [b](b.md#there) [c](b.md#missing) "
+        (root / "a.md").write_text("# Title\n\nStatus: x\n\n## Real Heading\n\n"
+                                   "## `foo_bar`\n\n## CDXBattleLine__Init (0x0053a050)\n\n## A _italic_ B\n\n"
+                                   "see [b](b.md#there) [c](b.md#missing) "
                                    "[d](gone.md) [e](#real-heading) [f](#nope) [g](https://example.org/x) "
-                                   "[esc](../a.md) [dir](nested/) [anc](b.md#MyAnchor)\n"
+                                   "[esc](../a.md) [abs](/a.md) [dir](nested/) [anc](b.md#MyAnchor) "
+                                   "[ok_u](#foo_bar) [bad_u](#foobar) "
+                                   "[ok_cls](#cdxbattleline__init-0x0053a050) [bad_cls](#cdxbattlelineinit-0x0053a050) "
+                                   "[ok_em](#a-italic-b)\n"
                                    "`[h](ignored.md)` and ``code ` span`` [dbl](missing-dbl.md) `ok`\n"
                                    "See array[0]: value and `code`[0]: value and [not]`a`(nope.md) and [`ok`](missing-code.md)\n"
                                    "[goodref]: b.md#there\n"
@@ -227,26 +244,34 @@ def self_test() -> int:
                                    "````markdown\n```\n[i](ignored.md)\n```\n````\n", encoding="utf-8")
         (root / "b.md").write_text('# B\n\n<a id="MyAnchor"></a>\n\n## There\n\n/home/someone/work and https://github.com/dlprentice/hidden-repo/blob/main/y\n'
                                    'C:/Projects/alice/x\n'
-                                   'D:\\Work\\bob\n',
+                                   'D:\\Work\\bob\n'
+                                   'https://github.com/Dlprentice/Hidden-Repo/blob/main/z\n'
+                                   'c:\\users\\alice\\x\n',
                                    encoding="utf-8")
         (root / "nested" / "sub").mkdir(parents=True)
-        (root / "nested" / "sub" / "leaf.md").write_text("# Leaf\n", encoding="utf-8")
+        (root / "nested" / "sub" / "leaf.md").write_text("# Leaf\n\n[rootabs](/a.md)\n", encoding="utf-8")
         (root / "deleted.md").write_text("# Gone soon\n", encoding="utf-8")
         subprocess.run(["git", "-C", str(root), "add", "."], check=True)
         (root / "deleted.md").unlink()
         (root / "delref.md").write_text("# Ref\n\n[del](deleted.md)\n", encoding="utf-8")
-        texts = {f: (root / f).read_text(encoding="utf-8") for f in ("a.md", "b.md", "delref.md")}
-        found = check_links(root, ["a.md", "b.md", "delref.md"], texts) + check_content(["a.md", "b.md"], texts)
-        expected = ["a.md:7: no heading anchor #missing in b.md", "a.md:7: link target not found: gone.md",
-                    "a.md:7: no heading anchor #nope in a.md", "a.md:7: link target not found: ../a.md",
-                    "a.md:8: link target not found: missing-dbl.md",
-                    "a.md:9: link target not found: missing-code.md",
-                    "a.md:11: link target not found: missing-ref.md",
+        texts = {f: (root / f).read_text(encoding="utf-8") for f in ("a.md", "b.md", "delref.md", "nested/sub/leaf.md")}
+        found = check_links(root, ["a.md", "b.md", "delref.md", "nested/sub/leaf.md"], texts) + check_content(["a.md", "b.md"], texts)
+        expected = ["a.md:13: no heading anchor #missing in b.md", "a.md:13: link target not found: gone.md",
+                    "a.md:13: no heading anchor #nope in a.md", "a.md:13: link target not found: ../a.md",
+                    "a.md:13: link must be relative, not root-relative: /a.md",
+                    "a.md:13: no heading anchor #foobar in a.md",
+                    "a.md:13: no heading anchor #cdxbattlelineinit-0x0053a050 in a.md",
+                    "a.md:14: link target not found: missing-dbl.md",
+                    "a.md:15: link target not found: missing-code.md",
+                    "a.md:17: link target not found: missing-ref.md",
                     "delref.md:3: link target not found: deleted.md",
+                    "nested/sub/leaf.md:3: link must be relative, not root-relative: /a.md",
                     "b.md:7: machine-local path (use <maintainer evidence>/… for a private receipt)",
                     "b.md:7: link to a repository that is not a listed public repository",
                     "b.md:8: machine-local path (use <maintainer evidence>/… for a private receipt)",
-                    "b.md:9: machine-local path (use <maintainer evidence>/… for a private receipt)"]
+                    "b.md:9: machine-local path (use <maintainer evidence>/… for a private receipt)",
+                    "b.md:10: link to a repository that is not a listed public repository",
+                    "b.md:11: machine-local path (use <maintainer evidence>/… for a private receipt)"]
         failures = [e for e in expected if e not in found]
         extra = [f for f in found if f not in expected]
         if failures or extra or header_fields(texts["a.md"]) != {"Status"}:

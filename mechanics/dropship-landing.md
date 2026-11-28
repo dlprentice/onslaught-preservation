@@ -22,7 +22,7 @@ The state is `+0x27c`. `Init` starts an airborne craft in state 0 and a grounded
 | --- | --- | --- | --- |
 | 0 | flying | `Init` (airborne); the AI think in state 5 | `Land()` → 2; the AI's move to 1 (never, for these craft) |
 | 1 | flying to an AI-chosen landing point | the AI think in state 0 (`0x0044864f`); never entered for these craft (see below) | within 10.0 (2D) of a valid point → 2 |
-| 2 | turning round | slot 118 (`0x00447a6c`) | Move: `|yaw − +0x2a0| < 0.1f`, the float32 value widened to double ([unit contract](unit-battleengine-gameplay-static-contract.md#dropship-landing-turn-threshold--october-1)) → slot 119 → 3 |
+| 2 | turning round | slot 118 (`0x00447a6c`) | Move: `\|yaw − +0x2a0\| < 0.1f`, the float32 value widened to double ([unit contract](unit-battleengine-gameplay-static-contract.md#dropship-landing-turn-threshold--october-1)) → slot 119 → 3 |
 | 3 | descending | slot 119 (`0x00447aca`) | AI think: can continue and touched ground in the last 0.15 s → 6; cannot continue → slot 120 → 5 |
 | 6 | doors opening | `0x00448110`; `Init` (grounded) | Move → 4 when the doors reach the ground or finish opening |
 | 4 | doors open, unloading | Move, from state 6 | AI think: spawners empty and none in use → 7 |

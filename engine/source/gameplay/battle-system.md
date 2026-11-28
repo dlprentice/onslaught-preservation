@@ -1,7 +1,7 @@
 # Battle Engine System
 
 Status: active — source analysis of the Battle Engine classes, with the god-mode and save links
-Last updated: 2026-11-28 (corrected save-format.md god-flag citation from "rows 37-38" to offsets 0x2496 and 0x249A; earlier: 2026-11-06 class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
+Last updated: 2026-11-28 (corrected Barrel Roll, Loop, and Walker Dash activation from same-direction double-tap to opposite-direction flick/hard press per BattleEngineJetPart.cpp and BattleEngineWalkerPart.cpp; corrected save-format.md god-flag citation from "rows 37-38" to offsets 0x2496 and 0x249A; earlier: 2026-11-06 class files, state names, damage order, water rule, god-mode persistence and save-version wording corrected; header added)
 Summary: the Battle Engine classes, transformation states, god-mode flags, damage flow and configuration data as written in Stuart's pinned source; runtime claims stay with their dated notes and open questions.
 Evidence: SOURCE — the pinned Battle Engine source files, cited by name and line; the god-mode runtime notes linked below are dated and have no archived capture.
 
@@ -216,8 +216,8 @@ Jet mode flight physics and controls.
 
 | Maneuver | Activation | Duration |
 |----------|------------|----------|
-| Barrel Roll | Double-tap left/right within 0.2s | 26 frames |
-| Loop | Double-tap forward/back within 0.2s | Variable |
+| Barrel Roll | Opposite-direction flick within 0.2 s: hard right (`vx > 0.9`) then hard left (`vx < -0.8`) for a left roll, or hard left (`vx < -0.9`) then hard right (`vx > 0.8`) for a right roll (`BattleEngineJetPart.cpp:200,266`) | 26 frames |
+| Loop | Opposite-direction flick within 0.2 s: hard forward (`vy < -0.9`) then pull back (`vy > 0.8`, `BattleEngineJetPart.cpp:79`) | Variable |
 
 ### Stall Detection
 
@@ -241,7 +241,7 @@ Walker mode movement and ground combat.
 
 | Parameter | Value |
 |-----------|-------|
-| Activation | Double-tap direction |
+| Activation | Opposite-direction hard press within `mDashTime` (0.2 s in pinned source, `BattleEngineWalkerPart.cpp:140,186,236,290`; retail also enforces a `> 0.1 s` lower bound — see [walker-dash.md](../../../mechanics/battleengine/walker-dash.md)) |
 | `mDashVelocity` | 25.0 |
 | `mDashLength` | 15 frames |
 

@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (corrected campaign range to 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, and save-tooling wording; earlier: 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, and CGame::IsMultiplayer against pinned references/Onslaught; earlier: campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -99,7 +99,7 @@ CFEPLoadGame::Load()
     │       └── Checks 16-bit version word at offset 0
     │
     └── Enable autosave on success
-            └── DX_FRONTEND.SetAutoSave(AUTO_SAVE_NORMAL)
+            └── FRONTEND.SetAutoSave(CFrontEnd::AUTO_SAVE_NORMAL)
 ```
 
 ---
@@ -237,10 +237,12 @@ public:
     int ReadSave(...) { return MCE_SUCCESS; }   // No-op
     int WriteSave(...) { return MCE_SUCCESS; }  // No-op
 
-    // Card info always reports unavailable:
-    int GetCardInfo(int card, CCardInfo* info) {
-        info->mPresent = FALSE;
-        info->mFormatted = FALSE;
+    // Card info always reports unavailable (PCMemoryCard.h:18-29):
+    int GetCardInfo(int card, BOOL *present, BOOL *formatted, int *bytesfree, int *bytestotal) {
+        if (present) *present = FALSE;
+        if (formatted) *formatted = FALSE;
+        if (bytesfree) *bytesfree = 0;
+        if (bytestotal) *bytestotal = 0;
         return MCE_SUCCESS;
     }
 };
@@ -302,10 +304,10 @@ Total size formula: `0x2514 + 0x20*N` with observed `N=16` in the Steam build (`
 
 ### AutoSave Behavior
 
-After successful load:
+After successful load (`FEPLoadGame.cpp:196-212`; `CCareer::Load` takes `(char *source, bool suggest_next_level)`, with no buffer-size parameter — see [save-format.md](../../../saves/save-format.md#options-entries)):
 ```cpp
-if (CAREER.Load(buffer, bytesread) == TRUE) {
-    DX_FRONTEND.SetAutoSave(AUTO_SAVE_NORMAL);  // Enable autosave
+if (CAREER.Load((char *)buffer, true)) {
+    FRONTEND.SetAutoSave(CFrontEnd::AUTO_SAVE_NORMAL);  // Enable autosave
 }
 ```
 
@@ -373,7 +375,7 @@ Complete enumeration of all frontend page types:
 | `FEP_DEBRIEFING` | Post-mission results |
 | `FEP_LEVEL_SELECT` | Campaign level selection |
 | `FEP_GOODIES` | Unlockables gallery |
-| `FEP_DEVSELECT` | Developer level selection |
+| `FEP_DEVSELECT` | Storage device selection (Memory Card / HDD; `CFEPDevSelect`) |
 | `FEP_LOADGAME` | Load game screen |
 | `FEP_SAVEGAME` | Save game screen |
 | `FEP_INTRO` | Game intro sequence |
@@ -429,24 +431,28 @@ unverified:
 
 ### Controller Assignment
 
-First player to press START or MENU_SELECT becomes Player 0:
+In `CFrontEnd::ReceiveButtonAction` (`FrontEnd.cpp:477-498`), the first controller to send `BUTTON_START` (on PS2) or `BUTTON_FRONTEND_MENU_SELECT` (on other targets) claims `mPlayer0ControllerPort` (`Frontend.h:220`):
 
 ```cpp
-// Controller assignment logic
-void CFrontEnd::HandleControllerInput() {
-    for (int controller = 0; controller < MAX_CONTROLLERS; controller++) {
-        if (IsPressed(controller, BUTTON_FRONTEND_MENU_SELECT) ||
-            IsPressed(controller, BUTTON_START)) {
-            if (mPlayer0Controller == -1) {
-                // First press assigns Player 0
-                mPlayer0Controller = controller;
-            }
-        }
+// FrontEnd.cpp:477-498
+void CFrontEnd::ReceiveButtonAction(CController* from_controller, int button, float val) {
+#if TARGET == PS2
+    if (mPlayer0ControllerPort == -1 && button == BUTTON_START)
+#else
+    if (mPlayer0ControllerPort == -1 && button == BUTTON_FRONTEND_MENU_SELECT)
+#endif
+    {
+        mPlayer0ControllerPort = GetPortFromController(from_controller);
+    } else if (mPlayer0ControllerPort != -1) {
+        if (mActivePage != FEP_MULTIPLAYER_START &&
+            GetPortFromController(from_controller) != mPlayer0ControllerPort)
+            return;
     }
+    // ...
 }
 ```
 
-This "press to join" system is common in console games and ensures the correct controller is assigned to Player 1 regardless of physical port.
+This "press to join" system is common in console games and ensures the correct controller port is assigned to Player 1 regardless of physical port.
 
 ---
 
@@ -458,10 +464,11 @@ This "press to join" system is common in console games and ensures the correct c
 | 850-899 | Multiplayer levels | Versus, co-op, skirmish modes covered by `CGame::IsMultiplayer` |
 | 900-905 | Race levels | Unlockable via goodies; outside the range `CGame::IsMultiplayer` checks |
 
-**Multiplayer Detection:**
+**Multiplayer Detection (`game.cpp:4011-4017`):**
 ```cpp
-BOOL IsMultiplayerLevel(int worldNumber) {
-    return (worldNumber >= 850 && worldNumber <= 899);
+BOOL CGame::IsMultiplayer() {
+    if (mCurrentlyRunningLevel > 849 && mCurrentlyRunningLevel < 900) return TRUE;
+    return FALSE;
 }
 ```
 

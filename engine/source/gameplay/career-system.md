@@ -1,7 +1,7 @@
 # Career System
 
 Status: active — source analysis of the Career system, with bounded retail save corrections
-Last updated: 2026-11-06 (god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
+Last updated: 2026-11-28 (corrected CCareer array member names to mNode and mNodeLink per Career.h:221-222 and removed duplicate See Also entry; earlier: 2026-11-06 god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
 Summary: the Career constants, campaign graph, version-stamp formula and per-player settings as written in Stuart's pinned source; the retail .bes layout is owned by save-format.md.
 Evidence: MEASURED — the retail stamp, offsets and startup-default address, read from the pristine specimen named below and recorded in save-format.md; SOURCE — the pinned Career.cpp, Career.h, Array.h and Controller.cpp, cited by name and line.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256
@@ -71,8 +71,8 @@ public:
 
 When the source code declares:
 ```cpp
-CSArray<CCareerNode, MAX_NODES> mNodes;
-CSArray<CCareerNodeLink, MAX_LINKS> mLinks;
+CSArray<CCareerNode, MAX_NODES> mNode;
+CSArray<CCareerNodeLink, MAX_LINKS> mNodeLink;
 CSArray<CGoodie, MAX_NUM_GOODIES> mGoodies;
 ```
 
@@ -231,7 +231,6 @@ Understanding the Career system is critical because:
 
 ## See Also
 
-- [../../../saves/save-format.md](../../../saves/save-format.md) - Complete .bes file structure
+- [../../../saves/save-format.md](../../../saves/save-format.md) - Complete .bes file structure and save file offset reference
 - [../../../mechanics/cheats/god-mode.md](../../../mechanics/cheats/god-mode.md) - God mode flag analysis
-- [../../../saves/save-format.md](../../../saves/save-format.md) - Save file offset reference
 - [../io/storage-system.md](../io/storage-system.md) - Save/load implementation

@@ -1,49 +1,60 @@
 # Key Function Signatures
 
 Status: active — quick reference for key source function signatures
-Last updated: 2026-11-06 (raw stamp bytes removed; struct-layouts.md linked at its commit; the active-reader protocol marked as intended; the save-layout implication corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected CPlayer::KilledEnemyThing, CCareer::SetSlot/GetSlot, GetGradeFromRanking, and IsCheatActive signatures against pinned references/Onslaught; earlier: 2026-11-06 raw stamp bytes removed; struct-layouts.md linked at its commit; the active-reader protocol marked as intended; the save-layout implication corrected; earlier: retired tools no longer described as current)
 Source: function excerpts from Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md), with the corrections noted below.
 Summary: Key source function signature lookup.
 
 ## Grade Calculation (Career.cpp:1178)
 
 ```cpp
-char GetGradeFromRanking(float f) {
-    if (f == 1.f) return 'S';
-    if (f <= 0.f) return 'E';
-    return 'D' - floor(f * 4);  // A=0.8, B=0.6, C=0.4, D=0.2
+// references/Onslaught/Career.h:150, Career.cpp:1178
+WCHAR CCareer::GetGradeFromRanking(float f) {
+    char c;
+    if (f == 1.f) c = 'S';
+    else if (f <= 0.f) c = 'E';
+    else c = 'D' - SINT(floorf(f * 4.f));  // A: [0.75,1), B: [0.5,0.75), C: [0.25,0.5), D: (0,0.25)
+    // converted to WCHAR via ToWCHAR(...)
 }
 ```
 
 ## Tech Slot Access (NO shift-16!)
 
 ```cpp
-bool GetSlot(int slot) {
-    return (mSlots[slot >> 5] & (1 << (slot & 31))) != 0;
+// references/Onslaught/Career.h:158-159, Career.cpp:1360-1404 (retail SetSlot at 0x004214e0)
+BOOL CCareer::GetSlot(int num) {
+    return (mSlots[num >> 5] & (1 << (num & 31))) != 0;
 }
-void SetSlot(int slot) {
-    mSlots[slot >> 5] |= (1 << (slot & 31));
+void CCareer::SetSlot(int num, BOOL val) {
+    int i = num >> 5;
+    int m = 1 << (num & 31);
+    if (val == TRUE)
+        mSlots[i] |= m;
+    else
+        mSlots[i] &= ~m;
 }
 ```
 
 ## Cheat Detection (FEPSaveGame.cpp)
 
 ```cpp
-bool IsCheatActive(int index) {
-    // strstr = substring match ANYWHERE in name
-    return strstr(saveName, cheat_codes[index]) != NULL;
+// references/Onslaught/FEPSaveGame.cpp:544-565
+BOOL CFEPSaveGame::IsCheatActive(int cheatno) {
+    // strstr = substring match ANYWHERE in mSaveGameName (converted via FromWCHAR)
+    return strstr(mungedname, cheatname[cheatno]) != NULL;
 }
 ```
 
 ## Kill Tracking (Player.cpp)
 
 ```cpp
-void ThingKilledBy(CThing* thing) {
-    if (thing->IsA(THING_TYPE_AIR_UNIT))
-        mThingsKilled[TK_AIRCRAFT]++;
-    if (thing->IsA(THING_TYPE_VEHICLE))
-        mThingsKilled[TK_VEHICLES]++;
-    // ... etc
+// references/Onslaught/Player.h:69, Player.cpp:270-278
+void CPlayer::KilledEnemyThing(CUnit* thing) {
+    if (thing->IsA(THING_TYPE_AIR_UNIT))    mThingsKilled[TK_AIRCRAFT]++;
+    if (thing->IsA(THING_TYPE_VEHICLE))     mThingsKilled[TK_VEHICLES]++;
+    if (thing->IsA(THING_TYPE_EMPLACEMENT)) mThingsKilled[TK_EMPLACEMENTS]++;
+    if (thing->IsA(THING_TYPE_INFANTRY))    mThingsKilled[TK_INFANTY]++;
+    if (thing->IsA(THING_TYPE_MECH))        mThingsKilled[TK_MECHS]++;
 }
 ```
 

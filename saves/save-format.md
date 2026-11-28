@@ -1,7 +1,7 @@
 # BES save file format
 
 Status: supported retail/Steam specimen contract
-Last updated: 2026-11-28 (updated retired Companion CareerSave tests wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C, +0x14, +0x18, +0x38, +0x3C, +0x54, +0x55 against byte-matched retail CCareer::WriteOptions/ReadOptions in onslaught-decomp; updated retired Companion CareerSave tests wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 specimen wording and published source named; tail field names aligned with the career semantics note; god-flag effect stated as a static reading; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: supported byte layout and preservation policy; startup/load and tail semantics have scoped independent rechecks, not whole-format acceptance.
 Evidence: MEASURED — the scoped September 19 original-code controls and byte findings linked below; remaining field interpretations retain their older evidence limits.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -165,26 +165,26 @@ Offsets are relative to `0x26BE` for the supported specimen.
 | `+0x04` | 4 | mouse sensitivity |
 | `+0x08` | 2 | control scheme index |
 | `+0x0A` | 2 | language index |
-| `+0x0C` | 4 | mesh quality distance |
-| `+0x10` | 4 | mesh LOD bias |
-| `+0x14` | 4 | mesh quality scale |
-| `+0x18` | 4 | mesh quality LOD table |
-| `+0x1C` | 4 | low-resolution landscape geometry flag |
-| `+0x20` | 4 | screen shape |
-| `+0x24` | 4 | mipmapping-disallow flag |
+| `+0x0C` | 4 | tree mesh distance (`TREE_MESH_DISTANCE`, float saved as raw 4-byte word) |
+| `+0x10` | 4 | mesh LOD bias (`MESH_LOD_BIAS`, float) |
+| `+0x14` | 4 | trail detail (`TRAIL_DETAIL`, float saved as raw 4-byte word) |
+| `+0x18` | 4 | blob shadow fade distance (`SHADOWS.mBlobShadowFadeDist` / `cg_BlobShadowFadeDist`, float saved as raw 4-byte word) |
+| `+0x1C` | 4 | low-resolution landscape geometry flag (`LANDSCAPE_LOWRES_GEOM`) |
+| `+0x20` | 4 | screen shape (`SCREEN_SHAPE`) |
+| `+0x24` | 4 | mipmapping-disallow flag (`RENDERSTATE_DISALLOW_MIPMAPPING`) |
 | `+0x28` | 4 | packed display-mode key: width, height, pixel-format class |
-| `+0x2C` | 4 | vsync flag |
-| `+0x30` | 4 | landscape LOD quality |
-| `+0x34` | 4 | texture downscale shift |
-| `+0x38` | 4 | texture-compression mode |
-| `+0x3C` | 4 | current adapter/profile field |
+| `+0x2C` | 4 | vsync flag (`CLIPARAMS.mVSync`) |
+| `+0x30` | 4 | landscape LOD quality (`LANDSCAPE_MAXLEVELS_USER`) |
+| `+0x34` | 4 | texture downscale shift (`USER_TEXTURE_RES_LOSS_SHIFT`) |
+| `+0x38` | 4 | 32-bit texture allowance (`USER_TEXTURE_ALLOW_32_BIT`: 2 all, 1 flagged, 0 disabled / -1 unset) |
+| `+0x3C` | 4 | multisample antialiasing type (`MultiSampleType` / `D3DMULTISAMPLE_TYPE` on the current device) |
 | `+0x40` | 4 | flip-speakers flag (negates each sound's x) |
 | `+0x44` | 4 | hardware-sound flag |
 | `+0x48` | 4 | sample-rate index |
 | `+0x4C` | 4 | sound device index |
 | `+0x50` | 4 | 3D sound method |
-| `+0x54` | 1 | landscape detail level 2 flag |
-| `+0x55` | 1 | landscape detail level 1 flag |
+| `+0x54` | 1 | shadows enable flag (`SHADOWS.mShadows` / `cg_Shadows`, bool) |
+| `+0x55` | 1 | blob shadows enable flag (`SHADOWS.mBlobShadows` / `cg_BlobShadows`, bool) |
 
 The rechecked helper `00420d10` packs mode width in bits 0–15, height in
 bits 16–30, and bit 31 when format is 20, 21 or 22. This is not an adapter or

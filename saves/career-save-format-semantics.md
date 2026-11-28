@@ -1,7 +1,7 @@
 # `CCareer` released PC save-format semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-10-22 (retired tools no longer described as current)
+Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 against byte-matched retail CCareer::WriteOptions/ReadOptions in onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
 Evidence: MEASURED — complete pristine retail bodies and instruction streams,
 the supported 10,004-byte save specimen, retained `CCareer` source, typed
 frontend callers, and normalized-identical PC demo twins; UNKNOWN —
@@ -102,19 +102,19 @@ that a matching source struct existed.
 | `+0x04` | 4 | mouse sensitivity |
 | `+0x08` | 2 | control-scheme index |
 | `+0x0A` | 2 | language index |
-| `+0x0C..+0x18` | 16 | four mesh-quality/LOD values |
-| `+0x1C` | 4 | landscape LOD-height/low-resolution flag |
-| `+0x20` | 4 | screen shape |
-| `+0x24` | 4 | disallow-mipmapping flag |
+| `+0x0C..+0x18` | 16 | `TREE_MESH_DISTANCE`, `MESH_LOD_BIAS`, `TRAIL_DETAIL`, and `SHADOWS.mBlobShadowFadeDist` (`cg_BlobShadowFadeDist`), four quality floats set together by `CRTMesh::SetQualityLevel` and serialized as raw 4-byte words |
+| `+0x1C` | 4 | landscape LOD-height/low-resolution flag (`LANDSCAPE_LOWRES_GEOM`) |
+| `+0x20` | 4 | screen shape (`SCREEN_SHAPE`) |
+| `+0x24` | 4 | disallow-mipmapping flag (`RENDERSTATE_DISALLOW_MIPMAPPING`) |
 | `+0x28` | 4 | packed D3D device/mode key |
 | `+0x2C` | 4 | vsync flag (`CLIPARAMS`+0x2b4; the `CVSync` option; `Initialize3DEnvironment` presents with interval one when set, immediate otherwise) |
-| `+0x30` | 4 | landscape LOD quality |
-| `+0x34` | 4 | texture downscale shift |
-| `+0x38` | 4 | texture-compression mode |
-| `+0x3C` | 4 | current adapter/profile field |
+| `+0x30` | 4 | landscape LOD quality (`LANDSCAPE_MAXLEVELS_USER`) |
+| `+0x34` | 4 | texture downscale shift (`USER_TEXTURE_RES_LOSS_SHIFT`) |
+| `+0x38` | 4 | 32-bit texture allowance (`USER_TEXTURE_ALLOW_32_BIT`: 2 all, 1 flagged, 0 disabled / -1 unset) |
+| `+0x3C` | 4 | multisample antialiasing type (`MultiSampleType` / `D3DMULTISAMPLE_TYPE` on the current device) |
 | `+0x40` | 4 | flip-speakers flag (`CLIPARAMS`+0x2b8; the `CFlipSpeakers` option; `CSoundManager::UpdateSoundPosition` negates each sound's x) |
 | `+0x44..+0x50` | 16 | hardware-sound flag, sample-rate index, device index, and 3D method (`CLIPARAMS`+0x2bc, +0x2c8, +0x2c0, +0x2cc; the `CHWSound`, `CSoundRate`, `CSoundDeviceSelect` and `C3DSoundMethod` options) |
-| `+0x54..+0x55` | 2 | two boolean landscape-detail levels |
+| `+0x54..+0x55` | 2 | two shadow enable booleans: `SHADOWS.mShadows` (`cg_Shadows`) at `+0x54` and `SHADOWS.mBlobShadows` (`cg_BlobShadows`) at `+0x55` |
 
 `OptionsTail_Read` restores the scalar values, applies the control preset and
 language, and routes graphics integers through the current console-variable
@@ -126,8 +126,8 @@ configuration sets the released reset state to `2` when Direct3D is active.
 Audio is handled as one four-field transaction. A change in enabled state,
 sample rate, device, or 3D method stores all four and calls the sound
 reinitialization path with music restoration. With no such change, it reloads
-the language sample bank instead. Both landscape-detail bytes are normalized
-to booleans.
+the language sample bank instead. Both shadow enable bytes (`+0x54..+0x55`) are
+normalized to booleans.
 
 ## Persisted display key
 

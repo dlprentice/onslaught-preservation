@@ -146,8 +146,7 @@ either case nothing resumes the script. Whether each shipped use reaches the res
 
 `SetVar(name, value)` ([L657][d-setvar]) calls the receiver's virtual `SetVar` with the name and the value.
 It is not a variable store. Each class that has tunable behaviour overrides it and compares the name against its own
-list; a name the class does not know falls through to the base class, which logs "Warning: Uknown var '<name>' in call
-to SetVar" (the misspelling is the game's; `references/Onslaught/thing.cpp:827-829`). The decompilation shows two
+list; a name the class does not know falls through to the base class, which logs `"Warning: Uknown var '<name>' in call to SetVar"` (the misspelling is the game's; `references/Onslaught/thing.cpp:827-829`). The decompilation shows two
 overrides, so these are the only names that do anything:
 
 | Class | Names | Effect |

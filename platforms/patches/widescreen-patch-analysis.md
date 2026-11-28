@@ -138,8 +138,7 @@ that at `0x009D4FF4`, followed by further FPU work for the FOV correction.
 > belongs to `.rsrc` (raw `0x261000`–`0x264000`), so a hex editor at that offset
 > reads and writes a **resource** byte. Measured on
 > `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256
-> `74154bfa…`, 2,506,752 bytes: `tools/pe_read_va.py` (in the public Onslaught Toolkit
-> repository) refuses the VA, and an archived private record, whose scan tool is not in
+> `74154bfa…`, 2,506,752 bytes: [`tools/pe_read_va.py`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/tools/pe_read_va.py) (in Onslaught-Career-Editor at pinned commit `51129bab`; removed from `main`) refuses the VA, and an archived private record, whose scan tool is not in
 > the public Toolkit repository, finds two absolute reads (`0x00424150`, `0x004714f0`)
 > and **zero** absolute writes. The guard is `CCLIParams` member `this+0x186`
 > (`0x00662DB8 + 0x186`), written only by `mov byte ptr [ebx+0x186], 1` at

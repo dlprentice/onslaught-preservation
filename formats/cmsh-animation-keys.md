@@ -150,7 +150,7 @@ authored animation without them:
 
 This mapping is not part of the format. It is how the retired Companion's exporter (`companion/OnslaughtToolkit.Godot/Assets/GltfExport.cs` in Onslaught-Career-Editor at pinned commit `51129bab`, retired from `main` on 2026-11-21) reproduced the game. Evaluated by the glTF rules from the exported files, every node of every exported
 animation at every sample matched the composition above: 158 animations and 124,822 node poses, with a worst
-error of 5e-7 (`python tools/gltf_pose_check.py --game GAME_FOLDER --exports EXPORTS`, over the exports that a run of
+error of 5e-7 (`python tools/gltf_pose_check.py --game GAME_FOLDER --exports EXPORTS`, using [`tools/gltf_pose_check.py`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/tools/gltf_pose_check.py) in Onslaught-Career-Editor at pinned commit `51129bab`, removed from `main`, over the exports that a run of
 `companion/OnslaughtToolkit.Godot/Development/AssetCheck.cs` at commit `51129bab` kept with `ASSET_KEEP=all`; `EXPORTS` is the folder of those exports).
 
 - **Nodes.** One node per part, parented as `PRNT` says. A node's rest transform is its key at virtual

@@ -1,7 +1,7 @@
 # Actor System
 
 Status: historical source analysis (December 2025)
-Last updated: 2026-11-06 (header added; water-death and god-mode statements reworded as source observations; emplacement flag name corrected; CComplexThing row aligned with thing-system.md; footer date removed)
+Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270; earlier: 2026-11-06 header added; water-death and god-mode statements reworded as source observations; emplacement flag name corrected; CComplexThing row aligned with thing-system.md; footer date removed)
 Summary: the CActor movement, physics timing and kill-category layer as written in Stuart's source; its water-death and god-mode statements are source observations, not retail findings.
 Evidence: SOURCE — the pinned Onslaught source (actor.cpp/h, Player.cpp, game.cpp); no retail behaviour is established here.
 
@@ -123,8 +123,8 @@ In the pinned source the water decision is made by that state check, not by the 
 Kill categorization is determined by `THING_TYPE_*` flags on the actor:
 
 ```cpp
-// From Player.cpp - called when player kills something
-void CPlayer::ThingKilledBy(CThing* thing) {
+// From Player.cpp:270-278 - called when player kills something
+void CPlayer::KilledEnemyThing(CUnit* thing) {
     if (thing->IsA(THING_TYPE_AIR_UNIT))
         mThingsKilled[TK_AIRCRAFT]++;
     if (thing->IsA(THING_TYPE_VEHICLE))

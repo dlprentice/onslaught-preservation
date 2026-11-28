@@ -2,7 +2,7 @@
 
 Status: active — quick reference for engine singleton and subsystem ownership
 
-Last updated: 2026-11-06 (pin and clone command added to the 2026-07-28 correction; Source line removed)
+Last updated: 2026-11-28 (corrected CDXEngine render signatures/ownership and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
 
 Summary: Engine singleton and subsystem ownership lookup.
 
@@ -135,26 +135,23 @@ m_strWindowTitle = _T("Battle Engine Aquila");
 
 **Header:** `DXEngine.h`
 
-The rendering engine singleton. Handles the multi-pass rendering pipeline.
+The rendering engine singleton. Handles per-viewpoint scene rendering (`DXEngine.h:75-78`, `DXEngine.cpp:375,637,1279`).
 
 ### Key Methods
 
 **Rendering Pipeline:**
-- `PreRender()` - Pre-render setup, imposter processing
-- `Render(int pass)` - Main render (pass 0 = reflection, pass 1 = main)
-- `PostRender()` - Post-render effects, EndScene
+- `HRESULT PreRender(CViewport *viewport)` - Pre-render setup, imposter preparation (`CIMPOSTER::MakeReady`), and frame start (`DXEngine.h:76`, `DXEngine.cpp:375`)
+- `HRESULT Render(int viewpoint)` - Main render for one split-screen player viewpoint (`viewpoint` is passed to `SelectViewpoint(viewpoint)`, not a reflection/main pass index; `DXEngine.h:77`, `DXEngine.cpp:637,672`)
+- `HRESULT PostRender(CViewport *viewport)` - Post-render effects (including motion blur) and HUD/debug overlays (`DXEngine.h:78`, `DXEngine.cpp:1279`)
 
-**Scene Elements:**
-- `RenderLandscape()` - Terrain rendering
-- `RenderLandscapeShadows()` - Terrain shadow pass
-- `RenderStuff()` - Game objects
-- `RenderObjectShadows()` - Object shadow pass
-- `RenderParticles()` - Particle systems
-- `RenderWater()` - Water surfaces
+**Scene Elements and Subsystem Calls:**
+- `HRESULT RenderLandscape()` - Declared on `CDXEngine` (`DXEngine.h:75`); `Render(int viewpoint)` dispatches terrain via `mLandscape->Render(mGamut, viewpoint)`, skybox via `mKempyCube->Render()`, world objects via `WORLD.Render(...)`, trees via `TREES.Render()`, imposters via static `CIMPOSTER::RenderAllImposters()` (`DXEngine.cpp:850`), water via `mWater`, and particles via `PARTICLE_MANAGER.RenderOther()` (`DXEngine.cpp:1080`)
+- Shadow passes belong to `SHADOWS` (`SHADOWS.RenderTextures()`, `SHADOWS.RenderLandscapeShadows()`, `SHADOWS.DrawAllBlobShadows()`, and commented-out `SHADOWS.RenderObjectShadows()`; `DXEngine.cpp:720,798,888,895`), not `CDXEngine`
+- `RenderParticles()` is a method of `CDXFrontEnd` / `CPCFrontEnd` (`DXFrontend.h:13`, `PCFrontend.h:15`), not `CDXEngine`
 
 **Screen Effects:**
-- `CaptureScreen()` - Capture for post-processing
-- Motion blur in PostRender()
+- `TriggerScreenCapture()` / `TriggerPartialScreenCapture(int top, int bottom)` - Flag the backbuffer grab into `mScreenTexture` (`DXEngine.h:61-62`; `mCaptureScreen` is consumed during `Render()`)
+- `SetBlurAlpha(int a, bool thisframe)` - Controls motion blur applied in `PostRender()` (`DXEngine.h:63`)
 
 ---
 
@@ -220,14 +217,15 @@ The memory management singleton. Provides typed heap allocation.
 
 ## Related Singletons (Referenced in Code)
 
-These singletons appear in the rendering pipeline but their headers are not in the repository:
+These singletons appear in `DXEngine.cpp`'s rendering pipeline, though their headers are not all in the pinned source drop (note: imposters use static `CIMPOSTER::RenderAllImposters()` rather than a singleton, skybox rendering uses `mKempyCube->Render()`, and water reflections use `CDXEngine::mRenderReflections` / `mTextureReflections`):
 
 | Singleton | Purpose |
 |-----------|---------|
-| `IMPOSTER` | Imposter billboard system for distant objects |
-| `SHADOWS` | Shadow texture rendering |
-| `SKY` | Sky/cubemap rendering |
-| `WATER_REFLECTION` | Water reflection render-to-texture |
+| `SHADOWS` | Shadow texture, landscape shadow, and blob-shadow rendering (`DXEngine.cpp:720,798,895`) |
+| `WORLD` | World object rendering (`WORLD.Render(...)`, `DXEngine.cpp:837`) |
+| `TREES` | Fast tree rendering (`TREES.Render()`, `DXEngine.cpp:856`) |
+| `PARTICLE_MANAGER` | In-game particle system (`PARTICLE_MANAGER.RenderOther()`, `DXEngine.cpp:1080`) |
+| `RENDERINFO` | World/view/projection matrix setup (`RENDERINFO.SetProjection(...)`, `DXEngine.cpp:779`) |
 
 ---
 
@@ -243,10 +241,10 @@ PLATFORM.ClearScreen(0x00000000);
 // Memory allocation
 void* ptr = MEM_MANAGER.Alloc(1024, MT_THING, __FILE__, __LINE__);
 
-// Rendering
-ENGINE.PreRender();
-ENGINE.Render(1);
-ENGINE.PostRender();
+// Rendering (viewpoint 0 = player 1)
+ENGINE.PreRender(viewport);
+ENGINE.Render(0);
+ENGINE.PostRender(viewport);
 
 // D3D state
 LT.SRS(D3DRS_ZENABLE, TRUE);

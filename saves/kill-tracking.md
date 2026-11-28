@@ -1,7 +1,7 @@
 # Kill Tracking System
 
 Status: active reference; the top-byte notes are corrected to the byte-level rule in [save-format.md](save-format.md#kill-counters-and-slots)
-Last updated: 2026-11-28 (updated retired Companion CareerSave and unlock service references to past tense; earlier: 2026-11-06 source named as Stuart Gillam's published source; dated labels removed; code blocks replaced by prose with pinned citations; the screen-position owner names aligned with the decompilation; the goodie-unlock list is no longer described as complete; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28 (aligned 0x004218f0-0x00421940 accessor names to onslaught-decomp's CCareer__GetScreenPosX/Y and CCareer__SetScreenPosX/Y and noted CFEPScreenPos X/Y axis mapping; updated retired Companion CareerSave and unlock service references to past tense; earlier: 2026-11-06 source named as Stuart Gillam's published source; dated labels removed; code blocks replaced by prose with pinned citations; the screen-position owner names aligned with the decompilation; the goodie-unlock list is no longer described as complete; earlier: retired AppCore/WinUI tools in the past tense)
 Summary: kill categories, 24-bit counts and their Goodie thresholds; the first two counters' top byte is a front-end screen offset that Load resets to 0 when out of range.
 Evidence: MEASURED for the 24-bit mask and the top-byte rule (pristine bytes `0x0041C16B`, `0x0042126a`-`0x00421280`, `0x004218f0`-`0x00421960`); SOURCE for the kill categories (`Player.h`); thresholds per the cited Goodie owner.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256
@@ -76,7 +76,7 @@ This matches `CCareer__Load` (rewrites only the first two counters' top byte and
 - Helper at `0x0041c160` returns the lower 24 bits of the dword at `this + 0x23f4 + idx*4`.
 - `CCareer__UpdateGoodieStates` (`0x0041c470`) reads kill-related globals (e.g., `g_Career_mThingsKilled` at `0x00662a14` and adjacent addresses) to decide goodie unlocks.
 - `CCareer__Load` (`0x00421200`) rewrites the **top byte** for career offsets `0x23f4` and `0x23f8` (file `0x23F6`/`0x23FA`): an offset `byte - 0x80` outside ±0x40 becomes 0 (`0x0042126a`-`0x00421280`), preserving the lower 24 bits.
-- `CCareer__GetKillCounterTopByte_23F8` (`0x00421900`) and setters at `0x00421910` / `0x00421940` manipulate only the top byte (bias 0x80).
+- `CCareer__GetScreenPosX` (`0x004218f0`), `CCareer__GetScreenPosY` (`0x00421900`), `CCareer__SetScreenPosX` (`0x00421910`), and `CCareer__SetScreenPosY` (`0x00421940`) manipulate only the top byte (bias 0x80).
 
 These imply the binary treats kill totals as **lower 24-bit values**, with the first two top bytes holding a biased front-end screen offset (out-of-range values reset to `0x80`).
 
@@ -102,8 +102,8 @@ The load clamp only touches the **top byte** and preserves the lower 24 bits. BE
 
 The *top byte* of the first two kill counters (CCareer offsets `0x23F4` and `0x23F8`) is not part of the kill count. It is a front-end **screen-position** offset stored in excess-128 — the stored byte `0x80` is position `0` — and its owner is `CFEPScreenPos`: RTTI type descriptor `0x00629DB0` (`.?AVCFEPScreenPos@@`), complete object locator `0x00613D10`, vtable `0x005DB858`. `Blank`, `UpdateThingsKilled`, a 19-byte helper (`0x0041C160`), `Load` and `UpdateGoodieStates` (which masks the byte off) read or write the words directly. The four accessors below are the only other route to them; their callers are the `CFEPScreenPos` page and `CFEPOptions__TransitionNotification` (`0x0051F85F`, `0x0051F86C`):
 
-- `CCareer__GetKillCounterTopByte_23F4` (`0x004218f0`) / `CCareer__SetKillCounterTopByte_23F4` (`0x00421910`)
-- `CCareer__GetKillCounterTopByte_23F8` (`0x00421900`) / `CCareer__SetKillCounterTopByte_23F8` (`0x00421940`)
+- `CCareer__GetScreenPosX` (`0x004218f0`) / `CCareer__SetScreenPosX` (`0x00421910`) (career offset `0x23F4`)
+- `CCareer__GetScreenPosY` (`0x00421900`) / `CCareer__SetScreenPosY` (`0x00421940`) (career offset `0x23F8`)
 - `CScreenPosition__Read` (`0x0051f470`) reads both values
 - `CScreenPosition__Write` (`0x0051f490`) writes both values
 
@@ -113,7 +113,7 @@ The *top byte* of the first two kill counters (CCareer offsets `0x23F4` and `0x2
 - `mSoundVolume` (true view `0x248E`)
 - `mMusicVolume` (true view `0x2492`)
 
-**Established so far:** the user-facing setting is the front end's own screen-position adjustment. The callers of the four accessors sit in one contiguous block, `0x0051F470`-`0x0051FD6C`: the `CFEPScreenPos` page (vtable `0x005DB858`) and `CFEPOptions__TransitionNotification`, which snapshots the values; the adjusters at `0x0051FA20`-`0x0051FAE7` are asymmetric — the `0x23F4` word steps `±4` clamped to `[-0x3F, +0x40]`, the `0x23F8` word steps `±1` clamped to `[-0x32, +0x40]` — and each one repacks through the setter and plays a UI sample. Because `CCareer::UpdateThingsKilled` stores an unmasked 32-bit sum (`0x0041C1A9`), a count carrying out of bit 23 adds one to the stored byte, changing the stored setting by one unit; that is shipped behaviour and is correctable from the game's own options page. **Open:** which of the two words is horizontal, and whether the setting moves the picture; none of the readers above applies it to the display.
+**Established so far:** the user-facing setting is the front end's own screen-position adjustment. The callers of the four accessors sit in one contiguous block, `0x0051F470`-`0x0051FD6C`: the `CFEPScreenPos` page (vtable `0x005DB858`) and `CFEPOptions__TransitionNotification`, which snapshots the values; in `CFEPScreenPos::ButtonPressed` (`0x0051fa00`, byte-matched in `onslaught-decomp`), left/right adjusts `0x23F4` (`SetScreenPosX`) by `±4` clamped to `[-0x3F, +0x40]`, up/down adjusts `0x23F8` (`SetScreenPosY`) by `±1` clamped to `[-0x32, +0x40]`, and each one repacks through the setter and plays a UI sample. Because `CCareer::UpdateThingsKilled` stores an unmasked 32-bit sum (`0x0041C1A9`), a count carrying out of bit 23 adds one to the stored byte, changing the stored setting by one unit; that is shipped behaviour and is correctable from the game's own options page. **Open:** whether the setting moves the picture on PC; none of the readers above applies it to the display.
 
 ---
 

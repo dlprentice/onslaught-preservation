@@ -1,7 +1,7 @@
 # Engine System
 
 Status: active — source overview with a bounded retail initialization recheck
-Last updated: 2026-11-06 (save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
 Summary: engine architecture references and re-derived Engine initialization,
 resource and shutdown identities; remaining source descriptions are not retail acceptance.
 Evidence: MEASURED — September 27 pristine instructions and RTTI; the older
@@ -238,8 +238,8 @@ In the Steam build analyzed for this repo, these settings map to CCareer-region 
 
 | Setting | CCareer offset (file offset = +2) | Type | Default |
 |---------|--------|------|---------|
-| `mSoundVolume` | 0x248C | float (raw IEEE-754) | 1.0 |
-| `mMusicVolume` | 0x2490 | float (raw IEEE-754) | 1.0 |
+| `mSoundVolume` | 0x248C | float (raw IEEE-754) | 0.8f |
+| `mMusicVolume` | 0x2490 | float (raw IEEE-754) | 0.9f |
 | Player 1 god flag, `CCareer::mIsGod[0]` | 0x2494 | int/bool (raw 0/1 observed) | 0 |
 | Player 2 god flag, `CCareer::mIsGod[1]` | 0x2498 | int/bool (0 in the tracked gold save) | 0 |
 | Invert Y (Flight/Jet), players 1 and 2 | 0x249C | int/bool array[2] (Steam: `0=Off`, non-zero=On; verified in `0x00407540`) | (varies) |

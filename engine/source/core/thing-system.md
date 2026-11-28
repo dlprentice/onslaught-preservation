@@ -1,7 +1,7 @@
 # Thing System
 
 Status: historical — source analysis
-Last updated: 2026-11-06 (CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
+Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270; earlier: 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
 Summary: the `CThing` class hierarchy, its flags and init structures as written in Stuart's source.
 
 > Analysis from thing.cpp/h and InitThing.cpp/h - December 2025
@@ -136,13 +136,13 @@ if (thing->IsA(THING_TYPE_AIR_UNIT)) {
 In the Steam build analyzed for this repo, Thing-type kill categories map to retail `.bes` kill counters (true dword view) with base offset **0x23F6** (re-verify offsets for other builds/platforms):
 
 ```cpp
-// From Player.cpp kill tracking logic
-void CPlayer::ThingKilledBy(CThing* thing) {
+// From Player.cpp:270-278 kill tracking logic
+void CPlayer::KilledEnemyThing(CUnit* thing) {
     if (thing->IsA(THING_TYPE_AIR_UNIT))     mThingsKilled[TK_AIRCRAFT]++;
     if (thing->IsA(THING_TYPE_VEHICLE))      mThingsKilled[TK_VEHICLES]++;
+    if (thing->IsA(THING_TYPE_EMPLACEMENT))  mThingsKilled[TK_EMPLACEMENTS]++;
     if (thing->IsA(THING_TYPE_INFANTRY))     mThingsKilled[TK_INFANTY]++;  // typo preserved
     if (thing->IsA(THING_TYPE_MECH))         mThingsKilled[TK_MECHS]++;
-    if (thing->IsA(THING_TYPE_EMPLACEMENT))  mThingsKilled[TK_EMPLACEMENTS]++;
 }
 ```
 
