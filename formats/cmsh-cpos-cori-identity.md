@@ -112,14 +112,17 @@ offset from the part origin.
 - The fourth float in each `HORI` / `CORI` row. Zero on the meshes inspected
   closely, non-zero elsewhere; no consumer identified.
 - The fourth float in each `HPOS` / `CPOS` record.
-- `aFrames` (`CMSP+0xB4`, `CMeshPart::mNumAFrames`), which takes values 0, 1 and 2 across the 3,774 parts
-  of the corpus. Retail `CMeshPart::Deserialize` ([`src/MeshPart.cpp:1428, 1495–1500`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1428-L1500)) uses it as the count of per-vertex position sets read when `mNumPVertices > 0`, and [`CMeshRenderer::RenderPart`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshRenderer.cpp#L277) and [`CDXMeshRenderer`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXMeshRenderer.cpp#L369) check `mNumAFrames > 1`; because every installed PC part has `mNumPVertices == 0`, no position-set chunk is emitted in the PC corpus.
 - `PBKT`, the collision-grid wrapper consumed by `CPolyBucket::Load`. The [collision-grid contract](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays)
   records the array layouts and the `PBPP` unpacking formula. The runtime comparison is still open.
 - Whether the released engine *plays* any given static-object track
   automatically or only on script trigger. This document establishes what the
   bytes contain, not what schedules them.
 - The format stores **no frame rate**. The 20 Hz figure used downstream is the released base update rate, not a value read from a mesh. In onslaught-godot it is `RetailTicksPerSecond` in [`SimulationConstants.cs`](https://github.com/dlprentice/onslaught-godot/blob/f44e31e6ff2c80dda1078fb2ab2a59bee66ecb29/rebuild/OnslaughtRebuild.Core/SimulationConstants.cs#L28), and the animation constant `RetailAquilaAnimationHz` is defined in [`FirstFlightWorldView.cs`](https://github.com/dlprentice/onslaught-godot/blob/f44e31e6ff2c80dda1078fb2ab2a59bee66ecb29/rebuild/OnslaughtRebuild.Godot/FirstFlightWorldView.cs#L56); both are at commit `f44e31e`.
+
+## Resolved siblings
+
+- `aFrames` (`CMSP+0xB4`, `CMeshPart::mNumAFrames`), which takes values 0, 1 and 2 across the 3,774 parts
+  of the corpus. Retail `CMeshPart::Deserialize` ([`src/MeshPart.cpp:1428, 1495–1500`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1428-L1500)) uses it as the count of per-vertex position sets read when `mNumPVertices > 0`, and [`CMeshRenderer::RenderPart`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshRenderer.cpp#L277) and [`CDXMeshRenderer`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/DXMeshRenderer.cpp#L369) check `mNumAFrames > 1`; because every installed PC part has `mNumPVertices == 0`, no position-set chunk is emitted in the PC corpus.
 
 ## Reproduce
 

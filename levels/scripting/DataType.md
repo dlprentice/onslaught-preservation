@@ -243,7 +243,7 @@ CDataType                    (base class)
 | 0x0052f8a0 | CPositionDataType__Subtract | Returns new position (this - other) |
 | 0x0052f920 | CPositionDataType__Multiply | Returns new position (this * scalar) |
 
-### CThingPtrDataType (Smart Pointers)
+### CThingPtrDataType (Deletion-Monitored Pointers)
 
 | Address | Name | Purpose |
 |---------|------|---------|

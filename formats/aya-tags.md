@@ -96,7 +96,7 @@ Parent part reference.
 | Parent index | 4 | uint32 |
 
 ### NMIC - Next in Chain
-Index of the next part in a chain; purpose open (see [cmsh-fields.md](cmsh-fields.md)).
+Index of the next part in a chain, resolved by `CMeshPart::Deserialize` through `CMesh::GetPart` into `mNextMeshPartInChain` (see [cmsh-fields.md](cmsh-fields.md) and [`src/MeshPart.cpp:1494–1527`](https://github.com/dlprentice/onslaught-decomp/blob/a02e9cce5371bac8d512898b629310768a6583f3/src/MeshPart.cpp#L1494-L1527)).
 
 | Field | Size | Description |
 |-------|------|-------------|
