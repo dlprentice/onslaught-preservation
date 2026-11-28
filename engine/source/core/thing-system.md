@@ -1,7 +1,7 @@
 # Thing System
 
 Status: historical — source analysis
-Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270; earlier: 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
+Last updated: 2026-11-28 (corrected kill-tracking signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270, corrected CInitThing Save/Load signatures per InitThing.h:138-142,170-172, fixed CMEMBUFFER read flow and MT_INIT_THING/mThingHeap source files; earlier: 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
 Summary: the `CThing` class hierarchy, its flags and init structures as written in Stuart's source.
 
 > Analysis from thing.cpp/h and InitThing.cpp/h - December 2025
@@ -293,15 +293,13 @@ The system supports two serialization modes:
 | Runtime | `CMEMBUFFER` | Binary (level files) |
 
 ```cpp
+// references/Onslaught/InitThing.h:137-143, 170-172
 #ifdef EDITORBUILD
-void CInitThing::Serialize(CArchive& ar) {
-    // MFC archive serialization for editor
-}
+virtual void Save(CArchive &ar);
+virtual void Load(CArchive &ar, short inVersion);
 #endif
 
-void CInitThing::Load(CMEMBUFFER* buf) {
-    // Binary level file loading for runtime
-}
+virtual void Load(short inVersion, CMEMBUFFER &inFile);
 ```
 
 ### Version History
@@ -318,9 +316,9 @@ Each version adds new fields while maintaining ability to load older level files
 InitThing objects use dedicated memory pool:
 
 ```cpp
-// From MemoryManager.cpp
-MT_INIT_THING  // Memory type for InitThing allocations
-mThingHeap     // Heap used for thing-related memory
+// MemoryManager.h:61 and DXMemoryManager.h:97 / DXMemoryManager.cpp:105,121
+MT_INIT_THING  // EMemoryType for InitThing allocations
+mThingHeap     // Heap mapped to MT_INIT_THING (mTypeHeap[MT_INIT_THING] = &MEM_MANAGER.mThingHeap)
 ```
 
 This segregates initialization data from persistent game object memory.
@@ -331,7 +329,7 @@ This segregates initialization data from persistent game object memory.
 Level File (binary)
     │
     ▼
-CMEMBUFFER::Load()
+CDXMemBuffer::InitFromFile() / Read()  (DXMemBuffer.h:27,33)
     │
     ▼
 SpawnInitThing(objectID)
@@ -339,7 +337,7 @@ SpawnInitThing(objectID)
     ├── Creates appropriate CInitThing subclass
     │
     ▼
-CInitThing::Load(buffer)
+CInitThing::Load(inVersion, inFile)    (InitThing.h:170-172)
     │
     ├── Deserializes position, rotation, properties
     │

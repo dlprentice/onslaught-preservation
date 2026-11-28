@@ -1,7 +1,7 @@
 # DXBattleLine.cpp Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-06 (names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
+Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc and remaining 0x005e4f64 vtable slots to onslaught-decomp; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
 Summary: the HUD battle-line renderer: its texture-backed object, terrain heightmap sampling, mesh
 triangulation, marker vertices and three-pass render.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -54,16 +54,16 @@ source-body identity remain open.
 | 0x04 | 0x0053a010 | CBLTexture__InitDeviceObjects | Calls InitMipLevels / UpdateHeightmap through a trampoline |
 | 0x08 | 0x0053a040 | CBLTexture__RestoreDeviceObjects | JMP to `0x00557060` (CDXTexture__RestoreDeviceObjects) |
 | 0x0C | 0x005572c0 | CDXTexture__InvalidateDeviceObjects | Inherited-looking |
-| 0x10 | 0x00558600 | (CTexture method) | Inherited |
-| 0x14 | 0x00556e90 | (CTexture method) | Inherited |
+| 0x10 | 0x00558600 | CDXTexture__DeleteDeviceObjects | Inherited |
+| 0x14 | 0x00556e90 | CDXTexture__Init | Inherited |
 | 0x18 | 0x00556fc0 | CDXTexture__InitEmpty | Virtual call in Constructor |
-| 0x1C | 0x00405930 | (unknown) | - |
-| 0x20 | 0x005593a0 | (unknown) | - |
+| 0x1C | 0x00405930 | CThing__GetRenderSelected | Shared zero-returning stub |
+| 0x20 | 0x005593a0 | CDXTexture__Select | Inherited |
 
 ### Object Size
 
 - Size: 0x158 bytes (344 bytes)
-- Allocated via OID__AllocObject with alignment 2
+- Allocated via `CDXMemoryManager__Alloc` (`0x005490e0`) with allocation type 2
 
 ### Member Offsets (Partial)
 
@@ -104,7 +104,7 @@ Initializes the HUD battleline field block. `CHud__Init` passes ECX as the newly
 
 **Key Operations:**
 1. Stores `origin_x` at offset 0x64 and `origin_y` at offset 0x68
-2. Allocates CTexture via OID__AllocObject (0x158 bytes)
+2. Allocates CTexture via `CDXMemoryManager__Alloc` (`0x005490e0`, 0x158 bytes)
 3. Calls CTexture__ctor to initialize base class
 4. Sets the vtable to `0x005e4f64`
 5. Creates texture: 128x128 if (0x00888a90 & 0x20) || 0x0089c924, else 128x1
@@ -197,7 +197,7 @@ Builds the mesh for battle line rendering using triangulation and height data.
 **Key Operations:**
 1. Gets battle bounds and calculates mesh extents
 2. Calls UpdateHeightmap to sample terrain
-3. Allocates triangulation mesh via OID__AllocObject (0x18 bytes)
+3. Allocates triangulation mesh via `CDXMemoryManager__Alloc` (`0x005490e0`, 0x18 bytes)
 4. Creates a CTriangulate work mesh via `CTriangulate__ctor` (0x400 capacity)
 5. Calculates scale/offset for coordinate mapping (offsets 0x48-0x54)
 6. Iterates through units at 0x0067a748, transforms positions

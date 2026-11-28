@@ -1,7 +1,7 @@
 # The player camera, the cockpit attach, and what `HFOV` means
 
 Status: active — partial September 27 recheck; earlier sections remain inherited evidence
-Last updated: 2026-11-06 (Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x00550b10 to CRenderInfo__SetProjection and 0x004b1a40 to CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
 Summary: original camera/projection findings, with a bounded recheck of position
 identities and aggregate result transport appended below. Other earlier claims
 were not reverified by that recheck.
@@ -31,11 +31,11 @@ authored `Camera01` node in `m_cockpit2.msh.aya`, and what is that node's
 | Is `HFOV` loaded on PC? | **Yes**, into a per-hierarchy-frame float array at `CMeshPart+0xcc`. |
 | Is it consumed? | **Only** by the in-mesh movie/cutscene camera. Nothing in the cockpit or gameplay path reads it. |
 | What does `180.0` mean? | `zoom = fov/90/2`, and `tan(hfov/2) = zoom`. `180.0 -> zoom 1.0`, which is exactly the default gameplay projection. |
-| Are `CPOS`/`CORI` live? | Read from the file, then **overwritten** at load by `CMeshPart::CacheFrameData`. Functionally dead. |
+| Are `CPOS`/`CORI` live? | Read from the file, then **overwritten** at load by `CMeshPart::BuildCache`. Functionally dead. |
 
 ## 1. The projection
 
-`CDXEngine__SetProjectionMatrix` (`0x00550b10`) builds
+`CRenderInfo__SetProjection` (`0x00550b10`) builds
 
 ```
 proj[0][0] = near_z / viewport_w
@@ -223,7 +223,7 @@ view in degrees; it is the parameter of an engine mapping whose fixed point at
 
 **It is also dead for this mesh.** The consumer is the cutscene render-thing
 path; the cockpit is a `CCockpit` render thing drawn under the world projection,
-and `CBattleEngine::mZoom` is what reaches `SetProjectionMatrix`.
+and `CBattleEngine::mZoom` is what reaches `CRenderInfo__SetProjection`.
 
 ## 4. `CPOS` / `CORI` are loaded and then overwritten
 
@@ -232,7 +232,7 @@ and `CBattleEngine::mZoom` is what reaches `SetProjectionMatrix`.
 guarded by a `'CORI'` tag compare, the file's `CORI` into `+0x108`
 (`0x30 * [0x118]`, `.../Orientation cache`).
 
-`CMesh__Load` then calls `CMeshPart__CacheFrameData` (`0x004b1a40`) at
+`CMesh__Load` then calls `CMeshPart__BuildCache` (`0x004b1a40`) at
 `0x004a96dc`. That function **reallocates both arrays** and refills them from
 `CMCMech__BuildInterpolatedPoseAndAnchor` for every cached frame — the composed
 hierarchy pose. It also short-circuits them away entirely when the local

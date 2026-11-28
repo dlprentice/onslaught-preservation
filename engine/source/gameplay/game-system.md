@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-28 (corrected CGame::IsMultiplayer and DEBUG_TIMERECORDS/PROFILE_FN against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
+Last updated: 2026-11-28 (corrected CGame::IsMultiplayer, DEBUG_TIMERECORDS/PROFILE_FN, and the game.cpp:715-738 controller-config loop against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -123,12 +123,16 @@ mSlots = CAREER.GetSlots();
 // Used to check mission branching (SLOT_500_ROCKET, SLOT_500_SUB)
 ```
 
-### Controller Configuration (Line 737)
+### Controller Configuration (Lines 715-738)
 
 ```cpp
-for (int i = 0; i < MAX_PLAYERS; i++) {
-    int config = CAREER.GetControllerConfigurationNum(i);
-    // Apply per-player control scheme
+// references/Onslaught/game.cpp:715,727,737 (CCareer::mControllerConfigurationNum is CSArray<int, 2>, Career.h:207)
+for (i = 0; i < mPlayers; i++) {
+    // ... i == 0 uses player 0 port; else ASSERT(i == 1) and player 1 port
+    mController[i] = new(MEMTYPE_CONTROLLER) CCONTROLLER(
+        mPlayer[i], port,
+        CAREER.GetControllerConfigurationNum(i),
+        CAREER.GetInvertYAxis(i));
 }
 ```
 

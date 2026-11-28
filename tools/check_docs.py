@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 """Check this documentation repository before a pull request (standard library only).
 
-    python3 tools/check_docs.py              # links, anchors, content rules over every tracked Markdown file
+    python3 tools/check_docs.py              # links, anchors, content rules over tracked Markdown, TSV and JSON files
     python3 tools/check_docs.py --changed    # also require headers on documents your branch adds or edits
     python3 tools/check_docs.py --changed --base upstream/main   # compare with another Git ref (default: origin/main)
     python3 tools/check_docs.py --self-test  # prove the checks catch what they claim to catch
@@ -10,7 +10,7 @@
 What it checks, from CONTRIBUTING.md:
   * every relative link resolves to a tracked file or directory, and every heading anchor exists
     (GitHub's anchor rules, approximated);
-  * no machine-local path (home directories, drive letters) and no link to a repository of this project that is not on the public list;
+  * no machine-local path (home directories, drive letters) and no link to a repository of this project that is not on the public list (across Markdown, TSV and JSON files);
   * with --changed (templates under .github/ excepted): a document added since the base branch starts with Status:, Last updated: (or Date:) and
     Summary: (or Verdict:); an edited document that already has any of these fields has all of them.
 
@@ -29,11 +29,12 @@ from pathlib import Path
 PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-ce", "onslaught-decomp", "onslaught-godot", "onslaught-preservation",
                 "onslaught", "ayaresourceextractor", "dlprentice"}
 MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])", re.IGNORECASE)
+REPO_URL = re.compile(r"(?:(?:raw\.)?githubusercontent\.com|github\.com)[/:]dlprentice/([A-Za-z0-9_.-]+)", re.IGNORECASE)
 HEADER_FIELDS = (("Status", ("Status",)), ("Last updated", ("Last updated", "Date")), ("Summary", ("Summary", "Verdict")))
 LINK = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)|^\s*\[[^\]]+\]:\s*(\S+)")
 INLINE_CODE = re.compile(r"(`+)(?!`)(.*?)(?<!`)\1(?!`)")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
-UNDERSCORE_EMPH = re.compile(r"(?<!\w)(_{1,2})(?=\S)(.+?)(?<=\S)\1(?!\w)")
+UNDERSCORE_EMPH = re.compile(r"(?<!\w)(_{1,3})(?=\S)(.+?)(?<=\S)\1(?!\w)")
 
 
 def git(root: Path, *args: str) -> str:
@@ -41,16 +42,30 @@ def git(root: Path, *args: str) -> str:
 
 
 def slug(heading: str) -> str:
-    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", heading)
-    parts: list[str] = []
-    pos = 0
-    for match in INLINE_CODE.finditer(text):
-        prose = text[pos:match.start()]
-        parts.append(UNDERSCORE_EMPH.sub(r"\2", prose))
-        parts.append(match.group(2))
-        pos = match.end()
-    parts.append(UNDERSCORE_EMPH.sub(r"\2", text[pos:]))
-    text = "".join(parts).strip().lower()
+    codes: list[str] = []
+    sentinel = "\x00"
+    while sentinel in heading:
+        sentinel += "\x00"
+
+    def protect_code(match: re.Match[str]) -> str:
+        idx = len(codes)
+        codes.append(match.group(2))
+        return f"{sentinel}{idx}{sentinel}"
+
+    text = INLINE_CODE.sub(protect_code, heading)
+    text = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    while True:
+        stripped = UNDERSCORE_EMPH.sub(r"\2", text)
+        if stripped == text:
+            break
+        text = stripped
+    if codes:
+        text = re.sub(
+            rf"{re.escape(sentinel)}(\d+){re.escape(sentinel)}",
+            lambda m: codes[int(m.group(1))],
+            text,
+        )
+    text = text.strip().lower()
     text = unicodedata.normalize("NFKC", text)
     out = []
     for ch in text:
@@ -154,8 +169,8 @@ def check_content(files: list[str], texts: dict[str, str]) -> list[str]:
         for number, line in enumerate(texts[name].split("\n"), 1):
             if MACHINE_PATH.search(line):
                 problems.append(f"{name}:{number}: machine-local path (use <maintainer evidence>/… for a private receipt)")
-            for repo in re.findall(r"github\.com/dlprentice/([A-Za-z0-9_.-]+)", line, re.IGNORECASE):
-                if repo.lower().removesuffix(".git") not in PUBLIC_REPOS:
+            for repo in REPO_URL.findall(line):
+                if repo.rstrip(".").lower().removesuffix(".git") not in PUBLIC_REPOS:
                     problems.append(f"{name}:{number}: link to a repository that is not a listed public repository")
     return problems
 
@@ -209,21 +224,33 @@ def check_headers(root: Path, base: str, texts: dict[str, str]) -> list[str]:
 def run(root: Path, changed: bool, base: str) -> int:
     try:
         files = [f for f in git(root, "ls-files", "--cached", "--others", "--exclude-standard", "*.md").splitlines() if f]
+        data_files = [
+            f for f in git(root, "ls-files", "--cached", "--others", "--exclude-standard", "*.tsv", "*.json").splitlines() if f
+        ]
     except (subprocess.CalledProcessError, FileNotFoundError):
         print("check_docs: not a Git checkout; nothing was checked.", file=sys.stderr)
         return 2
     texts = {f: (root / f).read_text(encoding="utf-8") for f in files if (root / f).exists()}
     files = [f for f in files if f in texts]
-    problems = check_links(root, files, texts) + check_content(files, texts)
+    content_texts = dict(texts)
+    checked_data: list[str] = []
+    for f in data_files:
+        path = root / f
+        if path.exists():
+            content_texts[f] = path.read_text(encoding="utf-8")
+            checked_data.append(f)
+    problems = check_links(root, files, texts) + check_content(files + checked_data, content_texts)
     if changed:
         problems += check_headers(root, base, texts)
     for problem in problems:
         print(problem)
-    print(f"check_docs: {len(files)} Markdown files, {len(problems)} problem(s).")
+    print(f"check_docs: {len(files)} Markdown files, {len(checked_data)} TSV/JSON files, {len(problems)} problem(s).")
     return 1 if problems else 0
 
 
 def self_test() -> int:
+    import contextlib
+    import io
     import tempfile
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -231,12 +258,14 @@ def self_test() -> int:
         subprocess.run(["git", "init", "-q", str(root)], check=True)
         (root / "a.md").write_text("# Title\n\nStatus: x\n\n## Real Heading\n\n"
                                    "## `foo_bar`\n\n## CDXBattleLine__Init (0x0053a050)\n\n## A _italic_ B\n\n"
+                                   "## `[a](b)`\n\n## [`link_code`](b.md)\n\n## A ___bold italic___ B\n\n"
                                    "see [b](b.md#there) [c](b.md#missing) "
                                    "[d](gone.md) [e](#real-heading) [f](#nope) [g](https://example.org/x) "
                                    "[esc](../a.md) [abs](/a.md) [dir](nested/) [anc](b.md#MyAnchor) "
                                    "[ok_u](#foo_bar) [bad_u](#foobar) "
                                    "[ok_cls](#cdxbattleline__init-0x0053a050) [bad_cls](#cdxbattlelineinit-0x0053a050) "
-                                   "[ok_em](#a-italic-b)\n"
+                                   "[ok_em](#a-italic-b) [ok_cl](#ab) [bad_cl](#a) "
+                                   "[ok_lc](#link_code) [ok_bi](#a-bold-italic-b) [bad_bi](#a-_bold-italic_-b)\n"
                                    "`[h](ignored.md)` and ``code ` span`` [dbl](missing-dbl.md) `ok`\n"
                                    "See array[0]: value and `code`[0]: value and [not]`a`(nope.md) and [`ok`](missing-code.md)\n"
                                    "[goodref]: b.md#there\n"
@@ -246,7 +275,11 @@ def self_test() -> int:
                                    'C:/Projects/alice/x\n'
                                    'D:\\Work\\bob\n'
                                    'https://github.com/Dlprentice/Hidden-Repo/blob/main/z\n'
-                                   'c:\\users\\alice\\x\n',
+                                   'c:\\users\\alice\\x\n'
+                                   'https://raw.githubusercontent.com/dlprentice/secret-repo/main/f.txt\n'
+                                   'git@github.com:dlprentice/secret-ssh.git\n'
+                                   'https://raw.githubusercontent.com/dlprentice/onslaught-decomp/main/README.md\n'
+                                   'git@github.com:dlprentice/onslaught-preservation.git\n',
                                    encoding="utf-8")
         (root / "nested" / "sub").mkdir(parents=True)
         (root / "nested" / "sub" / "leaf.md").write_text("# Leaf\n\n[rootabs](/a.md)\n", encoding="utf-8")
@@ -256,14 +289,16 @@ def self_test() -> int:
         (root / "delref.md").write_text("# Ref\n\n[del](deleted.md)\n", encoding="utf-8")
         texts = {f: (root / f).read_text(encoding="utf-8") for f in ("a.md", "b.md", "delref.md", "nested/sub/leaf.md")}
         found = check_links(root, ["a.md", "b.md", "delref.md", "nested/sub/leaf.md"], texts) + check_content(["a.md", "b.md"], texts)
-        expected = ["a.md:13: no heading anchor #missing in b.md", "a.md:13: link target not found: gone.md",
-                    "a.md:13: no heading anchor #nope in a.md", "a.md:13: link target not found: ../a.md",
-                    "a.md:13: link must be relative, not root-relative: /a.md",
-                    "a.md:13: no heading anchor #foobar in a.md",
-                    "a.md:13: no heading anchor #cdxbattlelineinit-0x0053a050 in a.md",
-                    "a.md:14: link target not found: missing-dbl.md",
-                    "a.md:15: link target not found: missing-code.md",
-                    "a.md:17: link target not found: missing-ref.md",
+        expected = ["a.md:19: no heading anchor #missing in b.md", "a.md:19: link target not found: gone.md",
+                    "a.md:19: no heading anchor #nope in a.md", "a.md:19: link target not found: ../a.md",
+                    "a.md:19: link must be relative, not root-relative: /a.md",
+                    "a.md:19: no heading anchor #foobar in a.md",
+                    "a.md:19: no heading anchor #cdxbattlelineinit-0x0053a050 in a.md",
+                    "a.md:19: no heading anchor #a in a.md",
+                    "a.md:19: no heading anchor #a-_bold-italic_-b in a.md",
+                    "a.md:20: link target not found: missing-dbl.md",
+                    "a.md:21: link target not found: missing-code.md",
+                    "a.md:23: link target not found: missing-ref.md",
                     "delref.md:3: link target not found: deleted.md",
                     "nested/sub/leaf.md:3: link must be relative, not root-relative: /a.md",
                     "b.md:7: machine-local path (use <maintainer evidence>/… for a private receipt)",
@@ -271,12 +306,30 @@ def self_test() -> int:
                     "b.md:8: machine-local path (use <maintainer evidence>/… for a private receipt)",
                     "b.md:9: machine-local path (use <maintainer evidence>/… for a private receipt)",
                     "b.md:10: link to a repository that is not a listed public repository",
-                    "b.md:11: machine-local path (use <maintainer evidence>/… for a private receipt)"]
+                    "b.md:11: machine-local path (use <maintainer evidence>/… for a private receipt)",
+                    "b.md:12: link to a repository that is not a listed public repository",
+                    "b.md:13: link to a repository that is not a listed public repository"]
         failures = [e for e in expected if e not in found]
         extra = [f for f in found if f not in expected]
         if failures or extra or header_fields(texts["a.md"]) != {"Status"}:
             print("SELF-TEST FAIL", failures, extra)
             return 1
+        # Verify run() also scans tracked .tsv and .json files via check_content().
+        (root / "nested" / "leak.tsv").write_text("col\tval\n1\thttps://raw.githubusercontent.com/dlprentice/private-tsv/main/x\n", encoding="utf-8")
+        (root / "nested" / "leak.json").write_text('{"path": "/home/alice/secret", "repo": "git@github.com:dlprentice/private-json.git"}\n', encoding="utf-8")
+        subprocess.run(["git", "-C", str(root), "add", "nested/leak.tsv", "nested/leak.json"], check=True)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = run(root, False, "origin/main")
+        run_out = buf.getvalue()
+        for want in (
+            "nested/leak.tsv:2: link to a repository that is not a listed public repository",
+            "nested/leak.json:1: machine-local path (use <maintainer evidence>/… for a private receipt)",
+            "nested/leak.json:1: link to a repository that is not a listed public repository",
+        ):
+            if rc != 1 or want not in run_out:
+                print("SELF-TEST FAIL tsv/json run()", rc, want, run_out)
+                return 1
         # CLI parsing: valid flag combinations and error cases for parse_args().
         valid_cases = [
             ([], (False, False, False, "origin/main")),
@@ -332,8 +385,6 @@ def self_test() -> int:
             if want not in wt_flagged:
                 print("SELF-TEST FAIL working-tree headers", want, wt_flagged)
                 return 1
-        import contextlib
-        import io
         for bad_argv in (
             ["--bogus-flag"],
             ["--base"],

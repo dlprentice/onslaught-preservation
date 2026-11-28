@@ -3,7 +3,7 @@
   "status": "PASS",
   "source": {
     "evidence": "static reads of the retail datatype, dispatch and opcode-factory code, and the PC demo/retail AsmInstruction lineage comparison of 2026-08-11",
-    "crossBuildReport": "pc-demo-retail-asm-instruction-lineage-2026-08-11.md",
+    "crossBuildReport": "pc-demo-retail-asm-instruction-lineage-2026-08-11.md (archived research record, not published)",
     "runtimeExecution": false,
     "schemaPurpose": "static independent-interpreter planning, not runtime proof"
   },
@@ -402,7 +402,7 @@
     ]
   },
   "callDescriptorBridge": {
-    "function": "0x0052ea40 CAsmInstruction__ExecuteCall",
+    "function": "0x0052ea40 CInstructionOP_CALL__Execute",
     "descriptorTable": "0x0064ce20",
     "descriptorHandlerFieldBase": "0x0064ce50",
     "descriptorHandlerOffset": "+0x30",

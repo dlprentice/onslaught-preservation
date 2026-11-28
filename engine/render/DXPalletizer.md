@@ -1,7 +1,7 @@
 # DXPalletizer.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-06 (names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed; OID__AllocObject defined)
+Last updated: 2026-11-28 (aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free per onslaught-decomp; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
 Summary: the nine-function octree colour quantiser that converts 32-bit textures to 8-bit palettised ones, its
 node layout, nearest-colour rule and swizzle tables.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -154,7 +154,7 @@ Takes a flag byte saying whether to free the node itself.
 
 **Algorithm:**
 - Recursively frees all 16 children
-- If shouldFree & 1, frees self via OID__FreeObject (OID_Free)
+- If shouldFree & 1, frees self via `CDXMemoryManager__Free` (`0x00549220`)
 - Returns node pointer
 
 ---
@@ -234,9 +234,7 @@ The swizzle functions reorder linear indexed textures (row by row) into Morton (
 
 ### Memory Allocation Pattern
 
-All allocations go through `OID__AllocObject`, the name these notes give retail's object allocator (the
-authority table has no row under that name, so its current name is not settled here). It takes the size,
-a memory type, the debug source file and the debug line:
+All allocations go through `CDXMemoryManager__Alloc` (`0x005490e0`, previously called `OID__AllocObject` in earlier notes). It takes the size, a memory type, the debug source file and the debug line:
 - type 0x5f: Octree nodes
 - type 0x61: Pixel/palette buffers
 
@@ -247,9 +245,9 @@ a memory type, the debug source file and the debug line:
 ```
 CDXPalletizer__Palletize
     |
-    +-> OID__AllocObject (octree root)
+    +-> CDXMemoryManager__Alloc (octree root)
     +-> CPalNode__Insert (for each pixel)
-    |       +-> OID__AllocObject (child nodes)
+    |       +-> CDXMemoryManager__Alloc (child nodes)
     |
     +-> CPalNode__AssignIndices
     +-> CPalNode__Collapse

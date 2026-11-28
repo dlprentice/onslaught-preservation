@@ -1,7 +1,7 @@
 # DXParticleTexture.cpp Function Mappings
 
 Status: active function reference; retained evidence limits apply
-Last updated: 2026-11-06 (names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
 Summary: the particle-texture objects, their global list, and the engine-side particle bundle helpers that
 create, restore, render and destroy them.
 Evidence: MEASURED — static reads of the pristine instructions (identities, offsets, callsites and render-state values); the usage labels are INFERRED and runtime behaviour is UNKNOWN, as the sections say.
@@ -16,7 +16,8 @@ Eight helpers this note uses were unnamed in earlier analysis and now carry name
 `CVBufTexture__Release` (`0x00501310`), `PCLTShell__SSS_NoCache` (`0x00513930`),
 `PCLTShell__D3D_SetTexture` (`0x00513a50`), `PCLTShell__SetVertexShader` (`0x00513e20`),
 `PCLTShell__D3D_CreatePixelShader` (`0x00513f20`), `PCLTShell__D3D_Release` (`0x00514010`),
-`CPCPlatform__KeyOn` (`0x00515970`) and `CDXTexture__GetTexture` (`0x00558690`). Two were renamed:
+`CPCPlatform__KeyOn` (`0x00515970`) and `CDXTexture__GetTexture` (`0x00558690`). Three were renamed:
+`0x005490e0` (earlier `OID__AllocObject`) is `CDXMemoryManager__Alloc`,
 `0x00549220` (earlier `OID__FreeObject`) is `CDXMemoryManager__Free`, and `0x00550380` (earlier
 `CDXPatch__Constructor`) is `CLandscapeVB__ctor`; text below written for the old names has not been
 re-measured against the new ones.
@@ -54,7 +55,7 @@ This is static evidence only. Exact particle bundle, DXParticleTexture, CParticl
 ### Object Size
 
 - Size: 0x1a4 bytes (420 bytes)
-- Allocated via OID__AllocObject with object type 0x23
+- Allocated via `CDXMemoryManager__Alloc` (`0x005490e0`) with memory type 0x23
 
 ### Global Linked List
 
@@ -86,7 +87,7 @@ Factory function that retrieves an existing particle texture or creates a new on
 2. For each node, compares texturePath (case-insensitive) and textureType
 3. If found, returns existing object
 4. If not found:
-   - Allocates 0x1a4 bytes via OID__AllocObject
+   - Allocates 0x1a4 bytes via `CDXMemoryManager__Alloc` (`0x005490e0`)
    - Initializes all fields to 0
    - Sets m_nLastBatchIndex to -1 (0xFFFFFFFF)
    - Copies full path to offset 0x00
@@ -331,7 +332,7 @@ The blend factors in this table are the states each type sets (see the Render se
 2. **Device Lost Handling**: FreeAllSurfaces/RecreateAllSurfaces pattern for D3D device reset
 3. **Batch Rendering**: Multiple particles share textures, rendered in batches
 4. **Shader Support**: Optional pixel/vertex shaders for enhanced effects (ps_2_0, vs_1_1)
-5. **Memory Management**: Uses OID__AllocObject for allocation and CDXMemoryManager__Free for release
+5. **Memory Management**: Uses `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation and `CDXMemoryManager__Free` (`0x00549220`) for release
 6. **String Storage**: Full path and short name stored for texture lookup
 
 ## Relationship to Other Classes

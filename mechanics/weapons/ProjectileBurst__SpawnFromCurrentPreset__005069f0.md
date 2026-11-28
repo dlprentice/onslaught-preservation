@@ -1,7 +1,7 @@
 # ProjectileBurst__SpawnFromCurrentPreset
 
 Status: active static contract, instruction-level
-Last updated: 2026-11-06 (round callee marked with the decompilation-notes marker; body range stated as inclusive; receipt path under the private placeholder; matrix rows in decimal; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (aligned 0x004bf090 OID__CreateObject to SpawnThing per onslaught-decomp; earlier: 2026-11-06 round callee marked with the decompilation-notes marker; body range stated as inclusive; receipt path under the private placeholder; matrix rows in decimal; earlier: neutral evidence wording)
 Summary: one burst event of a weapon: the Battle Engine spend gate, then per round of the volley the emitter, aim, launch angle, two inaccuracy draws, target, locks, round Init, effects, clip ejection and recoil, in retail order.
 Evidence: MEASURED — the September 25 body instruction record and physics value maps; October 1 native flak arithmetic fragments compared with a fresh reconstructed object. No complete-body runtime replay.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -39,7 +39,7 @@ A `CWeapon` member with no explicit arguments that returns an `int`.
 - Rounds: `CWorldPhysicsManager__CreateProjectile` `0x0050f7a0`, `CInitThing__ctor` `0x0048dcf0`, round slot 9 Init, `CRound__SetTargetReaderIfAllowed` `0x004daab0` (in the decompilation notes, not yet published).
 - Aim: owner slot 75 (Battle Engine `CBattleEngine__GetLaunchPosition` `0x0040c990`; units `0x004fc3c0`), owner slot 27 (`0x00404120`, the velocity `+0x7c`), owner slot 81 (Battle Engine `0x004071b0` `GetCurrentTarget`; units `0x004175e0`, AI `+0x13c` target `+0xc` or null), `ProjectileBurstPreset__GetListEntryIdByIndex` `0x005078b0`, `CThing__GetCentrePos` `0x004f3ac0`, asin `0x0055dcb0`, `0x005099a0` (beam speed), Euler matrices `0x004062d0` and `0x004f8140`.
 - Locks: `0x00407310` then `CBattleEngine__FireLock` `0x00407060`.
-- Effects: `0x004cb3d0`, `0x004097a0`, `0x0044a610`, `OID__CreateObject` `0x004bf090` (clip), `0x0044a930`.
+- Effects: `0x004cb3d0`, `0x004097a0`, `0x0044a610`, `SpawnThing` `0x004bf090` (clip), `0x0044a930`.
 
 ## Behavior summary
 One call is one burst event. In order:

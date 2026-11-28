@@ -1,7 +1,7 @@
 # DataType.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-06 (Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc per onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
 Summary: the mission-script datatype classes (int, float, bool, string, position, thing pointer): factory,
 vtables, operator slots, layouts and the GETTOP reassign rule.
 Evidence: MEASURED — static reads of the pristine specimen's vtables, slot targets, debug strings and the factory's type-id mapping. Exact source identity, runtime MissionScript behaviour, layouts beyond the observed fields and rebuild parity are not established, as each section states.
@@ -282,7 +282,7 @@ These functions reference DataType.cpp path but are from other source files:
 
 ## Memory Allocation
 
-All data types use `OID__AllocObject()` for allocation with:
+All data types use `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation with:
 - Pool ID: 0x18 (data types pool) or 0x76 (string data)
 - Line number tracking for debugging
 

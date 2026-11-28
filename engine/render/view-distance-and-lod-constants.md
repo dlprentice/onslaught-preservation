@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-06 (Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (aligned OID__CreateObject to SpawnThing per onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -158,7 +158,7 @@ Note `EThingType` is a **bitmask**, not an ordinal (`thing.h:174` tests
 `type & mThingType`); these OID values are a separate ordinal space.
 
 **18, 27 and 37 have no `InitThing` subclass** and fall through to plain
-`CInitThing`, but do exist in `OID__CreateObject`: 18 allocates `0x40` as a plain
+`CInitThing`, but do exist in `SpawnThing` (`0x004bf090`): 18 allocates `0x40` as a plain
 `CThing`; 27 shares its case body with 21 and allocates `0x7c` as a
 `CComplexThing`; 37 allocates `0x80` as a `CComplexThing`. No source name is
 recoverable — `Oids.h` and `oids.cpp` are not in the GPL snapshot and those

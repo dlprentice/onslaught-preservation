@@ -1,7 +1,7 @@
 # DXPatchManager.cpp
 
 Status: active — historical subsystem notes with scoped corrections below
-Last updated: 2026-11-28 (aligned 0x005490e0 to CDXMemoryManager__Alloc, 0x004d7200 to CResourceAccumulator__ReadResources, and 0x00500280/0x005002b0 to CVBuffer__InvalidateDeviceObjects/DeleteDeviceObjects per onslaught-decomp; earlier: 2026-11-06 loader receiver and function names follow the decompilation; reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (fixed 0x005e5114 CLandscapeVB vtable overrun into CShadows, aligned 0x00550320 CLandscapeVB__vector_deleting_dtor, 0x005503a0 CLandscapeVB__dtor, 0x00500250 CVBuffer__RestoreDeviceObjects, 0x0048f180 CLandscapeTexture__Refresh, and CDXLandscape callers to onslaught-decomp; aligned 0x005490e0/0x004d7200/0x00500280/0x005002b0; earlier: 2026-11-06 loader receiver and function names follow the decompilation; reconstructed code and research-campaign records removed)
 Summary: retained patch-manager analysis; the Engine shutdown receiver is re-derived from pristine bytes, while other historical claims remain to audit.
 Source File: retail `DXPatchManager.cpp` label (implementation absent from pinned source); caller `references/Onslaught/DXEngine.cpp`
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -110,10 +110,10 @@ Pool of patches at a specific detail level. The decompilation names this helper 
 |---------|------|------|-------|
 | 0x0048f1e0 | CLandscapeVB__Create | 0x30 | Creates a grid vertex buffer from one `grid_step` argument |
 | 0x0048f210 | CLandscapeVB__Rebuild | 0x110 | Rebuilds height-sampled grid vertices |
-| 0x0048f2f0 | CLandscapeVB__SetOrigin | 0x30 | Sets patch grid origin/step fields and rebuilds vertices from `CDXLandscape__UpdateLOD` callsite `0x00546fe6` |
+| 0x0048f2f0 | CLandscapeVB__SetOrigin | 0x30 | Sets patch grid origin/step fields and rebuilds vertices from `CDXLandscape__CalcLODs` callsite `0x00546fe6` |
 | 0x0048f320 | CLandscapeVB__InitDeviceObjects | 0x1e | September 27: DeviceObject initialization interface; earlier field/rebuild semantics remain separately bounded |
 | 0x00550380 | CLandscapeVB__ctor | 0x20 | Sets vtable to 0x005e5114 |
-| 0x005503a0 | CDXPatch_T3_005503a0 | 0x10 | Thunk to the `CVBuffer` destructor. Earlier analysis called it `CDXPatch__Destructor_thunk`; no `CDXPatch` type descriptor exists in the image and no vtable owns this address, so the class prefix is unproven. |
+| 0x005503a0 | CLandscapeVB__dtor | 0x05 | Five-byte thunk tail-jumping to `CVBuffer__dtor` (`0x004fff80`); earlier notes called it `CDXPatch_T3_005503a0` / `CDXPatch__Destructor_thunk`. |
 | 0x005503b0 | CDXPatchList__dtor | 0x20 | Releases patch pool via vtable call |
 | 0x005503d0 | CDXPatchList__Reset | 0x30 | Resets all slot indices to -1 (0xFFFF) |
 | 0x00550400 | CDXPatchList__Allocate | 0x30 | Finds free slot, returns patch pointer |
@@ -183,18 +183,18 @@ and returns that patch; returns null when the pool is exhausted.
 ## Vtables
 
 ### CDXPatch vtable at 0x005e5114
+
+Per `onslaught-decomp` (`config/classes.tsv`), `CLandscapeVB` at `0x005e5114` has exactly 5 slots (`+0x00`..`+0x10`):
+
 ```
-+0x00: 0x00550320  (no function boundary recovered yet)
++0x00: 0x00550320  (CLandscapeVB__vector_deleting_dtor, 88 bytes)
 +0x04: 0x0048f320  (CLandscapeVB__InitDeviceObjects)
-+0x08: 0x00500250  (CVBuffer method)
++0x08: 0x00500250  (CVBuffer__RestoreDeviceObjects)
 +0x0C: 0x00500280  (CVBuffer__InvalidateDeviceObjects)
 +0x10: 0x005002b0  (CVBuffer__DeleteDeviceObjects)
-+0x14: 0x00619c40  (unknown)
-+0x18: 0x00551fb0  (destructor with free)
-+0x1C: 0x00405930  (unknown)
-+0x20: 0x00552410  (unknown)
-+0x24: 0x00552470  (release resource at +0x6C0)
 ```
+
+Earlier notes overran this table by five dwords: `+0x14` (`0x005e5128`, value `0x00619c40`) is `CShadows`'s RTTI Complete Object Locator, and `+0x18..+0x24` (`0x005e512c..0x005e5138`) are the first four slots of `CShadows`'s separate 5-slot vtable (`0x00551fb0` `CShadows__scalar_deleting_dtor`, `0x00405930` shared stub `CThing__GetRenderSelected`, `0x00552410` `CShadows__RestoreDeviceObjects`, `0x00552470` `CShadows__InvalidateDeviceObjects`).
 
 ## Related Classes
 
@@ -255,21 +255,20 @@ Vertex count per patch: `(grid step + 1)^2`
 | --- | --- | --- |
 | `0x0048f1e0` | `CLandscapeVB__Create` | `RET 0x4`: one stack argument, the grid step. Stores it at `+0x44`, computes `(grid_step+1)^2` at `+0x38`, clears patch fields, writes slot marker `+0x3c = 0xffff`, and calls `CVBuffer__Create` with `0x14`-byte vertices and flags `0x102`. |
 | `0x0048f210` | `CLandscapeVB__Rebuild` | Locks the buffer, walks a square grid from the X/Z origin at `+0x2c/+0x30` with step `+0x34`, samples `CWorld__GetHeightSamplePacked16`, writes `0x14`-byte vertex rows, unlocks, and marks `+0x40`. |
-| `0x0048f2f0` | `CLandscapeVB__SetOrigin` | Earlier analysis called it `CDXLandscape__SetUpdateBoundsAndRebuildVB`. `RET 0x10`: four stack arguments after the receiver. `CDXLandscape__UpdateLOD` calls it at `0x00546fe6` straight after `CDXPatchList__Allocate` returns a patch, passing two tile coordinates scaled by `8`, a grid step of `4 >> lod_slot` and the tile record's metadata from `[ESI+0x0b]`. The body stores them at `+0x2c`, `+0x30`, `+0x34` and `+0x4c`, then calls `CLandscapeVB__Rebuild`. |
+| `0x0048f2f0` | `CLandscapeVB__SetOrigin` | Earlier analysis called it `CDXLandscape__SetUpdateBoundsAndRebuildVB`. `RET 0x10`: four stack arguments after the receiver. `CDXLandscape__CalcLODs` (`0x00546b40`) calls it at `0x00546fe6` straight after `CDXPatchList__Allocate` returns a patch, passing two tile coordinates scaled by `8`, a grid step of `4 >> lod_slot` and the tile record's metadata from `[ESI+0x0b]`. The body stores them at `+0x2c`, `+0x30`, `+0x34` and `+0x4c`, then calls `CLandscapeVB__Rebuild`. |
 | `0x0048f320` | `CLandscapeVB__InitDeviceObjects` | Slot 1 of vtable `0x005e5114`. Calls the `CVBuffer` initialiser, rebuilds when `+0x40` is nonzero, and returns the initialiser's result. |
-| `0x00550380` | `CLandscapeVB__ctor` | The vector-constructor calls at `0x005504ab`, `0x0055052a` and `0x005505ad` use it for each `0x50`-byte pool entry. Calls `CVBuffer__ctor_base`, installs vtable `0x005e5114` and returns the receiver. |
-| `0x005503a0` | `CDXPatch_T3_005503a0` | The vector-destructor calls at `0x005504a6`, `0x00550525` and `0x005505a8` pass it beside the constructor. Tail-jumps to `CVBuffer__dtor_base`. |
+| `0x00550380` | `CLandscapeVB__ctor` | The vector-constructor calls at `0x005504ab`, `0x0055052a` and `0x005505ad` use it for each `0x50`-byte pool entry. Calls `CVBuffer__ctor` (`0x004fff00`), installs vtable `0x005e5114` and returns the receiver. |
+| `0x005503a0` | `CLandscapeVB__dtor` | The vector-destructor calls at `0x005504a6`, `0x00550525` and `0x005505a8` pass it beside the constructor (earlier notes called it `CDXPatch_T3_005503a0`). Five-byte tail-jump to `CVBuffer__dtor` (`0x004fff80`). |
 | `0x005503b0` | `CDXPatchList__dtor` | Passed as a callback at `0x005506f0` over 8-byte pool entries; releases the array through vtable slot 0 with delete flag `3` and clears the pointer. |
-| `0x005503d0` | `CDXPatchList__Reset` | `CDXLandscape__Reset` (`0x00545392`) and `CDXEngine__InvalidateLandscapeTilesAndPatchSlots` (`0x005473d5`) pass a pool in ECX. Walks the entries with `0x50` stride writing `0xffff` at `+0x3c`. |
-| `0x00550400` | `CDXPatchList__Allocate` | `CDXLandscape__UpdateLOD` calls it at `0x00546fa6` with one stack slot id. |
+| `0x005503d0` | `CDXPatchList__Reset` | `CDXLandscape__BuildLevelSpecifics` (`0x00545070`, callsite `0x00545392`) and `CDXLandscape__UpdateArea` (`0x005473b0`, callsite `0x005473d5`) pass a pool in ECX. Walks the entries with `0x50` stride writing `0xffff` at `+0x3c`. |
+| `0x00550400` | `CDXPatchList__Allocate` | `CDXLandscape__CalcLODs` (`0x00546b40`) calls it at `0x00546fa6` with one stack slot id. |
 | `0x00550430` | `CDXPatchManager__Init` | `CDXEngine__Init` calls it at `0x0053d6c3` with `800`, `300` and `90`. Allocates the pool table and three `0x50`-byte patch arrays, constructs the entries, creates grid vertex buffers for steps `2`, `4` and `8`, allocates 48 `CLandscapeTexture` entries and initialises three 16-texture mip groups. |
 | `0x005506e0` | `CDXPatchManager__Shutdown` | Destroys the pool table through `CDXLandscape__DestroyArrayWithCallback`, frees the count header, clears the pool pointer, releases the landscape-texture vector and clears its pointer. |
 | `0x00550730` | `CDXPatchManager__FreeData` | Reached from `0x005120cb`. Frees the data pointer at `+0x0c` through `CDXMemoryManager__Free` when it is set, then clears it. |
 | `0x00550750` | `CDXPatchManager__DeserializeAll` | `CResourceAccumulator__ReadResources` calls it at `0x004d7875`. Reads `3x16` dwords into `+0x10` and a data count into `+0xd0` of the receiver, the manager (these offsets fit neither the 0x50-byte patch nor the 28-byte manager sized above, so they are unverified until the receiver is re-measured), allocates `count*2` bytes (DXPatchManager.cpp line `0x94`), reads 16-bit data into `+0x0c` and marks `+0x08` loaded. |
 
-`0x0048f180` is `CLandscapeTexture__InvalidateTileMaskOrRefreshAll`.
+`0x0048f180` is `CLandscapeTexture__Refresh` (54 bytes in `onslaught-decomp`; earlier notes called it `CLandscapeTexture__InvalidateTileMaskOrRefreshAll`).
 
-The vtable at `0x005e5114` is only partly recovered: slot 0 points at `0x00550320`, which has no function
-boundary yet; the region around it calls `0x005503a0` at `0x0055035c`. The exact `CDXPatch`,
+In `onslaught-decomp`, vtable `0x005e5114` (`CLandscapeVB`, 5 slots) has slot 0 at `0x00550320` (`CLandscapeVB__vector_deleting_dtor`, 88 bytes), which calls `CLandscapeVB__dtor` (`0x005503a0`) at `0x0055035c`. The exact `CDXPatch`/`CLandscapeVB`,
 `CDXPatchManager`, patch-pool, `CLandscapeTexture` and serialised patch-data layouts, runtime terrain
-rendering and LOD behaviour remain unproven.
+rendering and LOD behaviour remain unproven here.

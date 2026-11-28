@@ -21,7 +21,7 @@ WCHAR CCareer::GetGradeFromRanking(float f) {
 ## Tech Slot Access (NO shift-16!)
 
 ```cpp
-// references/Onslaught/Career.h:158-159, Career.cpp:1360-1404 (retail SetSlot at 0x004214e0)
+// references/Onslaught/Career.h:158-159, Career.cpp:1357-1408 (retail SetSlot at 0x004214e0)
 BOOL CCareer::GetSlot(int num) {
     return (mSlots[num >> 5] & (1 << (num & 31))) != 0;
 }

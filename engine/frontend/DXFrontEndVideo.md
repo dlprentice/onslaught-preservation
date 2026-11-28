@@ -1,7 +1,7 @@
 # DXFrontEndVideo.cpp - Function Mappings
 
 Status: active — static function map
-Last updated: 2026-11-06 (names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc and 0x00541140 to CBinkOpenThread__Run, and fixed 0x005e5084/0x005e5078 vtable overruns into adjacent RTTI/CDXGame tables per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
 Summary: front-end Bink video playback: the `CDXFrontEndVideo` object, its double-buffered textures, open,
 update and render, and the neighbouring `CDXGame` and `CBinkOpenThread` entries that used to be mistaken for
 its base class.
@@ -48,7 +48,7 @@ Earlier notes overclaimed the base-class constructor and destructor. RTTI resolv
 `CBinkOpenThread`, not `CFrontEndVideo`, and `0x005e509c` to `CDXGame`. The `CFrontEndVideo` base lifecycle
 is still unrecovered; do not use `0x00541f10`, `0x00541f30` or `0x00541120` as evidence about it.
 
-Slot 8 of the inherited vtable is `CGame__Shutdown` (`0x0046c990`), matching `CGame::Shutdown` in the source.
+Slot 2 of `CDXGame`'s separate vtable at `0x005e509c` is `CGame__Shutdown` (`0x0046c990`), matching `CGame::Shutdown` in the source (earlier notes mistook `0x005e509c` as a continuation of `CDXFrontEndVideo`'s vtable).
 
 ---
 
@@ -177,7 +177,7 @@ Function names follow onslaught-decomp's published function table (`config/funct
 - Gets Bink handle from global (0x008a9830)
 - On failure: prints "failed to find file", triggers error handling
 - Calls BinkDoFrame, BinkNextFrame to prepare first frame
-- Allocates 2 `CUMTexture` objects for double buffering (via `OID__AllocObject` and `CUMTexture__ctor_base`)
+- Allocates 2 `CUMTexture` objects for double buffering (via `CDXMemoryManager__Alloc` `0x005490e0` and `CUMTexture__ctor_base`)
 - Calculates power-of-2 texture dimensions (min 128, capped by display size)
 - Configures each texture through `CUMTexture__ConfigureByMode` with the selected size, mode 5 (or 4 when `0x008a9a54` is set) and 1
 - Sets m_bFrameReady = 1, m_bCopyComplete = 0
@@ -324,7 +324,7 @@ otherwise the cached height.
 | Interface | Receiver in ECX; no stack arguments; returns a pointer |
 | Returns | this |
 
-**Purpose:** Earlier notes called this the `CFrontEndVideo` destructor. The function calls the waiting-thread constructor at `0x00528bc0`, installs vtable `0x005e5078`, and RTTI for that vtable resolves to `CBinkOpenThread`. The adjacent `0x00541140` vtable-slot body is not yet recovered.
+**Purpose:** Earlier notes called this the `CFrontEndVideo` destructor. The function calls the waiting-thread constructor at `0x00528bc0`, installs vtable `0x005e5078`, and RTTI for that vtable resolves to `CBinkOpenThread`. Its sole virtual slot at `0x00541140` is `CBinkOpenThread__Run` (177 bytes in `onslaught-decomp`).
 
 `0x00528bc0` is `CWaitingThread__ctor`. The neighbouring helpers are `CBinkOpenThread__WorkerMain`, `CBinkOpenThread__Init`, `CBinkOpenThread__WaitForThread`, `CBinkOpenThread__StartAsync`, `CBinkOpenThread__RunSync`, `CBinkOpenThread__IsRunning`, `CBinkOpenThread__Lock`, and `CBinkOpenThread__Unlock`. Xrefs tie the cluster to `CDXFrontEndVideo__Open/Update/InitVideo/CloseVideo/Render`, Bink voice queue pumping, Goodies loading polling, mission object-code async loading, and message-box voice/text reveal. Runtime Bink, media and thread scheduling behaviour and the exact class layouts remain open.
 
@@ -345,27 +345,28 @@ otherwise the cached height.
 ## Vtable Layout
 
 ### CDXFrontEndVideo vtable (0x005e5084)
+
+Per `onslaught-decomp` (`config/classes.tsv`), `CDXFrontEndVideo` at `0x005e5084` has 5 slots (`+0x00`..`+0x10`, from `DeviceObject`):
+
 | Index | Offset | Address | Function |
 |-------|--------|---------|----------|
 | 0 | 0x00 | 0x00541220 | CDXFrontEndVideo__scalar_deleting_dtor |
-| 1 | 0x04 | 0x00405930 | (inherited) |
-| 2 | 0x08 | 0x005019C0 | (inherited) |
-| 3 | 0x0C | 0x00405930 | (inherited) |
-| 4 | 0x10 | 0x00405930 | (inherited) |
-| 5 | 0x14 | 0x00619AD0 | (inherited) |
-| 6 | 0x18 | 0x0046FF10 | (inherited) |
-| 7 | 0x1C | 0x00541F30 | CDXGame__scalar_deleting_dtor (inheritance through this table is not yet revalidated) |
-| 8 | 0x20 | 0x0046C990 | CGame__Shutdown (inherited `CDXGame`/`CGame` shutdown) |
-| 9 | 0x24 | 0x0046F7E0 | (inherited) |
-| 10 | 0x28 | 0x004014A0 | (inherited) |
-| 11 | 0x2C | 0x004DB8C0 | (inherited) |
+| 1 | 0x04 | 0x00405930 | CThing__GetRenderSelected (shared zero-returning stub) |
+| 2 | 0x08 | 0x005019C0 | CDXFrontEndVideo__RestoreDeviceObjects |
+| 3 | 0x0C | 0x00405930 | CThing__GetRenderSelected (shared zero-returning stub) |
+| 4 | 0x10 | 0x00405930 | CThing__GetRenderSelected (shared zero-returning stub) |
+
+Earlier notes overran this table into adjacent `.rdata`: `+0x14` (`0x005e5098`, value `0x00619AD0`) is `CDXGame`'s RTTI Complete Object Locator, and `+0x18..+0x2C` (`0x005e509c..0x005e50b0`) are `CDXGame`'s separate 6-slot vtable (`0x0046FF10` `CGame__HandleEvent`, `0x00541F30` `CDXGame__scalar_deleting_dtor`, `0x0046C990` `CGame__Shutdown`, `0x0046F7E0` `CGame__ReceiveButtonAction`, `0x004014A0` `CThing__GetRenderWithTransforms`, `0x004DB8C0` `CRound___GetClassID`).
 
 ### CBinkOpenThread vtable (0x005e5078, resolved by RTTI)
+
+Per `onslaught-decomp` (`config/classes.tsv`), `CBinkOpenThread` (derived from `CWaitingThread`) has 1 virtual slot:
+
 | Index | Offset | Address | Function |
 |-------|--------|---------|----------|
-| 0 | 0x00 | 0x00541140 | CBinkOpenThread vtable-slot body, not yet recovered |
-| 1 | 0x04 | 0x00469C40 | (inherited) |
-| 2 | 0x08 | 0x00619A78 | (inherited) |
+| 0 | 0x00 | 0x00541140 | CBinkOpenThread__Run (177 bytes) |
+
+Earlier notes overran past slot 0 into adjacent `.rdata`: `0x005e507c` (`0x00469C40`) is not a vtable slot of `CBinkOpenThread`, and `0x005e5080` (`0x00619A78`) is `CDXFrontEndVideo`'s RTTI Complete Object Locator.
 
 ---
 

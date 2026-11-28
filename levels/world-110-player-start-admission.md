@@ -2,7 +2,7 @@
 
 Status: accepted authored-data and bounded static construction contracts; the separate rebuild
 owners this page describes were retired on 2026-09-26 (see "Rebuild pointers")
-Last updated: 2026-11-06 (retired owners marked as retired; the test claim corrected; P7 named; Core defined; commit references replaced by descriptions; pinned-source citations name `references/Onslaught/`; the God term is linked; the Z direction is stated numerically; the energy default is stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (aligned 0x004bf090 OID__CreateObject to SpawnThing per onslaught-decomp; earlier: 2026-11-06 retired owners marked as retired; the test claim corrected; P7 named; Core defined; commit references replaced by descriptions; pinned-source citations name `references/Onslaught/`; the God term is linked; the Z direction is stated numerically; the energy default is stated; earlier: research-campaign records and decompiler-style code removed)
 Summary: The one exact authored player-1 start in World 110 and its bounded static admission, post-load assignment order and terrain clamp, as the retired rebuild stage handled them; static evidence only, with no retail process opened.
 Verdict: world 110 contains one exact authored type-15 start for player 1. Until
 2026-09-26, [Core](../INDEX.md#terms) admitted its serialized pre-initialization fields, the complete ordered-match
@@ -374,7 +374,7 @@ then calls non-null engine Init with the embedded initializer at
 `0x004eaf6a`. Its collision-template resets occur **after that call returns**,
 at `0x004eaf77..0x004eafc5`. They must not be applied before initial engine
 Init. The play-effect branch is skipped for this initial call. The factory
-case is in `OID__CreateObject` (`0x004bf090`); it allocates
+case is in `SpawnThing` (`0x004bf090`); it allocates
 `0x63c` bytes and zeros the engine's player reader at `+0x574`.
 
 There are three separate reader cells:

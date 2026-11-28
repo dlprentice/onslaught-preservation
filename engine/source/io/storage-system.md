@@ -1,7 +1,7 @@
 # Storage System
 
 Status: active — source map of the storage layer, with retail cross-checks
-Last updated: 2026-11-06 (header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
+Last updated: 2026-11-28 (aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
 Summary: the storage classes in Stuart's published source (the PC and Xbox implementations, buffers and the memory-card interface; the PS2 class is named but not in the drop), and how the Steam save's version word and size compare with them.
 
 ## Storage System (storage.cpp/h, DXMemBuffer.cpp/h, MemoryCard.h)
@@ -58,8 +58,8 @@ Xbox saves include a tamper-detection header:
 
 | Field | Type | Value | Purpose |
 |-------|------|-------|---------|
-| `mMagic` | char[4] | "NEKO" (0x4F4B454E) | File identification |
-| `mVersion` | int | 100 | Header version |
+| `mMagic` | DWORD | "NEKO" (0x4F4B454E) | File identification |
+| `mVersion` | DWORD | 100 | Header version |
 | `mSig` | XCALCSIG_SIGNATURE | (varies) | Xbox signature for tamper detection |
 
 ### Memory Card Constants
@@ -76,7 +76,7 @@ Xbox saves include a tamper-detection header:
 - Uses standard Win32 file I/O
 - Buffered reads/writes for performance
 - No signature or tamper detection
-- `IsHDDAvailable()` always returns FALSE in stubbed PCMemoryCard.cpp
+- `IsHDDAvailable()` always returns FALSE inline in stubbed `PCMemoryCard.h` (`references/Onslaught/PCMemoryCard.h:15`)
 
 **Xbox (CXBOXStorage)**:
 - Block-aligned I/O (16KB blocks)

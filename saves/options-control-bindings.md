@@ -1,7 +1,7 @@
 # Control Bindings (Options Entries)
 
 Status: active bounded contract; complete remap/input acceptance pending
-Last updated: 2026-11-06 (dead save-format pointer repaired; evidence and one label given for the notes)
+Last updated: 2026-11-28 (aligned control-binding and remap function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
 Summary: original preset execution establishes initialized-table replacement and device fallback; separate reconstruction comparisons bound remapping and key capture on authored runtime bindings.
 Source File: binary-derived contract; no exact partial-source body asserted. Binary: pristine `BEA.exe.original.backup`.
 Evidence: MEASURED — selected pristine instructions, direct/composed preset controls and the separately dated remap/key-capture comparisons below; historical UI mappings retain their original limits.
@@ -22,7 +22,7 @@ Related save-file doc: [`save-format.md`](save-format.md) ([Options entries](sav
 
 ## Independently rechecked preset behavior — September 19
 
-`Controls__ApplyPreset` at `00453780` writes its full argument to `00677d70`,
+`ApplyControlPreset` (`0x00453780`, formerly `Controls__ApplyPreset`) writes its full argument to `00677d70`,
 then may replace binding records. It does not merely change how two immutable
 saved slots are interpreted. The earlier description of distinct "scheme
 layers" was insufficient for the actual initialized retail tables.
@@ -46,8 +46,8 @@ padding. Neither table is recovered by reading these BSS addresses from disk.
 The hardware predicate uses detected count `00888ff8` and nonzero **enable
 flags** at `00889024 + index`. These bytes are user-toggleable: the rechecked
 handler at `004d0420/004d0423` toggles one, clears eligible disabled-device
-slots, then calls ApplyPreset at `004d0484`. They are not simply presence bits.
-Counts in the isolated controls are explicitly bounded to `0..4`; ApplyPreset
+slots, then calls `ApplyControlPreset` at `004d0484`. They are not simply presence bits.
+Counts in the isolated controls are explicitly bounded to `0..4`; `ApplyControlPreset`
 itself has no such admission check.
 
 The first enabled device replaces slot 0 (`+08..+13`) from the fallback row
@@ -57,7 +57,7 @@ slot 1 (`+14..+1f`). If only one exists, the original code writes **only
 remaining secondary-slot bytes survive. Disabled indices are skipped, and a
 third enabled device is unused by this selection.
 
-FindById ignores active status, chooses the first match and stops at ID `-1`.
+`FindControlBinding` ignores active status, chooses the first match and stops at ID `-1`.
 Controlled missing, duplicate, inactive and early-sentinel IDs demonstrate
 those effects and resulting size changes. A separate authored preset with
 all secondary slots absent exercises the general secondary-slot fallback;
@@ -123,7 +123,7 @@ unexpected/interior callbacks, escaped/incomplete execution, wrong BSS reads
 and stack violations, including a write that preserves the canary's value.
 
 This compares final state and the named event sequence, **not exact write order
-or every helper-call order**. ApplyPreset executes only the preset-zero early
+or every helper-call order**. `ApplyControlPreset` executes only the preset-zero early
 return; its nonzero behavior belongs to the earlier independent evidence.
 `004565d0` is not executed here. Authored tables are not save files; this does not
 establish persistence, physical input, UI behavior, RemapKeyTrap correctness,
@@ -184,7 +184,7 @@ reproduced after tightening scratch admission to the observed bound.
 This trips up testing if you only patch a `.bes` save:
 
 - `CCareer::Load(source, flag)` at `0x00421200`:
-  - Low flag byte zero (boot path for `defaultoptions.bea`): copies options entries (`0x24BE`) into the in-memory options table and calls `OptionsTail_Read`, which calls ApplyPreset after reading the tail scheme.
+  - Low flag byte zero (boot path for `defaultoptions.bea`): copies options entries (`0x24BE`) into the in-memory options table and calls `OptionsTail_Read`, which calls `ApplyControlPreset` after reading the tail scheme.
   - Low flag byte nonzero (career save load): **skips** options entries and the tail snapshot.
 - The frontend load path `CFEPLoadGame__DoLoad` at `0x00461e20` calls `CCareer::Load(..., flag=1)` and may forward the original save buffer to `CFEPOptions__WriteDefaultOptionsFile(source, size)` when the post-page-call low byte at `0082b5b0` is zero.
   - Result: a patched `.bes` can update `defaultoptions.bea` for the **next boot**, but keybind changes generally won’t take effect until restart.
@@ -202,7 +202,7 @@ Each entry is 8 dwords:
 | Offset | Type | Meaning |
 |--------|------|---------|
 | +0x00 | u32 | `active` flag in low byte (non-zero => entry is enabled/serialized) |
-| +0x04 | s32 | `entry_id` (sentinel `-1` terminates in-memory table scanned by `OptionsEntries__FindById`) |
+| +0x04 | s32 | `entry_id` (sentinel `-1` terminates in-memory table scanned by `FindControlBinding`) |
 | +0x08 | u32 | slot0.field0 (often `0` for keyboard) |
 | +0x0C | u32 | slot0.device_code (category enum used by UI formatting) |
 | +0x10 | u32 | slot0.packed_key = `(vk<<16)\|scan` |
@@ -219,47 +219,47 @@ Notes:
 
 | Address | Name | Notes |
 |---------|------|------|
-| 0x0042db10 | `OptionsEntries__FindById` | Returns pointer to 0x20-byte entry by `entry_id` (sentinel `-1`) |
-| 0x00453460 | `OptionsEntries__InitDefaultDualBindingsTable` | Initializes default dual-binding options-entry table at `0x00677af0` using `OptionsEntries__InitDualBindingEntry` (+ sentinels) |
-| 0x00453630 | *(unnamed)* | Rechecked initializer for joystick fallback records at `006778d0` |
-| 0x00514210 | `OptionsEntries__InitDefaultSingleBindingsTable` | Initializes default single-binding options-entry table at `0x008892d8` using `OptionsEntries__InitSingleBindingEntry` (+ sentinel) |
-| 0x00453970 | `CControllerDefinition__InitDefaults` | Initializes control-definition defaults/vtable for remap lifecycle helper object |
+| 0x0042db10 | `FindControlBinding` | Returns pointer to 0x20-byte entry by `entry_id` (sentinel `-1`) |
+| 0x00453460 | `sKeyPresets__init` | Initializes default dual-binding preset table at `0x00677af0` (+ two sentinels) |
+| 0x00453630 | `sJoyBindings__init` | Rechecked initializer for joystick fallback records at `0x006778d0` (+ sentinel) |
+| 0x00514210 | `CONTROL_BINDINGS__init` | Initializes 47-entry runtime binding table at `0x008892d8` (16 active, 31 inactive + sentinel) |
+| 0x00453970 | `CControllerDefinition__ctor` | Initializes control-definition defaults/vtable for remap lifecycle helper object |
 | 0x004539b0 | `CControllerDefinition__scalar_deleting_dtor` | Scalar deleting dtor wrapper for control-definition helper (`dtor` + optional free by flag) |
 | 0x004539d0 | `CControllerDefinition__dtor` | Control-definition destructor body (key-sink reset gate + owned pointer cleanup) |
-| 0x00453ac0 | `SharedVFunc__NoOp_Ret0C` | Shared zero-body `RET 0x0c` vtable target; not controller-specific because refs include unrelated script/datatype tables |
-| 0x00453ad0 | `CControllerDefinition__RenderBindingsAndPollRemapInput` | Control-definition render/poll helper that calls `ControlsUI__RenderBindingsList` |
-| 0x00453780 | `Controls__ApplyPreset` | Applies preset; updates `g_ControlSchemeIndex` and entry contents |
-| 0x00453f50 | `Controls__DispatchRemap` | Maps `action_code` to `(entry_id, binding_type)` pairs and calls a callback |
-| 0x004541e0 | `Controls__RemapKey` | High-level remap logic; sets globals used by callbacks |
-| 0x00454e90 | `Controls__ClearDuplicateBinding` | Clears duplicates across entries/slots |
-| 0x00455010 | `ControlsUI__RenderBindingsList` | Thiscall binding-list renderer; indexes persisted slots, formats key names, and triggers remap capture on click |
-| 0x00456080 | `Controls__BeginRemapCapture` | Begins input capture for a remap (snapshots baseline, schedules callback) |
-| 0x00456060 | *(code label)* | `Controls__DispatchRemap` callback: sets current `entry_id` / `binding_type` for UI rendering |
-| 0x004565d0 | `OptionsEntries__SetBindingSlot` | Writes one slot `(field0, device_code, scan, vk)` into an entry |
+| 0x00453ac0 | `CControllerDefinition__ReceiveButtonAction` | Zero-body `RET 0x0c` vtable target (COMDAT-folded across unrelated script/datatype vtables) |
+| 0x00453ad0 | `CControllerDefinition__Render` | Control-definition render/poll helper that calls `CControllerDefinition__RenderBindingsList` |
+| 0x00453780 | `ApplyControlPreset` | Applies preset; updates `g_ControlSchemeIndex` and entry contents |
+| 0x00453f50 | `ForEachFixedKey` | Maps `action_code` to `(entry_id, binding_type)` pairs and calls a callback |
+| 0x004541e0 | `RemapKey` | High-level remap logic; sets globals used by callbacks |
+| 0x00454e90 | `ClearDuplicateBinding` | Clears duplicates across entries/slots |
+| 0x00455010 | `CControllerDefinition__RenderBindingsList` | Thiscall binding-list renderer; indexes persisted slots, formats key names, and triggers remap capture on click |
+| 0x00456080 | `CControllerDefinition__BeginRemapCapture` | Begins input capture for a remap (snapshots baseline, schedules callback) |
+| 0x00456060 | `RecordFixedKey` *(file-local callback)* | `ForEachFixedKey` callback: sets current `entry_id` / `binding_type` for UI rendering |
+| 0x004565d0 | `SetControlBindingInput` | Writes one slot `(field0, device_code, scan, vk)` into an entry |
 | 0x00456610 | `CControllerDefinition__GetWidth` | Control-definition getter on its receiver |
-| 0x00456620 | `CControllerDefinition__GetRowHeight` | Control-definition getter on its receiver |
-| 0x00456630 | `CControllerDefinition__GetFlag1C` | Reads the control-definition byte flag at `this+0x1c` |
-| 0x00456640 | `CControllerDefinition__ClearFlag1C` | Clears the control-definition byte flag at `this+0x1c` |
-| 0x004540c0 | *(code label)* | Remap write-callback |
-| 0x00456190 | `Controls__RemapCaptureKeySink` *(descriptive identity)* | Installed by `Controls__BeginRemapCapture`; handles remap events, duplicate clearing, and binding writes. The October 1 isolated comparison bounds low-word key/event arguments, true low-byte return and selected paths; physical input, locale/audio behavior and general runtime acceptance remain open. The historical frontend trace covered 694 of 1,056 body bytes. |
+| 0x00456620 | `CControllerDefinition__GetHeight` | Control-definition row-height getter on its receiver |
+| 0x00456630 | `CControllerDefinition__IsExpanded` | Reads the control-definition byte flag at `this+0x1c` |
+| 0x00456640 | `CControllerDefinition__Refresh` | Clears the control-definition byte flag at `this+0x1c` |
+| 0x004540c0 | `RemapFixedKey` *(file-local callback)* | `ForEachFixedKey` remap write-callback |
+| 0x00456190 | `RemapKeyTrap` | Installed by `CControllerDefinition__BeginRemapCapture`; handles remap events, duplicate clearing, and binding writes. The October 1 isolated comparison bounds low-word key/event arguments, true low-byte return and selected paths; physical input, locale/audio behavior and general runtime acceptance remain open. The historical frontend trace covered 694 of 1,056 body bytes. |
 
 ## Remap helper interfaces (static, 2026-05-13)
 
 These are static retail findings; they do not prove runtime remap input behaviour, the concrete
 controller and control-definition layouts, or rebuild parity.
 
-- `0x00453ac0` is a shared zero-body `RET 0x0c` virtual target, not a `CControllerDefinition`-specific
-  method: unrelated script and datatype tables point at it too.
-- `ControlsUI__RenderBindingsList` (`0x00455010`) is a member (receiver in ECX) taking the column index,
+- `0x00453ac0` (`CControllerDefinition__ReceiveButtonAction`) is a COMDAT-folded zero-body `RET 0x0c` virtual
+  target: unrelated script and datatype tables point at the same instruction sequence too.
+- `CControllerDefinition__RenderBindingsList` (`0x00455010`) is a member (receiver in ECX) taking the column index,
   an unused row offset (float), the list's Y position (float) and an interactive flag.
-- `Controls__BeginRemapCapture` (`0x00456080`) takes the control-definition object in ECX.
-- `OptionsEntries__SetBindingSlot` (`0x004565d0`) is `__cdecl` and takes the slot index, entry id,
+- `CControllerDefinition__BeginRemapCapture` (`0x00456080`) takes the control-definition object in ECX.
+- `SetControlBindingInput` (`0x004565d0`) is `__cdecl` and takes the slot index, entry id,
   field 0, device code, and 16-bit scan and VK codes.
 
 ## Controls__DispatchRemap Table
 
-`Controls__DispatchRemap(action_code, key_or_value, callback)` maps a UI-level `action_code` to one or more `(entry_id, binding_type)` pairs and calls:
-`callback(key_or_value, entry_id, binding_type)`.
+`ForEachFixedKey` (`0x00453f50`, formerly `Controls__DispatchRemap`; parameters `action_code, context, callback`) maps a UI-level `action_code` to one or more `(entry_id, binding_type)` pairs and calls:
+`callback(context, entry_id, binding_type)`.
 
 Observed mapping in BEA.exe:
 
@@ -298,5 +298,5 @@ The remap pipeline uses these globals:
 
 ## Notes
 
-- Mapping `entry_id` to “semantic actions” is confirmed from the retail UI code path (the Key Functions rows above name both functions, and the dispatch table above is the observed mapping in the specimen named in the header): `ControlsUI__RenderBindingsList` (`0x00455010`) assigns `action_code = rowIndex + 0x37` and renders labels via `Localization__GetStringById(action_code)`, and `Controls__DispatchRemap` maps that `action_code` to the persisted `entry_id` values shown above.
-- The `Controls__RemapCaptureKeySink` entry in the Key Functions table is reached only as an installed callback, so it is a code label with a descriptive identity, not an ordinary function entry point.
+- Mapping `entry_id` to “semantic actions” is confirmed from the retail UI code path (the Key Functions rows above name both functions, and the dispatch table above is the observed mapping in the specimen named in the header): `CControllerDefinition__RenderBindingsList` (`0x00455010`) assigns `action_code = rowIndex + 0x37` and renders labels via `Localization__GetStringById(action_code)`, and `ForEachFixedKey` (`0x00453f50`) maps that `action_code` to the persisted `entry_id` values shown above.
+- `RemapKeyTrap` (`0x00456190`, formerly `Controls__RemapCaptureKeySink`) is installed as a key-sink callback by `CControllerDefinition__BeginRemapCapture`.

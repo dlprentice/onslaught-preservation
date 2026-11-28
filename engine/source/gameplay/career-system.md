@@ -1,7 +1,7 @@
 # Career System
 
 Status: active — source analysis of the Career system, with bounded retail save corrections
-Last updated: 2026-11-28 (corrected CCareer array member names to mNode and mNodeLink per Career.h:221-222 and removed duplicate See Also entry; earlier: 2026-11-06 god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
+Last updated: 2026-11-28 (corrected CCareer array member names to mNode and mNodeLink per Career.h:193-194, aligned 0x0041b6a0 to CAREER__init per onslaught-decomp, and removed duplicate See Also entry; earlier: 2026-11-06 god-flag persistence, version-stamp provenance, campaign row and pending Goodies corrected; header and specimen added)
 Summary: the Career constants, campaign graph, version-stamp formula and per-player settings as written in Stuart's pinned source; the retail .bes layout is owned by save-format.md.
 Evidence: MEASURED — the retail stamp, offsets and startup-default address, read from the pristine specimen named below and recorded in save-format.md; SOURCE — the pinned Career.cpp, Career.h, Array.h and Controller.cpp, cited by name and line.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256
@@ -189,7 +189,7 @@ CSArray<int, 2> mControllerConfigurationNum; // 8 bytes
 
 **Retail/Steam note:**
 - The fixed CCareer region of retail/Steam `.bes` files holds `mCareerInProgress`, the sound and music volumes, the per-player god flags (`mIsGod[0..1]`), the per-player flight and walker invert-Y settings, `mVibration[2]` and `mControllerConfigurationNum[2]` (true view offsets `0x248A..0x24BA`; the rows are in [save-format.md](../../../saves/save-format.md)).
-- Retail startup defaults for these fields are set by `CCareer__StaticInitDefaults` (`0x0041b6a0`, `g_InitFuncTable[3]`): sound/music `0.8/0.9`, vibration/config `1`, invert-Y `0`. These values align with Stuart’s `CCareer::CCareer()` defaults.
+- Retail startup defaults for these fields are set by `CAREER__init` (`0x0041b6a0`, `g_InitFuncTable[3]`): sound/music `0.8/0.9`, vibration/config `1`, invert-Y `0`. These values align with Stuart’s `CCareer::CCareer()` defaults.
 - Stuart’s internal build includes `mPendingExtraGoodies`. In the retail file, the first dword after the version word holds the pending extra Goodies, not an accumulated count ([save-format.md](../../../saves/save-format.md) row `0x0002`; recheck in [save-options-startup-compatibility.md](../../../saves/save-options-startup-compatibility.md)).
 - `mIsGod[2]` exists in the internal build source, and the Steam save persists the per-player god flags (player 1 and player 2; see [god-mode.md](../../../mechanics/cheats/god-mode.md) and [save-format.md](../../../saves/save-format.md)).
 - Separate from CCareer, the retail `.bes` also contains a fixed-size options entries block (16 slots; active/used count can vary) and a fixed 0x56-byte tail snapshot holding additional global settings.
