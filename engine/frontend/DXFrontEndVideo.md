@@ -1,11 +1,11 @@
 # DXFrontEndVideo.cpp - Function Mappings
 
 Status: active — static function map
-Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc and 0x00541140 to CBinkOpenThread__Run, and fixed 0x005e5084/0x005e5078 vtable overruns into adjacent RTTI/CDXGame tables per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28 (fixed USE_32_BIT_FMV address 0x0089ca54, sBinkOpenThread char[260] fields, CDXGame primary vtable wording, RTTI-confirmed DeviceObject/CFrontEndVideo bases, CWaitingThread base methods, and pre-decomp function names; fixed 0x005e5084/0x005e5078 vtable overruns per onslaught-decomp; earlier: 2026-11-06 names follow the published function table; return values, fade-alpha field and base-class label corrected; earlier: reconstructed code and research-campaign records removed)
 Summary: front-end Bink video playback: the `CDXFrontEndVideo` object, its double-buffered textures, open,
 update and render, and the neighbouring `CDXGame` and `CBinkOpenThread` entries that used to be mistaken for
 its base class.
-Evidence: MEASURED — static decode of the named specimen's instructions for addresses, offsets, vtable slots and call sites; the base-class and inheritance labels are INFERRED; the base lifecycle, complete class layouts and runtime Bink, scheduling and Direct3D behaviour are UNKNOWN.
+Evidence: MEASURED — static decode of the named specimen's instructions and RTTI (`onslaught-decomp` `config/classes.tsv` confirms `DeviceObject@0x0` and `CFrontEndVideo@0x8` bases) for addresses, offsets, vtable slots and call sites; complete runtime Bink, scheduling and Direct3D behaviour remain UNKNOWN.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (the default named in the [README](../../README.md#how-to-read-a-finding); this page names no binary of its own).
 
 > DirectX front-end video playback using the Bink library. Debug source path string for
@@ -15,11 +15,11 @@ Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766
 
 This file implements video playback for the front-end/menu system using the RAD Game Tools Bink video library. It handles FMV (Full Motion Video) playback for cutscenes and intro videos displayed during menus.
 
-**Class Hierarchy:**
+**Class Hierarchy (RTTI-confirmed in `onslaught-decomp` `config/classes.tsv`):**
 ```
-CFrontEndVideo (base class; not confirmed by RTTI, see below)
-  |
-  +-- CDXFrontEndVideo (DirectX implementation)
+DeviceObject (+0x00)   CFrontEndVideo (+0x08)
+        \                    /
+         +-- CDXFrontEndVideo (DirectX implementation, 0x30 bytes)
 ```
 
 ## Class Structure
@@ -30,17 +30,18 @@ CFrontEndVideo (base class; not confirmed by RTTI, see below)
 
 | Offset | Member | Type | Description |
 |--------|--------|------|-------------|
-| 0x00 | vtable | ptr | Virtual function table |
-| 0x08 | m_pBink | HBINK | Bink video handle |
-| 0x0C | m_pTextures[0] | ptr | Double-buffered texture 0 |
-| 0x10 | m_pTextures[1] | ptr | Double-buffered texture 1 |
-| 0x14 | m_nCurrentTexture | int | Current texture index (0 or 1) |
-| 0x18 | m_bFrameReady | bool | Frame decoded and ready |
-| 0x1C | m_bCopyComplete | bool | Frame copied to texture |
-| 0x20 | m_nWidth | int | Video/texture width |
-| 0x24 | m_nHeight | int | Video/texture height |
-| 0x28 | m_nParam | int | Parameter for callbacks |
-| 0x2C | m_nFadeAlpha | int | Fade-in alpha (0-255) |
+| 0x00 | vtable | ptr | Virtual function table (`DeviceObject` base at `+0x00`) |
+| 0x04 | mNext | DeviceObject* | Next `DeviceObject` in the shell's device-object list |
+| 0x08 | mBink | HBINK | Bink video handle (`CFrontEndVideo` subobject begins at `+0x08`) |
+| 0x0C | mTextures[0] | CUMTexture* | Double-buffered texture 0 |
+| 0x10 | mTextures[1] | CUMTexture* | Double-buffered texture 1 |
+| 0x14 | mCurrentTexture | int | Current texture index (0 or 1) |
+| 0x18 | mFrameDecoded | BOOL | Frame decoded (`BinkDoFrame`) and ready |
+| 0x1C | mFrameCopied | BOOL | Frame copied to texture |
+| 0x20 | mWidth | int | Video/texture width |
+| 0x24 | mHeight | int | Video/texture height |
+| 0x28 | mSoundTrack | int | Bink sound track index |
+| 0x2C | mFadeAlpha | int | Fade-in alpha (0-255) |
 
 ### CFrontEndVideo (Base Class)
 
@@ -55,7 +56,7 @@ Slot 2 of `CDXGame`'s separate vtable at `0x005e509c` is `CGame__Shutdown` (`0x0
 ## How the FMV wrapper embeds it
 
 `CDXFMV__ctor` (`0x0053f0f0`) constructs an embedded `CDXFrontEndVideo` at `this+0x10` after installing
-the base `CFMV` vtable and before installing the `CDXFMV` vtable; `CDXFMV__DestructorBody` tears that object
+the base `CFMV` vtable and before installing the `CDXFMV` vtable; `CDXFMV__dtor` (`0x0053f0a0`) tears that object
 down before `CMonitor__Shutdown(this)`. This links the `DXFMV.CPP` wrapper to this file's video object
 statically only.
 
@@ -64,8 +65,8 @@ statically only.
 Vtable `0x005e5084` slot 0 is `CDXFrontEndVideo__scalar_deleting_dtor`, a `RET 0x4` delete-flag wrapper that
 conditionally frees the object and returns it. The cluster covers construction, the default-size fallback,
 open, init and close, the width and height accessors, render and update. Its callers include
-`CFEPMultiplayerStart__ctor`, `CDXFMV__ctor`, `CFEPCommon__Init`/`StartVideo`/`StopVideo`/`Shutdown`,
-`CFrontEnd__RenderVideoQuadScaledToWindow`, `CFrontEnd__Process` and the `CDXFMV` call sites.
+`CFrontEnd__ctor`/`Init`/`Shutdown`/`Process`, `CDXFMV__ctor`, `CFEPCommon__Init`/`StartVideo`/`StopVideo`/`Shutdown`/`RenderVideoBackground`,
+`CFEPBriefing` and the `CDXFMV` call sites.
 
 `CDXFrontEndVideo__Render` uses two byte-flag helpers: `CWarnOnce__ctor` (`0x00441e20`)
 writes zero to the byte at ECX, and `CWarnOnce__Warn` (`0x00441e30`) reads the old
@@ -177,10 +178,10 @@ Function names follow onslaught-decomp's published function table (`config/funct
 - Gets Bink handle from global (0x008a9830)
 - On failure: prints "failed to find file", triggers error handling
 - Calls BinkDoFrame, BinkNextFrame to prepare first frame
-- Allocates 2 `CUMTexture` objects for double buffering (via `CDXMemoryManager__Alloc` `0x005490e0` and `CUMTexture__ctor_base`)
+- Allocates 2 `CUMTexture` objects for double buffering (via `CDXMemoryManager__Alloc` `0x005490e0` and `CUMTexture__ctor` `0x004f79d0`)
 - Calculates power-of-2 texture dimensions (min 128, capped by display size)
-- Configures each texture through `CUMTexture__ConfigureByMode` with the selected size, mode 5 (or 4 when `0x008a9a54` is set) and 1
-- Sets m_bFrameReady = 1, m_bCopyComplete = 0
+- Configures each texture through `CUMTexture__Init` (`0x004f7ab0`) with the selected size, mode 4 when `USE_32_BIT_FMV.mValue` (`0x0089ca54`, field `+0x0c` of `USE_32_BIT_FMV` at `0x0089ca48`) is nonzero or 5 when zero, and 1 mip level
+- Sets `mFrameDecoded = TRUE`, `mFrameCopied = FALSE`
 
 The `CUMTexture` allocation and configuration evidence is static; it does not prove runtime Bink texture upload or GPU behaviour.
 
@@ -312,7 +313,7 @@ otherwise the cached height.
 | Interface | Receiver in ECX; no stack arguments; returns a pointer |
 | Returns | this |
 
-**Purpose:** Earlier notes called this the `CFrontEndVideo` constructor. The function calls `CGame__ctor`, then installs the `CDXGame` secondary vtable at `0x005e509c`; RTTI resolves that vtable to `CDXGame`, and Stuart source defines `CDXGame : CGame`.
+**Purpose:** Earlier notes called this the `CFrontEndVideo` constructor. The function calls `CGame__ctor`, then installs `CDXGame`'s primary vtable at `0x005e509c` (`subobjectOffset` `0x0` in `onslaught-decomp` `config/classes.tsv`; `CDXGame` has no secondary vtable); RTTI resolves that vtable to `CDXGame`, and Stuart source defines `CDXGame : CGame`.
 
 ---
 
@@ -326,7 +327,7 @@ otherwise the cached height.
 
 **Purpose:** Earlier notes called this the `CFrontEndVideo` destructor. The function calls the waiting-thread constructor at `0x00528bc0`, installs vtable `0x005e5078`, and RTTI for that vtable resolves to `CBinkOpenThread`. Its sole virtual slot at `0x00541140` is `CBinkOpenThread__Run` (177 bytes in `onslaught-decomp`).
 
-`0x00528bc0` is `CWaitingThread__ctor`. The neighbouring helpers are `CBinkOpenThread__WorkerMain`, `CBinkOpenThread__Init`, `CBinkOpenThread__WaitForThread`, `CBinkOpenThread__StartAsync`, `CBinkOpenThread__RunSync`, `CBinkOpenThread__IsRunning`, `CBinkOpenThread__Lock`, and `CBinkOpenThread__Unlock`. Xrefs tie the cluster to `CDXFrontEndVideo__Open/Update/InitVideo/CloseVideo/Render`, Bink voice queue pumping, Goodies loading polling, mission object-code async loading, and message-box voice/text reveal. Runtime Bink, media and thread scheduling behaviour and the exact class layouts remain open.
+`0x00528bc0` is `CWaitingThread__ctor`. The neighbouring base-class helpers in `WaitingThread.h` are `CWaitingThread__ThreadProc` (`0x00528b60`), `CWaitingThread__Init` (`0x00528c70`), `CWaitingThread__Acquire` (`0x00528d10`), `CWaitingThread__StartAsync` (`0x00528d50`), `CWaitingThread__RunSync` (`0x00528d70`), `CWaitingThread__IsBusy` (`0x00528d90`), `CWaitingThread__Lock` (`0x00528da0`), and `CWaitingThread__Unlock` (`0x00528dc0`). Xrefs tie the cluster to `CDXFrontEndVideo__Open`/`NextFrame`/`InitVideo`/`CloseVideo`/`Render`, Bink voice queue pumping, Goodies loading polling, mission object-code async loading, and message-box voice/text reveal. Runtime Bink, media and thread scheduling behaviour remain open.
 
 ---
 
@@ -338,7 +339,7 @@ otherwise the cached height.
 | Interface | Member with the receiver in ECX; takes `flags` (byte); returns a pointer |
 | Returns | this |
 
-**Purpose:** Earlier notes called this the `CFrontEndVideo` scalar destructor. The function calls `CDXGame__dtor_thunk`, checks the delete flag, optionally frees `this`, and returns `this`.
+**Purpose:** Earlier notes called this the `CFrontEndVideo` scalar destructor. The function calls `CDXGame__dtor` (`0x00541f00`), checks the delete flag, optionally frees `this`, and returns `this`.
 
 ---
 
@@ -431,16 +432,17 @@ completion test compares the two, so it does not decide.
 
 | Address | Type | Description |
 |---------|------|-------------|
-| 0x008a9830 | HBINK | Global Bink handle |
-| 0x008a982c | char | Async loading flag |
-| 0x008a9834 | char[100] | Video filename buffer |
-| 0x008a9938 | char[100] | Backup filename buffer |
-| 0x008a97d0 | char[52] | Pending filename buffer |
-| 0x008a9804 | int | Async param 1 |
-| 0x008a9808 | int | Async param 2 |
-| 0x008a9a40 | int | Callback parameter |
-| 0x008a9a3c | int | Loading parameter |
-| 0x008a9a54 | int | 32-bit texture mode flag |
+| 0x008a9810 | CBinkOpenThread | `sBinkOpenThread` worker-thread object (fields below at `+0x1c..+0x230`) |
+| 0x008a982c | bool | `sBinkOpenThread.mOpened` (`+0x1c`, set true when worker finishes opening) |
+| 0x008a9830 | HBINK | `sBinkOpenThread.mBink` (`+0x20`, opened Bink handle) |
+| 0x008a9834 | char[260] | `sBinkOpenThread.mFileName` (`+0x24`, cleared once opened) |
+| 0x008a9938 | char[260] | `sBinkOpenThread.mName` (`+0x128`, retained for error messages) |
+| 0x008a9a3c | BOOL | `sBinkOpenThread.mPreload` (`+0x22c`) |
+| 0x008a9a40 | int | `sBinkOpenThread.mSoundTrack` (`+0x230`) |
+| 0x008a97d0 | char[52] | `sPendingName` pending async-open filename buffer |
+| 0x008a9804 | BOOL | `sPendingPreload` pending async-open preload flag |
+| 0x008a9808 | int | `sPendingSoundTrack` pending async-open sound track |
+| 0x0089ca48 | CTweakSLONG | `USE_32_BIT_FMV` tweak (`mValue` at `+0x0c` = `0x0089ca54`, 32-bit vs 16-bit FMV texture toggle) |
 
 ---
 

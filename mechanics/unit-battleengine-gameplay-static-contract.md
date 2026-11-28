@@ -165,8 +165,8 @@ configuration reset notes under
 `BattleEngineJetPart.cpp` (in the decompilation notes, not yet published).
 
 Static weapon/projectile anchors include `CWeapon__HandleEvent` (formerly `CWeapon__HandleFireBurstEvent`),
-`ProjectileBurst__SpawnFromPercentBucketFallback`,
-`ProjectileBurst__SpawnFromCurrentPreset`, `CRound__SpawnConfiguredProjectile`,
+`CWeapon__Fire` (formerly `ProjectileBurst__SpawnFromPercentBucketFallback`),
+`CWeapon__SpawnRound` (formerly `ProjectileBurst__SpawnFromCurrentPreset`), `CRound__SpawnConfiguredProjectile`,
 and `CRound__ArmProjectileAndSpawnTrailEffect`.
 `CBattleEngine__AddProjectile` (in the decompilation notes, not yet published)
 is the BattleEngine-facing handoff. These relationships do not prove exact

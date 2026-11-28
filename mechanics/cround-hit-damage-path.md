@@ -455,7 +455,7 @@ and maximum level 2 at `0x004171b7/0x004171ba`. The shared resolver's OBB flag
 sets the selected Warehouse mesh-volume `+0x18` at `0x004265fd`. Mesh/sphere
 dispatch reaches `0x004ac6e0`, whose bounds arm calls `0x004ac140` for each
 eligible part in ascending native order. Passive bounds testing calls
-`Geometry__DistanceOutsideAabb` at `0x00479770`, subtracts the effective sphere
+`DistanceOutsideBox` at `0x00479770` (earlier `Geometry__DistanceOutsideAabb`), subtracts the effective sphere
 radius and stores the accepted signed distance at report `+0xc4`.
 
 That distance helper has a shipped corner quirk: with all three axes outside,

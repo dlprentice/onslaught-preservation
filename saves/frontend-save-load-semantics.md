@@ -56,7 +56,7 @@ prompt `4`, and the exact transition factor
 
 ## Load transaction
 
-`CFEPLoadGame__DoLoad` is the released PC counterpart of the retained source's
+`CFEPLoadGame__StartLoad` (`0x00461e20`, earlier `CFEPLoadGame__DoLoad`) is the released PC counterpart of the retained source's
 `CFEPLoadGame::StartLoad`. It rejects an unselected `-1` slot, copies the chosen
 wide save name into the save page and virtual-keyboard state, moves the edit
 cursor to the end, and validates that the selected storage device is present

@@ -59,10 +59,10 @@ Their full bodies and the callers' EAX tests support that width; the source's ex
 not established. Close and EndOfFile are ordinary members with the receiver in ECX.
 
 The five-byte jumps at `0x0048ddf0` and `0x004cdb90` forward directly to Close and the destructor
-respectively, without changing arguments or results. `0x0048ddf0` (`CDXMemBuffer__Close_Thunk`) is reached
-from `CParticleSet__LoadParticleSetFile`; `0x004cdb90` (`CDXMemBuffer__dtor_base_Thunk`) is reached from the
+respectively, without changing arguments or results. `0x0048ddf0` (`CDXMemBuffer__CloseFile`, earlier `CDXMemBuffer__Close_Thunk`) is reached
+from `CParticleSet__LoadAllFromDisk` (`0x004cda60`); `0x004cdb90` (`CParticleSetFile__dtor`, earlier `CDXMemBuffer__dtor_base_Thunk`) is reached from the
 unwind handler at `0x005d4230` for the stack-local buffer at `EBP-0x140` in ParticleSet.cpp. The adjacent
-`0x0048ddd0` wrapper remains outside this recheck.
+`0x0048ddd0` wrapper (`CDXMemBuffer__OpenFile`) remains outside this recheck.
 
 ## Receiver fields and initialization
 

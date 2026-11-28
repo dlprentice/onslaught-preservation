@@ -158,7 +158,7 @@ are in [`VALIDATION.md`, "Original save and startup controls — September 19"](
 ## Original menu load and next-startup composition
 
 `menu_control.py` in the same private owner passed 20 cases through unchanged
-`CFEPLoadGame__DoLoad`, PC storage-info/read, name-conversion, career Load and
+`CFEPLoadGame__StartLoad`, PC storage-info/read, name-conversion, career Load and
 default-options writer bodies. Accepted stem `menu-run-47t_hlhy/menu`, receipt
 `720608d9374496a1341259191136537c6a903c725a468e1eafb60c8092159211`.
 This replaces the earlier static-only status of the normal load/publication edge.
@@ -977,7 +977,7 @@ newly verified merely because they remain documented here.
 | Save container | Retail files are `10004` bytes, start with version `0x4BD1`, and store `CCareer` from true-view base `0x0002`. `CCareer__Load`, `CCareer__Save`, and `CCareer__GetSaveSize` own the binary path. | Static ownership does not prove every frontend save-menu path. |
 | Career data | The mapped body includes 100 nodes, 200 links, 300 Goodie slots with 233 displayable entries, five packed kill counters from `0x23F6`, and raw float ranks. | In-game presentation and unlock animation remain runtime behavior. |
 | Options | Flags begin at `0x249E`, control entries at `0x24BE`, and the options tail is `0x56` bytes. `OptionsTail_Write`/`Read` and the binding helpers own this structure. | Hardware/input behavior needs focused runtime evidence when claimed. |
-| Frontend persistence | `CFEPLoadGame__DoLoad`, `CFEPOptions__SaveDefaultOptions`, `CFEPOptions__WriteDefaultOptionsFile`, `CPauseMenu__ResumeGameAndPersistOptions`, and `Platform__AsyncSaveCareer` connect frontend actions to serialization. | Static xrefs do not establish filesystem timing. |
+| Frontend persistence | `CFEPLoadGame__StartLoad`, `CFEPOptions__SaveDefaultOptions`, `CFEPOptions__WriteDefaultOptionsFile`, `CPauseMenu__ResumeGameAndPersistOptions`, and `Platform__AsyncSaveCareer` connect frontend actions to serialization. | Static xrefs do not establish filesystem timing. |
 | Product behavior | The retired AppCore `BesFilePatcher` validated size/version, refused in-place output, preserved unknown and reserved regions, supported scoped options copy, and blocked career writes to options-like files unless explicitly overridden. | The retired Companion's tests in [`companion/OnslaughtToolkit.Godot/Tests/`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Tests) (`CareerSaveTests.cs`, `OptionsTests.cs` and `FileSafetyTests.cs`, Onslaught-Career-Editor `51129bab`) verified those save-layout and file-safety facts before player-facing career and options features moved into [Onslaught CE](https://github.com/dlprentice/onslaught-ce). |
 
 ## Canonical owners

@@ -223,7 +223,7 @@ followed by complete corrected-body and operand audits, recovers another 29. A
 complete demo-text exact-fingerprint scan, with mapped caller/target and ordered
 block evidence for ambiguous shapes, recovers another 11.
 For example, corresponding direct callers select demo entry `0x004F0110` for
-`0x004F00E0 CLTShell__ShutdownRuntimeAndReleaseResources`, while the retail body
+`0x004F00E0 CSystem__Shutdown` (earlier `CLTShell__ShutdownRuntimeAndReleaseResources`), while the retail body
 matches only a later demo suffix. Address identity and body equivalence are
 therefore separate columns in the map.
 
@@ -284,7 +284,7 @@ shutdown call.
 
 The
 text-core lineage report (archived research record, not published)
-also resolves two conservative false negatives. `CText::Init` and the localized
+also resolves two conservative false negatives. `CText::Load` (earlier `CText::Init`) and the localized
 fatal wrapper each have two inventory body ranges, so the original single-range
 mapper abstained. Direct range-for-range decoding proves zero normalized
 instruction differences, identical language literals, and identical
@@ -293,7 +293,7 @@ body-relative switch targets.
 The
 MissionScript opcode-factory lineage report (archived research record, not published)
 resolves one more conservative false negative. The original map retained
-`CAsmInstruction__SpawnFromOpcode` as `not_compared` because its 401 exported
+`CAsmInstruction__Spawn` (`0x0052d3d0`, earlier `CAsmInstruction__SpawnFromOpcode`) as `not_compared` because its 401 exported
 inventory instruction rows do not form one gapless linear stream around the final
 case. Fresh complete decode proves 400 equal relative instructions, all 27
 jump-table targets, and the same strict-RTTI instruction class and slot-0

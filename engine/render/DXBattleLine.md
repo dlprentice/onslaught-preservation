@@ -33,7 +33,7 @@ helper island at `0x004f7170..0x004f7940` belongs to `CTriangulate`, not to `CDX
 `CHud__RenderBattleline` (`0x00487d10`).
 
 `CHud__RenderBattleline` calls `CDXBattleLine__Update`
-(`0x00414cb0`) at `0x00488071`. That helper calls `SharedState__IsTimer88PendingAndState7CZero`
+(`0x00414cb0`) at `0x00488071`. That helper calls `CSquad__Unknown4e6610`
 (`0x004e6610`) at `0x00414d1c` and `CDXBattleLine__AddOverlayPoint` (`0x0053b5f0`) at `0x00414ce2`
 and `0x00414d35`; it walks the battle-line list `0x00855140` and the influence/deferred list
 `0x008550a0`, appending yellow and red overlay vertices.
@@ -334,7 +334,7 @@ Earlier analysis assigned this helper to `CExplosionInitThing`; it is a `CDXBatt
 2. Walks the battle-line source list at `0x00855140`
 3. Appends yellow overlay vertices through `CDXBattleLine__AddOverlayPoint`
 4. Walks the influence/source list at `0x008550a0`
-5. Filters the second list through `CExplosionInitThing__HasSpawnDelayElapsedAndNotTriggered`
+5. Filters the second list through `CSquad__Unknown4e6610` (`0x004e6610`)
 6. Appends red overlay vertices through `CDXBattleLine__AddOverlayPoint`
 
 **Called from:** `CHud__RenderBattleline` (0x00487d10)

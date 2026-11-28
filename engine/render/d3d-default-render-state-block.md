@@ -6,7 +6,7 @@ Summary: what the default render-state block 0x004EB1E0 sets on the device, re-d
 Evidence: MEASURED — pristine instructions and whole-image scans; the state at later draws is not traced.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
-`D3DStateCache__UseDefaultRenderState` at `0x004EB1E0` is load-bearing for
+`CState__UseDefault` at `0x004EB1E0` (earlier `D3DStateCache__UseDefaultRenderState`) is load-bearing for
 several rendering decisions — lighting enable, the two material
 sources, the stage-0 texture arguments, and the *absence* of
 `D3DRS_COLORVERTEX`. This document is a **re-derivation, not a transcription**:
@@ -343,7 +343,7 @@ references — so the function is not virtual and is not dispatched indirectly.
 | `0x0047065E` | `CGame__DrawDebugStuff` |
 | `0x0053E22B` | `CDXEngine__PreRender` |
 | `0x0053E4D0` | `CDXEngine__Render` |
-| `0x0053F25F` | `CDXFMV__VFunc_11_0053F190` (`0x0053F180` is a separate 10-byte thunk) |
+| `0x0053F25F` | `CDXFMV__Play` (`0x0053F190`; `0x0053F180` is a separate 10-byte `CDXFMV__Init` body) |
 | `0x00540F78` | `CDXFrontEnd__RenderStart` |
 
 The render-state call-site count is **490**: 440 through the cached setter

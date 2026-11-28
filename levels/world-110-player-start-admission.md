@@ -335,7 +335,7 @@ The checked instruction addresses come from the maintainer's instruction exports
 
 | Function | Half-open pristine range | Bytes | Raw SHA-256 |
 | --- | --- | ---: | --- |
-| `CStart__Constructor` | `[0x004eacc0,0x004ead44)` | 132 | `e86928e2e14cf526b9ed2933e092f3ea68095930e9cdf0495fc4dcc0941f418e` |
+| `CStart__ctor` | `[0x004eacc0,0x004ead44)` | 132 | `e86928e2e14cf526b9ed2933e092f3ea68095930e9cdf0495fc4dcc0941f418e` |
 | `CStart__Init` | `[0x004eae10,0x004eaf1a)` | 266 | `67ada0c7c363cd7f8ee3a059c198f568b687739f020a352b0ba6c2a37357934d` |
 | Same Init, suffix after admitted sampler | `[0x004eae4c,0x004eaf1a)` | 206 | `1889a0910cbea5010703f7c6fefa1f00fc0128f7da9458be0d0d34a8a0edea44` |
 | `CStart__SpawnBattleEngine` | `[0x004eaf20,0x004eb12d)` | 525 | `b6bba0b576b156ae3e73ee11220eccb436b494002b746853bc1b9b0a0fe3f109` |

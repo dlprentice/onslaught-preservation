@@ -56,7 +56,7 @@ bindings remain unchanged. Latest-world selection is recorded but intercepted.
 
 ### defaultoptions.bea Side Effect
 
-On successful load, `CFEPLoadGame__DoLoad` may call:
+On successful load, `CFEPLoadGame__StartLoad` may call:
 
 - `CFEPOptions__WriteDefaultOptionsFile(source, size)`
 

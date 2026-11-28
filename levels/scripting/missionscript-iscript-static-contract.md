@@ -38,9 +38,9 @@ current sources.
 
 | Surface | Bounded static contract |
 | --- | --- |
-| Command registry | `ScriptCommandRegistry__InitBuiltins` associates known command names with descriptor slots and handler entries. Exact descriptor field layout and arity remain incomplete. |
-| VM dispatch | `CAsmInstruction__SpawnFromOpcode` creates 27 exact strict-RTTI instruction families for serialized opcodes `0x00..0x1a`; `CDataType__CreateFromType` creates datatype families; `CScriptObjectCode__Run` and `CInstructionOP_CALL__ExecuteCall` form the interpreter/call spine. Eight executor effects remain open. |
-| Event lifecycle | `IScript__ScheduleEvent` → `CScriptEventNB__PostEvent` → `CEventFunction__Execute` → `CScriptObjectCode__CallEventDirect` is the static event path. |
+| Command registry | `gScriptFunctions__initbody` (`0x0052ff30`, earlier `ScriptCommandRegistry__InitBuiltins`) associates known command names with descriptor slots and handler entries. Exact descriptor field layout and arity remain incomplete. |
+| VM dispatch | `CAsmInstruction__Spawn` (`0x0052d3d0`) creates 27 exact strict-RTTI instruction families for serialized opcodes `0x00..0x1a`; `CDataType__Create` (`0x0052ec60`) creates datatype families; `CVM__Run` (`0x00539b00`) and `CInstructionOP_CALL__Execute` (`0x0052ea40`) form the interpreter/call spine. Eight executor effects remain open. |
+| Event lifecycle | `IScript__PostEvent` → `CScriptEventNB__PostEvent` → `CEventFunction__Execute` → `CVM__CallFunction` is the static event path. |
 | Script loading | `CMissionScriptObjectCode__StartLoadAsync` and `CMissionScriptObjectCode__LoadAsync` load script object code through a `CDXMemBuffer`; packed-versus-loose source selection remains a runtime question. |
 | Object bridge | `GetThingRef` and `SpawnThing` bridge scripts to world/thing/spawner systems; corpus name matches do not prove runtime object identity or spawning. |
 | Save bridge | `SetGoodieState` / `GetGoodieState` use one-based script indices. For supported displayable entries, `save_index = script_index - 1` and the true-view dword offset is `0x1F46 + 4 * save_index`. Reserved Goodie rows remain preserve-only. |

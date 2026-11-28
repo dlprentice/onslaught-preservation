@@ -98,7 +98,7 @@ names quoted in the documents below are dated snapshots.
 - `CRound` event-2000 two-position runtime addendum (archived research record, not published)
   — bounds two exact receiver-matched `CALL_ENTRY` paths, explicitly retaining
   the 167/10/2 selection limit and leaving allocator return/effects open
-- [`CWorldPhysicsManager::CreateExplosion` caller family](../mechanics/cexplosion-factory-callers.md)
+- [`UPhysicsManager::SpawnExplosion` caller family](../mechanics/cexplosion-factory-callers.md)
 - [Local multiplayer evidence boundary](../platforms/local-multiplayer-static-runtime-contract.md)
 
 Focused patch notes remain beside the binary evidence they depend on. Applied

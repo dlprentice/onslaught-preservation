@@ -494,7 +494,7 @@ The missing factory join is now resolved. `CRound__Hit` passes mode `3` to
 `CRound::ProcessImpactExplosionAndEffects`; jump-table mode 3 reaches
 `0x004DA502`, reads `CRoundExplosion` from `roundData+0x08`, resolves its
 ordinal in `0x008553F8`, calls
-`CWorldPhysicsManager::CreateExplosion` at `0x004DA521`, and invokes the new
+`UPhysicsManager::SpawnExplosion` (`0x0050ff10`, earlier `CWorldPhysicsManager::CreateExplosion`) at `0x004DA521`, and invokes the new
 object's slot-9 `CExplosion__Init` at `0x004DA670`.
 
 The post-factory edge is now resolved too. Mode 3 constructs a source-shaped

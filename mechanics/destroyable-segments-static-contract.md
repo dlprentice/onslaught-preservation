@@ -1,7 +1,7 @@
 # Destroyable Segments Static Contract
 
 Status: active — static contract with a dated inherited subsystem map
-Last updated: 2026-11-11 (pointers to the damage and segment-health pages; earlier: name and spelling corrections; unpublished sources named neutrally; earlier: neutral evidence wording)
+Last updated: 2026-11-28 (aligned segment and controller function names to onslaught-decomp; earlier: 2026-11-11 pointers to the damage and segment-health pages; earlier: name and spelling corrections; unpublished sources named neutrally; earlier: neutral evidence wording)
 Summary: retail segment-break ordering and complete Break/SpawnRubble code matches; the broader June 7 map retains its earlier limits.
 
 How a segmented unit divides its life, what a hit does and when its death starts is in [damage, thresholds and the core cascade](destroyable-segments-damage-and-thresholds.md); what the script natives change is in [the segment-health natives](../levels/scripting/native-segment-health.md).
@@ -60,7 +60,7 @@ Maintainer evidence under `<maintainer evidence>/`:
 
 ## Base rubble code match — October 1
 
-The same pristine specimen's base `CDestroyableSegment__VFunc_10_SpawnRubbleEffects` at `0x00442f60` now matches its
+The same pristine specimen's base `CDestroyableSegment__SpawnRubble` at `0x00442f60` now matches its
 complete 1,168-byte compiled section, including padding, and all 43 relocations;
 the instruction body is 1,153 bytes. The reconstructed source retains the
 bounding-box reloads after each random-number call, uses the existing engine
@@ -103,30 +103,30 @@ Do not promote these to final C++ field names until exact layout proof exists.
 
 ## Damage And Break Flow
 
-The controller and its motion controller are spelled `CDestructable…`, and the segment classes `CDestroyable…`; both spellings belong to one subsystem (see the inherited static map below). Some names here, including the `VFunc_NN` names, differ from the names that the public inventory gives the same addresses ([onslaught-decomp `config/functions.tsv` at `76e277d`](https://github.com/dlprentice/onslaught-decomp/blob/76e277d4145cef793b489de7702bf6b9d1c4e977/config/functions.tsv)); this note does not reconcile them.
+The controller and its motion controller are spelled `CDestructable…`, and the segment classes `CDestroyable…`; both spellings belong to one subsystem (see the inherited static map above). Function names below follow `onslaught-decomp` (`config/functions.tsv`).
 
 | Path | Static contract |
 | --- | --- |
 | Child registration | `0x00442700 CDestroyableSegment__RegisterChild` adds child segments to the parent child `CSPtrSet` at `this+0x24`; its callers are the controller's init and process paths, which does not make this global monitor membership. |
-| Core-child state gate | `0x004433f0 CDestroyableCoreSegment__AreCoreChildrenDestroyed` walks the core child list, preserves the missing-first-child warning path, and returns false while a child still reports the checked vfunc-slot state and field `+0x38` remains clear. |
-| Controller dispatch | `CDestructableSegmentsController__DamageSegmentByIndexAndUpdateThreshold` is the indexed controller entry and updates the controller's threshold/callback state. |
-| Base damage | `0x00442960 CDestroyableSegment__VFunc_03_ApplyDamage` subtracts damage from `+0x0c`, records `+0x18/+0x14`, and clamps below-zero state. |
-| Core damage | `0x004435f0 CDestroyableCoreSegment__VFunc_03_ApplyDamage` handles the core/primary variant, ignores ordinal 1, records damage/time, then dispatches break/rubble slots when depleted. |
-| Swap damage | `0x00443780 CDestroyableSwapSegment__VFunc_03_ApplyDamage` compares damage-stage state before and after applying damage, then runs swap/rubble and child-destruction side effects on transition. |
-| Base break | `0x00442b20 CDestroyableSegment__VFunc_08_HandleSegmentBreak` marks broken, clears `+0x0c`, updates controller/link state, and dispatches child destruction. |
-| Swap break | `0x00443810 CDestroyableSwapSegment__VFunc_08_HandleSegmentBreak` runs one-shot swap/rubble side effects while `+0x44` is clear, then delegates to the base break handler. |
-| Parent gate | `0x004435c0 CDestroyableCoreSegment__VFunc_06_CheckParentBreakGate` checks core `+0x4c` and parent `+0x20` before parent slot `+0x18`. |
-| Damage telemetry getters | `0x004442d0` and `0x00444300` are CUnit-facing indexed getters for segment fields `+0x14` and `+0x18`; runtime/UI semantics remain separate proof. |
-| Bulk active refresh | `0x00444620 CDestructableSegmentsController__SetAllSegmentsActiveFlagAndRefreshMetric` writes field `+0x1c` across the controller segment array and refreshes cached metric `this+0x18` from `CDestroyableSegment__SumActiveValueRecursive(root)`. |
+| Core-child state gate | `0x004433f0 CDestroyableCoreSegment__AreChildrenDestroyed` walks the core child list, preserves the missing-first-child warning path, and returns false while a child still reports the checked vfunc-slot state and field `+0x38` remains clear. |
+| Controller dispatch | `0x00444030 CDestructableSegmentsController__Damage` is the indexed controller entry and updates the controller's threshold/callback state. |
+| Base damage | `0x00442960 CDestroyableSegment__Damage` subtracts damage from `+0x0c`, records `+0x18/+0x14`, and clamps below-zero state. |
+| Core damage | `0x004435f0 CDestroyableCoreSegment__Damage` handles the core/primary variant, ignores ordinal 1, records damage/time, then dispatches break/rubble slots when depleted. |
+| Swap damage | `0x00443780 CDestroyableSwapSegment__Damage` compares damage-stage state before and after applying damage, then runs swap/rubble and child-destruction side effects on transition. |
+| Base break | `0x00442b20 CDestroyableSegment__Break` marks broken, clears `+0x0c`, updates controller/link state, and dispatches child destruction. |
+| Swap break | `0x00443810 CDestroyableSwapSegment__Break` runs one-shot swap/rubble side effects while `+0x44` is clear, then delegates to the base break handler. |
+| Parent gate | `0x004435c0 CDestroyableCoreSegment__CanBreak` checks core `+0x4c` and parent `+0x20` before parent slot `+0x18`. |
+| Damage telemetry getters | `0x004442d0` (`CDestructableSegmentsController__GetLastDamageTime`) and `0x00444300` (`CDestructableSegmentsController__GetLastDamageAmount`) are CUnit-facing indexed getters for segment fields `+0x14` and `+0x18`; runtime/UI semantics remain separate proof. |
+| Bulk vulnerable refresh | `0x00444620 CDestructableSegmentsController__SetAllSegmentsVulnerable` writes the vulnerable flag at field `+0x1c` across the controller segment array and refreshes cached metric `this+0x18` from `CDestroyableSegment__GetActiveHealth` (`0x00442890`). |
 
 ## Rubble, Explosions, And Variants
 
-`0x00442f60 CDestroyableSegment__VFunc_10_SpawnRubbleEffects` resolves rubble/mesh/effect context, derives spawn count from `this+0x34`, applies landscape damage, and can reach the configured explosion bridge. The corrected factory identity ties `0x00442710 CDestroyableSegment__SpawnConfiguredExplosion` to `CWorldPhysicsManager__CreateExplosion`, the explosion-definition registry `0x008553f8`, controller/config context through `this+0x3c`, and config field `+0xe8`.
+`0x00442f60 CDestroyableSegment__SpawnRubble` resolves rubble/mesh/effect context, derives spawn count from `this+0x34`, applies landscape damage, and can reach the configured explosion bridge. The corrected factory identity ties `0x00442710 CDestroyableSegment__SpawnPickup` to `UPhysicsManager__SpawnExplosion` (`0x0050ff10`, earlier `CWorldPhysicsManager__CreateExplosion`), the explosion-definition registry `0x008553f8`, controller/config context through `this+0x3c`, and config field `+0xe8`.
 
-`0x00443a20 CDestroyableExtraUseMeshSegment__VFunc_10_SpawnEndRubbleEffects`
+`0x00443a20 CDestroyableExtraUseMeshSegment__SpawnRubble`
 adds end-segment setup before the base rubble path. The strict RTTI class is
 `CDestroyableExtraUseMeshSegment`; no `CDestroyableEndSegment` class exists in
-the specimen. `0x00443830 CDestroyableSwapSegment__VFunc_04_GetDamageStageIndex`
+the specimen. `0x00443830 CDestroyableSwapSegment__GetDamageStage`
 derives a clamped stage index from `+0x0c`, `+0x10`, and `+0x40`.
 
 Variant vtable anchors to preserve:

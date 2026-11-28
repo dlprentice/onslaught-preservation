@@ -567,17 +567,17 @@ never self-acquire.
 - **Seeking rounds** (turn rate above zero) get no prediction. They meet the
   terrain through their Actor ground contact, `CRound::DeclareOnGround` (slot 68,
   `0x004d9dd0`).
-- **Binding.** `CRound::SetTargetReaderIfAllowed(target, 0)` (`0x004daab0`)
+- **Binding.** `CRound::SetTarget(target, 0)` (`0x004daab0`)
   refuses only a null target, or a round that neither seeks nor repairs (seek 0
   and damage ≥ 0). It binds `+0xe8`, and a Battle Engine target also lists the
   round in `0x008551a0`.
 
 ### Shared-stream draws by rounds and weapons
 
-Every `Random__NextLCGAbs` call in the round, weapon, fire-control, AI, crosshair
+Every `CSeedUniformRandomNumberStream__Next` (`0x004de8d0`) call in the round, weapon, fire-control, AI, crosshair
 and auto-aim paths above loads `ecx` from `0x008a9d9c`, the single gameplay
 generator. Player and enemy rounds use the same code and stream.
-`ProjectileBurst__SpawnFromCurrentPreset` (`0x005069f0`) loops over
+`CWeapon__SpawnRound` (`0x005069f0`) loops over
 `CWeaponVolleySize` (`+0x48`) rounds per burst event and, for each one:
 
 - takes two draws (`0x00506e0a`, `0x00506e3e`), whatever the inaccuracy, scaling

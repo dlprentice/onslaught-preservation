@@ -85,9 +85,9 @@ reuse.
 
 ## Callees relied on / callers
 
-- The exact static body directly reaches `CConsole__Printf @ 0x00441740`, the
+- The exact static body directly reaches `CDebugLog__AddMessage @ 0x00441740`, the
   floor helper at `0x0055dfe7`, `CScheduledEvent__Set @ 0x004de1f0`,
-  `CFlexArray__InsertAt @ 0x00424260`,
+  `GenericOPtrSet__insert_at @ 0x00424260`,
   `CGenericActiveReader__SetReader @ 0x00401000`, and the ring-list append
   helper at `0x004e5b20`.
 - Selected path A is called at `0x0040477a` from

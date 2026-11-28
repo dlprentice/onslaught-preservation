@@ -22,13 +22,13 @@ Source File: `Monitor.h` is absent from the pinned source snapshot; `activereade
 ## What the body does
 
 - **Null set:** if `[this+4] == 0`, allocate `0x18` bytes through `CDXMemoryManager__Alloc` (`0x005490e0`;
-  manager `0x009c3df0`, source-path string `Monitor.h` at `0x00622b80`, line 94), call `CSPtrSet__Init` at
+  manager `0x009c3df0`, source-path string `Monitor.h` at `0x00622b80`, line 94), call `GenericSPtrSet__ctor` at
   `0x0040108a`, and store the new set at `[this+4]` (`0x00401093`).
 - **Common path:** load the argument (`0x0040109f`) and `[this+4]` (`0x004010a3`) and call
-  `CSPtrSet__AddToHead` (`0x004010a7`), which stores the argument as the new wrapper's payload and links
+  `GenericSPtrSet__Add` (`0x004010a7`), which stores the argument as the new wrapper's payload and links
   the wrapper as the set's head.
 - **Allocation failure:** `0x00401091 XOR ESI,ESI` reaches the same store and insertion with a null set;
-  what `AddToHead` then does is not established.
+  what `GenericSPtrSet__Add` then does is not established.
 
 The body writes no global directly. The pinned source's `CGenericActiveReader` removes its previous
 deletion event and adds one to the new monitor, and `ToReadDied()` nulls the pointer; with `Monitor.h` and
@@ -36,8 +36,8 @@ the event-delivery code absent, that is analogy, not proof for this retail funct
 
 ## Callees and callers
 
-- Callees: `CDXMemoryManager__Alloc` (`0x005490e0`) on the null path, `CSPtrSet__Init` (`0x004e5840`) after
-  a successful allocation, and `CSPtrSet__AddToHead` (`0x004e5a80`) on the common path.
+- Callees: `CDXMemoryManager__Alloc` (`0x005490e0`) on the null path, `GenericSPtrSet__ctor` (`0x004e5840`) after
+  a successful allocation, and `GenericSPtrSet__Add` (`0x004e5a80`) on the common path.
 - Direct callers in the whole image: `CGenericActiveReader__SetReader` at `0x0040102a`,
   `CThing3rdPersonCamera__ctor` at `0x00418f39`, and `CScriptEventNB__RegisterEventListener` at
   `0x00538a85`. Indirect or inlined equivalents are not covered.
@@ -66,7 +66,7 @@ Both coverage products contain exactly the same target ranges:
 `[0x00401040,0x00401091)` and `[0x00401093,0x004010be)`, 81 + 43 = 124
 executed bytes. Against the exact disassembly, that establishes execution in
 each recording where the entry null check reaches the allocation body,
-allocation returns non-null, `CSPtrSet__Init` executes, and the jump at
+allocation returns non-null, `GenericSPtrSet__ctor` executes, and the jump at
 `0x0040108f` skips the failure XOR. It separately establishes execution of the
 common insertion/return bytes. Byte-union coverage does not prove those bytes
 belong to the same invocation. The only two body bytes not observed are
@@ -81,8 +81,8 @@ invocation also occurred in either recording.
 
 The retained call-context catalog reports 92 call-context products in `<maintainer evidence>/…` (archived research record, not published).
 An exact target-row search for `entry_va:"0x401040"` finds zero; exact searches
-also find no target row for `CMonitor__DeleteDeletionEvent @ 0x0042d9b0` or
-`CSPtrSet__AddToHead @ 0x004e5a80`.
+also find no target row for `CMonitor__RemoveDeletionEvent @ 0x0042d9b0` or
+`GenericSPtrSet__Add @ 0x004e5a80`.
 
 Two call-context slices target `CGenericActiveReader__SetReader @ 0x00401000` and
 provide a useful can-fail control:
@@ -102,7 +102,7 @@ provide a useful can-fail control:
 Those are two independent null-rebind envelopes. The static SetReader body
 therefore skips its `AddDeletionEvent` call. The captures do not read the old
 monitor/set or prove a successful removal, so they are a can-fail control for
-registration only—not the DeleteDeletionEvent removal readback, which is still open.
+registration only—not the `RemoveDeletionEvent` removal readback, which is still open.
 
 ## Open questions
 
@@ -113,4 +113,4 @@ registration only—not the DeleteDeletionEvent removal readback, which is still
 - Cheapest falsifier: an offline replay of either recording that snapshots `ECX`, `[ESP+4]` and
   `[ECX+4]` at entry and the set head, count and payload after the store, after the insertion and at
   return, for both the lazy and the already-initialised branch, plus the same fields around
-  `CMonitor__DeleteDeletionEvent` (`0x0042d9b0`) as a removal control.
+  `CMonitor__RemoveDeletionEvent` (`0x0042d9b0`) as a removal control.

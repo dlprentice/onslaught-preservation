@@ -186,7 +186,7 @@ This trips up testing if you only patch a `.bes` save:
 - `CCareer::Load(source, flag)` at `0x00421200`:
   - Low flag byte zero (boot path for `defaultoptions.bea`): copies options entries (`0x24BE`) into the in-memory options table and calls `OptionsTail_Read`, which calls `ApplyControlPreset` after reading the tail scheme.
   - Low flag byte nonzero (career save load): **skips** options entries and the tail snapshot.
-- The frontend load path `CFEPLoadGame__DoLoad` at `0x00461e20` calls `CCareer::Load(..., flag=1)` and may forward the original save buffer to `CFEPOptions__WriteDefaultOptionsFile(source, size)` when the post-page-call low byte at `0082b5b0` is zero.
+- The frontend load path `CFEPLoadGame__StartLoad` at `0x00461e20` calls `CCareer::Load(..., flag=1)` and may forward the original save buffer to `CFEPOptions__WriteDefaultOptionsFile(source, size)` when the post-page-call low byte at `0082b5b0` is zero.
   - Result: a patched `.bes` can update `defaultoptions.bea` for the **next boot**, but keybind changes generally won’t take effect until restart.
 
 The independently executed [menu-to-startup handoff](save-options-startup-compatibility.md#original-menu-load-and-next-startup-composition)
@@ -298,5 +298,5 @@ The remap pipeline uses these globals:
 
 ## Notes
 
-- Mapping `entry_id` to “semantic actions” is confirmed from the retail UI code path (the Key Functions rows above name both functions, and the dispatch table above is the observed mapping in the specimen named in the header): `CControllerDefinition__RenderBindingsList` (`0x00455010`) assigns `action_code = rowIndex + 0x37` and renders labels via `Localization__GetStringById(action_code)`, and `ForEachFixedKey` (`0x00453f50`) maps that `action_code` to the persisted `entry_id` values shown above.
+- Mapping `entry_id` to “semantic actions” is confirmed from the retail UI code path (the Key Functions rows above name both functions, and the dispatch table above is the observed mapping in the specimen named in the header): `CControllerDefinition__RenderBindingsList` (`0x00455010`) assigns `action_code = rowIndex + 0x37` and renders labels via `Localization_GetStringById(action_code)` (`0x00524830`), and `ForEachFixedKey` (`0x00453f50`) maps that `action_code` to the persisted `entry_id` values shown above.
 - `RemapKeyTrap` (`0x00456190`, formerly `Controls__RemapCaptureKeySink`) is installed as a key-sink callback by `CControllerDefinition__BeginRemapCapture`.

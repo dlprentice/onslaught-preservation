@@ -44,7 +44,7 @@ With invalid floating-point exceptions masked:
    result to a signed qword with FISTP, use the low byte, and subtract it from
    byte `D`. There is no clamp above one. The source spells `floorf`; the
    emitted binary64 call is a lowering difference, not proof of source drift.
-4. Form a two-byte string and call `Text__AsciiToWideScratch` at `0x004f7bf0`.
+4. Form a two-byte string and call `ToWCHAR` at `0x004f7bf0` (earlier `Text__AsciiToWideScratch`).
    Return its first word through AX. This helper advances a four-slot scratch
    ring and writes the widened string: the operation is not globally pure.
    It does not directly write career/save records.

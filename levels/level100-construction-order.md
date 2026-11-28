@@ -58,7 +58,7 @@ the other owners come from the tables below.
 
 ## Shared-stream consumers
 
-`Random__NextLCGAbs` (`0x004de8d0`) has 154 direct call sites in 77 functions. Each
+`CSeedUniformRandomNumberStream__Next` (`0x004de8d0`, earlier `Random__NextLCGAbs`) has 154 direct call sites in 77 functions. Each
 call site's generator object was classified from the last load of `ecx` before the
 call. The gameplay stream is `GAME.mRandomStream`, the pointer at `0x008a9d9c`,
 which is `CGame+0x304` of the global `CGame` at `0x008a9a98`. `InitRestartLoop`

@@ -8,7 +8,7 @@
     "schemaPurpose": "static independent-interpreter planning, not runtime proof"
   },
   "opcodeFactory": {
-    "function": "0x0052d3d0 CAsmInstruction__SpawnFromOpcode",
+    "function": "0x0052d3d0 CAsmInstruction__Spawn",
     "serializedOpcodeRange": "0x00..0x1a",
     "declaredOpcodeCases": 27,
     "instructionAllocationBytes": 12,
@@ -24,7 +24,7 @@
       "opcode": 0,
       "label": "NOOP_0",
       "vtable": "0x005e4d40",
-      "executor": "SharedVFunc__NoOp_Ret0C",
+      "executor": "CControllerDefinition__ReceiveButtonAction",
       "executorAddress": "0x00453ac0",
       "status": "observed-shared-noop"
     },
@@ -32,7 +32,7 @@
       "opcode": 1,
       "label": "PLUS",
       "vtable": "0x005e4d30",
-      "executor": "CInstructionOP_PLUS__VFunc_00_0052e180",
+      "executor": "CInstructionOP_PLUS__Execute",
       "executorAddress": "0x0052e180",
       "datatypeSlot": "+0x04",
       "stackEffect": "pop2-dispatch-push1"
@@ -41,7 +41,7 @@
       "opcode": 2,
       "label": "MINUS",
       "vtable": "0x005e4d20",
-      "executor": "CInstructionOP_MINUS__VFunc_00_0052e1d0",
+      "executor": "CInstructionOP_MINUS__Execute",
       "executorAddress": "0x0052e1d0",
       "datatypeSlot": "+0x08",
       "stackEffect": "pop2-dispatch-push1"
@@ -50,7 +50,7 @@
       "opcode": 3,
       "label": "MULTIPLY",
       "vtable": "0x005e4d10",
-      "executor": "CInstructionOP_MULTIPLY__VFunc_00_0052e220",
+      "executor": "CInstructionOP_MULTIPLY__Execute",
       "executorAddress": "0x0052e220",
       "datatypeSlot": "+0x0c",
       "stackEffect": "pop2-dispatch-push1"
@@ -59,7 +59,7 @@
       "opcode": 4,
       "label": "DIVIDE",
       "vtable": "0x005e4d00",
-      "executor": "CInstructionOP_DIVIDE__VFunc_00_0052e270",
+      "executor": "CInstructionOP_DIVIDE__Execute",
       "executorAddress": "0x0052e270",
       "datatypeSlot": "+0x10",
       "stackEffect": "pop2-dispatch-push1"
@@ -68,7 +68,7 @@
       "opcode": 5,
       "label": "PUSH",
       "vtable": "0x005e4cf0",
-      "executor": "CInstructionOP_PUSH__VFunc_00_0052e2c0",
+      "executor": "CInstructionOP_PUSH__Execute",
       "executorAddress": "0x0052e2c0",
       "stackEffect": "push attribute datatype"
     },
@@ -76,7 +76,7 @@
       "opcode": 6,
       "label": "POP",
       "vtable": "0x005e4ce0",
-      "executor": "CInstructionOP_POP__VFunc_0_0052e2f0",
+      "executor": "CInstructionOP_POP__Execute",
       "executorAddress": "0x0052e2f0",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -84,7 +84,7 @@
       "opcode": 7,
       "label": "OR",
       "vtable": "0x005e4cd0",
-      "executor": "CInstructionOP_OR__ExecuteOr",
+      "executor": "CInstructionOP_OR__Execute",
       "executorAddress": "0x0052e4d0",
       "stackEffect": "pop2-bool-or-push1"
     },
@@ -92,7 +92,7 @@
       "opcode": 8,
       "label": "AND",
       "vtable": "0x005e4cc0",
-      "executor": "CInstructionOP_AND__ExecuteAnd",
+      "executor": "CInstructionOP_AND__Execute",
       "executorAddress": "0x0052e580",
       "stackEffect": "pop2-bool-and-push1"
     },
@@ -100,7 +100,7 @@
       "opcode": 9,
       "label": "GREATER_THAN",
       "vtable": "0x005e4cb0",
-      "executor": "CInstructionOP_GREAT_THAN__ExecuteGreaterThan",
+      "executor": "CInstructionOP_GREAT_THAN__Execute",
       "executorAddress": "0x0052e630",
       "datatypeSlot": "+0x24",
       "stackEffect": "pop2-compare-push-bool"
@@ -109,7 +109,7 @@
       "opcode": 10,
       "label": "LESS_THAN",
       "vtable": "0x005e4ca0",
-      "executor": "CInstructionOP_LESS_THAN__ExecuteLessThan",
+      "executor": "CInstructionOP_LESS_THAN__Execute",
       "executorAddress": "0x0052e6d0",
       "datatypeSlot": "+0x20",
       "stackEffect": "pop2-compare-push-bool"
@@ -118,7 +118,7 @@
       "opcode": 11,
       "label": "GREATER_OR_EQUAL",
       "vtable": "0x005e4c90",
-      "executor": "CInstructionOP_GREAT_EQ_THAN__ExecuteGreaterOrEqual",
+      "executor": "CInstructionOP_GREAT_EQ_THAN__Execute",
       "executorAddress": "0x0052e770",
       "datatypeSlot": "+0x2c",
       "stackEffect": "pop2-compare-push-bool"
@@ -127,7 +127,7 @@
       "opcode": 12,
       "label": "LESS_OR_EQUAL",
       "vtable": "0x005e4c80",
-      "executor": "CInstructionOP_LESS_EQ_THAN__ExecuteLessOrEqual",
+      "executor": "CInstructionOP_LESS_EQ_THAN__Execute",
       "executorAddress": "0x0052e810",
       "datatypeSlot": "+0x28",
       "stackEffect": "pop2-compare-push-bool"
@@ -136,7 +136,7 @@
       "opcode": 13,
       "label": "NOOP_0D",
       "vtable": "0x005e4c70",
-      "executor": "SharedVFunc__NoOp_Ret0C",
+      "executor": "CControllerDefinition__ReceiveButtonAction",
       "executorAddress": "0x00453ac0",
       "status": "observed-shared-noop"
     },
@@ -144,7 +144,7 @@
       "opcode": 14,
       "label": "REMOVE_TOP",
       "vtable": "0x005e4c60",
-      "executor": "CInstructionOP_REMOVE_TOP__VFunc_0_0052e320",
+      "executor": "CInstructionOP_REMOVE_TOP__Execute",
       "executorAddress": "0x0052e320",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -152,7 +152,7 @@
       "opcode": 15,
       "label": "CMP",
       "vtable": "0x005e4c50",
-      "executor": "CInstructionOP_CMP__VFunc_00_0052e330",
+      "executor": "CInstructionOP_CMP__Execute",
       "executorAddress": "0x0052e330",
       "datatypeSlot": "+0x18",
       "stackEffect": "peek2-set-script_state+0x218"
@@ -161,7 +161,7 @@
       "opcode": 16,
       "label": "COMPARE_EQUAL",
       "vtable": "0x005e4c40",
-      "executor": "CInstructionOP_CMPB__ExecuteCompareEqual",
+      "executor": "CInstructionOP_CMPB__Execute",
       "executorAddress": "0x0052e380",
       "datatypeSlot": "+0x18",
       "stackEffect": "pop2-compare-push-bool"
@@ -170,7 +170,7 @@
       "opcode": 17,
       "label": "COMPARE_NOT_EQUAL",
       "vtable": "0x005e4c30",
-      "executor": "CInstructionOP_CMPNEB__ExecuteCompareNotEqual",
+      "executor": "CInstructionOP_CMPNEB__Execute",
       "executorAddress": "0x0052e8b0",
       "datatypeSlot": "+0x1c",
       "stackEffect": "pop2-compare-push-bool"
@@ -179,7 +179,7 @@
       "opcode": 18,
       "label": "JMPNE",
       "vtable": "0x005e4c20",
-      "executor": "CInstructionOP_JMPNE__VFunc_0_0052e990",
+      "executor": "CInstructionOP_JMPNE__Execute",
       "executorAddress": "0x0052e990",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -187,7 +187,7 @@
       "opcode": 19,
       "label": "JMPFALSE",
       "vtable": "0x005e4c10",
-      "executor": "CInstructionOP_JMPFALSE__VFunc_00_0052e950",
+      "executor": "CInstructionOP_JMPFALSE__Execute",
       "executorAddress": "0x0052e950",
       "stackEffect": "pop1-branch-if-false"
     },
@@ -195,7 +195,7 @@
       "opcode": 20,
       "label": "JMP",
       "vtable": "0x005e4c00",
-      "executor": "CInstructionOP_JMP__VFunc_0_0052e9b0",
+      "executor": "CInstructionOP_JMP__Execute",
       "executorAddress": "0x0052e9b0",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -203,7 +203,7 @@
       "opcode": 21,
       "label": "GETTOP",
       "vtable": "0x005e4bf0",
-      "executor": "CInstructionOP_GETTOP__VFunc_0_0052e9c0",
+      "executor": "CInstructionOP_GETTOP__Execute",
       "executorAddress": "0x0052e9c0",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -211,7 +211,7 @@
       "opcode": 22,
       "label": "POINTER",
       "vtable": "0x005e4be0",
-      "executor": "CInstructionOP_POINTER__VFunc_0_0052ea10",
+      "executor": "CInstructionOP_POINTER__Execute",
       "executorAddress": "0x0052ea10",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -219,7 +219,7 @@
       "opcode": 23,
       "label": "POP_OR_STOP",
       "vtable": "0x005e4bd0",
-      "executor": "CInstructionOP_RETURN__ExecutePop",
+      "executor": "CInstructionOP_RETURN__Execute",
       "executorAddress": "0x0052e0f0",
       "stackEffect": "pop1-set-ip/status; VM loop also treats opcode 0x17 as stop candidate"
     },
@@ -227,7 +227,7 @@
       "opcode": 24,
       "label": "CALL",
       "vtable": "0x005e4bc0",
-      "executor": "CInstructionOP_CALL__ExecuteCall",
+      "executor": "CInstructionOP_CALL__Execute",
       "executorAddress": "0x0052ea40",
       "stackEffect": "pop arguments-dispatch-descriptor-push result"
     },
@@ -235,7 +235,7 @@
       "opcode": 25,
       "label": "CALLLOCAL",
       "vtable": "0x005e4bb0",
-      "executor": "CInstructionOP_CALLLOCAL__VFunc_0_0052ec40",
+      "executor": "CInstructionOP_CALLLOCAL__Execute",
       "executorAddress": "0x0052ec40",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     },
@@ -243,13 +243,13 @@
       "opcode": 26,
       "label": "PUSHPC",
       "vtable": "0x005e4ba0",
-      "executor": "CInstructionOP_PUSHPC__VFunc_0_0052e0a0",
+      "executor": "CInstructionOP_PUSHPC__Execute",
       "executorAddress": "0x0052e0a0",
       "status": "strict-rtti-class-and-slot0-observed-runtime-effect-open"
     }
   ],
   "datatypeFactory": {
-    "function": "0x0052ec60 CDataType__CreateFromType",
+    "function": "0x0052ec60 CDataType__Create",
     "serializedTypeRange": "1..6",
     "declaredTypeCases": 6,
     "unknownTypeBehavior": "prints fatal unknown-data-type diagnostic and returns null"
@@ -328,7 +328,7 @@
     }
   ],
   "vmRunLoop": {
-    "function": "0x00539b00 CScriptObjectCode__Run",
+    "function": "0x00539b00 CVM__Run",
     "dispatchShape": "instruction vtable slot 0 called with runtime_state, runtime_state+0x0c data stack, and script_object_code+0x58 context argument",
     "opcodeGetterShape": "instruction vtable slot +0x08 returns opcode for loop stop checks",
     "stopOpcode": "0x17 when call-depth at runtime_state+0x224 is <= 0",

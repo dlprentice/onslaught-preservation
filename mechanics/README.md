@@ -37,7 +37,7 @@ This area keeps accepted measurements and source/static context about how the ga
 - [Destroyable segments: damage, thresholds and the core cascade](destroyable-segments-damage-and-thresholds.md)
 - [Unit and Battle Engine damage and contact](unit-damage-and-contact.md): the order of damage, repair, shields and invulnerability for the Battle Engine and every other unit, contact admission and unit events
 - [Unit destruction: the death sequence](unit-destruction.md)
-- [`CWorldPhysicsManager::CreateExplosion` caller family](cexplosion-factory-callers.md)
+- [`UPhysicsManager::SpawnExplosion` caller family](cexplosion-factory-callers.md)
 - [`CRound::Hit`, configured explosion creation and `CExplosion::Hit`](cround-hit-damage-path.md)
 - [`CController` shared mapping and dispatch](controller-shared-semantics.md)
 

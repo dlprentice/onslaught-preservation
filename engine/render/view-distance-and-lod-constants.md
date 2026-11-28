@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned OID__CreateObject to SpawnThing per onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -16,7 +16,7 @@ where the file exists in the snapshot.
 `mFarZ` — **which the render path never reads**. The actual world far clip is a
 local `float howfar = 700;` in `DXEngine.cpp:649` and again at `:788`, and the
 retail binary agrees: `CDXEngine__Render` calls
-`CDXEngine__SetProjectionMatrix` with a far plane of 700.0.
+`CRenderInfo__SetProjection` (`0x00550b10`) with a far plane of 700.0.
 
 **This corrects an earlier finding** that the Godot client's `Far = 700f` (in [`FirstFlightWorldView.cs`](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/OnslaughtRebuild.Godot/FirstFlightWorldView.cs) of onslaught-godot) was "2.73x the
 reference and larger than the whole map". 700 *is* retail's value. The client is
@@ -61,7 +61,7 @@ mesh-to-imposter swap distance from `defaultoptions.bea` offset `0x26CA`.
 
 ## Terrain LOD thresholds — already mirrored correctly
 
-`CDXLandscape__UpdateLOD` constants, resolved from the binary:
+`CDXLandscape__CalcLODs` (`0x00546b40`) constants, resolved from the binary:
 
 | value | role |
 | ---: | --- |
@@ -118,9 +118,9 @@ version 50 the tail is exactly: **11 dwords, then 3 x (4-byte plane version +
 versions 45-47.
 
 The three 8,192-byte 256x256 bitmaps are **occupancy / pathfinding bitplanes**,
-not imagery. `CWorld__InitLODLists` allocates three of them with slope thresholds
-**35.0 / 45.0 / 60.0**; `CWorld__InitOccupancyBitplanes` stores
-`max_slope_degrees * 0.01745329` (degrees to radians) at `bitplane_base + 0x2000`.
+not imagery. `CWorld__InitOccupancy` (`0x0050d580`) allocates three `COccupancyGrid`
+objects with slope thresholds **35.0 / 45.0 / 60.0**; `COccupancyGrid__ctor` (`0x004bc260`)
+stores `max_slope_degrees * 0.01745329` (degrees to radians) at `bitplane_base + 0x2000`.
 
 The class is **`CWorld`**, proven by the retail alloc debug string
 naming `world.cpp`. There is no `CBaseWorld` or `CRealWorld` anywhere in
@@ -129,7 +129,7 @@ the pinned reference source (`references/Onslaught`).
 Of the 11 leading dwords, **six are written and never read** (`0x008a9b84`, `88`,
 `9c`, `a0`, `a4`, `a8`), the first three are read and discarded on the retail path,
 and only `0x008a9bb0` has a consumer — a message-display duration read by
-`CMessageBox__TryAdvanceQueuedMessage`.
+`CMessageBox__TryAdvance` (`0x004b7b80`).
 
 That accounts for ten of the eleven leading dwords. The eleventh is not placed in this note: its reads and writes are not recorded here, and the listed globals are not tied to file positions, so they do not show which dword it is. Open question: a static read of `CWorld__LoadWorld`'s handling of each leading dword settles which one is unplaced.
 

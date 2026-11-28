@@ -264,10 +264,10 @@ name, and a name with no segment logs a fatal-error message and changes nothing.
 
 "Earlier notes" below means the Toolkit's former frozen per-function notes (removed 2026-11-11).
 
-- The existing [static contract](destroyable-segments-static-contract.md) names several of these functions with older
-  working names. The correspondence, so that readers can join the two: the controller dispatch row is `Damage`; the
+- Earlier versions of the [static contract](destroyable-segments-static-contract.md) named several of these functions with older
+  working names (now aligned to `onslaught-decomp`): the controller dispatch row is `Damage`; the
   core-child state gate is `AreChildrenDestroyed`; the base, core and swap slot-3 rows are the three `Damage` methods; the
-  bulk refresh is `SetAllSegmentsVulnerable`, and the flag it writes is the *vulnerable* flag (it is called an active
+  bulk refresh is `SetAllSegmentsVulnerable`, and the flag it writes is the *vulnerable* flag (called an active
   flag in the earlier notes).
 - The earlier notes on the active sum describe its contribution as the segment's *remaining* life. The retail body reads
   the *maximum* health field for that contribution, and the current-health field only for the not-zero test (one read repeated for this page on the pristine specimen: the two sum bodies were read for which health field they

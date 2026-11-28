@@ -1,7 +1,7 @@
 # DataType.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (aligned OID__AllocObject to CDXMemoryManager__Alloc per onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (aligned datatype, destructor, opcode-spawn and allocator names and 0x0064cc58 string to onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
 Summary: the mission-script datatype classes (int, float, bool, string, position, thing pointer): factory,
 vtables, operator slots, layouts and the GETTOP reassign rule.
 Evidence: MEASURED — static reads of the pristine specimen's vtables, slot targets, debug strings and the factory's type-id mapping. Exact source identity, runtime MissionScript behaviour, layouts beyond the observed fields and rebuild parity are not established, as each section states.
@@ -29,9 +29,9 @@ when `[symbol+8]` is already live. Slot `+0x14` is the sixth vtable dword.
 | `0x005e4af8` | CInt | `0x0052d2a0` | `CIntDataType__Assign` | reads rhs through slot `+0x30`, stores EAX at `this+4` |
 | `0x005e4ea4` | CFloat | `0x0052f170` | `CFloatDataType__Assign` | reads rhs through slot `+0x34`, stores the float at `this+4` |
 | `0x005e4d50` | CBool | `0x0052e460` | `CBoolDataType__Assign` | reads rhs through slot `+0x3c`, stores AL at `this+4` |
-| `0x005e4df8` | CThingPtr | `0x0052f430` | `CThingPtrDataType__Print` | reads rhs through slot `+0x40`, then sets the reader at `this+4` — Print is the table label |
-| `0x005e4da4` | CPosition | `0x0052f5d0` | `CPositionDataType__VFunc_5_0052f5d0` | reads rhs through slot `+0x44`, then copies four dwords onto `this+4..+0x10` |
-| `0x005e4e4c` | CString | `0x004014c0` | `SharedVFunc__NoOpOneArg_004014c0` | `ret 4` — a live string is **not** rewritten by GETTOP |
+| `0x005e4df8` | CThingPtr | `0x0052f430` | `CThingPtrDataType__Assign` | reads rhs through slot `+0x40`, then sets the reader at `this+4` (earlier notes labelled it `CThingPtrDataType__Print`) |
+| `0x005e4da4` | CPosition | `0x0052f5d0` | `CPositionDataType__Assign` | reads rhs through slot `+0x44`, then copies four dwords onto `this+4..+0x10` (earlier `CPositionDataType__VFunc_5_0052f5d0`) |
+| `0x005e4e4c` | CString | `0x004014c0` | `CThing__SampleFinishedPlaying` | COMDAT-folded `ret 4` no-op (earlier `SharedVFunc__NoOpOneArg_004014c0`) — a live string is **not** rewritten by GETTOP |
 
 First write of a null `symbol+8` still clones through virtual slot `+0x48` (CString
 clone is `0x0052f2c0`). POP still deletes and replaces. Only the GETTOP
@@ -41,16 +41,17 @@ clone is `0x0052f2c0`). POP still deletes and replaces. Only the GETTOP
 
 ## Name corrections — 2026-07-28
 
-Superseded in place against the 2026-07-27 function-name table. The evidence
-grade, and the limits of what a corrected name does and does not establish, are
-stated once at the area index (in the decompilation notes, not yet published).
-Old cell text is quoted below rather than deleted, so a reader who remembers the
-withdrawn label can tell it was corrected and not lost.
+Superseded in place against the 2026-07-27 function-name table, then aligned to
+`onslaught-decomp`. The evidence grade, and the limits of what a corrected name
+does and does not establish, are stated once at the area index (in the
+decompilation notes, not yet published). Old cell text is quoted below rather
+than deleted, so a reader who remembers the withdrawn label can tell it was
+corrected and not lost.
 
 | Address | Superseded label | Current name | Correction |
 | --- | --- | --- | --- |
-| `0x0052ea40` | `CAsmInstruction__ExecuteCall` | `CInstructionOP_CALL__ExecuteCall` | class prefix moved; suffix unchanged |
-| `0x0052f430` | `CStringDataType__Print` | `CThingPtrDataType__Print` | class prefix moved; suffix unchanged. **2026-08-18 body:** the Print suffix is the table label; the body is assign via `CGenericActiveReader__SetReader` on `this+4` |
+| `0x0052ea40` | `CAsmInstruction__ExecuteCall` | `CInstructionOP_CALL__Execute` | class prefix moved in the 2026-07-28 table (then `CInstructionOP_CALL__ExecuteCall`); suffix aligned to `onslaught-decomp` |
+| `0x0052f430` | `CStringDataType__Print` | `CThingPtrDataType__Assign` | class prefix moved in the 2026-07-28 table (then `CThingPtrDataType__Print`); suffix corrected to `Assign` matching the 2026-08-18 body (assign via `CGenericActiveReader__SetReader` on `this+4`) |
 
 ---
 
@@ -60,7 +61,7 @@ Debug strings in the retail binary name `DataType.cpp`. The classes below form t
 
 The retained `missionscript-vm-datatype-opcode-schema.v1.json` accounts for the
 six serialized datatype ids `1..6` (int, float, string, bool, thing pointer, and
-position) created by `0x0052ec60 CDataType__CreateFromType`. Runtime datatype
+position) created by `0x0052ec60 CDataType__Create`. Runtime datatype
 behavior and exact layouts remain separate proof.
 
 ## String, thing-pointer and position slots
@@ -72,25 +73,25 @@ The `CStringDataType` and `CThingPtrDataType` tails, the shared `CDataType` scal
 | --- | --- | --- |
 | `0x0052f2c0` | `CStringDataType__Clone` | Allocates an 8-byte CString object, installs vtable `0x005e4e4c`, allocates/copies a heap string from `this+0x04`, and null-terminates the clone buffer. |
 | `0x0052f360` | `CStringDataType__Equals` | Reads rhs through datatype vtable slot `+0x38` and compares the returned string against `this+0x04`. |
-| `0x0052f430` | `CThingPtrDataType__Print` | Table name is Print. Body is assign: reads the thing from rhs through slot `+0x40` and passes it to `CGenericActiveReader__SetReader` for the reader at `this+4`. Independently re-read 2026-08-18. |
-| `0x0052f470` | `CThingPtrDataType__Clone` | Allocates an 8-byte thing-pointer datatype, copies `this+0x04`, registers the clone field with `CSPtrSet__AddToHead` when needed, and installs vtable `0x005e4df8`. |
-| `0x0052f550` | `CThingPtrDataType__ScalarDeletingDestructor` | Calls `CThingPtrDataType__Destructor` and frees `this` when `flags&1` is set. |
-| `0x0052f570` | `CThingPtrDataType__Destructor` | Removes `this+0x04` from the pointed object's `CSPtrSet` when present and restores base vtable pointer `0x005e4b4c`. |
-| `0x0052f670` | `CDataType__ScalarDeletingDestructor` | Shared CDataType scalar-deleting destructor wrapper reused by CInt/CFloat/CBool/CPosition vtable heads; calls `CDataType__Destructor` and frees `this` when `flags&1` is set. |
-| `0x0052f690` | `CStringDataType__InitFromString` | Installs CString vtable `0x005e4e4c`, allocates/copies `source_text`, null-terminates it, and returns `this`. |
-| `0x0052f720` | `CStringDataType__ScalarDeletingDestructor` | Calls `CStringDataType__Destructor` and frees `this` when `flags&1` is set. |
-| `0x0052f740` | `CStringDataType__Destructor` | Frees the string buffer at `this+0x04` and restores base vtable pointer `0x005e4b4c`. |
-| `0x0052f790` | `CStringDataType__ReadFromBuffer` | Reads a 4-byte length from the bytecode buffer, allocates `length+1`, reads string bytes, and appends a null terminator. |
-| `0x0052f8a0` | `CPositionDataType__SubtractPosition` | Reads rhs through datatype vtable slot `+0x44`, allocates a 0x14-byte CPosition object, installs vtable `0x005e4da4`, and stores observed x/y/z differences. |
-| `0x0052f920` | `CPositionDataType__ScaleByFloat` | Reads rhs float through datatype vtable slot `+0x34`, allocates a 0x14-byte CPosition object, installs vtable `0x005e4da4`, and stores observed x/y/z scaled values. |
+| `0x0052f430` | `CThingPtrDataType__Assign` | Reads the thing from rhs through slot `+0x40` and passes it to `CGenericActiveReader__SetReader` for the reader at `this+4` (earlier notes labelled it `CThingPtrDataType__Print`). Independently re-read 2026-08-18. |
+| `0x0052f470` | `CThingPtrDataType__Clone` | Allocates an 8-byte thing-pointer datatype, copies `this+0x04`, registers the clone field with `GenericSPtrSet__Add` when needed, and installs vtable `0x005e4df8`. |
+| `0x0052f550` | `CThingPtrDataType__scalar_deleting_dtor` | Calls `CThingPtrDataType__dtor` and frees `this` when `flags&1` is set. |
+| `0x0052f570` | `CThingPtrDataType__dtor` | Removes `this+0x04` from the pointed object's `CSPtrSet` when present and restores base vtable pointer `0x005e4b4c`. |
+| `0x0052f670` | `CPositionDataType__scalar_deleting_dtor` | COMDAT-folded scalar-deleting destructor wrapper reused by CInt/CFloat/CBool/CPosition vtable heads; calls `CPositionDataType__dtor` (`0x0052d390`) and frees `this` when `flags&1` is set. |
+| `0x0052f690` | `CStringDataType__ctor` | String constructor from C string (earlier `CStringDataType__InitFromString`); installs CString vtable `0x005e4e4c`, allocates/copies `source_text`, null-terminates it, and returns `this`. |
+| `0x0052f720` | `CStringDataType__scalar_deleting_dtor` | Calls `CStringDataType__dtor` and frees `this` when `flags&1` is set. |
+| `0x0052f740` | `CStringDataType__dtor` | Frees the string buffer at `this+0x04` and restores base vtable pointer `0x005e4b4c`. |
+| `0x0052f790` | `CStringDataType__ctor` | Stream constructor from `CDXMemBuffer` (earlier `CStringDataType__ReadFromBuffer`); reads a 4-byte length from the bytecode buffer, allocates `length+1`, reads string bytes, and appends a null terminator. |
+| `0x0052f8a0` | `CPositionDataType__Subtract` | Reads rhs through datatype vtable slot `+0x44`, allocates a 0x14-byte CPosition object, installs vtable `0x005e4da4`, and stores observed x/y/z differences. |
+| `0x0052f920` | `CPositionDataType__Multiply` | Reads rhs float through datatype vtable slot `+0x34`, allocates a 0x14-byte CPosition object, installs vtable `0x005e4da4`, and stores observed x/y/z scaled values. |
 
 ## Factory and float slots
 
-`CDataType__CreateFromType` and the adjacent `CFloatDataType` arithmetic, comparison and assignment slots. This is static retail-binary evidence only; exact source identity, runtime MissionScript behavior, concrete layouts beyond observed fields, exact type enum names, and rebuild parity remain unproven.
+`CDataType__Create` and the adjacent `CFloatDataType` arithmetic, comparison and assignment slots. This is static retail-binary evidence only; exact source identity, runtime MissionScript behavior, concrete layouts beyond observed fields, exact type enum names, and rebuild parity remain unproven.
 
 | Address | Function | Evidence |
 | --- | --- | --- |
-| `0x0052ec60` | `CDataType__CreateFromType` | Factory called from `CScriptObjectCode__ReadSymbolTable`; switches serialized `type_id` 1..6, installs observed datatype vtables, and reads initial payload bytes from `bytecode_reader`. Type 2 installs `CFloatDataType` vtable `0x005e4ea4`; type 4 installs the observed `CBoolDataType` vtable region `0x005e4d50`. |
+| `0x0052ec60` | `CDataType__Create` | Factory called from `CSymbolTable__ctor` (`0x00539770`, inlining `CSymbol::CSymbol`); switches serialized `type_id` 1..6, installs observed datatype vtables, and reads initial payload bytes from `bytecode_reader`. Type 2 installs `CFloatDataType` vtable `0x005e4ea4`; type 4 installs the observed `CBoolDataType` vtable region `0x005e4d50`. |
 | `0x0052ef50` | `CFloatDataType__Add` | Float add slot at data pointer `0x005e4ea8`; reads rhs through datatype vtable slot `+0x34`, allocates an 8-byte `CFloatDataType`, installs vtable `0x005e4ea4`, and stores the sum. |
 | `0x0052efc0` | `CFloatDataType__Subtract` | Float subtract slot at data pointer `0x005e4eac`; reads rhs through slot `+0x34`, allocates an 8-byte `CFloatDataType`, and stores `this+0x04 - rhs`. |
 | `0x0052f030` | `CFloatDataType__Multiply` | Float multiply slot at data pointer `0x005e4eb0`; reads rhs through slot `+0x34`, allocates an 8-byte `CFloatDataType`, and stores the product. |
@@ -120,7 +121,7 @@ The `CIntDataType` arithmetic and comparison head and the base destructor. This 
 | `0x0052d2e0` | `CIntDataType__GreaterThan` | Returns `this+0x04 > rhs_value`. |
 | `0x0052d300` | `CIntDataType__LessOrEqual` | Returns `this+0x04 <= rhs_value`. |
 | `0x0052d320` | `CIntDataType__GreaterOrEqual` | Returns `this+0x04 >= rhs_value`. |
-| `0x0052d390` | `CDataType__Destructor` | Base destructor that restores the base CDataType vtable pointer. |
+| `0x0052d390` | `CPositionDataType__dtor` | COMDAT-folded base/trivial destructor that restores the base `CDataType` vtable pointer (shared across `CDataType`/CInt/CFloat/CBool/CPosition). |
 
 ## Boolean datatype slots
 
@@ -161,12 +162,12 @@ CDataType                    (base class)
 
 | Class | VTable Address | First Entry |
 |-------|----------------|-------------|
-| CIntDataType | 0x005e4af8 | CDataType__ScalarDeletingDestructor |
-| CFloatDataType | 0x005e4ea4 | CDataType__ScalarDeletingDestructor |
-| CStringDataType | 0x005e4e4c | CStringDataType__ScalarDeletingDestructor |
-| CBoolDataType / boolean result (observed vtable region) | 0x005e4d50 | CDataType__ScalarDeletingDestructor |
-| CThingPtrDataType | 0x005e4df8 | CThingPtrDataType__ScalarDeletingDestructor |
-| CPositionDataType | 0x005e4da4 | CDataType__ScalarDeletingDestructor |
+| CIntDataType | 0x005e4af8 | CPositionDataType__scalar_deleting_dtor (COMDAT-folded at `0x0052f670`) |
+| CFloatDataType | 0x005e4ea4 | CPositionDataType__scalar_deleting_dtor (COMDAT-folded at `0x0052f670`) |
+| CStringDataType | 0x005e4e4c | CStringDataType__scalar_deleting_dtor |
+| CBoolDataType / boolean result (observed vtable region) | 0x005e4d50 | CPositionDataType__scalar_deleting_dtor (COMDAT-folded at `0x0052f670`) |
+| CThingPtrDataType | 0x005e4df8 | CThingPtrDataType__scalar_deleting_dtor |
+| CPositionDataType | 0x005e4da4 | CPositionDataType__scalar_deleting_dtor |
 | CDataType (base) | 0x005e4b4c | (abstract base) |
 
 ## Functions (37 in this section)
@@ -175,9 +176,9 @@ CDataType                    (base class)
 
 | Address | Name | Purpose |
 |---------|------|---------|
-| 0x0052ec60 | CDataType__CreateFromType | Factory - creates data type from type ID (1-6 switch) |
+| 0x0052ec60 | CDataType__Create | Factory - creates data type from type ID (1-6 switch) |
 
-**Type IDs in CreateFromType:**
+**Type IDs in CDataType__Create:**
 - 1 = CIntDataType (size 8, vtable 0x005e4af8)
 - 2 = CFloatDataType (size 8, vtable `0x005e4ea4`)
 - 3 = CStringDataType (size 8, vtable 0x005e4e4c)
@@ -189,8 +190,8 @@ CDataType                    (base class)
 
 | Address | Name | Purpose |
 |---------|------|---------|
-| 0x0052d390 | CDataType__Destructor | Base destructor - sets vtable to base |
-| 0x0052f670 | CDataType__ScalarDeletingDestructor | Scalar deleting destructor wrapper |
+| 0x0052d390 | CPositionDataType__dtor | COMDAT-folded base/trivial destructor - sets vtable to base `CDataType` |
+| 0x0052f670 | CPositionDataType__scalar_deleting_dtor | COMDAT-folded scalar deleting destructor wrapper |
 
 ### CIntDataType (Integer Values)
 
@@ -230,28 +231,28 @@ CDataType                    (base class)
 |---------|------|---------|
 | 0x0052f2c0 | CStringDataType__Clone | Creates copy of string data type |
 | 0x0052f360 | CStringDataType__Equals | String comparison (strcmp) |
-| 0x0052f690 | CStringDataType__InitFromString | Initialize from C string |
-| 0x0052f720 | CStringDataType__ScalarDeletingDestructor | Scalar deleting destructor |
-| 0x0052f740 | CStringDataType__Destructor | Frees string buffer |
-| 0x0052f790 | CStringDataType__ReadFromBuffer | Read string from DXMemBuffer |
+| 0x0052f690 | CStringDataType__ctor | Initialize from C string (earlier `CStringDataType__InitFromString`) |
+| 0x0052f720 | CStringDataType__scalar_deleting_dtor | Scalar deleting destructor |
+| 0x0052f740 | CStringDataType__dtor | Frees string buffer |
+| 0x0052f790 | CStringDataType__ctor | Read string from `CDXMemBuffer` (earlier `CStringDataType__ReadFromBuffer`) |
 
 ### CPositionDataType (3D Vectors)
 
 | Address | Name | Purpose |
 |---------|------|---------|
-| 0x0052f8a0 | CPositionDataType__SubtractPosition | Returns new position (this - other) |
-| 0x0052f920 | CPositionDataType__ScaleByFloat | Returns new position (this * scalar) |
+| 0x0052f8a0 | CPositionDataType__Subtract | Returns new position (this - other) |
+| 0x0052f920 | CPositionDataType__Multiply | Returns new position (this * scalar) |
 
 ### CThingPtrDataType (Smart Pointers)
 
 | Address | Name | Purpose |
 |---------|------|---------|
-| 0x0052f430 | CThingPtrDataType__Print | Assign / rebind the thing slot at `this+4` via SetReader (Print is the table label) |
+| 0x0052f430 | CThingPtrDataType__Assign | Assign / rebind the thing slot at `this+4` via `CGenericActiveReader__SetReader` (earlier table label `CThingPtrDataType__Print`) |
 | 0x0052f470 | CThingPtrDataType__Clone | Creates copy with reference counting |
-| 0x0052f550 | CThingPtrDataType__ScalarDeletingDestructor | Scalar deleting destructor |
-| 0x0052f570 | CThingPtrDataType__Destructor | Releases thing reference |
+| 0x0052f550 | CThingPtrDataType__scalar_deleting_dtor | Scalar deleting destructor |
+| 0x0052f570 | CThingPtrDataType__dtor | Releases thing reference |
 
-The Print row's superseded label, `CStringDataType__Print`, is recorded in the [Name corrections](#name-corrections--2026-07-28) table above.
+The `0x0052f430` row's earlier labels (`CStringDataType__Print`, then `CThingPtrDataType__Print`) are recorded in the [Name corrections](#name-corrections--2026-07-28) table above.
 
 ## Layouts
 
@@ -267,7 +268,7 @@ The Print row's superseded label, `CStringDataType__Print`, is recorded in the [
 
 | Address | String |
 |---------|--------|
-| 0x0064cc58 | "FATAL ERROR: unknown data type type %d" |
+| 0x0064cc58 | "FATAL ERROR: unknown data type to spawn" |
 | 0x005fdc28 | "ERROR_INVALID_DATATYPE" |
 | 0x005fe7e4 | "ERROR_DATATYPE_MISMATCH" |
 
@@ -278,12 +279,12 @@ These functions reference DataType.cpp path but are from other source files:
 | Address | Name | Source File | Notes |
 |---------|------|-------------|-------|
 | 0x0052d040 | CAsmInstruction__GetAttributeValue | AsmInstruction.cpp | Gets attribute, returns CIntDataType on error |
-| 0x0052d3d0 | CAsmInstruction__SpawnFromOpcode | AsmInstruction.cpp | Creates instruction from opcode |
+| 0x0052d3d0 | CAsmInstruction__Spawn | AsmInstruction.cpp | Creates instruction from opcode |
 
 ## Memory Allocation
 
 All data types use `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation with:
-- Pool ID: 0x18 (data types pool) or 0x76 (string data)
+- Pool ID: `0x18` (`MT_SCRIPT`, used by `DataType.cpp`) or `0x76` (`MEMTYPE_SCRIPT`, used by inline `DataType.h` operators/clones)
 - Line number tracking for debugging
 
 ## Notes
@@ -305,6 +306,6 @@ All data types use `CDXMemoryManager__Alloc` (`0x005490e0`) for allocation with:
 ## Discovery Method
 
 Found via xrefs to debug path string at 0x0064cc80. 19 total references:
-- 7 in CDataType__CreateFromType (factory cases)
+- 7 in `CDataType__Create` (factory cases)
 - 6 in Unwind@ exception handlers
 - 6 in other DataType class methods

@@ -67,7 +67,7 @@ In the Steam `BEA.exe`, the PC controller vtable at `0x005e48e0` points to concr
 | 0x00514810 | `CPCController__GetJoyButtonRelease` | Returns true when `old != 0` and `current == 0` for `state[pad] + 0x30 + button` (`old @ 0x00888fa4`, `current @ 0x00888f94`) |
 | 0x00514850 | `CPCController__GetKeyOnce` | Clears `0x00888d94[key]`, but remembers queries in a 32-entry list; repeated queries can remain true until the cursor resets. See the current keyboard contract. |
 | 0x00514890 | `CPCController__GetKeyOn` | Returns `0x00888c94[key]` (per-key held state) |
-| 0x00514870 | `CPCController__GetKeyState3` (neutral saved name) | Returns the nonconsuming release-event byte `0x00888e94[key]`; keyup sets it, and separate table clearing resets it. Historical method spelling remains unknown. |
+| 0x00514870 | `CPCController__GetKeyRelease` | Returns the nonconsuming release-event byte `0x00888e94[key]`; keyup sets it, and separate table clearing resets it. |
 | 0x00514640 | `CPCController__GetJoyAnalogueLeftX` | Reads joystick state `+0x00` and scales by `0.001` |
 | 0x00514670 | `CPCController__GetJoyAnalogueLeftY` | Reads joystick state `+0x04` and scales by `0.001` |
 | 0x005146a0 | `CPCController__GetJoyAnalogueRightX` | Reads joystick state `+0x08` and scales by `0.001` |
@@ -94,7 +94,7 @@ For mouse push types `0x0B..0x0E`, Steam `CController__DoMappings` at
 clamp(g_MouseSensitivity * centeredCursorPixels * 0.004333333, -1, 1)
 ```
 
-`Input__UpdateCursorCenterWithWindowScale` at `0x0042DA00` has a nominal `10/17`
+`UpdateMouseCentre` at `0x0042DA00` (earlier `Input__UpdateCursorCenterWithWindowScale`) has a nominal `10/17`
 displacement-retention factor per update; integer conversion and its minimum-one-pixel
 nudge make that fraction an approximation. This is a displacement with
 gradual recentering, not a sign-only mouse event. Stuart's player path routes the

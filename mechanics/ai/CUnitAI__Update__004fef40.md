@@ -113,10 +113,10 @@ The authored meanings of profile `+0x108/+0x128/+0x19c`, owner `+0x110/+0x150/+0
 
 - `CGenericActiveReader__SetReader` `0x00401000` ×1.
 - `vector_constructor_iterator_nothrow` `0x004011b0` ×1.
-- `Vec3__SetXYZ` `0x00401ec0` ×3.
-- `Mat34__SetFromEulerAngles_004062d0` `0x004062d0` ×1.
-- `Random__NextLCGAbs` `0x004de8d0` ×7 static sites across mutually exclusive arms.
-- `CUnit__ForwardAimTransformAndAttachTargetReader` `0x004fb650` ×3.
+- `FVector__ctor` `0x00401ec0` ×3.
+- `FMatrix__MakeRotationF` `0x004062d0` ×1.
+- `CSeedUniformRandomNumberStream__Next` `0x004de8d0` ×7 static sites across mutually exclusive arms.
+- `CUnit__WeaponUnknown509140` `0x004fb650` ×3.
 - support/attack-provider helper `0x004fb840` ×2.
 - mounted-unit pitch helper `0x004fbc90` ×1.
 - undeploy transition `0x004fde70` ×1.
