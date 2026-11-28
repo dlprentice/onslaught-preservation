@@ -1,7 +1,7 @@
 # BattleEngine Default Configuration Values
 
 Status: active — quick reference for BattleEngine default configuration values
-Last updated: 2026-11-28 (aligned CWorld__LoadHeader, CWorld__LoadWorld, and UBattleEngineConfigurations__Load names per onslaught-decomp; earlier: 2026-11-06 header in the repository format; the Level 710 script and unreceipted values marked; earlier: migrated into this repository)
+Last updated: 2026-11-28 (corrected CBattleEngineInitThing::mConfigurationId offset from +0x3bc to +0x3c0 and corrected spawn/configuration write path from CWorld__LoadWorld to CStart__Init -> CStart__SpawnBattleEngine -> CBattleEngine__Init -> CBattleEngine__UpdateConfiguration per onslaught-decomp; earlier: aligned CWorld__LoadHeader, CWorld__LoadWorld, and UBattleEngineConfigurations__Load names per onslaught-decomp; earlier: 2026-11-06 header in the repository format; the Level 710 script and unreceipted values marked; earlier: migrated into this repository)
 Summary: BattleEngine default config and combat/movement constants.
 
 Default values set in `CBattleEngineData::Initialise()`:
@@ -137,12 +137,31 @@ Derived findings:
 - `Level710script.msl` gates cloak tutorial text on
   `player.GetConfiguration() == "Sniper"`.
 
-A static read of `CWorld__LoadHeader` (`0x0050d4c0`, earlier `CWorld__LoadWorldHeader`) and
-`CWorld__LoadWorld` (`0x0050b9c0`, which spawns initial things inline; earlier called `CWorld__SpawnInitialThings`) shows that the header config table is loaded by
-`UBattleEngineConfigurations__Load` (`0x0040f180`, earlier `BattleEngineConfigurations__Load`), then initial BattleEngine spawn records are
-resolved against that table and written to `CBattleEngineInitThing +0x3bc`
-(`mConfigurationId`). This is setup evidence only; it does not yet prove a
-runtime transition into `Sniper`.
+A static read of `CWorld__LoadHeader` (`0x0050d4c0`, earlier `CWorld__LoadWorldHeader`),
+`CWorld__LoadWorld` (`0x0050b9c0`, which spawns initial things inline; earlier called
+`CWorld__SpawnInitialThings`), `CStart__Init` (`0x004eae10`), and
+`CBattleEngine__UpdateConfiguration` (`0x0040c650`) in
+[onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)
+(`src/InitThing.h:869-917`, `src/Start.h:26-28`, `src/Start.cpp:44-47,52-59`,
+`src/world.cpp:464-689`, `src/BattleEngine.cpp:89-97,3035`; matching
+[`world-110-player-start-admission.md`](../../levels/world-110-player-start-admission.md))
+shows how the configuration table and player configuration ID meet:
+
+- `CWorld__LoadHeader` loads the level's header configuration table via
+  `UBattleEngineConfigurations__Load` (`0x0040f180`, earlier `BattleEngineConfigurations__Load`).
+- `CWorld__LoadWorld` does **not** spawn `CBattleEngineInitThing` or write `mConfigurationId`;
+  instead it spawns `OID_CStart` (`CStart`) with a `CStartInitThing`.
+- `CStart__Init` populates its embedded `CBattleEngineInitThing mInit` (`CStart +0x84`) —
+  writing `mConfigurationId` at **`CBattleEngineInitThing +0x3c0`** (`CStart +0x444`, after
+  the `0x3bc`-byte `CInitThing` and `CUnitInitThing::mStats` at `+0x3bc`; `mPlaneMode` is
+  at `+0x3c4`) from `GAME.GetFrontEndSettings()->mPlayer1Configuration` /
+  `mPlayer2Configuration` — and calls `CStart__SpawnBattleEngine` (`0x004eaf20`) →
+  `CBattleEngine__Init` (`0x00404dd0`).
+- `CBattleEngine__Init` copies `beInit->mConfigurationId` and calls
+  `CBattleEngine__UpdateConfiguration`, which resolves the configuration pointer via
+  `UBattleEngineConfigurations__GetConfiguration(mConfigurationId)` (`0x0040f2f0`).
+
+This is setup evidence only; it does not yet prove a runtime transition into `Sniper`.
 
 ## Level Configuration Corpus Index
 

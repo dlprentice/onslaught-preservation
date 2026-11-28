@@ -1,7 +1,7 @@
 # MSL Command Reference
 
 Status: active — quick reference for MSL commands
-Last updated: 2026-11-06 (AI_ONF added to SetAIState; header moved above the title; Source names the maintainer-held corpus)
+Last updated: 2026-11-28 (linked published sibling 144-entry native registry and signature tables instead of stale not-published citation; earlier: 2026-11-06 AI_ONF added to SetAIState; header moved above the title; Source names the maintainer-held corpus)
 Source: the authored MissionScript corpus (maintainer-held, not published) and current tracked RE contracts.
 Summary: MSL command and mission scripting verb lookup.
 
@@ -9,8 +9,11 @@ This file is a syntax and verb lookup over the authored MissionScript corpus.
 Current static owners are the
 [`MissionScript / IScript contract`](missionscript-iscript-static-contract.md),
 the retained [`VM/datatype/opcode schema`](missionscript-vm-datatype-opcode-schema.v1.json),
-and the exact
-`144-entry native registry` (archived research record, not published).
+and the exact 144-entry native registry
+([`mission-script-command-registry.md`](mission-script-command-registry.md),
+[`mission-script-command-registry.tsv`](mission-script-command-registry.tsv),
+and declared signatures in
+[`mission-script-command-signatures.tsv`](mission-script-command-signatures.tsv)).
 A registry binding or corpus occurrence does not by itself prove runtime effects,
 resource selection, or rebuild parity.
 

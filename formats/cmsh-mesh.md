@@ -5,7 +5,7 @@ complete released PS2 material-binding population, and a bounded PC/Xbox/PS2
 material-identity join; position and linked-shader normal skinning laws are
 closed while animation/general scene import remain partial
 Date: 2026-08-28
-Last updated: 2026-11-28 (aligned VHFM description in the tag census table from "vertex" to "virtual-frame → hierarchy-frame map" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 Verdict made count-free; frozen Toolkit rebuild copy labelled; public names for the mesh loader and vertex-buffer builder; BBOX question narrowed; earlier: corrected the number of files containing chained meshes; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (reconciled stale PB* and BBOX open-question bullets with cmsh-fields.md, where CPolyBucket::Load 0x004d59f0 names all PB* payload fields and CMeshPart::ReadBoundingBox 0x004b3180 confirms the BBOX wrapper+40-byte record layout; earlier: aligned VHFM description in the tag census table from "vertex" to "virtual-frame → hierarchy-frame map" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 Verdict made count-free; frozen Toolkit rebuild copy labelled; public names for the mesh loader and vertex-buffer builder; BBOX question narrowed; earlier: corrected the number of files containing chained meshes; earlier: research-campaign records and decompiler-style code removed)
 Verdict: all PC mesh streams frame and their complete tag population is
 counted; the PS2 shelf closes its complete mesh and material-binding population
 across its unique AYA identities (counts in the body); a three-platform join
@@ -344,8 +344,10 @@ The address summary is in
 
 ## Open questions and falsifiers
 
-- Name every PB* payload field by joining one exact part to its retail consumer;
-  tag frequency alone is insufficient.
+- Close the `PBPP` packed-position unpacking formula for collision grids
+  (`CPolyBucket::Load` `0x004d59f0` already names every `PB*` chunk and record
+  layout in [cmsh-fields.md](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays);
+  only the packed-position unpacking stays open there).
 - Observe one infantry draw and preserve malformed hierarchy behavior for
   disposable copied-profile tests. Position blend, slot indices, typed palette
   order, and linked-shader normal dataflow are closed by the two dedicated
@@ -355,8 +357,9 @@ The address summary is in
 - Trace the population of the runtime named-animation table at
   `CMesh+0x14/+0x18`; MSL requests and `VHFM` pose maps are separate evidence
   until their exact frame-range records are joined.
-- Confirm the wrapper-plus-record reading of the repeated `BBOX` tag against one
-  loader branch: the census counts each wrapper and each 40-byte record under that tag.
+- (`BBOX` wrapper-plus-40-byte-record framing is already confirmed by
+  `CMeshPart::ReadBoundingBox` `0x004b3180` in
+  [cmsh-fields.md](cmsh-fields.md#bounding-box-bbox-40-bytes).)
 - Exercise a controlled two-sample PS2 binding to observe dormant phase
   stepping, and determine whether the transform helper's lane-1/lane-2 writeback
   accumulates across reachable renders.

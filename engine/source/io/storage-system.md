@@ -1,7 +1,7 @@
 # Storage System
 
 Status: active — source map of the storage layer, with retail cross-checks
-Last updated: 2026-11-28 (corrected storage.cpp description to empty include-only file per storage.cpp:1-2 / storage.h:4-8, and corrected TCR 1.7-2-22 comment citation from XBoxMemoryCard.cpp line 322 to lines 323-324; earlier: aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
+Last updated: 2026-11-28 (clarified defining source files for MemoryCard.h vs XBoxMemoryCard.h/.cpp key constants; earlier: corrected storage.cpp description to empty include-only file per storage.cpp:1-2 / storage.h:4-8, and corrected TCR 1.7-2-22 comment citation from XBoxMemoryCard.cpp line 322 to lines 323-324; earlier: aligned CXBoxSaveHeader::mMagic/mVersion types to DWORD per XBoxMemoryCard.cpp:26-27 and IsHDDAvailable() location to PCMemoryCard.h:15; earlier: 2026-11-06 header added; the analysis dates from December 2025 and the February 2026 note are recorded here; speculation and a raw byte pair removed; PC and PS2 statements corrected or labelled; save-size names corrected)
 Summary: the storage classes in Stuart's published source (the PC and Xbox implementations, buffers and the memory-card interface; the PS2 class is named but not in the drop), and how the Steam save's version word and size compare with them.
 
 ## Storage System (storage.cpp/h, DXMemBuffer.cpp/h, MemoryCard.h)
@@ -190,13 +190,13 @@ The global singleton `MEMORYCARD` provides access to platform-specific implement
 
 ### Key Constants
 
-| Constant | Value | Notes |
-|----------|-------|-------|
-| `MAX_MEMORY_CARD_SAVES` | 4096 | Maximum saves per card |
-| `XBOX_BLOCK_SIZE` | 16384 | Xbox storage block size (16 KB) |
-| `TOTAL_XBOX_CARDS` | 9 | 8 MU slots + 1 HDD |
-| `MAX_NAME_LEN` | 40 | Maximum save name length |
-| `SAVE_FILE_NAME` | "SAVE.DAT" | Internal file within Xbox save folder |
+| Constant | Value | Defined in | Notes |
+|----------|-------|------------|-------|
+| `MAX_MEMORY_CARD_SAVES` | 4096 | `MemoryCard.h:8` | Maximum saves per card |
+| `XBOX_BLOCK_SIZE` | 16384 | `XBoxMemoryCard.h:8` | Xbox storage block size (16 KB) |
+| `TOTAL_XBOX_CARDS` | 9 | `XBoxMemoryCard.h:9` | 8 MU slots + 1 HDD |
+| `MAX_NAME_LEN` | 40 | `XBoxMemoryCard.cpp:17` | Maximum save name length |
+| `SAVE_FILE_NAME` | "SAVE.DAT" | `XBoxMemoryCard.cpp:16` | Internal file within Xbox save folder |
 
 ---
 

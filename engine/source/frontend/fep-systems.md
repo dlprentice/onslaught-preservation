@@ -1,7 +1,7 @@
 # Frontend System
 
 Status: active source map with retail cross-checks
-Last updated: 2026-11-28 (completed EFrontEndPage table with slot numbers, FEP_UNKNOWN/FEP_NUM_PAGES/FEP_TRANSITION/FEP_NONE, and retail PC slot 19 FEP_SCREEN_POS vs source FEP_CONTROLLER per onslaught-decomp src/FrontEndPage.h:11-42; fixed CGame::IsMultiplayer span to game.cpp:4011-4018 and clarified platform save-limit table; earlier: fixed Career.h:133 PC stub line citation for CCareer::SizeOfSaveGame() and retail EFEPState enum values FEPS_ACTIVE=0/FEPS_TRANSITIONING_TO=1/FEPS_TRANSITIONING_FROM=2/FEPS_INACTIVE=3 per onslaught-decomp FrontEndPage.h:45-51; fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, and CSystem__Init name against pinned references/Onslaught and onslaught-decomp; campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
+Last updated: 2026-11-28 (fixed PCFEPLoadGame.h/PCFEPSaveGame.h commented-out method snippet to match pinned references/Onslaught instead of invented OnPageActivated()/ctor/dtor declarations; earlier: completed EFrontEndPage table with slot numbers, FEP_UNKNOWN/FEP_NUM_PAGES/FEP_TRANSITION/FEP_NONE, and retail PC slot 19 FEP_SCREEN_POS vs source FEP_CONTROLLER per onslaught-decomp src/FrontEndPage.h:11-42; fixed CGame::IsMultiplayer span to game.cpp:4011-4018 and clarified platform save-limit table; earlier: fixed Career.h:133 PC stub line citation for CCareer::SizeOfSaveGame() and retail EFEPState enum values FEPS_ACTIVE=0/FEPS_TRANSITIONING_TO=1/FEPS_TRANSITIONING_FROM=2/FEPS_INACTIVE=3 per onslaught-decomp FrontEndPage.h:45-51; fixed CFEPLoadGame::StartLoad() name from FEPLoadGame.cpp:128 / retail 0x00461e20 and exact pinned-source sizeof(CCareer) = 0x24B4 = 9,396 bytes / SizeOfSaveGame() = 9,398 bytes; corrected CAREER.Load/FRONTEND.SetAutoSave calls, CPCMemoryCard::GetCardInfo signature, FEP_DEVSELECT role, controller port assignment via mPlayer0ControllerPort, and CSystem__Init name against pinned references/Onslaught and onslaught-decomp; campaign range 100-800, B4K42 god-mode persistence, BUTTON_FRONTEND_CHEAT purpose, save-tooling wording; 2026-11-06 startup observations marked unconfirmed; uncited and contradicted claims corrected)
 Summary: frontend pages, save/load pages, cheats, autosave, transitions and input constants from the pinned source, cross-checked against the retail executable where an address is given.
 Evidence: SOURCE — pinned `references/Onslaught` files cited by line; MEASURED — retail addresses read from the pristine specimen; the startup-input observations below have no recorded capture.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
@@ -202,23 +202,22 @@ Encore Software was the **publisher** for the Windows release.
 The PC-specific save/load frontend pages in the internal source are stubs:
 
 ```cpp
-// PCFEPLoadGame.h - ENTIRE FILE
-class CPCFEPLoadGame : public CFrontEndPage {
+// references/Onslaught/PCFEPLoadGame.h:6-22 (PCFEPSaveGame.h:6-22 has the identical commented-out block)
+class CPCFEPLoadGame : public CFrontEndPage
+{
 public:
-    // NO METHODS DECLARED - everything commented out
-    // CPCFEPLoadGame();
-    // ~CPCFEPLoadGame();
-    // void Process();
-    // void Render();
-    // void OnPageActivated();
-    // ... all methods commented out
-};
+/*
+    BOOL    Init();
+    void    Shutdown();
 
-// PCFEPSaveGame.h - ENTIRE FILE
-class CPCFEPSaveGame : public CFrontEndPage {
-public:
-    // SAME - NO METHODS DECLARED
-    // Everything commented out
+    void    Process(EFEPState state);
+    void    RenderPreCommon(float transition, EFrontEndPage dest);
+    void    Render(float transition, EFrontEndPage dest);
+
+    void    ButtonPressed(SINT button);
+
+    void    TransitionNotification(EFrontEndPage from);
+*/
 };
 ```
 

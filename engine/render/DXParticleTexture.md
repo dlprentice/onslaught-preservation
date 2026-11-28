@@ -1,7 +1,7 @@
 # DXParticleTexture.cpp Function Mappings
 
 Status: active function reference; retained evidence limits apply
-Last updated: 2026-11-28 (corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, CVBufTexture__DrawIndexed/DWATS names, CPCPlatform__KeyOn(DIK_F1) guard, stage-1 D3DSAMP sampler states, and ENGINE.mLandscape/tweak/device globals per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28 (fixed inverted ETextureFormat enum values in Get/RecreateAllSurfaces to TEXFMT_A4R4G4B4 = 2 for types 2–3 and TEXFMT_R5G6B5 = 5 otherwise per onslaught-decomp src/Texture.h:7-20 and src/DXParticleTexture.cpp:90-93; earlier: corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, CVBufTexture__DrawIndexed/DWATS names, CPCPlatform__KeyOn(DIK_F1) guard, stage-1 D3DSAMP sampler states, and ENGINE.mLandscape/tweak/device globals per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
 Summary: the particle-texture objects, their global list, and the engine-side particle bundle helpers that
 create, restore, render and destroy them.
 Evidence: MEASURED — static reads of the pristine instructions (identities, offsets, callsites and render-state values); the usage labels are INFERRED and runtime behaviour is UNKNOWN, as the sections say.
@@ -92,7 +92,7 @@ Factory function that retrieves an existing particle texture or creates a new on
    - Sets m_nLastBatchIndex to -1 (0xFFFFFFFF)
    - Copies full path to offset 0x00
    - Copies short name (after last '\\') to offset 0xC8
-   - Determines texture format based on type (`TEXFMT_A4R4G4B4` = 5 for types 2–3, else `TEXFMT_R5G6B5` = 2)
+   - Determines texture format based on type (`TEXFMT_A4R4G4B4` = 2 for types 2–3, else `TEXFMT_R5G6B5` = 5; per [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/Texture.h:7-20` and `src/DXParticleTexture.cpp:90-93`, matching [goodie-resources.md](../../formats/goodie-resources.md))
    - Calls `CDXTexture__FindTexture` with `path + 32` (skipping the 32-byte path prefix) to get texture
    - Calls `CVBufTexture__GetOrCreate` for vertex buffer
    - Sets VB format via `CVBufTexture__SetVBFormat`: FVF `0x142` (`D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1`), `D3DUSAGE` `0x8` (`D3DUSAGE_WRITEONLY`), stride `0x18`, primitive type `4` (`D3DPT_TRIANGLELIST`), pool `!CLAIM_WRITEONLY.mValue`
@@ -134,7 +134,7 @@ Restores GPU resources for all particle textures after device reset. Recreates t
 1. Logs `"CPT::RAS()"` marker via `CDebugLog__AddMessage` (`0x00441740`)
 2. Iterates through linked list at 0x009c64d0
 3. For each object:
-   - Determines texture format (2 or 5) based on type
+   - Determines texture format (`TEXFMT_A4R4G4B4` = 2 for types 2–3, else `TEXFMT_R5G6B5` = 5) based on type
    - Calls `CDXTexture__FindTexture` with `this+0x20` (`t->mName + 32`, skipping the 32-byte path prefix)
    - Calls `CVBufTexture__GetOrCreate`
    - Sets VB format via `CVBufTexture__SetVBFormat`: FVF `0x142` (`D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX1`), `D3DUSAGE` `0x208` (`D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY`), stride `0x18`, primitive type `4` (`D3DPT_TRIANGLELIST`), pool `0` (`D3DPOOL_DEFAULT`)

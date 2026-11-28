@@ -1,7 +1,7 @@
 # Game System
 
 Status: historical source analysis (December 2025), with bounded retail corrections to the debug-key description
-Last updated: 2026-11-28 (clarified FMV Goodie ID ranges: goodies[200..231] are the 32 default CGoodieData() rows while FMV grid cells get_goodie_number(x, 2) select 201-232 and 200 is the last Concept Art cell; corrected CGame::IsMultiplayer, DEBUG_TIMERECORDS/PROFILE_FN, and the game.cpp:715-738 controller-config loop against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
+Last updated: 2026-11-28 (fixed CGame::MainLoop() call tree to remove non-existent ProcessInput() and align Update() and Render(num_renders) signatures with pinned references/Onslaught game.h:167,245-247 and game.cpp:1704,1836,2076-2293, and noted retail 64-buffer MAX_SOUND_BUFFERS difference; earlier: clarified FMV Goodie ID ranges: goodies[200..231] are the 32 default CGoodieData() rows while FMV grid cells get_goodie_number(x, 2) select 201-232 and 200 is the last Concept Art cell; corrected CGame::IsMultiplayer, DEBUG_TIMERECORDS/PROFILE_FN, and the game.cpp:715-738 controller-config loop against pinned references/Onslaught; corrected 0x24CC-0x2714 save-offset mapping to match save-format.md; earlier: completed IsAllSecondaryObjectivesComplete rule against EndLevelData.cpp and escaped table footnote asterisks)
 Summary: the game loop, level lifecycle, end-level data, music and sound managers as written in Stuart's source; the
 keyboard bindings below are distinguished from the selected retail PC table.
 Evidence: SOURCE — the historical analysis of Stuart's source. Rechecked against the pinned source in the 2026-11-06 correction: the god-flag account, the level-loss path, the frame timing, the game-state and lives names, the multiplayer and FMV ranges, the secondary-objective bounds, the Music.cpp assignment and the master-volume curve. The debug-key table, the rest of the cheat text, the sound-channel and localisation notes and the career-integration tables are historical and were not individually rechecked.
@@ -93,10 +93,14 @@ RunLevel()
     ├── InitRestartLoop()      // Per-attempt initialization
     ├── LoadResources()        // Asset loading
     └── RestartLoopRunLevel()  // Main gameplay
-            └── MainLoop()     // Frame-by-frame execution
-                    ├── ProcessInput()
-                    ├── Update(deltaTime)
-                    └── Render()
+            └── MainLoop()     // Frame-by-frame execution (game.cpp:2076-2293)
+                    ├── PLATFORM.Process()
+                    ├── ProcessDebug()
+                    ├── Update()                // Fixed 20 Hz step (no arguments; game.h:246, game.cpp:1836)
+                    ├── SOUND.UpdateStatus()
+                    ├── MUSIC.UpdateStatus()
+                    ├── ENGINE.UpdatePos(...)   // Per-player camera update
+                    └── Render(num_renders)     // Repeated until mFrameLength elapses (game.h:167, game.cpp:1704)
 ```
 
 **Key Methods:**
@@ -578,7 +582,7 @@ The sound system handles 3D positional audio, volume management, and platform-sp
 | `FAR_SOUND` | 50 | Max audible distance (units) |
 | `NEAR_SOUND` | 3 | Full volume distance (units) |
 | `MAX_SOUND_EVENTS` | 256 | Max concurrent sound events |
-| `MAX_SOUND_BUFFERS` | 32 | PC DirectSound buffers |
+| `MAX_SOUND_BUFFERS` | 32 | PC DirectSound buffers (`pcsoundmanager.h:20`; retail PC uses 64 — see [cpcsoundmanager-backend-semantics.md](../../audio/cpcsoundmanager-backend-semantics.md)) |
 | Default sample rate | 44100 Hz | All platforms |
 | Default format | 16-bit mono | Standard audio format |
 

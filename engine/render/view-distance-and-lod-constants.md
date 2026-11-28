@@ -1,9 +1,9 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28 (corrected OIDs 18/21/27/37 RTTI identities, sizes, and non-shared case bodies to CWaypoint, CShell, CLevelScriptThing, and CSafeSide, and corrected the version-50 world tail's 11 leading dwords plus trailing 0x008a9bb0 GAME.mLevelStartTime per onslaught-decomp; earlier: clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
-Evidence: MEASURED — read from the specimen's `.data` and instructions; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED; the unplaced leading dword is UNKNOWN.
+Evidence: MEASURED — read from the specimen's `.data` and instructions and cross-checked against the byte-matching decompilation; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 
 Date: 2026-07-25. Values read from the pristine specimen named in the `Specimen:` line
@@ -129,12 +129,9 @@ The class is **`CWorld`**, proven by the retail alloc debug string
 naming `world.cpp`. There is no `CBaseWorld` or `CRealWorld` anywhere in
 the pinned reference source (`references/Onslaught`).
 
-Of the 11 leading dwords, **six are written and never read** (`0x008a9b84`, `88`,
-`9c`, `a0`, `a4`, `a8`), the first three are read and discarded on the retail path,
-and only `0x008a9bb0` has a consumer — a message-display duration read by
-`CMessageBox__TryAdvance` (`0x004b7b80`).
+All 11 leading dwords are accounted for in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (`src/world.cpp:815-848`, `src/game.h:270-275`): the first three are read and discarded on the retail path, and the remaining eight write `GAME` (`0x008a9a98`) timing and grade-scoring fields — `mPreRunTime` (`0x008a9b84`), `mPanTime` (`0x008a9b88`), `mSGradeScore` (`0x008a9b90`), `mDGradeScore` (`0x008a9b94`), `mTimeLimit` (`0x008a9b9c`), `mFullScoreTime` (`0x008a9ba0`), `mPercentageScoreTime` (`0x008a9ba4`), and `mScorePercentage` (`0x008a9ba8`). Seven of those eight are actively consumed by `CGame` (`PreRun`, `StartPanState`, and `FillOutEndLevelData`; an earlier raw absolute-address scan missed `this+offset` member reads and omitted `0x008a9b90`/`0x008a9b94`), leaving only `mTimeLimit` (`0x008a9b9c`) unread.
 
-That accounts for ten of the eleven leading dwords. The eleventh is not placed in this note: its reads and writes are not recorded here, and the listed globals are not tied to file positions, so they do not show which dword it is. Open question: a static read of `CWorld__LoadWorld`'s handling of each leading dword settles which one is unplaced.
+The 1 trailing dword read after the three occupancy grids (`version >= 49`, `src/world.cpp:873-879`) writes `GAME.mLevelStartTime` at `0x008a9bb0` (not one of the 11 leading dwords); `CMessageBox__TryAdvance` (`0x004b7b80`, `src/MessageBox.cpp:438`) adds `GAME.GetLevelStartTime()` to `EVENT_MANAGER.GetTime()` when stamping `CMessage::mEndTime` (not a message-display duration).
 
 ## OID ordinals, derived from `__LINE__` alloc arguments
 
@@ -160,9 +157,16 @@ against the `new` statements in the pinned `InitThing.cpp`:
 Note `EThingType` is a **bitmask**, not an ordinal (`thing.h:174` tests
 `type & mThingType`); these OID values are a separate ordinal space.
 
-**18, 27 and 37 have no `InitThing` subclass** and fall through to plain
-`CInitThing`, but do exist in `SpawnThing` (`0x004bf090`): 18 allocates `0x40` as a plain
-`CThing`; 27 shares its case body with 21 and allocates `0x7c` as a
-`CComplexThing`; 37 allocates `0x80` as a `CComplexThing`. No source name is
-recoverable — `Oids.h` and `oids.cpp` are not in the GPL snapshot and those
-vtables carry no RTTI string.
+**18, 27, and 37 have no `InitThing` subclass** and fall through to plain
+`CInitThing`, but all three — and OID 21 — exist in `SpawnThing` (`0x004bf090`) and
+carry full MSVC RTTI vtable records in retail `BEA.exe` (verified in
+[onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `config/classes.tsv`,
+`src/oids.cpp:16-26,128-141`, `src/oids.h:37-38`, `src/waypoint.h`, `src/shell.h`,
+`src/LevelScriptThing.h`, and `src/SafeSide.h`):
+
+- OID 18 is **`CWaypoint`** (derives from `CThing`, allocates `0x40` bytes, adding `CActiveReader<CThing> mNext` at `+0x3c`; vtables `0x005dd2f0` / `0x005dd278`).
+- OID 27 is **`CLevelScriptThing`** (derives from `CComplexThing`, allocates `0x7c` bytes; vtables `0x005dcfe8` / `0x005dcf70`). It does **not** share its `SpawnThing` case body with OID 21.
+- OID 21 is **`CShell`** (derives from `CActor`, allocates `0x210` bytes; vtables `0x005ded48` / `0x005decd0`).
+- OID 37 is **`CSafeSide`** (derives from `CComplexThing`, allocates `0x80` bytes, adding `SINT mAllegiance` at `+0x7c`; vtables `0x005dccdc` / `0x005dcc64`).
+
+(An earlier version of this note mistakenly reported that OIDs 18, 27, and 37 lacked RTTI strings and that OID 27 shared OID 21's case body.)

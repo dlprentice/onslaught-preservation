@@ -1,7 +1,7 @@
 # MSL Mission Scripting Language
 
 Status: active — the `.msl` language reference: syntax conventions and corpus observations, not runtime proof
-Last updated: 2026-11-28 (fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
+Last updated: 2026-11-28 (linked published sibling 144-entry native registry instead of stale not-published citation; earlier: fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
 Summary: the `.msl` mission language's conventions, command families and examples, with corpus observations labelled as such.
 
 **Battle Engine Aquila** uses a custom `.msl` mission language for objectives,
@@ -371,8 +371,9 @@ ShutdownVariable(TEXT_CONSTANT);
 
 The exact current registry places `HighlightHudPart`, `UnHighlightHudPart`,
 `InitVariable`, `SetVariable`, and `ShutdownVariable` at rows 34, 35, 76, 77,
-and 78; see the
-`144-entry native registry` (archived research record, not published).
+and 78; see the published 144-entry native registry
+([`mission-script-command-registry.md`](mission-script-command-registry.md) and
+[`mission-script-command-registry.tsv`](mission-script-command-registry.tsv)).
 Those bindings and these authored examples do not by themselves prove visible
 HUD output or rebuild parity.
 

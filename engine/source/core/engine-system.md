@@ -1,7 +1,7 @@
 # Engine System
 
 Status: active — source overview with a bounded retail initialization recheck
-Last updated: 2026-11-28 (corrected PC/Xbox sound heap sizes to 30.53 MiB / 32,012,288 bytes and 6.45 MiB / 6,600 KiB per DXMemoryManager.cpp:94,96 and exact KiB/MiB thing-heap/write-buffer figures; earlier: corrected retail verification of CCareer+0x249C mInvertJetYAxis and +0x24A4 mInvertYAxis against onslaught-decomp: 0x00407540 CBattleEngine::UpdateMouseLookAngles reads +0x24A4, and 0x004d3110 CPlayer::ReceiveButtonAction reads +0x24A4 when IsWalkerOnGroundOrObject() is true and +0x249C otherwise; corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CCareer__StaticInitDefaults; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28 (corrected attribution of N_RENDERSTATES, N_TEXTURESTAGESTATES, MAX_JOYPADS, and LT_DEBUG from EditorD3DApp.h to ltshell.h per pinned references/Onslaught and updated EditorD3DApp.h summary, plus aligned CAREER__init 0x0041b6a0 name; earlier: corrected PC/Xbox sound heap sizes to 30.53 MiB / 32,012,288 bytes and 6.45 MiB / 6,600 KiB per DXMemoryManager.cpp:94,96 and exact KiB/MiB thing-heap/write-buffer figures; earlier: corrected retail verification of CCareer+0x249C mInvertJetYAxis and +0x24A4 mInvertYAxis against onslaught-decomp: 0x00407540 CBattleEngine::UpdateMouseLookAngles reads +0x24A4, and 0x004d3110 CPlayer::ReceiveButtonAction reads +0x24A4 when IsWalkerOnGroundOrObject() is true and +0x249C otherwise; corrected mSoundVolume and mMusicVolume defaults from 1.0 to 0.8f and 0.9f per Career.cpp:173-174 and retail CAREER__init 0x0041b6a0; earlier: 2026-11-06 save-field statements reconciled with saves/, dated correction labels removed, snapshot pin relation stated; earlier: research-campaign records and decompiler-style code removed)
 Summary: engine architecture references and re-derived Engine initialization,
 resource and shutdown identities; remaining source descriptions are not retail acceptance.
 Evidence: MEASURED — September 27 pristine instructions and RTTI; the older
@@ -385,12 +385,16 @@ These tools were used during development but stripped from the retail build.
 
 ### Key Constants
 
-| Constant | Value | Purpose |
-|----------|-------|---------|
-| `N_RENDERSTATES` | 172 | Number of D3D render states tracked |
-| `N_TEXTURESTAGESTATES` | 30 | Texture stage state count |
-| `MAX_JOYPADS` | 4 | Maximum gamepad support |
-| Default resolution | 640x480 | Initial window size |
+`EditorD3DApp.h` and `EditorD3DApp.cpp` set the default creation window size (`m_dwCreationWidth = 640`, `m_dwCreationHeight = 480`, `EditorD3DApp.cpp:58-59`) and define the D3D8 sample error/message constants (`APPMSGTYPE` and `D3DAPPERR_*`, `EditorD3DApp.h:19-32`) plus adapter/device/mode array bounds (`10` adapters, `5` devices per adapter, `150` modes per device, `EditorD3DApp.h:68,92,119`).
+
+The shell state-cache and joypad constants below are defined in **`ltshell.h`** (for `PCLTShell`, which derives from `CEditorD3DApp` under `EDITORBUILD2`; see [`engine-singletons.md`](../engine-singletons.md)), **not** in `EditorD3DApp.h` or `EditorD3DApp.cpp`:
+
+| Constant | Value | Defined in | Purpose |
+|----------|-------|------------|---------|
+| `N_RENDERSTATES` | 172 | `ltshell.h:48` | Number of D3D render states tracked by `PCLTShell` |
+| `N_TEXTURESTAGESTATES` | 30 | `ltshell.h:49` | Texture stage state count tracked by `PCLTShell` |
+| `MAX_JOYPADS` | 4 | `ltshell.h:10` | Maximum gamepad support in `PCLTShell` |
+| Default resolution | 640x480 | `EditorD3DApp.cpp:58-59` | Initial window size (`m_dwCreationWidth`/`m_dwCreationHeight`) |
 
 ### Internal Development Tools
 
@@ -406,10 +410,10 @@ These tools were used during development but stripped from the retail build.
 
 | Define | Purpose |
 |--------|---------|
-| `EDITORBUILD` | MFC-based level editor build |
-| `EDITORBUILD2` | D3D-based editor tools build |
+| `EDITORBUILD` | MFC-based level editor build (checked in `ltshell.cpp:469`, etc.) |
+| `EDITORBUILD2` | D3D-based editor tools build (`PCLTShell` inherits `CEditorD3DApp`, `ltshell.h:52-55`) |
 | `DEV_VERSION` | Enable developer features |
-| `LT_DEBUG` | Lost Toys debug mode |
+| `LT_DEBUG` | Lost Toys debug mode (defined in `ltshell.h:13,16`) |
 
 ### Video Capture System
 
@@ -443,7 +447,7 @@ Built-in screen recording via `CCAPTURE` class:
 | `Camera.cpp` | Camera system implementation |
 | `Camera.h` | Camera types, spline paths |
 | `EditorD3DApp.cpp` | Editor application implementation |
-| `EditorD3DApp.h` | Class definition, constants |
+| `EditorD3DApp.h` | `CEditorD3DApp` class definition, D3D8 adapter/device/mode structs, `APPMSGTYPE`, and `D3DAPPERR_*` codes (`N_RENDERSTATES`/`N_TEXTURESTAGESTATES`/`MAX_JOYPADS` are in `ltshell.h`) |
 
 ---
 

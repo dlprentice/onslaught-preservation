@@ -3,7 +3,7 @@
 Status: active format contract — all shipped text rows and retail token grammar
 accounted for; simulation/render behavior remains partial
 Date: 2026-08-22
-Last updated: 2026-11-06 (live parser owners in onslaught-godot; five names set to the decompilation's)
+Last updated: 2026-11-28 (removed stale PB* CMSH particle-geometry hypothesis: PBKT/CPBT/PB* are CPolyBucket collision polygon-grid chunks per onslaught-decomp src/PolyBucket.cpp:689-754 and cmsh-fields.md; earlier: 2026-11-06 live parser owners in onslaught-godot; five names set to the decompilation's)
 Verdict: the complete shipped token grammar, 1,479 descriptors, factory, and
 loader VAs are bounded; simulation/render semantics remain partial.
 Evidence: MEASURED — all three mirror-index rows, pristine retail parser tables,
@@ -110,8 +110,8 @@ parity path.
   names, and the 10,000-reference ceiling using disposable copies.
 - Test the token-32 named-modifier edge only in a copied profile; do not edit the
   pristine files.
-- PB* CMSH tags may relate to baked particle geometry, but similarity is only a
-  hypothesis until a byte/consumer join proves it.
+
+(Note: `PBKT`/`CPBT`/`PB*` CMSH tags are `CPolyBucket` collision polygon-grid chunks loaded by `CPolyBucket::Load` `0x004d59f0` — see [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/PolyBucket.cpp:689-754`, [`cmsh-fields.md`](cmsh-fields.md#collision-grid-cpbt-184-bytes-and-its-arrays), [`aya-asset-format.md`](aya-asset-format.md), [`aya-resource-chunks.md`](aya-resource-chunks.md), and [`aya-tags.md`](aya-tags.md) — and are unrelated to baked particle geometry.)
 
 ## Claim boundary
 
