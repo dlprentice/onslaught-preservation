@@ -1,6 +1,6 @@
 # Onslaught preservation: agent guide
 
-Status: active — the single instruction file for this repository; `CLAUDE.md` only points here
+Status: active — the single instruction file for this repository
 Last updated: 2026-11-11 (the findings rule stated)
 Summary: what this repository is, the document header convention, and the evidence and content rules for edits.
 
