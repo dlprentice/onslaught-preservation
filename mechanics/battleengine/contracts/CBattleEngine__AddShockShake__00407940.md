@@ -13,8 +13,8 @@ Source File: `references/Onslaught/BattleEngine.cpp:1094–1116`, commit `c3d8ac
 
 Complete body `[0x00407940,0x00407a43)`, 259 bytes, SHA-256
 `25d91776f1c292df959df7ff23bf0237a03369f8b18381d4ee71904a7e8cdc45`.
-The current name is `CBattleEngine__AddShockShake`; the filename retains the
-former analytic label for link stability. ECX is the receiver, entry stack +4
+The current name is `CBattleEngine__AddShockShake` (formerly
+`CBattleEngine__RandomizeOffsets4B8_4C0`). ECX is the receiver, entry stack +4
 contains a float, and `RET 4` removes that argument. No prototype change is
 needed for this function. Direct callers are Damage at `0x0040abc2` and the
 RecoilWeapon counterpart at `0x0040c355`.
@@ -35,7 +35,7 @@ RecoilWeapon counterpart at `0x0040c355`.
    nonnegative remainders span 0–31, with an asymmetric interval around zero.
    Use the stored divisor, not an algebraically rearranged expression, when
    matching floating-point results.
-4. If `+0x528` is nonnull, call CCockpit__AddShockShake (in the decompilation notes, not yet published)
+4. If `+0x528` is nonnull, call [`CCockpit::AddShockShake`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/Cockpit.cpp) (matched in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) `src/Cockpit.cpp`, called from `CBattleEngine::AddShockShake` in [`src/BattleEngine.cpp`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngine.cpp))
    with the **already-capped float bits**, after the three engine draws. There is no
    float-to-int conversion; an earlier note's cast was wrong.
 5. Read player pointer `+0x574`, then player number `+0x2c`, subtract 1 and call

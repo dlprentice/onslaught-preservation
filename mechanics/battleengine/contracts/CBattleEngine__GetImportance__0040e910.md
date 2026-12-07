@@ -15,7 +15,7 @@ specimen above: SHA-256 `99f979d0b165369c6ad85f61547994dc791207c6107fdf492506eaf
 Pinned Stuart source `c3d8ac464259942b83fa8aa7f867c856e77b734d`,
 `references/Onslaught/BattleEngine.cpp:3453-3459`, identifies `CBattleEngine::GetImportance()`.
 The RTTI-confirmed CBattleEngine vtable at `0x005d89c4` points here from zero-based
-slot 80 (`0x005d8b04`). The filename keeps an earlier analysis label for link stability. It is not a control-input multiplier.
+slot 80 (`0x005d8b04`; earlier analysis label `CBattleEngine__GetGroundedControlFactor`). It is not a control-input multiplier.
 
 ## Executable contract
 

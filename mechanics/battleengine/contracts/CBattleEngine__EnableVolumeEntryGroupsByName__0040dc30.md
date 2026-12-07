@@ -34,9 +34,10 @@ evidence that the function is dormant.
 
 ## Evidence and falsifier
 
-Complete body/source/caller packets: `<maintainer evidence>/test-runs/re-audit-20260926/jet/`.
-Exact manifest (archived research record, not published)
-and readbacks: `<maintainer evidence>/…/re-audit-20260926/jet-helper-identities/`.
+Matched retail bodies and callees in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp):
+[`CBattleEngine::EnableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngine.cpp) (`0x0040dc30`, `src/BattleEngine.cpp`),
+[`CBattleEngineWalkerPart::EnableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngineWalkerPart.cpp) (`0x00414970`, `src/BattleEngineWalkerPart.cpp`), and
+[`CBattleEngineJetPart::EnableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngineJetPart.cpp) (`0x004127a0`, `src/BattleEngineJetPart.cpp`).
 See the [weapon-store contract](../battle-engine-weapon-stores.md#september-27-jet-recheck).
 Compare the complete body,
 call order, forwarded stack slot and both callees' byte-string comparisons to

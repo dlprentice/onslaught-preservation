@@ -13,8 +13,7 @@ Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`
 
 The complete 37-byte body has raw-byte SHA-256
 `d666fc300ce2dd4d230642cfc49d39d32ce7acf1be8823c909c284d35d2b38b5`. Its live name is now `CBattleEngine__DisableWeapon`.
-Earlier analysis called it `CBattleEngine__DisableVolumeEntryGroupsByNameAndReselect`;
-the historical filename is retained to preserve links.
+Earlier analysis called it `CBattleEngine__DisableVolumeEntryGroupsByNameAndReselect`.
 
 A member returning nothing that takes the weapon name (`char *`).
 
@@ -40,9 +39,10 @@ evidence that the function is dormant.
 
 ## Evidence and falsifier
 
-Complete body/source/caller packets: `<maintainer evidence>/test-runs/re-audit-20260926/jet/`.
-Exact manifest (archived research record, not published)
-and readbacks: `<maintainer evidence>/…/re-audit-20260926/jet-helper-identities/`.
+Matched retail bodies and callees in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp):
+[`CBattleEngine::DisableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngine.cpp) (`0x0040dc60`, `src/BattleEngine.cpp`),
+[`CBattleEngineWalkerPart::DisableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngineWalkerPart.cpp) (`0x00414a40`, `src/BattleEngineWalkerPart.cpp`), and
+[`CBattleEngineJetPart::DisableWeapon`](https://github.com/dlprentice/onslaught-decomp/blob/main/src/BattleEngineJetPart.cpp) (`0x00412830`, `src/BattleEngineJetPart.cpp`).
 See the [weapon-store contract](../battle-engine-weapon-stores.md#september-27-jet-recheck).
 Compare the complete body,
 call order, forwarded stack slot and both callees' byte-string comparisons to
