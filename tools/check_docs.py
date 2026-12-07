@@ -26,8 +26,8 @@ import sys
 import unicodedata
 from pathlib import Path
 
-PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-ce", "onslaught-decomp", "onslaught-godot", "onslaught-preservation",
-                "onslaught", "ayaresourceextractor", "dlprentice"}
+PUBLIC_REPOS = {"onslaught-career-editor", "onslaught-toolkit", "onslaught-ce", "onslaught-decomp", "onslaught-godot",
+                "onslaught-preservation", "onslaught", "ayaresourceextractor", "dlprentice"}
 MACHINE_PATH = re.compile(r"(?:/home/[a-z_][a-z0-9_-]*/|/Users/[A-Za-z0-9_.-]+/|\b[A-Za-z]:[\\/](?:Users|Projects|Work)[\\/])", re.IGNORECASE)
 EVIDENCE_BACKSLASH = re.compile(r"<maintainer evidence>[^`\n\"')>\s,;]*\\")
 REPO_URL = re.compile(r"(?:(?:raw\.)?githubusercontent\.com|github\.com)[/:]dlprentice/([A-Za-z0-9_.-]+)", re.IGNORECASE)
