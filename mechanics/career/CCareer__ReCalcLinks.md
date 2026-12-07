@@ -1,7 +1,7 @@
 # CCareer__ReCalcLinks
 
 Status: active — container traversal rechecked; remaining progression policy is a retained lead
-Last updated: 2026-11-06 (Specimen line added; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-06
 Summary: progression traverses the returned child-link prefix, not unconditionally both slots.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: references/Onslaught/Career.cpp | Binary: BEA.exe (pristine specimen below)

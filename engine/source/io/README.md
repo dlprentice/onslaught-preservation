@@ -1,7 +1,7 @@
 # I/O systems index
 
 Status: active — folder index
-Last updated: 2026-11-06 (header added; description corrected to chunk readers, event dispatch and storage; pointer to the retail I/O folder added)
+Last updated: 2026-11-06
 Summary: index of the source-analysis notes on chunk readers, event and message dispatch, and storage, with a pointer to the retail I/O and memory notes.
 
 Chunk readers and streaming, event and message dispatch, and save/load storage, as Stuart's source organises them. The retail

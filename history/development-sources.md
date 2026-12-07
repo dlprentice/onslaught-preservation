@@ -1,7 +1,7 @@
 # Development source index
 
 Status: active, prioritized source/provenance index
-Last updated: 2026-11-06 (private archive named `<maintainer evidence>`, local folder layout dropped, zero-normalized count added; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-06
 Summary: first-party and technical-development evidence for Battle Engine
 Aquila, separated from later reporting, inferred binary behavior, and fictional
 in-universe lore. Original archive material remains read-only in the maintainer's private store,

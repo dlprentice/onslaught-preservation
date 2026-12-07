@@ -1,7 +1,7 @@
 # CFEPSaveGame__IsCheatActive
 
 Status: mixed — inherited cheat reference with scoped autoconfig identity correction
-Last updated: 2026-11-28 (aligned receiver class, parameter table, and algorithm to CFEPSaveGame::IsCheatActive reading this->mSaveGameName per onslaught-decomp; corrected Goodies caller from CFEPGoodies::Initialize 0x0045c870 to CFEPGoodies::Process 0x0045d7e0 for indices 0 and 5; earlier: 2026-11-06 Specimen line added, source pin set to the README commit, return type stated as a boolean, callers not surveyed are marked as such; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-28
 Summary: retain the retail early-return behavior while separating autoconfig-test and developer-mode fields.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `references/Onslaught/FEPSaveGame.cpp` at `c3d8ac464259942b83fa8aa7f867c856e77b734d` | Binary: pristine BEA.exe.original.backup, SHA-256 74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750

@@ -1,7 +1,7 @@
 # CCareer__UpdateGoodieStates
 
 Status: mixed — reset-time execution rechecked; broader unlock claims retain their dated evidence
-Last updated: 2026-11-06 (reset-result scope stated; table names used; falsifier restated without byte columns; specimen line added)
+Last updated: 2026-11-06
 Summary: original reset produces nine instruction states; canonical progression reads and separate pending/count bookkeeping matter.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; selected instructions and original reset execution are linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

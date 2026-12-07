@@ -1,7 +1,7 @@
 # CDXMemBuffer: retail file buffering and text I/O
 
 Status: active specimen-bound contract; dated historical records retained below
-Last updated: 2026-11-28 (updated retired Companion publication wording; earlier: 2026-11-06 pin and blob identity stated; a name-correction row dropped where its owner records it; superseded labels marked historical; superseded-label replacement for the ReadString body corrected to the authority name; earlier: VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28
 Summary: source method identities, measured receiver fields, retail/source differences,
 and bounded original-code evidence for buffered reads, line reading and failed writes. File/device
 acceptance and complete save compatibility remain separate.

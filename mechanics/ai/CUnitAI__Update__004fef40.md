@@ -1,7 +1,7 @@
 # CUnitAI__Update
 
 Status: active PC retail/demo static contract with deterministic rebuild boundary
-Last updated: 2026-11-28 (aligned CUnitAI__Unknown3 0x004fef40 and slot 4 CUnitAI__Unknown4 0x004ff4f0, corrected 0x004fbc90 to CUnit__GetWeaponUnknownA0_88 weapon-mode delay helper instead of CWarspite pitch helper, aligned 0x004fb650 CUnit__WeaponUnknown509140, 0x004fb840 CUnit__Unknown4fb840, 0x004fde70 CUnit__StartUndeploying, and UnitAI.cpp source attribution; earlier: aligned caller/callee names CUnitAI__Unknown9 and CSeedUniformRandomNumberStream__Next; 2026-11-06 frozen-copy citation, reference-only type and test project named, confidence scale replaced by words; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28
 Summary: exact branch, side-effect, random-consumption, return-delay, and event-3000 scheduling contract for shared `CUnitAI` virtual slot 3 (`CUnitAI__Unknown3` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp), earlier `CUnitAI__Update`) at `0x004fef40`.
 Evidence: MEASURED — pristine retail instructions and constants were independently decoded; the complete PC demo body and its event-3000 caller reproduce the same normalized instruction stream; no runtime or console equivalence is claimed.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

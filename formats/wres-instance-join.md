@@ -2,7 +2,7 @@
 
 Status: active bounded world-instance and resource-linkage contract
 Date: 2026-08-28
-Last updated: 2026-11-28 (aligned UPhysicsManager__SpawnThing name per onslaught-decomp; earlier: 2026-11-06 gate pinned to Toolkit commit 51129bab, reproduction steps, consumer names from the decompilation; earlier: the records the join leaves out: a `dies_on` world, squads and spawners; earlier: private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Verdict: across all 66 numeric LVLR archives, 4,090 definition-bearing WRES
 records join without ambiguity through `default physics.dat` to exactly one named
 LVLR `MESH` row and one loose CMSH file in the same level. The join covers 2,731

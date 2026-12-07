@@ -1,7 +1,7 @@
 # Unit destruction: the death sequence
 
 Status: active — how a unit starts dying, what each kind of unit does while it dies and when the object is removed; static evidence only
-Last updated: 2026-11-11 (first version; written from the matched decompilation and Stuart's published source)
+Last updated: 2026-11-11
 Evidence: MEASURED (static) — each function named below is a function of the retail executable that
 [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) reproduces byte for byte (its `docs/check/matched.tsv`
 lists it as matched), read here at commit

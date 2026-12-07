@@ -1,7 +1,7 @@
 # `UPhysicsManager::SpawnExplosion` caller family
 
 Status: active, bounded static contract
-Last updated: 2026-11-28 (aligned factory and all 22 caller function names to onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Evidence: MEASURED — pristine direct-call xrefs, exact function bodies,
 configuration-field adapters, and strict RTTI/vtable owners; UNKNOWN — runtime
 reachability and downstream effects outside the bounded callers.

@@ -1,7 +1,7 @@
 # Extra Graphics Feature Gate Patch
 
 Status: byte-verified copied-executable patch note — the visible graphics effect is not measured
-Last updated: 2026-11-28 (corrected five baseline tweak default-value patch VAs from +0x02 to +0x00 and attributed 0x00528AA0 to CTweakSLONG__ctor per onslaught-decomp; earlier: 2026-11-06 header added; copy-only apply steps; function name from the public naming table)
+Last updated: 2026-11-28
 Summary: changing the `GEFORCE_FX_POWER` tweak default from `0` to `1` in a copied retail `BEA.exe`, with the related `cardid.txt` bypass and the limits of the evidence.
 Evidence: MEASURED — byte verification and a bounded copied-game launch and capture, as the Scope section states; the visible graphics effect is not measured.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

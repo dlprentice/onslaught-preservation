@@ -1,7 +1,7 @@
 # DXPatchManager.cpp
 
 Status: active — historical subsystem notes with scoped corrections below
-Last updated: 2026-11-28 (corrected CDXPatchManager 0xD4 layout, CLandscapeIB[48] index buffers and strip-index deserialization, exact onslaught-decomp function sizes, 0x005e5114 CLandscapeVB vtable bounds, and decomp function names; earlier: 2026-11-06 loader receiver and function names follow the decompilation; reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28
 Summary: retained patch-manager analysis; the Engine shutdown receiver is re-derived from pristine bytes, while other historical claims remain to audit.
 Source File: retail `DXPatchManager.cpp` label (implementation absent from pinned source); caller `references/Onslaught/DXEngine.cpp`
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

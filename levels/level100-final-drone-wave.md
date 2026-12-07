@@ -2,7 +2,7 @@
 
 Status: active contract for the rebuild's final-wave route; per-unit RNG ordering
 across the whole level remains open
-Last updated: 2026-11-28 (used the canonical SpawnSquad name in the script-spawn path; earlier: reattributed 0x00426218-0x0042626a centre-offset computation from CThing::Init to CCollisionSeekingThing::Init 0x00426150 called via CThing::InitCollisionSeekingThing 0x004f39c0; aligned pre-decomp function names to onslaught-decomp: CUnitAI::Unknown3, CEventManager::AddEvent, UPhysicsManager__AddRound, CUnit__SetAllegiance, CUnit__Move, CUnit__Damage, CUnit__Unknown4fb280, CMesh__GetEmitterSubpart, and CSeedUniformRandomNumberStream__Next; earlier: 2026-11-06 pin stated as c3d8ac4; the Steam pan duration disclosed and the 8.95 s handoff labelled expected; citations given their repository path; Summary cut to two sentences; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: the abort after one kill is a designed retail branch, but retail gives the
 player two helps the rebuild lacks: four friendly turrets that come online after the
 first poll below 80 % health, and the jet Missile Pod. Activated turrets can see the

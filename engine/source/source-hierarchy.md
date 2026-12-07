@@ -1,7 +1,7 @@
 # Class Hierarchies
 
 Status: active — quick reference for the source class hierarchy and thing types
-Last updated: 2026-11-28 (fixed CThing declaration citation from forward declaration thing.h:63 to DECLARE_MULTI_INTERFACE_CLASS at thing.h:65; earlier: 2026-11-06 the absent CMonitor and CUnit definitions and the Direct3D 9 import stated; the IsA correction reduced to one sentence; the fork fetch step linked; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Source: class relationships read from Stuart Gillam's published Onslaught source (pin c3d8ac4, see engine/source/README.md).
 Summary: Source class hierarchy and thing-type lookup.
 

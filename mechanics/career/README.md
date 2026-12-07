@@ -1,7 +1,7 @@
 # Career rules
 
 Status: active — folder index
-Last updated: 2026-11-28 (corrected CCareer__IsEpisodeAvailable summary to Goodie unlock-instruction episode gating rather than multiplayer; earlier: noted canonical onslaught-decomp names GRADE and CGrade__operator>= alongside legacy titles; 2026-11-06 summaries capitalised and matched to the grade and ranking notes; earlier: summaries filled, titles in sentence case)
+Last updated: 2026-11-28
 Summary: Grades, the S-grade total, episode availability and campaign links.
 
 ## Documents

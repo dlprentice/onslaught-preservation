@@ -1,7 +1,7 @@
 # CCareer__GetGradeFromRanking
 
 Status: active, bounded static and original-code contract
-Last updated: 2026-11-28 (updated save-ranks.md reference to match its corrected `-1` caveat)
+Last updated: 2026-11-28
 Summary: ranking produces a 16-bit character in AX; the earlier analysis's full-integer return type is wrong, and negative ranking selects E.
 Evidence: complete pristine bodies and 14 caller windows; 19 isolated original-code cases, not save/UI acceptance.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

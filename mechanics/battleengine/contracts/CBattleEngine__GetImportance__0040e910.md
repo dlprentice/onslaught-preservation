@@ -1,7 +1,7 @@
 # CBattleEngine__GetImportance
 
 Status: active static contract; former control-factor interpretation corrected
-Last updated: 2026-11-06 (source pin set to the README commit; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-06
 Summary: retail GetImportance returns 5.0 when on ground and not on an object, otherwise 0.0; source identity and both contact predicates are resolved.
 Evidence: MEASURED — fresh static instructions, constants and RTTI; SOURCE — pinned definitions for the identified queries; UNKNOWN — complete-process contact observations and player acceptance.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

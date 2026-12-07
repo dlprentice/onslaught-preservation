@@ -3,7 +3,7 @@
 Status: active format contract — language DAT layout implemented; loose mission
 text/source relations bounded
 Date: 2026-08-22
-Last updated: 2026-11-06 (the CText names follow the naming authority; the crosswalk is cited from the body; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Verdict: the six v3 DAT layouts and ID/audio-name census are closed; loose
 TXT/STF selection, signed-ID tooling, and language fallback remain open.
 Evidence: MEASURED — 227 mirror-index text-family rows plus six language DATs;

@@ -1,7 +1,7 @@
 # Display
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: Display settings, windowed mode, Direct3D initialisation and the capture menu.
 
 ## Documents

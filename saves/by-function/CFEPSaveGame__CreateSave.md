@@ -1,7 +1,7 @@
 # CFEPSaveGame__CreateSave
 
 Status: mixed — September 27 result branch rechecked; earlier entry-flow summary retains its limits
-Last updated: 2026-11-28 (confirmed retail MCE_* return codes and MEMTYPE_SCRATCHPAD buffer allocation against onslaught-decomp src/FEPSaveGame.cpp and src/MemoryCard.h; earlier: replaced disproven pre-decomp EnumerateSaveFiles_* labels and unnamed 0x00514960 with CPCMemoryCard::GetCardInfo/GetNumSaves/GetSaveName/CreateSave/GetSaveSize per cpcmemorycard-pc-save-backend-semantics.md and onslaught-decomp; 2026-11-06 callee names set to the function-name table; specimen moved into the header; the mapping status dated)
+Last updated: 2026-11-28
 Summary: explicit save checks the slot adapter's result, but that adapter discards a close error after a complete item write.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `references/Onslaught/FEPSaveGame.cpp` | Binary: pristine `BEA.exe.original.backup`

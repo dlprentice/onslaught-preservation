@@ -1,7 +1,7 @@
 # Modding Reference
 
 Status: mixed — community modding notes and reference tables; launch options follow cli-parameters.md
-Last updated: 2026-11-28 (verified cardid.txt parser syntax, tweak list, and CRenderMethod ranges/defaults against retail LoadCardId 0x005286e0 and onslaught-decomp; marked cardid_preset_manager.py as retired tooling pinned at commit 51129bab)
+Last updated: 2026-11-28
 Summary: launch options from community testing and the retail parser, the cardid.txt graphics tweaks, the widescreen patch and developers' modding notes as reported.
 Evidence: mixed — the two patch sites are MEASURED in [the patch document](../patches/extra-graphics-feature-gate-patch.md) and the `cardid.txt` parser/tweak surface is verified against byte-matched retail `BEA.exe` (`onslaught-decomp`); the community reports and recollections here are UNKNOWN and were not re-tested.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # Controller System
 
 Status: active — mixed source reference and bounded retail evidence
-Last updated: 2026-11-28 (identified the retail DirectInput mouse-look accumulators and their Win32 message guard; earlier: corrected pinned-source BUTTON_LEFT1_FOR_TOGGLE/BUTTON_RIGHT1_FOR_TOGGLE pad indices to buttons 6 and 7 per PCController.cpp:73-74, noted retail PC EJoyButtonPushType values 10-17 per onslaught-decomp src/Controller.h:36-43, and fixed ltshell.cpp:1058-1068 span; earlier: corrected 0x0047fb50 CHelpTextDisplay::Render player index from mControllerConfigurationNum[1] to mControllerConfigurationNum[0] per onslaught-decomp src/HelpText.cpp:43,75-76; corrected BUTTON_FRONTEND_CHEAT behaviour: unrelated to save-name cheat entry and does not open a text input screen; 2026-11-06 cheat-combo buttons, debug-button table scope, a byte run removed, CDB defined, public check command; earlier: the debug-key table distinguished from the retail default bindings; the V-key god-mode statement corrected; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28
 Summary: controller architecture and retail differences; the keyboard queries
 and POV neutral comparison were rechecked on September 26, while other sections
 retain their own dated evidence and limitations. The September 27 joystick and

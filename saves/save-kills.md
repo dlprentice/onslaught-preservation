@@ -1,7 +1,7 @@
 # Kill counters quick reference
 
 Status: active — quick reference for kill counter offsets, the encoding, unlock thresholds and the killed-type enum
-Last updated: 2026-11-28 (updated retired Companion unlock service reference to past tense; earlier: 2026-11-06 unit-goodie list removed; unlock-source, goodie-timing and killed-type enum statements corrected; header moved below the title)
+Last updated: 2026-11-28
 Summary: Kill counter and metadata lookup.
 
 ## Kill Counter Offsets (True View)

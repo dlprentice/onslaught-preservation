@@ -1,7 +1,7 @@
 # Segment health and vulnerability natives
 
 Status: active — static behaviour of five natives that set a unit's segment health and vulnerability; no runtime capture
-Last updated: 2026-11-11 (new document)
+Last updated: 2026-11-11
 Evidence: MEASURED — the five handlers and the segments-controller and segment functions they call are functions of onslaught-decomp that the decompilation lists as matching the retail bytes, read statically; INFERRED — the effect on play; UNKNOWN — the open questions at the end.
 Summary: `SetSegmentHealth`, `ResetSegmentHealth`, `SetAllSegmentsHealth`, `SetSegmentVulnerable` and `SetAllSegmentsVulnerable` change a segment's current health, its maximum health or its vulnerable flag on a unit that has a segments controller, find a segment by mesh-part name, and differ in whether they also refresh the controller's remembered total, which the unit's death test compares against.
 Specimen: pristine Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (the file onslaught-decomp matches).

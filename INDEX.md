@@ -1,7 +1,7 @@
 # Index
 
 Status: active — the front door to this repository's findings
-Last updated: 2026-11-28 (aligned CONTROL_BINDINGS__init name per onslaught-decomp; updated Toolkit and retired Companion wording to match the 2026-11-21 repurposing)
+Last updated: 2026-11-28
 Summary: where each kind of finding about *Battle Engine Aquila* lives in this repository, the evidence rules
 every claim meets, and the patch analyses, per-subsystem contracts and machine-readable tables.
 

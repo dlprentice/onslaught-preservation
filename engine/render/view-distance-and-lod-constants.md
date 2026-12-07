@@ -1,7 +1,7 @@
 # View distance, cull, and LOD constants — recovered from the retail binary
 
 Status: active dated finding
-Last updated: 2026-11-28 (corrected OIDs 18/21/27/37 RTTI identities, sizes, and non-shared case bodies to CWaypoint, CShell, CLevelScriptThing, and CSafeSide, and corrected the version-50 world tail's 11 leading dwords plus trailing 0x008a9bb0 GAME.mLevelStartTime per onslaught-decomp; earlier: clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected CRTMesh__SetQualityLevel outputs TRAIL_DETAIL, SHADOWS.mBlobShadowFadeDist, and LANDSCAPE_LOWRES_GEOM, and CRenderInfo fog ownership; aligned CRenderInfo__SetProjection, CDXLandscape__CalcLODs, CWorld__InitOccupancy, COccupancyGrid__ctor, CMessageBox__TryAdvance, PCLTShell__SRS, and SpawnThing to onslaught-decomp; earlier: 2026-11-06 Evidence and Specimen lines added; far-plane, capability-branch, PS2 and tail-dword wording corrected)
+Last updated: 2026-11-28
 Summary: the world far plane (700), object, mesh and tree cull distances, fog defaults and LOD constants read from the retail binary.
 Evidence: MEASURED — read from the specimen's `.data` and instructions and cross-checked against the byte-matching decompilation; the reference-source matches are SOURCE; the CHFD magnitude reading is INFERRED.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

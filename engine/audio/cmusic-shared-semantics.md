@@ -1,7 +1,7 @@
 # `CMusic` shared music-policy semantic recovery
 
 Status: active — bounded semantic recovery
-Last updated: 2026-10-22 (VALIDATION citations pinned to sections)
+Last updated: 2026-10-22
 Evidence: MEASURED — September 27 complete retail bodies and interface identities; September 20 original-code controls and August 11 source/demo comparison are retained evidence, not rerun here.
 Verdict: shared identities and source differences are rechecked; configured volume, later fade consumption and device acceptance remain distinct.
 

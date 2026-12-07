@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28 (completed brace-balance and statement-completeness sweep on pinned-source line ranges including SoundManager.h:43-91, FEPGoodies.cpp:1906-1955, DXMemBuffer.cpp:21-46, DXEngine.cpp:375-430, FrontEnd.cpp:1399-1457, and DXMemoryManager.cpp:94; earlier: fixed blank-boundary and truncated pinned-source line ranges across engine/audio/music/resource/memory/shell/CLI citations; clarified FEPGoodies.cpp 232 descriptor entries vs 230 wall cells; corrected PCLTShell::MainLoop and CSystem__Init/CSystem__Run names against pinned references/Onslaught and onslaught-decomp; updated retired Companion CareerSave reference; 2026-11-06 census commit and fork pin told apart; volatile counts left the header; rate, path, licence and byte-total statements corrected; historical queue renamed)
+Last updated: 2026-11-28
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,

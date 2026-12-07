@@ -2,7 +2,7 @@
 
 Status: active bounded retail contract — typed palette construction and linked-shader normal dataflow closed
 Date: 2026-08-23
-Last updated: 2026-11-21 (replaced private output path wording with generic ignored output placeholder)
+Last updated: 2026-11-21
 Verdict: **For each BONE entry, `CMeshRenderer__RenderMeshCore` samples the
 part at frame zero and at the current interpolated pose, stages row-major
 row-vector affine matrices, and constructs the unscaled bind-to-current palette

@@ -1,7 +1,7 @@
 # CBattleEngine__IsWalkerOnGroundOrObject
 
 Status: active static contract; contact callees re-derived from retail bytes
-Last updated: 2026-11-28 (aligned function identity to byte-matched CBattleEngine__IsWalkerOnGroundOrObject in onslaught-decomp; earlier: 2026-11-06 source pin set to the README commit; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-28
 Summary: mode-2 gate followed by short-circuit ground-or-object contact; the previous unknown virtual slot and timestamp predicate are resolved.
 Evidence: MEASURED — fresh static instructions, constants and RTTI; SOURCE — pinned definitions for the identified queries; UNKNOWN — complete-process contact observations and player acceptance.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

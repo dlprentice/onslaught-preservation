@@ -1,7 +1,7 @@
 # Walker dash: the retail timing window
 
 Status: active — static contract for the [C# Godot rebuild](https://github.com/dlprentice/onslaught-godot)'s walker movement
-Last updated: 2026-11-06 (archived Core column labelled and the live Parity owner cited; 2026-10-19 comparison cited; years added; source paths and glossary links added; earlier: neutral evidence wording)
+Last updated: 2026-11-06
 Summary: a walker dash needs the opposite hard press to have started more than half of
 `mDashTime` and less than `mDashTime` before (0.1 to 0.2 s). The pinned source has only the
 0.2 s bound. The frame calculation assumes float32 event times and x87 single precision. At 20 event

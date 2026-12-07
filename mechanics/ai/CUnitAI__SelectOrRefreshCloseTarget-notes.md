@@ -3,7 +3,7 @@
 > Address: `0x004ff710` (`CUnitAI__Unknown11` in [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp); virtual slot 11)
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-28 (aligned CUnitAI__Unknown11 0x004ff710 and CUnitAI__Unknown4 0x004ff4f0 plus rival CUnitAI functions 0x004ffdd0 CUnitAI__Unknown4ffdd0 and 0x004ffe00 CUnitAI__NewSweep and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, pointer-return clause matched to the body, Specimen line added; pinned-source citations name `references/Onslaught/`; the GetStealth and IsAThreat sources and the factory's clear are stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact PC transaction/scoring law for `CUnitAI__Unknown11` (`0x004ff710`, earlier `CUnitAI__SelectOrRefreshCloseTarget_004ff710`), corresponding PC-demo/Xbox/PS2

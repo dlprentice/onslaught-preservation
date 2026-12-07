@@ -1,7 +1,7 @@
 # DXBattleLine.cpp Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (cited the published render-method helpers; earlier: separated CBLTexture 0x158/vtable 0x005e4f64 from non-virtual CDXBattleLine 0x80 layout; corrected UpdateHeightmap circular mask, InitMipLevels A4R4G4B4 colours, UpdateVertexBuffer/SetupVertex colours parameter, Render mutually exclusive fallback methods, INFLUENCEMAP/GAME/RENDERINFO globals, CHeightField__Normal description, and decomp constructor names; earlier: 2026-11-06 names taken from the naming authority; render-method purposes, mip-level step and vtable rows corrected; specimen line added)
+Last updated: 2026-11-28
 Summary: the HUD battle-line renderer: its non-virtual 0x80-byte controller, owned 0x158-byte CBLTexture,
 terrain heightmap sampling, mesh triangulation, fallback render methods, dynamic overlay and player markers.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

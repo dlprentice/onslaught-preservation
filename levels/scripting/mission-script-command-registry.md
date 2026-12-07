@@ -1,7 +1,7 @@
 # The Mission script-command registry, recovered from shipped data
 
 Status: active, bounded static registry recovery; boundary and metadata disposition updated
-Last updated: 2026-11-28 (clarified the int vtable accessor sharing the thing getter body; earlier: aligned WithPriority suffix notes with CMessageBox__AddMessage 0x004B7CA0 sorting mQueue by mPriority at this+0x2C; corrected CMessage__ctor arg 5 to CThing* speaker / mSpeaker+mHasSpeaker with voice looked up from mStringId in CMessageBox__StartMessage via CText__GetSoundName and CWaitingThread__StartAsync on COggLoader gVoiceLoader; aligned CUnit__ConfirmedKill and CWorld__GetTextTime; corrected SpawnersEmpty return box to 8-byte CBoolDataType 0x005E4D50, distinguished 8-byte box size from 0x18 MT_SCRIPT pool ID, and aligned pre-decomp function names to onslaught-decomp; earlier, 2026-11-11: pointers to the signatures table, the corrections page and the natives overview; earlier, 2026-11-06: retraction history removed, Git keeps it; renaming state stated once; tiers defined)
+Last updated: 2026-11-28
 Evidence: MEASURED — abstract interpretation of the stores in
 `gScriptFunctions__initbody` (`0x0052FF30`, earlier `ScriptCommandRegistry__InitBuiltins`) against the pristine specimen,
 reconstructing the record array at `0x0064CE20` and reading its name/handler

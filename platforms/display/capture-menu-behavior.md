@@ -1,7 +1,7 @@
 # Capture/Menu Behavior Analysis
 
 Status: active dated finding (2026-03-01)
-Last updated: 2026-11-28 (corrected menu command IDs IDM_TOGGLESTART and IDM_ABOUT against pinned d3dapp.cpp:772, EditorD3DApp.cpp:742, and ltshell.cpp:1012; earlier: 2026-11-06 a relayed chat recollection removed; Evidence and Specimen lines added; function name aligned with the naming table)
+Last updated: 2026-11-28
 Summary: why the windowed build's File and Capture menu entries usually appear to do nothing.
 Evidence: INFERRED overall: MEASURED for the import-table and symbol lines, SOURCE for the menu routing;
 the no-op explanation is inference, and the open questions below say what would settle it.

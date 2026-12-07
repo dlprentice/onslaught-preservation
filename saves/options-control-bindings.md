@@ -1,7 +1,7 @@
 # Control Bindings (Options Entries)
 
 Status: active bounded contract; complete remap/input acceptance pending
-Last updated: 2026-11-28 (corrected 0x006290b4 to bool gKeytrapReleased = true with inverted polarity relative to earlier g_ControlRemapActive label, and aligned remap globals and control-binding/remap/CCareer__ReadOptions function names with onslaught-decomp; earlier: 2026-11-06 dead save-format pointer repaired; evidence and one label given for the notes)
+Last updated: 2026-11-28
 Summary: original preset execution establishes initialized-table replacement and device fallback; separate reconstruction comparisons bound remapping and key capture on authored runtime bindings.
 Source File: binary-derived contract; no exact partial-source body asserted. Binary: pristine `BEA.exe.original.backup`.
 Evidence: MEASURED — selected pristine instructions, direct/composed preset controls and the separately dated remap/key-capture comparisons below; historical UI mappings retain their original limits.

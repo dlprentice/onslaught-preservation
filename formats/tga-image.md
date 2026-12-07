@@ -2,7 +2,7 @@
 
 Status: active single-file contract — byte/header layout bounded
 Date: 2026-08-22
-Last updated: 2026-11-28 (identified the retail startup and attract-mode callers)
+Last updated: 2026-11-28
 Verdict: the sole installed TGA has an exact one-file header/pixel/trailer
 contract; presentation timing and render fidelity remain open.
 Evidence: MEASURED — the sole mirror-index image row and complete prior corpus

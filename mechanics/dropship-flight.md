@@ -1,7 +1,7 @@
 # Dropships: flight
 
 Status: active — static contract for the [C# Godot rebuild](https://github.com/dlprentice/onslaught-godot)'s U-17 and World 110 landing craft
-Last updated: 2026-11-06 (Core-only identifiers attributed to the earlier Core project, live Parity file named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Summary: how a `CDropship` moves each tick while flying: the order of its Move, the guide's
 steering targets and thrust, damping and the speed cap, turning, goal setting and what ends a
 leg. Landing, unloading and the AI are in [dropship landing](dropship-landing.md).

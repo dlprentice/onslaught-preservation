@@ -1,7 +1,7 @@
 # `CSoundManager` shared audio-policy semantic recovery
 
 Status: active — bounded semantic recovery
-Last updated: 2026-11-06 (source commit named as the README pins it; receipt paths written as maintainer-evidence placeholders; GDC deck linked; earlier: VALIDATION citations pinned to sections)
+Last updated: 2026-11-06
 Evidence: MEASURED — September 27 original event-queue and intercepted sample-lookup execution; September 20 volume/event/backend execution retains its date. Earlier source/demo/deck analysis below remains bounded evidence.
 Verdict: event acquisition preserves the existing active head and inserts after a selected node; earlier head-insertion wording is corrected. Device, mixer and audible behavior retain explicit limits.
 

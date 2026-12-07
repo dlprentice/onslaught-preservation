@@ -1,7 +1,7 @@
 # Quick reference
 
 Status: active — compact lookup tables
-Last updated: 2026-11-06 (the unpublished struct-layouts citation removed and the command-line section renamed; earlier: research-campaign counts removed)
+Last updated: 2026-11-06
 Summary: dense lookup tables (AYA tags, save structures, MSL commands, command-line options, source layout) and where each one is documented in full.
 
 These are compact lookup tables. When a table is corrected, update the detailed document it summarises as well.

@@ -1,7 +1,7 @@
 # Rank floats quick reference
 
 Status: active — quick reference for rank float and bit-pattern values
-Last updated: 2026-11-06 (A to D floats no longer labelled verified; grade code block replaced by a sentence; NONE caveat tied to grade-system.md; header moved below the title)
+Last updated: 2026-11-06
 Summary: Rank float and bit-pattern lookup.
 
 ## True View Encoding

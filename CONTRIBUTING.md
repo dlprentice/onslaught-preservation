@@ -1,7 +1,7 @@
 # Contributing
 
 Status: active — how contributions are accepted
-Last updated: 2026-11-28 (updated Onslaught-Career-Editor routing after the 2026-11-21 Companion retirement and Toolkit repurposing)
+Last updated: 2026-11-28
 Summary: where each kind of work belongs, how to propose and check a documentation change, the licence contributions
 come in under, the evidence a finding needs, and the material this repository never accepts.
 

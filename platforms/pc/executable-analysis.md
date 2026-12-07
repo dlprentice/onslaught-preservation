@@ -1,7 +1,7 @@
 # Executable Analysis (BEA.exe)
 
 Status: active reference
-Last updated: 2026-11-28 (corrected DLL import list to the exact 14 imported DLLs in retail BEA.exe, separating ogg.dll/vorbis.dll and removing false WSOCK32.DLL networking entry; updated CCareer__SaveAndMarkInProgress description per SaveWithFlag.md and onslaught-decomp; earlier: 2026-11-06 save-map names follow the decompilation, named attributions removed, function count method stated)
+Last updated: 2026-11-28
 Summary: the retail `BEA.exe`: PE identity, hashes, size, DLL imports, Direct3D 9 and branding.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

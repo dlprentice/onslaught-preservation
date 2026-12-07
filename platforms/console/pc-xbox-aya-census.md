@@ -2,7 +2,7 @@
 
 Status: active measured cross-platform packaging and resource-selection finding
 Date: 2026-08-13
-Last updated: 2026-11-06 (tool location and AYAD guard wording matched to the pinned sources; superseded record marked; reproduction inputs stated; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Verdict: The pristine PC shelf has 301 strict chunked-zlib AYA archives; the
 USA Xbox container has 302 strict raw-tag-stream AYA members. All 301 PC IDs
 pair, Xbox alone has `goodie_232`, and the 63 top-level sequence differences

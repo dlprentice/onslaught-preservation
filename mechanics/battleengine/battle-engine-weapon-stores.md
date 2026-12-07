@@ -1,7 +1,7 @@
 # Battle Engine weapon stores, charge and firing state
 
 Status: active static contract for the rebuild's player weapons
-Last updated: 2026-11-28 (corrected pinned source line citations for weapon charge/fire routing to Player.cpp:391–400, PCController.h:21–26, and PCController.cpp:80–84; earlier: 2026-11-06 player-visible effects moved to open questions; source commits named at each citation; pinned-source citations name `references/Onslaught/`; earlier: neutral evidence wording)
+Last updated: 2026-11-28
 Summary: the Aquila's ammo and heat stores, when a shot spends them, cooling, the
 Missile Pod and Pulse Cannon Pod charge law, what an empty store blocks, and what
 `IsFiring` counts.

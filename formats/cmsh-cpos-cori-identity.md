@@ -1,7 +1,7 @@
 # CMSH `CPOS` / `CORI` identity — settled from the bytes
 
 Status: settled for the CPOS/CORI cache identity; the fields under Not decoded remain open
-Last updated: 2026-11-28 (aligned the CMSP+0xB4 mNumAFrames sibling with CMeshPart::Deserialize and the PBKT sibling with the collision-grid loader and unpacking evidence; earlier: updated VHFM note now that aya-asset-format.md aligns with the virtual-frame map identity; earlier: 2026-11-06 PBKT entry aligned with cmsh-fields.md; offsets, citations, commands and the loss and status wording corrected to the current tree; earlier: research-campaign records removed)
+Last updated: 2026-11-28
 Summary: `CPOS` and `CORI` are a derived model-space composition cache, not an independent animation track.
 Evidence class: static byte decode of user-supplied retail `.msh.aya` inputs.
 Nothing was launched. No retail file was modified.

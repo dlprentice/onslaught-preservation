@@ -3,7 +3,7 @@
 Status: active format contract — three unrelated DAT schemas plus one RAW asset;
 never use a generic `.dat` parser
 Date: 2026-08-28
-Last updated: 2026-11-06 (function names taken from the public decompilation table; the rebuild materializer named by repository, path and commit; backslash paths corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Verdict: worldheaders and the hash-pinned Battle Engine configuration baseline
 are byte-exact; the other two root files retain bounded, unrelated contracts.
 Evidence: MEASURED — all nine mirror-index `.dat` rows and the one `.raw` row

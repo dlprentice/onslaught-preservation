@@ -1,7 +1,7 @@
 # Mission scripting
 
 Status: active — folder index
-Last updated: 2026-11-11 (rows added for the script-native, runtime, path-following and command-signature pages; earlier: 2026-11-06 registry summary cell completed)
+Last updated: 2026-11-11
 Summary: The MSL language, its command registry, the IScript interface and the script VM's data types.
 
 ## Documents

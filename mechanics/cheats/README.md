@@ -1,7 +1,7 @@
 # Cheats
 
 Status: active — folder index
-Last updated: 2026-11-11 (cheat-code reference added; earlier: god-mode summary row completed)
+Last updated: 2026-11-11
 Summary: Cheat rules and god mode.
 
 ## Documents

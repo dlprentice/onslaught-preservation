@@ -1,7 +1,7 @@
 # Front end
 
 Status: active — folder index
-Last updated: 2026-10-22 (folder index, first published in this repository)
+Last updated: 2026-10-22
 Summary: Front-end pages, the HUD overlay and front-end video.
 
 ## Documents

@@ -1,7 +1,7 @@
 # Terrain draw — texture-stage flags, and the falsification of both settings
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: PCLTShell__D3D_DrawIndexedPrimitive 0x00513c70, CDXHud__ctor, PCLTShell__SetModulate, PCLTShell__ForceModulate, PCLTShell__ForceTS, PCLTShell__SRS, CDXBitmapFont__DrawTextScaled; earlier: 2026-11-06 state 15 labelled ALPHATESTENABLE, as the CDXTrees__Render call sets it; the closing gain stated as 1.40x; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28
 Summary: the one unmodelled texture-stage choice in the terrain draw, and the measurements that falsify both of its settings.
 
 > Verdict: `CDXLandscape__RenderTerrain` has exactly **one** unmodelled degree of

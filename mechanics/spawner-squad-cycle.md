@@ -3,7 +3,7 @@
 Status: accepted static contract with a deterministic reconstruction boundary;
 authored definition reach closed, per-world/runtime invocation reach open
 Date: 2026-08-28
-Last updated: 2026-11-28 (aligned UPhysicsManager__SpawnSquad and UPhysicsManager__SpawnThing names per onslaught-decomp; earlier: 2026-11-06 the spawner function spelled as the public decompilation has it, unpublished names marked, live copy of the transaction named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: `CSpawner__DoSpawn` admits one squad-production cycle, not one
 unit. A passing call can publish an empty squad, consumes its finite amount
 slot even if squad allocation returns null, starts the first member wave

@@ -1,7 +1,7 @@
 # Save functions
 
 Status: active — folder index
-Last updated: 2026-11-06 (one label set to the function-name table; the sentence-case note removed)
+Last updated: 2026-11-06
 Summary: Function-level contracts for writing, reading and sizing career saves and the options file.
 
 ## Documents

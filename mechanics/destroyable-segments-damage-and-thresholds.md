@@ -1,7 +1,7 @@
 # Destroyable segments: damage, thresholds and the core cascade
 
 Status: active — static description of how a segmented building or boss takes damage and when its death starts; no runtime capture of the whole path
-Last updated: 2026-11-11 (new page)
+Last updated: 2026-11-11
 Evidence: MEASURED, static — every function named below is in the byte-matching decompilation, and the static reads and fixture tests of the Level 100 Warehouse section (linked below) agree where they overlap; one field read was repeated on the retail executable for this page (described under "Corrections to earlier notes"). Nothing on this page, the Warehouse section included, is a runtime measurement of the controller. SOURCE — only the lines of Stuart's source cited for the crosshair rule and under "Aim position". UNKNOWN — live behaviour on a real building, listed under "Open questions".
 Summary: how a unit built from destroyable segments divides its life between segments, what a hit does, the two thresholds (30% starts the unit's death, 50% sets a latch), what the death cascade does when the unit dies by another route, which segment the aim point uses, and what the part-availability test returns. Break ordering is in the [static contract](destroyable-segments-static-contract.md).
 Specimen: pristine Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`

@@ -1,7 +1,7 @@
 # Script-driven HUD: objective markers, part flashing and the text slots
 
 Status: active — static behaviour of nine natives that drive the HUD; no runtime capture
-Last updated: 2026-11-11 (new document)
+Last updated: 2026-11-11
 Evidence: MEASURED — the handlers and the HUD, world and thing code they call are functions of onslaught-decomp that the decompilation lists as matching the retail bytes, read statically; the six `HUD_*` and six `VARIABLE_*` constant values are read from the retail script header `onsldef.msl`; SOURCE — the pinned Onslaught source for the base thing class; INFERRED — what appears on screen; UNKNOWN — the open questions at the end.
 Summary: what `SetObjective`, `UnsetObjective`, `IsObjective`, `HighlightHudPart`, `UnHighlightHudPart`, `InitVariable`, `SetVariable`, `GetVariable` and `ShutdownVariable` change, and which part of the HUD reads the change: objective markers on the compass and the battle-line map, a stored flash state for six HUD parts, and four text rows in the objective panel whose six display styles are the `VARIABLE_*` constants.
 Specimen: pristine Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (the file onslaught-decomp matches).

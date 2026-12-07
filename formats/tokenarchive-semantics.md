@@ -1,7 +1,7 @@
 # `CTokenArchive` particle grammar and reference semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (reattributed 0x0048de00 to CDXMemBuffer::ReadLine and aligned CTokenArchive::ReadToken/SetFixup/SetFloatRef/HandleRelocation, CompareDescriptorName, and CParticleSet::Create/ReadData names to onslaught-decomp; earlier: 2026-11-06 source file checked against the public reference fork; drive-letter build path, stale correction sentence and undated headings fixed; earlier: neutral evidence wording)
+Last updated: 2026-11-28
 Evidence: MEASURED — complete pristine retail bodies, exact parser tables,
 particle-set files, callers, memory layout, and twelve normalized-identical PC
 demo twins; October adds bounded original-code numeric/header comparisons.

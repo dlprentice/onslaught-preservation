@@ -1,7 +1,7 @@
 # Game mechanics
 
 Status: active — index of accepted mechanics measurements and contracts
-Last updated: 2026-11-28 (replaced retired companion reference with the native port, rebuild and Modding & Content Toolkit; earlier: 2026-11-11 cheat codes, unit damage and contact, unit destruction and destroyable-segment damage added; earlier: 2026-11-06 the folder indexes and the top-level static contracts routed, shorthand glossary added; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Summary: routes to each accepted game-mechanics owner; every owner states its own
 specimen, procedure and limits.
 

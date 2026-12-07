@@ -1,7 +1,7 @@
 # Widescreen Patch Analysis
 
 Status: historical external-patch analysis; guard-byte section withdrawn 2026-07-28
-Last updated: 2026-11-28 (corrected Regions 13-28 code-cave size to 131 changed bytes across a 585-byte span and distinguished 0xCC INT3 padding in Regions 12-17 from 0x00 .text section-tail zero padding in Regions 18-28 past VirtualSize 0x1D6F9D; corrected Region 3 0x00129696 from INT3 padding to BuildDeviceList jne rel32 low byte; fixed owner_fn attributions for Regions 1-2 and 6-11 against onslaught-decomp, 0x005E4AF0 4/3 vs 0x005D8BC4 0.75f aspect constants, and cave 0x005D7F9D BackBufferHeight/BackBufferWidth division order; earlier: 2026-11-06 measurement scope narrowed, bypass claim marked INFERRED, withdrawn recipe reduced to one sentence, region address spaces labelled, tool basis stated)
+Last updated: 2026-11-28
 Summary: the 28-region `BEA_Widescreen.exe` diff and what each region does.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

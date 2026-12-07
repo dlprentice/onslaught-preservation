@@ -2,7 +2,7 @@
 
 Status: active — quick reference for engine singleton and subsystem ownership
 
-Last updated: 2026-11-28 (corrected SYSTEM/CSystem header to absent System.h / onslaught-decomp src/System.h, window title expression to ToTCHAR("Battle Engine Aquila") per ltshell.cpp:786, and PCLTShell::MainLoop signature/guard to int PCLTShell::MainLoop() with if (SYSTEM.Init()) per ltshell.cpp:541-576; earlier: corrected CDXEngine render signatures/ownership, TREES.Render() line citation DXEngine.cpp:855, and removed fabricated singletons IMPOSTER, SKY, and WATER_REFLECTION against DXEngine.h/cpp; earlier: 2026-11-06 pin and clone command added to the 2026-07-28 correction; Source line removed)
+Last updated: 2026-11-28
 
 Summary: Engine singleton and subsystem ownership lookup.
 

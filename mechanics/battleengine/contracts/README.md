@@ -1,7 +1,7 @@
 # Battle Engine contracts
 
 Status: active — folder index
-Last updated: 2026-11-28 (aligned 0x004080f0 link label to CBattleEngine__IsWalkerOnGroundOrObject per onslaught-decomp; earlier: 2026-10-22)
+Last updated: 2026-11-28
 Summary: Per-function behaviour contracts for Battle Engine weapons, contact predicates, shock shake and collision shape.
 
 ## Documents

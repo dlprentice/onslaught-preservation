@@ -3,7 +3,7 @@
 Status: active format contract — Ogg framing and installed media census complete;
 XAP/SFX semantics bounded; end-to-end playback graph open
 Date: 2026-08-22
-Last updated: 2026-11-28 (aligned Ogg/XAP/SFX retail symbols to onslaught-decomp: COggFileRead 0x00523DF0..0x00524820, COggLoader 0x004B6CD0..0x004B6DF0, CPCSoundManager__LoadSampleBank 0x00517D00, CEffect__LoadSFXFile 0x004E2530; normalized Specimen path to forward slashes; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: Ogg framing/metadata and XAP/SFX identity joins are bounded across the
 installed corpus; full decode and playback behavior remain open.
 Evidence: MEASURED — mirror-index heads/counts rechecked for 3,057 Ogg, five XAP,

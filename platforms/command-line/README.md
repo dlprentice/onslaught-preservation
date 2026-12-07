@@ -1,7 +1,7 @@
 # Command-line and launch options
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: The retail command-line parser, its 25 options and modding launch options.
 
 ## Documents

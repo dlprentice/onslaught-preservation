@@ -1,7 +1,7 @@
 # Removed per-function notes
 
 Status: active — list of removed documents
-Last updated: 2026-11-28 (noted that the Toolkit's frozen reverse-engineering tree was removed from main on 2026-11-21 and remains in Git history at 51129bab)
+Last updated: 2026-11-28
 Summary: per-function notes that were removed from this repository because they were mostly records of the
 research process (per-function packets, digests, grades, coverage tables and promotion verdicts) rather than
 findings about the game. Their subject matter belongs to the function notes of the byte-matching decompilation

@@ -2,7 +2,7 @@
 
 Status: active format contract — complete PC Goodie archive layout and Goodie-to-content mapping
 Date: 2026-10-16
-Last updated: 2026-11-28 (updated retired Companion C# reader reference to past tense; earlier: 2026-11-06 the Goodie 232 cutscene rule sourced; function names in the decompilation's spelling and cited to their public sources; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: all 232 installed Goodie archives parse to their exact final byte. In each, the number matches the
 file name and the type matches the game's number rule. Every texture and mesh they name resolves to exactly one
 installed file: 312 texture references and 45 mesh references, 248 distinct files. The archives hold no pixels or

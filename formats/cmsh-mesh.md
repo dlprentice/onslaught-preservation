@@ -5,7 +5,7 @@ complete released PS2 material-binding population, and a bounded PC/Xbox/PS2
 material-identity join; position and linked-shader normal skinning laws are
 closed while animation/general scene import remain partial
 Date: 2026-08-28
-Last updated: 2026-11-28 (linked the packed-position formula and narrowed the grid open question to runtime validation; earlier: reconciled stale PB* and BBOX open-question bullets with cmsh-fields.md, where CPolyBucket::Load 0x004d59f0 names all PB* payload fields and CMeshPart::ReadBoundingBox 0x004b3180 confirms the BBOX wrapper+40-byte record layout; earlier: aligned VHFM description in the tag census table from "vertex" to "virtual-frame → hierarchy-frame map" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 Verdict made count-free; frozen Toolkit rebuild copy labelled; public names for the mesh loader and vertex-buffer builder; BBOX question narrowed; earlier: corrected the number of files containing chained meshes; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: all PC mesh streams frame and their complete tag population is
 counted; the PS2 shelf closes its complete mesh and material-binding population
 across its unique AYA identities (counts in the body); a three-platform join

@@ -2,7 +2,7 @@
 
 Status: active measured texture-layout and stored-block finding
 Date: 2026-08-14
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Verdict: the bounded PC/USA-Xbox `TEXT` population is validated. Every one of the
 18,612 paired occurrences passed complete nested geometry validation and joined
 to an installed PC DDS frame. Those occurrences contain 18,669 frame rows.

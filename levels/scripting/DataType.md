@@ -1,7 +1,7 @@
 # DataType.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (corrected thing-reader ownership and datatype vtable accessor names and slots; earlier: aligned datatype, destructor, opcode-spawn and allocator names and 0x0064cc58 string to onslaught-decomp; earlier: 2026-11-06 Interface column reduced to function names, with parameter lists and calling conventions removed; Evidence, Specimen and Terms added; earlier: 2026-10-22 decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28
 Summary: the mission-script datatype classes (int, float, bool, string, position, thing pointer): factory,
 vtables, operator slots, layouts and the GETTOP reassign rule.
 Evidence: MEASURED — static reads of the pristine specimen's vtables, slot targets, debug strings and the factory's type-id mapping. Exact source identity, runtime MissionScript behaviour, layouts beyond the observed fields and rebuild parity are not established, as each section states.

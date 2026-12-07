@@ -1,7 +1,7 @@
 # Static findings index
 
 Status: living index of the static and byte-level findings
-Last updated: 2026-11-11 (script-native, script-runtime, damage, destruction and cheat pages added; earlier, 2026-11-06: unpublished index entries marked not yet published; earlier: historical debugger runbook availability clarified)
+Last updated: 2026-11-11
 Summary: front door to the static and byte-level findings about the Steam `BEA.exe`: specimen baseline, dated
 analyses, per-system contracts and per-function notes. Makes no claim of its own — every claim below belongs to the
 document it links.

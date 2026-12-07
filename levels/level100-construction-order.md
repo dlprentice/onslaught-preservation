@@ -1,7 +1,7 @@
 # Level 100 construction order: shared draws and queued events
 
 Status: active static contract for the Level 100 start of the Godot C# rebuild ([onslaught-godot](https://github.com/dlprentice/onslaught-godot))
-Last updated: 2026-11-28 (used the canonical SpawnSquad name in the world loader; earlier: aligned CMessageBox::RenderBattleLinePulse, CWorld::LoadScripts, CEventManager::AddEvent, CHLCollisionDetector::CheckCollision, CUnitAI::Unknown3, CInfluenceMap::Load, CWorldMeshList::SpawnUnused, CMissionScriptObjectCode::LoadSpawnedMeshes, CNormalSquad::Unknown4e7110, CWaypoint__Init, and CSeedUniformRandomNumberStream__Next names to onslaught-decomp; earlier: 2026-11-06 world-data terms and event numbers defined, runtime trace and source pin stated, squad-row and allegiance notes made explicit; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: the order in which Level 100's construction consumes the shared gameplay
 random stream and queues events, from the base-world pines to the last level-world
 row, and what each event's first delivery draws.

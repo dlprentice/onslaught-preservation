@@ -4,7 +4,7 @@ Status: **partially superseded 2026-07-28**, parser scope corrected 2026-09-26 â
 and the hex-edit instruction built on it are **withdrawn as false**. The two-gate
 model, the startup-flow patch record (no maintained tool applies it), and the wrapper workarounds stand
 unchanged. See "Correction 2026-07-28" immediately below.
-Last updated: 2026-11-28 (reconciled Key Addresses row for 0x00423c7d with the September 26 initializer-clear correction at 0x00423ad6; earlier: 2026-11-06 tool citations labelled, the command-line route first, copied source replaced by citations, withdrawn steps removed)
+Last updated: 2026-11-28
 Verdict: `-forcewindowed` is real and reachable, but its parser gate
 `0x00662f3e` is **BSS â€” zero at load**; on the inspected startup route,
 the parser sets it for `-testeur` appearing **earlier on the same command line**. So `-forcewindowed` alone

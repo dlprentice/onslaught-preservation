@@ -1,7 +1,7 @@
 # CWeapon__SpawnRound
 
 Status: active static contract, instruction-level
-Last updated: 2026-11-28 (aligned CWeapon__SpawnRound, CWeapon__Fire, UPhysicsManager__SpawnRound, CRound__SetTarget, CWeaponModeData__GetLaunchSequence, UPhysicsManager__AddWeaponMode, FMatrix__MakeRotationF/MakeRotation, CSeedUniformRandomNumberStream__Next and SpawnThing to onslaught-decomp; earlier: 2026-11-06 round callee marked with the decompilation-notes marker; body range stated as inclusive; receipt path under the private placeholder; matrix rows in decimal; earlier: neutral evidence wording)
+Last updated: 2026-11-28
 Summary: one burst event of a weapon: the Battle Engine spend gate, then per round of the volley the emitter, aim, launch angle, two inaccuracy draws, target, locks, round Init, effects, clip ejection and recoil, in retail order.
 Evidence: MEASURED — the September 25 body instruction record and physics value maps; October 1 native flak arithmetic fragments compared with a fresh reconstructed object. No complete-body runtime replay.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

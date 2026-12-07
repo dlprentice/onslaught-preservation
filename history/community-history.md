@@ -1,7 +1,7 @@
 # Community history: the Battle Engine Aquila Discord, 2021 to 2026
 
 Status: active — dated history of the community Discord, written from a November 2026 reading; recollection and report, not measurement
-Last updated: 2026-11-06 (written from a November 2026 reading of the server; replaces the March 2026 extract)
+Last updated: 2026-11-06
 Summary: what the Battle Engine Aquila Discord server talked about, found and built between January 2021 and November 2026, in period and year order: the former developers who joined, the preservation finds, what players learned about the game, the community projects and the questions still open.
 
 ## How to read this

@@ -3,7 +3,7 @@
 > Address: 0x0051f680 | Source counterpart absent from the pinned partial checkout
 
 Status: active bounded retail writer contract; older caller receipts remain separate
-Last updated: 2026-11-06 (callee and caller names set to the function-name table; related-docs links repaired)
+Last updated: 2026-11-06
 Summary: fixed output filename and unchecked write/close results, independently rechecked against original code.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Source File: `FEPOptions.cpp` is absent from the pinned partial source; no source-body equivalence claimed | Binary: pristine `BEA.exe.original.backup`.

@@ -1,7 +1,7 @@
 # Unit AI
 
 Status: active — folder index
-Last updated: 2026-11-28 (noted canonical onslaught-decomp names CUnitAI__Unknown11, CUnitAI__Unknown4, and CUnitAI__Unknown3 alongside the legacy document titles; earlier: 2026-11-06 summary cells completed)
+Last updated: 2026-11-28
 Summary: How unit AI picks, refreshes and fires on targets.
 
 ## Documents

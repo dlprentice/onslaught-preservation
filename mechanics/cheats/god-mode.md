@@ -1,7 +1,7 @@
 # God mode
 
 Status: active contract
-Last updated: 2026-11-06 (static claims stated as static; the career-to-file rule and the SetIsGod comparison stated; the gold save located; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-06
 Summary: god mode is per-player state saved in the career at file offsets 0x2496 (player 1)
 and 0x249A (player 2). The player loads it when it is built and applies it to its Battle
 Engine; the Maladim cheat only adds the pause-menu item that shows and toggles player 1's flag.

@@ -2,7 +2,7 @@
 
 Status: active format contract — key convention, frame selection, interpolation and mode timing for PC meshes
 Date: 2026-10-16
-Last updated: 2026-11-28 (updated retired Companion glTF exporter wording after the 2026-11-21 retirement; earlier: 2026-11-06 names checked against onslaught-decomp; commands and flags checked against the Toolkit at commit 51129bab; earlier: the skeletal path reads `last`; the companion's glTF export checked pose by pose)
+Last updated: 2026-11-28
 Verdict: a part's keys (`HORI`, `HPOS`, chosen through `VHFM`) are relative to its parent. Composing them from the
 root with column vectors (`position = Pp + Op·p`, `orientation = Op·O`) reproduces every cached model-space frame
 in the installed corpus, all within single-precision

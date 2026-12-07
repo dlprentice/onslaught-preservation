@@ -5,7 +5,7 @@ palette roles, and the executed position blend are closed; typed matrix order
 and normal dataflow are closed by the focused
 [P2 successor](cmsh-matrix-normal-deformation.md)
 Date: 2026-08-23
-Last updated: 2026-11-21 (replaced private output path wording with generic ignored output placeholder)
+Last updated: 2026-11-21
 Verdict: **The shipped `BONE` carriers use one static 48-byte vertex form
 and GPU-side `vs_1_1` skinning. Each vertex stores three floating-point palette
 offsets, each exactly `3 * BONE-array index`; no per-vertex scalar weight is

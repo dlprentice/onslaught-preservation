@@ -1,7 +1,7 @@
 # Event scheduler and active readers
 
 Status: active — source map and bounded retail static contract
-Last updated: 2026-11-06 (source pin named as c3d8ac4 with the earlier line-number pin stated; the Flush range stated against the body's closing line; the rebuild citations moved to onslaught-godot at f44e31e and the 32/32 run labelled as a dated frozen-copy run)
+Last updated: 2026-11-06
 Summary: event admission, dispatch order, recycling and reader lifetimes; exact
 scheduler body checks support the Core implementation without establishing
 whole-game runtime parity.

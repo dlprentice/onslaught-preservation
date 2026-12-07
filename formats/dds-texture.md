@@ -4,7 +4,7 @@ Status: active format contract — complete AYA/DDS header census, a complete
 stored mip-chain and alpha census, and a check of every lower mip level's pixels;
 render semantics remain bounded
 Date: 2026-08-22
-Last updated: 2026-11-28 (reattributed 0x00574492, 0x0057BF1F, and 0x0057CA6A to statically linked Microsoft d3dx9.lib instead of game CDXTexture methods and named 0x0053A040 CBLTexture__RestoreDeviceObjects per onslaught-decomp; updated retired Companion probe wording to past tense; earlier: 2026-11-06 function names taken from the public decompilation table; census tool named by commit; lower-level and alpha counts scoped; Verdict made count-free; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: all AYA/DDS headers in the installed tree are accounted for, and every file's payload is
 exactly the mip chain its header declares, in one of four pixel formats; font,
 upload, and render fidelity remain bounded or open.

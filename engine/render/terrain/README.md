@@ -1,7 +1,7 @@
 # Terrain rendering
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: Terrain draw-stage flags, the shade plane and per-node colour.
 
 ## Documents

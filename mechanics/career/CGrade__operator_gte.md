@@ -1,7 +1,7 @@
 # CGrade__operator_gte
 
 Status: active function note
-Last updated: 2026-11-28 (aligned CGrade__ctor 0x00420ab0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added, letter order stated as rank, the source comparison described in words and not quoted; earlier: removed private-evidence references)
+Last updated: 2026-11-28
 Summary: `CGrade::operator >=` at `0x00420ac0`: S beats every grade, otherwise letters rank A (best) through E.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

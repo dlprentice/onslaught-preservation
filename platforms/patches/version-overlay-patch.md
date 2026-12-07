@@ -1,7 +1,7 @@
 # Version Overlay Patch
 
 Status: historical patch note
-Last updated: 2026-11-06 (evidence and specimen lines added; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-06
 Summary: the paired pointer and cave-string rows that show `V1.00 - PATCHED` in the version overlay, and the one
 copied-game run that confirmed it.
 Evidence: MEASURED — byte-verified patch sites recorded by the retired editor, and one bounded copied-game title/menu run.

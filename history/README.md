@@ -1,7 +1,7 @@
 # History and attribution
 
 Status: active — folder index
-Last updated: 2026-11-11 (known bugs added; earlier: 2026-11-06 (the community Discord history replaces the March 2026 extract; earlier: 2026-10-22 (method history added)))
+Last updated: 2026-11-11
 Summary: attribution, development sources, community resources and lore errata.
 
 ## Overview

@@ -1,7 +1,7 @@
 # `CPCSoundManager` DirectSound backend semantic recovery
 
 Status: active — bounded semantic recovery
-Last updated: 2026-11-28 (corrected ConvertAudioFormat quality index 1 to average consecutive 44,100 Hz mono 16-bit pairs rather than stereo pairs and corrected CreateSampleFromData caller to CMessageBox__PlayPendingSamples Ogg Vorbis voice PCM rather than Bink per onslaught-decomp; earlier: 2026-11-06 source commit named as the README pins it; the Evidence line carries no volatile count; earlier: VALIDATION citations pinned to sections)
+Last updated: 2026-11-28
 Evidence: SOURCE — pinned `pcsoundmanager.cpp`/`.h` and the first-party GDC
 shared/platform architecture; MEASURED — complete pristine retail bodies,
 DirectSound calls, formats, tables, constants, and normalized-identical

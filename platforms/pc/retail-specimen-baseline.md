@@ -1,7 +1,7 @@
 # Retail Specimen Baseline
 
 Status: active specimen record
-Last updated: 2026-11-06 (governance notes, a retired capture-tool claim and a dated narrative removed; earlier: historical manifest generator availability clarified)
+Last updated: 2026-11-06
 Summary: which retail executable and corpus files probes trust, their hashes, and the state of the installed copy.
 Evidence: MEASURED — SHA-256 of the named files, measured on the dates given.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

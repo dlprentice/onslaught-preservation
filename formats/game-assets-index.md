@@ -1,7 +1,7 @@
 # Game Assets And Mission Data
 
 Status: active index
-Last updated: 2026-11-06 (the installed file count stated with its source and the walker record's differing count; the historical entry's counts marked superseded; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-06
 Summary: where the asset-format, extraction and mission-data documents are, and which of them are historical.
 
 These documents describe formats and relationships observed from user-supplied

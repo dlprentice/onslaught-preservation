@@ -1,7 +1,7 @@
 # Audio
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: The music and sound managers and the PC sound back end.
 
 ## Documents

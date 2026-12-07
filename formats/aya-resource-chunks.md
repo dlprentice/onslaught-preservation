@@ -1,7 +1,7 @@
 # AYA Chunk Reference
 
 Status: active — quick reference for AYA resource archive chunk IDs
-Last updated: 2026-11-28 (aligned VHFM, PBKT, CPOS, and CORI descriptions with cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: corrected VSDS description from Xbox-only to PC/Xbox vertex shaders deserialized via CVertexShader::DeserializeAll per onslaught-decomp; earlier: 2026-11-06 ENGN moved under ERES; BONS, CAMD and CCUS labels aligned with the settled notes; provenance line removed)
+Last updated: 2026-11-28
 Summary: Resource archive chunk IDs and top-level chunk lookup.
 
 Known chunk IDs (partial list) found in Onslaught .aya resource files. The mesh-stream tags that this list omits, such as the collision-grid and emitter tags, are in [cmsh-fields.md](cmsh-fields.md).

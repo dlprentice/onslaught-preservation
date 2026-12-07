@@ -1,7 +1,7 @@
 # Save Goodies quick reference
 
 Status: active — quick reference for where Goodie states live in a save and the corrections an editor must keep
-Last updated: 2026-11-28 (clarified 233 defined non-reserved slots 0..232 vs 230 wall-displayable slots 0..70 and 74..232, and aligned 71..73 wall unreachability with goodies-system.md; updated retired Companion ownership wording and pinned historical Companion paths to commit 51129bab after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion migration into CE noted, current ownership wording; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Summary: where the Goodie states live in a `.bes` save and the corrections an editor must keep.
 
 The authoritative format and evidence boundaries are in [goodies-system.md](goodies-system.md). Unlock copy for the retired standalone Companion lived in [`GoodieUnlockRequirementService.cs`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/51129bab45489e5e45ee1c047cbcd8072bf4cc50/companion/OnslaughtToolkit.Godot/Careers/GoodieUnlockRequirementService.cs) (Onslaught-Career-Editor at pinned commit `51129bab`); player-facing career and Goodies features now live natively in [Onslaught CE](https://github.com/dlprentice/onslaught-ce).

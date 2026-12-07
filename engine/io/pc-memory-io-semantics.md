@@ -1,7 +1,7 @@
 # PC memory-buffer and allocation-service semantic recovery
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected SetNextReadBufferSize 0x00547d40 sole caller to CXBOXAsyncCache::Run 0x00539ca0 for Goodies async loading in CFEPGoodies, rather than mission script loading; earlier: 2026-11-06 retail sidecar, munge and ReadString claims aligned with DXMemBuffer.md; writer buffer difference enumerated; Summary label)
+Last updated: 2026-11-28
 Evidence: SOURCE — pinned `DXMemBuffer` and `DXMemoryManager` implementations;
 MEASURED — complete pristine retail bodies, Win32/zlib calls, heap routing,
 constants, headers, and normalized-identical PC demo twins; UNKNOWN

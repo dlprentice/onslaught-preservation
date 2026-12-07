@@ -1,7 +1,7 @@
 # Terrain shade plane — origin, ownership, and axis order
 
 Status: active dated finding
-Last updated: 2026-11-28 (aligned SMixerSlot__Init 0x00523190, CHeightField__Unknown47e8e0 0x0047e8e0, other pre-decomp function names, and texcache.tex path to onslaught-decomp; earlier: 2026-11-06 build path reduced to the file name; the shade-index offset of onslaught-godot's tool, the texel and cell zero shares stated, and the frame of the 61,930-pixel triple noted as unstated; earlier: the patch site is named, not quoted; its bytes stay in the baseline's patch-site table; earlier: research-campaign records removed)
+Last updated: 2026-11-28
 Summary: the terrain lighting-index plane is map data read verbatim from the `MMAP` chunks, with its ownership and axis order.
 
 > Verdict: the terrain lighting-index plane is **map asset data read verbatim from

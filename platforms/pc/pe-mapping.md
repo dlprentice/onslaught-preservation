@@ -1,7 +1,7 @@
 # Patch-surface PE mapping (pristine specimen)
 
 Status: active — BSS versus file-backed VAs for this image
-Last updated: 2026-11-28 (aligned 0x006321A0 to TREE_MESH_DISTANCE and noted 0x00679EC1 gAllCheatsEnabled per onslaught-decomp; clarified 0x00662AB4 first-cut g_bGodModeEnabled as CAREER.mIsGod[0]; clarified that 0x00662F10 CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; corrected BSS/field owners for 0x006FADC8 MAP, 0x009C7558 SHADOWS.mBlobShadowFadeDist, 0x00809598 COccupancyGrid::sEnabled, 0x00630E0C TRAIL_DETAIL, and CRenderInfo RENDERINFO+0xE20 mFogEnd per onslaught-decomp; earlier: 2026-10-22 private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Summary: `file offset = VA − 0x400000` is only valid inside a section's
 raw range. `.data` VirtualSize is far larger than SizeOfRawData, so most
 runtime globals (including `g_bGodModeEnabled`, the mapping table, and

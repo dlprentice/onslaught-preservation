@@ -1,7 +1,7 @@
 # MSL Command Reference
 
 Status: active — quick reference for MSL commands
-Last updated: 2026-11-28 (corrected the SpawnThing arguments; earlier: linked published sibling 144-entry native registry and signature tables instead of stale not-published citation; earlier: 2026-11-06 AI_ONF added to SetAIState; header moved above the title; Source names the maintainer-held corpus)
+Last updated: 2026-11-28
 Source: the authored MissionScript corpus (maintainer-held, not published) and current tracked RE contracts.
 Summary: MSL command and mission scripting verb lookup.
 

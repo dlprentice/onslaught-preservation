@@ -1,7 +1,7 @@
 # CD3DApplication__Initialize3DEnvironment
 
 Status: active — instruction recheck and bounded original-code execution; full device acceptance open
-Last updated: 2026-11-06 (callee names aligned with the naming table, drive prefix and header count removed, address prefixes and interval convention added)
+Last updated: 2026-11-06
 Summary: retail device creation and reset, mode-pointer lifetime, failed-init cleanup and the x87 precision the device leaves behind, with the modeled API boundaries stated.
 Evidence: MEASURED — pristine instructions and bounded original/candidate execution cases.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # CFrontEnd__SetPage
 
 Status: active — caller transport and complete dispatch body rechecked
-Last updated: 2026-11-06 (caller names follow the published function table; findings unchanged)
+Last updated: 2026-11-06
 Summary: exact receiver/stack transport and immediate/timed notification order; runtime callback effects stay open.
 Evidence: MEASURED — static pristine instructions freshly decoded and source/caller correspondence. No SetPage runtime execution is claimed.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

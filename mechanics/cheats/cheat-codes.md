@@ -1,7 +1,7 @@
 # Cheat codes
 
 Status: active — the retail cheat table and what each cheat does
-Last updated: 2026-11-28 (corrected `ê` position in `latête` from third to fourth character)
+Last updated: 2026-11-28
 Summary: the retail PC build has six cheats, each switched on by a code word inside the name of the save that is loaded;
 this page says what each one changes, how far the evidence for each goes, and how they differ from the four names in
 the internal source.

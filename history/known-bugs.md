@@ -1,7 +1,7 @@
 # Known bugs and reports
 
 Status: active — reported problems with the original game, and the save-editing mistakes that crashed it, each with the evidence it rests on
-Last updated: 2026-11-11 (secondary-objective rule corrected against CEndLevelData::IsAllSecondaryObjectivesComplete; migrated from the Toolkit's frozen bug note; save offsets re-derived against the save format and the tracked gold save; ranking mechanism added from the decompilation)
+Last updated: 2026-11-11
 Summary: what players and contributors have reported as wrong in *Battle Engine Aquila* on Steam, which reports have a
 mechanism that can be read from the code, and the early save-patching mistakes that corrupted careers and how the save
 layout shows what went wrong.

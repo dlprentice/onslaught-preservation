@@ -1,7 +1,7 @@
 # Mission script commands: declared signatures and the behaviour of selected commands
 
 Status: active — corrections and additions to the command registry; static evidence
-Last updated: 2026-11-11 (new page)
+Last updated: 2026-11-11
 Summary: what each registry record declares besides its name and handler (argument count, argument types, return flag and
 type, in a new table), a check of the registry against the decompilation, and what 34 of the commands do, grouped by
 subsystem and written from the matched code, including where a command does less or more than its name suggests.

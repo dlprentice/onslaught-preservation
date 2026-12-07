@@ -3,7 +3,7 @@
 Status: active format contract — complete outer/tag census; most payload schemas
 remain owner-specific or open
 Date: 2026-08-28
-Last updated: 2026-11-28 (aligned retail PC outer-dispatcher delegate names for IMPS, SURF, SSHD, PMIB, and DMKR to onslaught-decomp and corrected TEXT/ERES vocabulary labels; earlier: 2026-11-06 pin, Goodie MESH and PS2 name corrections, PS2 path wording, the terminal Goodie's cutscene 33 rule sourced; PS2 loader digests fixed 2026-10-29; detail in Git)
+Last updated: 2026-11-28
 Verdict: all 301 streams and 23,884 top-level tags are accounted for; the
 numeric WRES Unit/Feature instance join and released PS2 texture-page runtime
 boundary are bounded, while most other payload schemas and world dependencies

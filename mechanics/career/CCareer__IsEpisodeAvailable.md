@@ -1,7 +1,7 @@
 # CCareer__IsEpisodeAvailable
 
 Status: active function note
-Last updated: 2026-11-28 (corrected caller/purpose: IsEpisodeAvailable exclusively gates Goodie unlock instructions in CCareer::UpdateGoodieStates, not multiplayer level locking, which is handled by CFEPMultiplayer; aligned pinned source span references/Onslaught/Career.cpp:1428-1443 and SINT parameter; earlier: aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added, unpublished fixture sentence replaced by what is and is not published; earlier: removed private-evidence references)
+Last updated: 2026-11-28
 Summary: `CCareer__IsEpisodeAvailable` at `0x00421570`: which campaign completions mark each campaign episode available for Goodie unlock-instruction hints in `CCareer::UpdateGoodieStates`.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

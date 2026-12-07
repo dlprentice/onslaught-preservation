@@ -2,7 +2,7 @@
 
 Status: active contract set
 Date: 2026-08-23
-Last updated: 2026-11-06 (folder index lists every note and table)
+Last updated: 2026-11-06
 Summary: routes every measured retail data/root-binary family to a bounded
 format contract, count, decoder anchor, and explicit unknown ledger.
 Evidence: MEASURED — counts were recomputed from the read-only

@@ -1,7 +1,7 @@
 # BattleEngine Default Configuration Values
 
 Status: active — quick reference for BattleEngine default configuration values
-Last updated: 2026-11-28 (corrected CBattleEngineInitThing::mConfigurationId offset from +0x3bc to +0x3c0 and corrected spawn/configuration write path from CWorld__LoadWorld to CStart__Init -> CStart__SpawnBattleEngine -> CBattleEngine__Init -> CBattleEngine__UpdateConfiguration per onslaught-decomp; earlier: aligned CWorld__LoadHeader, CWorld__LoadWorld, and UBattleEngineConfigurations__Load names per onslaught-decomp; earlier: 2026-11-06 header in the repository format; the Level 710 script and unreceipted values marked; earlier: migrated into this repository)
+Last updated: 2026-11-28
 Summary: BattleEngine default config and combat/movement constants.
 
 Default values set in `CBattleEngineData::Initialise()`:

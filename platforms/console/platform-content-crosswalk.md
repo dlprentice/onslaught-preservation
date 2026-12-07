@@ -2,7 +2,7 @@
 
 Status: active, bounded platform/content finding
 Date: 2026-08-22
-Last updated: 2026-11-28 (aligned CWorld__IsMultiplayer 0x0050d7d0 and CWorld__Load 0x0050b520 names in crosswalk and TSV per onslaught-decomp; earlier: 2026-11-06 the Xbox table's 34-ID difference stated as a lack, placeholders replaced, PS2 receipt location stated; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Summary: PS2's six canonical language tables are byte-identical to PC, all three
 platforms carry the same 43 mission titles, and the English character profiles
 agree; PS2-only `000` and `888` and PC/Xbox-only `201` are three distinct world

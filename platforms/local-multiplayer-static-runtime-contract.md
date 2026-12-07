@@ -1,7 +1,7 @@
 # Local multiplayer evidence boundary
 
 Status: retail local split-screen path evidenced; original-binary online play not established by this contract
-Last updated: 2026-11-21 (removed #readme fragment from CE repository link)
+Last updated: 2026-11-21
 Summary: what supports the retail local split-screen path, and the limits of original-binary evidence for online play.
 Evidence: SOURCE — pinned Onslaught source, named by file, as a naming and control-flow reference; MEASURED — retail addresses read from the pristine specimen (bounded corroboration only) and the controlled copied-target observations under Retired toolkit behavior.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

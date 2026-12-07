@@ -3,7 +3,7 @@
 Status: active format contract — installed container/stream census and retail
 playback API routes bounded; language-stream mapping and decoded output open
 Date: 2026-08-22
-Last updated: 2026-11-06 (playback-anchor function names aligned with onslaught-decomp's function table; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-06
 Verdict: all 66 Bink files have bounded container/media metadata and a static
 playback owner chain; packet/audio selection and runtime fidelity remain open.
 Evidence: MEASURED — all 66 mirror-index video heads were rechecked; the earlier

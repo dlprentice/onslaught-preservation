@@ -1,7 +1,7 @@
 # DXPalletizer.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (corrected BGRA input, palette assignment and collapse, GS swizzling and the landscape-cache caller; earlier: corrected CPalNode +0x04/+0x10 fields, SwizzleBlock page/block dimensions, and MAP.GetSun/GetAmbient globals at 0x006fbe44/0x006fbe54 per onslaught-decomp; aligned OID__AllocObject/OID__FreeObject to CDXMemoryManager__Alloc/CDXMemoryManager__Free; earlier: 2026-11-06 names and sizes taken from the naming authority; spelling made British; console-layout claims narrowed)
+Last updated: 2026-11-28
 Summary: the nine-function octree colour quantiser that converts 32-bit BGRA textures to 8-bit palettised ones, its
 node layout, nearest-colour rule and swizzle tables.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

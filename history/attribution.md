@@ -1,7 +1,7 @@
 # Attribution & Preservation Contributors
 
 Status: active — attribution, preservation credits and licence boundaries
-Last updated: 2026-11-28 (aligned cardid.txt loader to free function LoadCardId 0x005286e0 per onslaught-decomp; earlier: 2026-11-06 deten credited for the runtime time-dependence findings; earlier: two unsourced status lines and a change-history sentence removed; research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: who contributed what, and the licence boundaries of this documentation and the reference material it quotes.
 Evidence: SOURCE — contributors' public credits and published repositories
 

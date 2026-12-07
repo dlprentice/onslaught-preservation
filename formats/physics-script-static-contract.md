@@ -1,7 +1,7 @@
 # PhysicsScript static contract
 
 Status: bounded static and copied-corpus evidence; not runtime proof
-Last updated: 2026-11-28 (corrected SkipStatement 0x0043e630 and 0x008553fc UPhysicsManager::mUnits Unit defaults per onslaught-decomp; earlier: 2026-11-06 manager, statement and apply-anchor names aligned with the decompilation; Summary, Evidence and Specimen lines added; the generated-summary sentence reworded; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: the PhysicsScript manager, statement families and apply anchors as the pristine specimen shows them, and what the copied-corpus parse bounds; no runtime behavior.
 Evidence: MEASURED — the manager, family and registry rows read from the pristine specimen, and an aggregate parse of a copied `default physics.dat` (archived research record, not published); not runtime proof.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # Dropships: landing, unloading and leaving
 
 Status: active — static contract for the [C# Godot rebuild](https://github.com/dlprentice/onslaught-godot)'s U-17 and World 110 landing craft
-Last updated: 2026-11-06 (unverified script text marked, state and threshold corrections, event owners named, Lander scripts corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Summary: the landing-state machine of a `CDropship`, what `Land()` starts, how the landing craft
 unload their spawners, how a craft withdraws and is removed, what its turret does, and the AI
 event schedule in each AI state. Flight is in [dropship flight](dropship-flight.md).

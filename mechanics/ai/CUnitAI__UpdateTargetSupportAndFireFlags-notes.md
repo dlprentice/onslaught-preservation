@@ -3,7 +3,7 @@
 > Address: `0x004ff4f0`
 
 Status: active multi-build static contract plus replicated bounded-runtime note
-Last updated: 2026-11-28 (aligned dark/rival control identities 0x004ffe00 CUnitAI__NewSweep and 0x004ffdd0 CUnitAI__Unknown4ffdd0, plus CUnitAI__Unknown4/Unknown3/Unknown11 and CDiveBomberAI__Unknown9 per onslaught-decomp; earlier: 2026-11-06 specimen roles and status words stated in plain words, Core and Level 521 defined, Specimen line added; the GetSquadNB source is named by its pinned call sites; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Source File: none — no current row in the source crosswalk of the decompilation notes (not yet published)
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 Summary: exact branch-specific reader transactions, ordered prerequisite/final

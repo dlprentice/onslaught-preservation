@@ -1,7 +1,7 @@
 # The per-node terrain colour light is absent from the PC path
 
 Status: active dated finding
-Last updated: 2026-11-28 (corrected 0x0047ef20 CHeightField__GetExtents ownership and +0x20 read path, and aligned pre-decomp function names to onslaught-decomp; earlier: 2026-11-06 header and specimen line in the repository's form, with the specimen SHA-256; byte sum corrected, MAP! residue stated, Reproduce in python3 form; earlier: private evidence paths generalised for the onslaught-preservation layout, 2026-10-22)
+Last updated: 2026-11-28
 Summary: a precise negative: no baked landscape texture cache ships or loads, and the per-node coloured light array does not exist in any shipped heightfield; no source changed.
 
 Date: 2026-07-26

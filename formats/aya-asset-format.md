@@ -1,7 +1,7 @@
 # AYA Asset Format
 
 Status: active — AYA asset format notes (PC and Xbox envelopes and payloads); partly superseded for record layouts, which cmsh-fields.md and cmsh-mesh.md own
-Last updated: 2026-11-28 (aligned VHFM, PBKT, and on-disk PBKE field order with cmsh-fields.md, cmsh-cpos-cori-identity.md, and byte-matched CPolyBucket::Load; earlier: 2026-11-06 citations added or marked unverified; CPOS, CORI, CAMD and CCUS labels aligned with the settled notes; tag catalog marked partial, with the collision-grid tags added; BONS size corrected to the retail reader's request, with its absence from the corpus stated)
+Last updated: 2026-11-28
 Summary: how AYA asset files are framed (PC chunked zlib, Xbox raw tagged stream), the tagged payload vocabulary for meshes and textures, and the known extractor bugs; current record layouts are in cmsh-fields.md.
 
 ## Overview

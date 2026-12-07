@@ -1,7 +1,7 @@
 # World contracts
 
 Status: active — folder index
-Last updated: 2026-11-28 (noted canonical onslaught-decomp name CEventManager__AddEvent for the 0x0044b370 absolute-time overload; earlier: 2026-11-06 truncated summary cells completed; a retail address removed from one cell)
+Last updated: 2026-11-28
 Summary: Per-function contracts for the event scheduler and the monitor deletion list.
 
 ## Documents

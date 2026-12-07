@@ -1,7 +1,7 @@
 # DXParticleTexture.cpp Function Mappings
 
 Status: active function reference; retained evidence limits apply
-Last updated: 2026-11-28 (fixed inverted ETextureFormat enum values in Get/RecreateAllSurfaces to TEXFMT_A4R4G4B4 = 2 for types 2–3 and TEXFMT_R5G6B5 = 5 otherwise per onslaught-decomp src/Texture.h:7-20 and src/DXParticleTexture.cpp:90-93; earlier: corrected SetVBFormat/SetIBFormat D3DUSAGE and D3DPT_TRIANGLELIST arguments, RecreateAllSurfaces path+32 offset, literal CPT::RAS() and vs.1.1 strings, CVBufTexture__DrawIndexed/DWATS names, CPCPlatform__KeyOn(DIK_F1) guard, stage-1 D3DSAMP sampler states, and ENGINE.mLandscape/tweak/device globals per onslaught-decomp; earlier: 2026-11-06 names matched to the naming authority; the GetAnimatedFrame alias renamed to GetTexture and its purpose line corrected; path offset, blend factors, return wording and capacity note corrected; specimen and evidence lines added; earlier: decompiler-style signatures and research-campaign records removed)
+Last updated: 2026-11-28
 Summary: the particle-texture objects, their global list, and the engine-side particle bundle helpers that
 create, restore, render and destroy them.
 Evidence: MEASURED — static reads of the pristine instructions (identities, offsets, callsites and render-state values); the usage labels are INFERRED and runtime behaviour is UNKNOWN, as the sections say.

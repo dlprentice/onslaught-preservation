@@ -1,7 +1,7 @@
 # CMonitor__AddDeletionEvent
 
 Status: active static contract with bounded execution coverage
-Last updated: 2026-11-06 (terms defined, notation made consistent, unpublished receipts marked as maintainer evidence; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-06
 Summary: `CMonitor__AddDeletionEvent` at `0x00401040` lazily creates the monitor's deletion set and adds a
 reader cell at its head; two recordings show the lazy-allocation path and the insertion executing, but no
 retained trace ties one call's receiver, argument and result together.

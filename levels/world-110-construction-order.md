@@ -1,7 +1,7 @@
 # World 110 construction order, transition and first frames
 
 Status: active static contract for the rebuild's World 110
-Last updated: 2026-11-28 (named CWorld::LoadWorld 0x0050b9c0 as the caller of UPhysicsManager::SpawnSquad 0x0050f4b0 at call site 0x0050bd8a; earlier: used the canonical SpawnSquad name in the type-28 squad loader; aligned CWorld::LoadScripts, CDropshipAI::Unknown3, CUnitAI::Unknown3, CWorldMeshList::SpawnUnused, and CSeedUniformRandomNumberStream__Next per onslaught-decomp; earlier: 2026-11-06 runtime measurement disclosed, derived times separated, citation paths and links added)
+Last updated: 2026-11-28
 Summary: how a Level 100 win leads to World 110, the order in which World 110's
 construction consumes the shared gameplay stream and queues events, what the first
 flush delivers and draws, and when the player gains control.

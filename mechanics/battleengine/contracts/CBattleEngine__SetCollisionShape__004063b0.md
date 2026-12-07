@@ -1,7 +1,7 @@
 # CBattleEngine__SetCollisionShape
 
 Status: active measured contract
-Last updated: 2026-11-06 (source commit named on the Source line, developer build path removed, Core paragraph cites the live Parity owner, undefined confidence number and unnamed coverage figure dropped; earlier: removed private-evidence references; findings unchanged)
+Last updated: 2026-11-06
 Summary: exact pristine instructions and independently matching source identify `0x004063b0` as
 `CBattleEngine::SetCollisionShape`; the former weapon-effect label is retired.
 Evidence: MEASURED — exact body, instruction-level calls/stores, compiler

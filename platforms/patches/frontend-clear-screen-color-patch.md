@@ -1,7 +1,7 @@
 # Frontend clear-screen color patches
 
 Status: historical copied-executable presets with bounded title-screen and navigated-menu observations.
-Last updated: 2026-11-06 (evidence and specimen lines added; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-06
 Summary: three mutually exclusive immediates that change the front end's clear-screen colour, and what controlled
 copied runs showed.
 Evidence: MEASURED — controlled copied-profile runs on the title screen and a navigated Goodies menu; the byte rows are the retired catalogue's definitions.

@@ -1,7 +1,7 @@
 # Named waypoint paths: loading, start node and following
 
 Status: active static contract for the rebuild's Level 100 and World 110
-Last updated: 2026-11-28 (aligned CWaypointManager__Load and CWaypoint__Init to onslaught-decomp; earlier: 2026-11-11 pointer to the path-following commands page; earlier: landing craft rows corrected, test and seeds sources stated, sampler wording without a public commit, unpublished function name marked; earlier: private evidence paths generalised for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Summary: how the loader builds each named waypoint path, which node `FollowWaypointWait`
 starts from, and how following advances and ends. It also gives the resulting routes
 for the units that follow paths from their authored positions.

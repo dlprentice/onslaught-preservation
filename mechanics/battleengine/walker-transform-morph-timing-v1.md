@@ -1,7 +1,7 @@
 # Walker-to-jet raw-state timing
 
 Status: accepted measurement — its Core transition mapping is a superseded reference (see below)
-Last updated: 2026-11-06 (header completed; Core mapping labelled superseded with its current constant; timing record cited)
+Last updated: 2026-11-06
 Summary: one walker-to-jet transition, measured in two runs with the early-flight archive change, went from raw state 1 to raw state 3 in 535.359–537.249 ms; the timing record is `walker-transform-morph-timing-v1.json` in this folder.
 Evidence: MEASURED — copied-runtime sampling; the runtime captures are not retained, so the JSON record is what can be checked.
 Specimen: Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (as recorded in the JSON specimen field)

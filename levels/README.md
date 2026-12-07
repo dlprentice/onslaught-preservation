@@ -1,7 +1,7 @@
 # Levels
 
 Status: active — folder index
-Last updated: 2026-11-06 (index summaries completed; four had been cut mid-word; function-name forms explained; earlier: titles in sentence case)
+Last updated: 2026-11-06
 Summary: The level inventory, how level 100 and world 110 are built, and the mission-script language.
 
 The documents here name functions in two forms. The decompilation's C++ source writes them with scope (`CWorld::Load`),

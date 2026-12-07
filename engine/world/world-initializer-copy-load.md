@@ -1,7 +1,7 @@
 # World initializer copy and load boundaries
 
 Status: active — copy effects and seven loaders measured in isolated original code; Spawner loading remains static evidence
-Last updated: 2026-11-06 (README pin and Appendix B class names stated, vtable slots defined, native harness named with its date; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Summary: selective initializer copies, distinct Squad overloads, versioned field reads and source/retail limits for reconstruction.
 Evidence: MEASURED — complete pristine instruction bodies, pinned source comparison, original Copy execution and seven original loaders with an intercepted reader; runtime limits are stated below.
 

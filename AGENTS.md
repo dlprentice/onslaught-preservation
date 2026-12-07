@@ -1,7 +1,7 @@
 # Onslaught preservation: agent guide
 
 Status: active — the single instruction file for this repository
-Last updated: 2026-11-11 (the findings rule stated)
+Last updated: 2026-11-11
 Summary: what this repository is, the document header convention, and the evidence and content rules for edits.
 
 ## What this is

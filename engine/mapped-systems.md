@@ -1,7 +1,7 @@
 # Mapped systems
 
 Status: active — routing table
-Last updated: 2026-11-28 (updated related code paths after the 2026-11-21 Companion retirement and Toolkit repurposing)
+Last updated: 2026-11-28
 Summary: the smallest current evidence owner for each system, and where related code lives in the public projects.
 
 This page routes implementation work to the smallest current static evidence

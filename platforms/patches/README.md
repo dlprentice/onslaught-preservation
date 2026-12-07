@@ -1,7 +1,7 @@
 # Executable patches
 
 Status: active — folder index
-Last updated: 2026-11-06 (windowed-mode analysis row added; earlier: summaries filled, titles in sentence case)
+Last updated: 2026-11-06
 Summary: Documented patches to the retail executable (widescreen, free camera, graphics gate and others): what each changes and what was observed.
 
 ## Documents

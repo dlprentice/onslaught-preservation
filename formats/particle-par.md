@@ -3,7 +3,7 @@
 Status: active format contract — all shipped text rows and retail token grammar
 accounted for; simulation/render behavior remains partial
 Date: 2026-08-22
-Last updated: 2026-11-28 (removed stale PB* CMSH particle-geometry hypothesis: PBKT/CPBT/PB* are CPolyBucket collision polygon-grid chunks per onslaught-decomp src/PolyBucket.cpp:689-754 and cmsh-fields.md; earlier: 2026-11-06 live parser owners in onslaught-godot; five names set to the decompilation's)
+Last updated: 2026-11-28
 Verdict: the complete shipped token grammar, 1,479 descriptors, factory, and
 loader VAs are bounded; simulation/render semantics remain partial.
 Evidence: MEASURED — all three mirror-index rows, pristine retail parser tables,

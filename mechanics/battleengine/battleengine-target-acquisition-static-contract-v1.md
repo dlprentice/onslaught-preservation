@@ -1,7 +1,7 @@
 # BattleEngine Target-Acquisition Static Contract v1
 
 Status: **accepted static contract; not runtime proof**
-Last updated: 2026-11-28 (aligned 0x00406da0 CBattleEngine__GetClosestLockableUnit and 0x00406fc0 CBattleEngine__StartLock with byte-matched onslaught-decomp; earlier: 2026-11-06 Specimen line added; source pin set to the README commit; slice label removed; earlier: removed private-evidence references)
+Last updated: 2026-11-28
 Summary: the player Battle Engine lock-acquisition path from source vocabulary to retail addresses; static only.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

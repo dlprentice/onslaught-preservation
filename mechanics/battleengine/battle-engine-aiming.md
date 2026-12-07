@@ -1,7 +1,7 @@
 # Battle Engine auto-aim, launch position and Gun emitters
 
 Status: active static contract for the player shots of the [onslaught-godot](https://github.com/dlprentice/onslaught-godot) rebuild
-Last updated: 2026-11-06 (non-public provenance wording removed, undefined terms defined, frozen-copy citations added; pinned-source citations name `references/Onslaught/`; earlier: neutral evidence wording)
+Last updated: 2026-11-06
 Summary: how the Battle Engine picks an auto-aim target and blends its aim offsets,
 where each player round starts (the cockpit mesh's Gun emitters) and in which
 direction, and which state that depends on.

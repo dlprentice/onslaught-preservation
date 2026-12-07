@@ -1,7 +1,7 @@
 # `CRound::Hit`, configured explosion creation, and `CExplosion::Hit`
 
 Status: active, bounded semantic contract
-Last updated: 2026-11-28 (aligned pre-decomp function names to onslaught-decomp: CRound__Unknown4d9f30, CUnit::Damage, CExplosion__Hit, CExplosion__Unknown67, UPhysicsManager__SpawnExplosion, UPhysicsManager__GetExplosionIndex, CCSPersistentThing::MovedSector, and CHLCollisionDetector methods including MovedSector 0x00481060; earlier: 2026-11-11 a short section on two runtime windows of event 2000 added, and a pointer to the unit damage page; earlier: earlier Core references labelled, byte runs removed, the Medium Pulse record named once, the 734-byte range kept inclusive; earlier: the binary64 constant given by value only; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Evidence: MEASURED — pristine retail bytes, strict RTTI/vtables, exact data
 records, dated static exports, replicated runtime carriers, and independent
 PC-demo normalized bodies; SOURCE — pinned `CThing`/init layouts and virtual

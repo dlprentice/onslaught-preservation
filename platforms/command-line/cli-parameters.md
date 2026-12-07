@@ -1,7 +1,7 @@
 # Steam Launch Contract
 
 Status: active — quick reference for the Steam launch surface and the retail command-line options
-Last updated: 2026-11-28 (identified both E3 splash lookup sites and their order relative to film playback; earlier: fixed -skipfmv VA from MakeCutsceneName 0046d810 to CGame::RunIntroFMV 0046d890 with inlined CGame::GetIntroFMV, clarified 00541140 CBinkOpenThread::Run / 00541430 CDXFrontEndVideo::InitVideo, and corrected LANDSCAPE_METHOD default from method 3 to method 2 out of 3 methods; earlier: 2026-11-06 title first; drive-letter paths removed; -showdebugtrace out of the supported table; trace options stated as bounded; examples split into launch-options and command-line forms; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Source: pristine retail command-line parser, each option's readers, and the separately dated copied-runtime observations.
 Summary: the Steam launch surface, and what each of the retail parser's 25 options does in the game.
 Evidence: MEASURED — fresh parser/initializer guard instructions and, on 2026-09-30, every retail instruction that reads

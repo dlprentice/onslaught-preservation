@@ -1,7 +1,7 @@
 # CCLIParams__GetParams
 
 Status: active — complete parser static audit; bounded original-code execution
-Last updated: 2026-11-28 (aligned CCLIParams__ctor 0x004239f0 and CDebugLog__SetFilename 0x00441730 per onslaught-decomp; earlier: 2026-11-06 source pin aligned with the README's commit; analytic name marked; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: startup defaults, the 25 retail option comparisons, argument ordering and bounded side effects.
 Evidence: MEASURED — pristine instructions, four initializer controls and 47 isolated parser cases; no retail startup or gameplay acceptance.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, 2,506,752 bytes,

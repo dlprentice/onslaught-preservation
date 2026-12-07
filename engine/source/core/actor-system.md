@@ -1,7 +1,7 @@
 # Actor System
 
 Status: historical source analysis (December 2025)
-Last updated: 2026-11-28 (corrected kill-tracking function signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270 and IsOnGround/IsInWater/IsOnObject definitions and EVENT_MANAGER.GetTime() calls per actor.h:45-47 and actor.cpp:326-341; earlier: 2026-11-06 header added; water-death and god-mode statements reworded as source observations; emplacement flag name corrected; CComplexThing row aligned with thing-system.md; footer date removed)
+Last updated: 2026-11-28
 Summary: the CActor movement, physics timing and kill-category layer as written in Stuart's source; its water-death and god-mode statements are source observations, not retail findings.
 Evidence: SOURCE — the pinned Onslaught source (actor.cpp/h, Player.cpp, game.cpp); no retail behaviour is established here.
 

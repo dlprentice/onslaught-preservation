@@ -1,7 +1,7 @@
 # Console versions
 
 Status: active — folder index
-Last updated: 2026-11-06 (the crosswalk summary completed; earlier: summaries filled, titles in sentence case)
+Last updated: 2026-11-06
 Summary: PC, Xbox and PS2 content compared: resource census, texture fidelity and resource identities.
 
 ## Documents

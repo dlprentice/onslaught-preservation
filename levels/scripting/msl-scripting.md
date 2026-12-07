@@ -1,7 +1,7 @@
 # MSL Mission Scripting Language
 
 Status: active — the `.msl` language reference: syntax conventions and corpus observations, not runtime proof
-Last updated: 2026-11-28 (corrected the SpawnThing signature and annotated the Airfield example; earlier: linked published sibling 144-entry native registry instead of stale not-published citation; earlier: fixed PlayAnimation/PlayAnimationWait signatures to (name, resetFrame, forceLooped), aligned archive script loading via CWorld__LoadScripts 0x0050ac70 with missionscript-iscript-static-contract.md, and updated PlayPCharMessage 4th arg to CMessage::mPriority queue priority; earlier, 2026-11-11: pointers to the script-native pages; callback timing and PostEvent timing point to the runtime page; earlier, 2026-11-06: corpus checks: race threshold, Fenrir slot blocks, submarine placement, debug and vars lines; unchecked text labelled)
+Last updated: 2026-11-28
 Summary: the `.msl` mission language's conventions, command families and examples, with corpus observations labelled as such.
 
 **Battle Engine Aquila** uses a custom `.msl` mission language for objectives,

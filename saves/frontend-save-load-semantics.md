@@ -1,7 +1,7 @@
 # Frontend save/load and PC persistence semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected 0x005d04ec attribution to MSVC CRT _wcsicmp and aligned CCareer__SizeOfSaveGame and CPCMemoryCard__ReadSave/WriteSave names; aligned CCareer__SaveAndMarkInProgress name per onslaught-decomp; corrected IsCheatActive early-return flag to -autoconfigtest and lat<0xEA>te 0xEA byte position from third to fourth; earlier: 2026-11-06 options-writer input matched to the save records, god-mode evidence wording, one specimen wording; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Evidence: MEASURED — complete pristine retail bodies, retained frontend source,
 PC-platform call targets, released cheat-table bytes and callers, and
 normalized-identical PC demo twins; UNKNOWN — destructive/fault-injected runtime

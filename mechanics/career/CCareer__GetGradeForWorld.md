@@ -1,7 +1,7 @@
 # CCareer__GetGradeForWorld
 
 Status: active function note
-Last updated: 2026-11-28 (corrected caller attribution to Career.cpp Goodie unlock checks rather than mission select, and expanded GetGradeFromRanking citation from Career.cpp:1178-1195 to 1178-1202; earlier: aligned CCareer__GetNodeFromWorldNo 0x0041b8f0 per onslaught-decomp; 2026-11-06 Specimen line added, band table made half-open to match the source, placeholder named, pasted code described in words; earlier: removed private-evidence references)
+Last updated: 2026-11-28
 Summary: `GRADE` (earlier `CCareer__GetGradeForWorld`) at `0x0041c330`: the letter grade for one world.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

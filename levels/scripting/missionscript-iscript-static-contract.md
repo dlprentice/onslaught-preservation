@@ -1,7 +1,7 @@
 # MissionScript / IScript static contract
 
 Status: active — bounded static contract; not runtime script proof
-Last updated: 2026-11-28 (linked published sibling 144-entry native registry and SScriptFunction descriptor/signature tables, replacing stale not-published and incomplete-descriptor wording; earlier: corrected script loading row: synchronous CWorld__LoadScripts -> CMissionScriptObjectCode__ctor instead of misattributed CXBOXAsyncCache async loader; earlier: 2026-11-11 pointers to the script-native and runtime pages; earlier: Summary, Evidence and Specimen lines added; function-level note labels aligned)
+Last updated: 2026-11-28
 Summary: The implementation-facing static contract for the retail MissionScript and IScript interpreter, and what that evidence does not prove.
 Evidence: MEASURED (static) for the registry table layout, names, handlers, and declared `SScriptFunction` signatures/arities/return flags, graded in [mission-script-command-registry.md](mission-script-command-registry.md) and [mission-script-registry-corrections.md](mission-script-registry-corrections.md); the Goodie save offsets are graded in [goodies-system.md](../../saves/goodies-system.md); UNKNOWN for runtime command effects (and the VM does not check the declared table metadata at call time).
 Specimen: pristine PC retail `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

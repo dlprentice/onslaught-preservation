@@ -1,7 +1,7 @@
 # CCareer__SaveAndMarkInProgress
 
 Status: active bounded serializer contract; earlier source/callsite receipts remain dated evidence
-Last updated: 2026-11-06 (Goodie 228 offset wording corrected; uncited patcher sentence removed; heading uses the decompilation's name)
+Last updated: 2026-11-06
 Summary: sets the live progress word before serialization; Load does not clear that word.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

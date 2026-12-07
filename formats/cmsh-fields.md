@@ -2,7 +2,7 @@
 
 Status: active format contract — the PC loader's complete chunk grammar and every stored record layout
 Date: 2026-10-16
-Last updated: 2026-11-28 (identified the full collision-grid read and documented the matched PBPP unpacking formula; earlier: corrected on-disk PBKE field order in the Grammar block to u32 height mask, i16 × 3 vertex indices, i16 search stamp per CPolyBucket::Load 0x004d59f0 / onslaught-decomp src/PolyBucket.cpp:735-738; earlier: 2026-11-06 count-free Verdict and Specimen, the collision grid stated as parsed with its unpacking open, and the primitive-type numbering stated explicitly; earlier, 2026-10-29: the `TEXB` name field: its terminator and the loader's suffix rule; the chained meshes counted as meshes, not files; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Verdict: every installed PC mesh file parses to its exact final byte under the grammar below, with exactly
 one tag in every grammar slot. Every stored record is the loader's in-memory object image, with the sizes
 given in the grammar and the Records section.

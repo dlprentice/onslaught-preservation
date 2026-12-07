@@ -1,7 +1,7 @@
 # Battle Engine
 
 Status: active — folder index
-Last updated: 2026-11-06 (cut-off summary cells completed; earlier: summaries filled, titles in sentence case)
+Last updated: 2026-11-06
 Summary: The player's Battle Engine: aiming, weapon stores, walker dash, morph timing and configuration values.
 
 ## Folders

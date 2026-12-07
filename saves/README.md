@@ -1,7 +1,7 @@
 # Retail save format
 
 Status: active — the saves folder index
-Last updated: 2026-11-28 (linked the by-function/ subfolder and noted the retired Companion)
+Last updated: 2026-11-28
 Summary: the fixed 10,004-byte `.bes` career format and the documents that describe it.
 
 This directory documents the observed fixed 10,004-byte (`0x2714`) `.bes`

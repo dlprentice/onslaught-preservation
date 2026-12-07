@@ -1,7 +1,7 @@
 # `CCareer` released PC save-format semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-28 (corrected options-tail field identifications at +0x0C..+0x18, +0x38, +0x3C, +0x54..+0x55 and aligned CCareer::SizeOfSaveGame, CCareer::SaveAndMarkInProgress, CCareer::WriteOptions, CCareer::ReadOptions, and CFEPLoadGame::StartLoad against byte-matched onslaught-decomp; earlier: 2026-10-22 retired tools no longer described as current)
+Last updated: 2026-11-28
 Evidence: MEASURED — complete pristine retail bodies and instruction streams,
 the supported 10,004-byte save specimen, retained `CCareer` source, typed
 frontend callers, and normalized-identical PC demo twins; UNKNOWN —

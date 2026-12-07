@@ -1,7 +1,7 @@
 # `CPCMemoryCard` released PC save-backend semantics
 
 Status: active, bounded semantic recovery
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Evidence: MEASURED — September 27 complete slot writer executed with intercepted CRT/name boundaries;
 September 19 selected PC read/name/card-info bodies executed with
 intercepted file/UI services; inherited August evidence — complete retail

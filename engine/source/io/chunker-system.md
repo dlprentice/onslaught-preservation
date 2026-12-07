@@ -1,7 +1,7 @@
 # Chunk readers and resource dispatch
 
 Status: active, bounded retail/source contract
-Last updated: 2026-11-06 (source pin named as c3d8ac4 with the earlier line-number pin stated; the six-method correction restated in plain words and linked to its validation section; private receipt path in the maintainer-evidence form)
+Last updated: 2026-11-06
 Summary: re-derived resource routing and reader behavior; historical invented methods, tag meanings and validation claims are superseded.
 Evidence: MEASURED — complete selected pristine bodies, literal-selected calls and isolated original-code reader controls; SOURCE — pinned chunker, resource accumulator, engine, platform and Goodies definitions. No new whole-game loading run.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

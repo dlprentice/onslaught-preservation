@@ -1,7 +1,7 @@
 # Texture and resource decode static contract
 
 Status: active static map
-Last updated: 2026-11-28 (separated game CDXTexture/CFastVB/CVBufTexture methods from statically linked Microsoft d3dx9.lib internals and aligned CDXTexture__FindTexture and CFastVB__RenderStrip per onslaught-decomp; earlier: 2026-10-22 retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Summary: routes texture and resource decode work to its retail evidence without promoting static names to runtime
 or pixel-fidelity claims.
 Evidence class: reviewed Steam-binary instructions, xrefs, strings, and

@@ -1,7 +1,7 @@
 # Level inventory: the 95 MissionScripts folders
 
 Status: active — level inventory
-Last updated: 2026-11-28 (cited both CSystem::Init and CSystem::Run E3 splash lookup sites; earlier: aligned 0050b780 to CWorld::Deserialize per onslaught-decomp; earlier: 2026-11-06 undefined terms defined or flagged; tool and decompilation citations name their public sources; 500 branch and 010 notes corrected)
+Last updated: 2026-11-28
 Summary: which of the 95 numbered `data/MissionScripts` folders are playable levels, how the retail game reaches
 each one, and what the 29 folders that cannot load contain.
 Evidence: MEASURED — the pristine specimen's `data/` tree: the folder listing, `data/resources/*_res_PC.aya`,

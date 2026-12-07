@@ -1,7 +1,7 @@
 # FollowWaypoint and FollowWaypointWait
 
 Status: active — subsystem description from static evidence; extends the waypoint path contract
-Last updated: 2026-11-11 (new page)
+Last updated: 2026-11-11
 Summary: what the two path-following script commands do: how the path name is looked up, what each command checks and
 logs, what order it gives the unit, what ends a followed path and what happens then, and what is the same on the PS2 and
 Xbox builds. Path loading, the start node, the arrival radii and the per-level routes stay in

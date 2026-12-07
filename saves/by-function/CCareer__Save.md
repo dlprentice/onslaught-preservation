@@ -1,7 +1,7 @@
 # CCareer__Save
 
 Status: mixed — current byte serialization rechecked; older source/callsite receipts retain their limits
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Summary: serializes career, active bindings and runtime tail; tail construction also refreshes the packed display-mode global.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

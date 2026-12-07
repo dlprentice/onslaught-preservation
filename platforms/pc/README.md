@@ -1,7 +1,7 @@
 # Retail PC executable
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: The retail executable's identity, PE mapping and the DLLs it ships with.
 
 ## Documents

@@ -1,7 +1,7 @@
 # Kill Tracking System
 
 Status: active reference; the top-byte notes are corrected to the byte-level rule in [save-format.md](save-format.md#kill-counters-and-slots)
-Last updated: 2026-11-28 (aligned 0x004218f0-0x00421940 accessor names to onslaught-decomp's CCareer__GetScreenPosX/Y and CCareer__SetScreenPosX/Y and noted CFEPScreenPos X/Y axis mapping; updated retired Companion CareerSave and unlock service references to past tense; earlier: 2026-11-06 source named as Stuart Gillam's published source; dated labels removed; code blocks replaced by prose with pinned citations; the screen-position owner names aligned with the decompilation; the goodie-unlock list is no longer described as complete; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Summary: kill categories, 24-bit counts and their Goodie thresholds; the first two counters' top byte is a front-end screen offset that Load resets to 0 when out of range.
 Evidence: MEASURED for the 24-bit mask and the top-byte rule (pristine bytes `0x0041C16B`, `0x0042126a`-`0x00421280`, `0x004218f0`-`0x00421960`); SOURCE for the kill categories (`Player.h`); thresholds per the cited Goodie owner.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256

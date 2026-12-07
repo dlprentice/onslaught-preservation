@@ -2,7 +2,7 @@
 
 Status: active static contract
 Date: 2026-07-25
-Last updated: 2026-11-28 (aligned CRound__Unknown4db630, CRound__Unknown4db150, and CRound__Unknown4dac90 in Sections 3.1 and 3.3 with onslaught-decomp; corrected 0x004DAFF0 CRound__GetExplosionUnknown34 and 0x004DB090 CRound__GetExplosionRadius ownership/contracts and aligned CRound and UPhysicsManager names across Sections 3.1–3.3 and 6.2 with onslaught-decomp; aligned 0x004d8e40 CRound__Move and 0x004d9910 CRound__HandleEvent in sections 3.2.1 and 3.2.2 with Section 3.2 and onslaught-decomp; earlier: 2026-11-06 value-id names aligned with the decompilation, function names in the decompilation's spelling; C-style conditions restated in words; the compared-pin statement, the reproduction steps, the unavailable trace receipts and the header claims corrected; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: which record offset each round, weapon-mode, explosion and weapon value id writes, the damage chain for the tutorial rounds, and what stays open.
 Evidence: MEASURED — RTTI descriptors, vtable slots and apply bodies read from the pristine specimen, and the value ids present in the shipped `default physics.dat`; runtime sections cite their own captures, except sections 3.2.1 and 3.2.2, whose receipts are unavailable publicly; INFERRED where marked.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`; `data/default physics.dat` SHA-256 `e1fb3dedbeb29b4b4151da2c8cbbdc940b716b1a2321e1d6a9ba1542c74ada14`.

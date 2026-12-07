@@ -1,7 +1,7 @@
 # Display Settings & Screen Mode Analysis
 
 Status: mixed — retained display evidence with scoped parser and options-callback corrections
-Last updated: 2026-11-28 (named DXUtil_Timer 0x0052cd20 and aligned 640x480 default creation dimensions to CD3DApplication__ctor 0x00528f80; corrected 0x009c7c54/0x009c7c56 to SHADOWS.mShadows/mBlobShadows, resolved 0x00527d00 as CRenderMethod::Set unrelated to CReconnectInterface, and named CTweakSLONG and options-detail helpers; corrected CD3DApplication vtable base to 0x005e4ab4, m_bWindowed offset/type to +0x32e44 BOOL, and LT instance 0x00855bb0 vs g_pD3DApp pointer 0x0089c0f4 per onslaught-decomp; earlier: 2026-11-06 function names checked against onslaught-decomp; unverified claims marked; source citations in full form)
+Last updated: 2026-11-28
 Summary: display/settings reference; bounded options/device execution remains distinct from real driver and full-menu acceptance.
 Source File: pinned `references/Onslaught/d3dapp.cpp` and `references/Onslaught/CLIParams.cpp`
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

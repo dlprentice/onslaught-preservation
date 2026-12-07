@@ -1,7 +1,7 @@
 # CCareer__Load
 
 Status: mixed — inherited source comparison with independently rechecked retail load contract
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Summary: raw career copy, version admission and distinct load modes; size validation belongs to callers.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

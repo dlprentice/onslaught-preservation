@@ -1,7 +1,7 @@
 # Platform System
 
 Status: mixed — source architecture with bounded retail corrections
-Last updated: 2026-11-28 (corrected pinned-source display format selection, device types and fullscreen defaults; earlier: corrected DX.H description from d3dapp.h to ltshell.h/XBOXDX.h per DX.H:5-13; earlier: fixed CPCPlatform::InitFonts() line range citation from PCPlatform.cpp:77–131 to PCPlatform.cpp:82–129; earlier: 2026-11-06 source-only labels, dated attribution, a duplicate table and banners corrected; god-mode persistence follows the god-mode account; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: platform source reference with bounded retail font, device lifecycle, window-message and shell-helper corrections.
 Evidence: MEASURED — static pristine font/device-lifecycle bodies, strings, callers and RTTI; SOURCE — the pinned platform implementation elsewhere below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256

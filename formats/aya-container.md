@@ -3,7 +3,7 @@
 Status: active format contract — complete outer framing; payload semantics split
 by inflated owner
 Date: 2026-08-22
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Verdict: every PC AYA outer envelope is accounted for; payload contracts
 remain owner-specific.
 Evidence: MEASURED — the 2026-08-22 read-only reparse of

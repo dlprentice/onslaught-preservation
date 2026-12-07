@@ -1,7 +1,7 @@
 # Onslaught preservation
 
 Status: active — the repository's front page
-Last updated: 2026-11-28 (updated Onslaught-Career-Editor description for its 2026-11-21 repurposing as the Modding & Content Toolkit)
+Last updated: 2026-11-28
 Summary: what this repository documents about *Battle Engine Aquila*, where to start in each section, how to read a
 finding, the licence, related projects and how to contribute.
 

@@ -1,7 +1,7 @@
 # Thing System
 
 Status: historical — source analysis
-Last updated: 2026-11-28 (added missing 9th THING_FLAGS enumerator TF_REMOVED_UNIT_TYPE = 256 per pinned thing.h:51 and onslaught-decomp src/thing.h:81; earlier: corrected kill-tracking signature to CPlayer::KilledEnemyThing(CUnit* thing) per Player.cpp:270, corrected CInitThing Save/Load signatures per InitThing.h:138-142,170-172, fixed CMEMBUFFER read flow and MT_INIT_THING/mThingHeap source files; 2026-11-06 CActor role aligned with actor-system.md and source-hierarchy.md; version figures marked source-only; footer date removed)
+Last updated: 2026-11-28
 Summary: the `CThing` class hierarchy, its flags and init structures as written in Stuart's source.
 
 > Analysis from thing.cpp/h and InitThing.cpp/h - December 2025

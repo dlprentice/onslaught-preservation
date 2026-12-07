@@ -1,7 +1,7 @@
 # Pause-key default-row patch
 
 Status: experimental copied-profile patch with one bounded pause/resume observation.
-Last updated: 2026-11-06 (function name from the public naming table; terms glossed; specimen and evidence lines added; earlier: research-campaign records removed)
+Last updated: 2026-11-06
 Summary: one immediate in the default single-binding table changes the default pause key; one bounded observation.
 Evidence: MEASURED — one bounded copied-profile session, with the copied patch-site byte read and the scoped input and pause dispatch it observed.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # CBattleEngine__AddShockShake
 
 Status: active, bounded instruction and original-code contract
-Last updated: 2026-11-06 (the unreproduced RNG end values marked; the source pin set to the README commit; the frontend aside dropped; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-06
 Summary: float threshold, replacement shake fields, separate engine/cockpit RNG and the retail no-op rumble boundary.
 Evidence: MEASURED — complete pristine bodies/callers/constants and 41 isolated original-code cases; SOURCE — pinned BattleEngine counterpart; no rendered or device acceptance.
 Specimen: pristine `BEA.exe.original.backup`, 2,506,752 bytes, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

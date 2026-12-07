@@ -1,7 +1,7 @@
 # Mission-script natives: what each one does
 
 Status: active — static behaviour of 33 mission-script natives, with the names that mislead; no runtime capture
-Last updated: 2026-11-28 (aligned loose-vs-packed script loading notes with missionscript-iscript-static-contract.md via byte-matched CWorld__LoadScripts 0x0050ac70; earlier, 2026-11-11: new document)
+Last updated: 2026-11-28
 Evidence: MEASURED — each handler and the code it hands off to is a function of onslaught-decomp that the decompilation lists as matching the retail bytes, so its source is the retail behaviour, read statically; SOURCE — the pinned Onslaught source for the base-class behaviour it contains; INFERRED — what the player sees as a result; UNKNOWN — the open questions at the end.
 Summary: what `SetObjective`, `SetVisible`, `SetTimer`, `SetVar`, the weather natives, `SpawnEscapePod`, `PlayAnimationWait` and the other natives listed below really do, how a native is called, and which names mislead (the "variable" natives are HUD text slots, `SetVar` is a per-thing tuning hook, `SetTimer` queues a `timer` event, `InJetMode` means "not walking").
 Specimen: pristine Steam `BEA.exe`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750` (the file onslaught-decomp matches).

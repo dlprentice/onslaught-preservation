@@ -1,7 +1,7 @@
 # World
 
 Status: active — folder index
-Last updated: 2026-11-11 (level-lifecycle page linked)
+Last updated: 2026-11-11
 Summary: Level lifecycle, the event scheduler and world loading.
 
 ## Folders

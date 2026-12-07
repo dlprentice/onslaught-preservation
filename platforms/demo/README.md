@@ -1,7 +1,7 @@
 # PC demo
 
 Status: active — folder index
-Last updated: 2026-10-22 (summaries filled, titles in sentence case)
+Last updated: 2026-10-22
 Summary: How the PC demo differs from the retail game.
 
 ## Documents

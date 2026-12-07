@@ -1,7 +1,7 @@
 # Reference source analysis
 
 Status: active — folder index
-Last updated: 2026-11-11 (quick-reference pages linked)
+Last updated: 2026-11-11
 Summary: how the notes on Stuart's pinned external source are organised and where to find the current rebuild's
 implementation and licence boundary.
 

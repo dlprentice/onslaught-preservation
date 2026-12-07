@@ -1,7 +1,7 @@
 # The player camera, the cockpit attach, and what `HFOV` means
 
 Status: active — partial September 27 recheck; earlier sections remain inherited evidence
-Last updated: 2026-11-28 (corrected 0x005d8838 @0x8 vtable and 0x0053bb50 Render to CDXCockpit, and CMesh__Load to CMesh__InitFromMem 0x004a5b70; aligned 0x004b27a0 CMeshPart__Deserialize, 0x004dbff0 CRTCutscene__GetMovieCameraPosition, 0x004b0fb0 CMeshPart__GetWorldTransforms, 0x00550b10 CRenderInfo__SetProjection, and 0x004b1a40 CMeshPart__BuildCache per onslaught-decomp; earlier: 2026-11-06 Fov figure corrected to 73.74 degrees, copied-byte total, Toolkit paths qualified, sky-offset scope; earlier: the float constants given by value only; research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: original camera/projection findings, with a bounded recheck of position
 identities and aggregate result transport appended below. Other earlier claims
 were not reverified by that recheck.

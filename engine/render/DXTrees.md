@@ -1,7 +1,7 @@
 # DXTrees.cpp - Function Mappings
 
 Status: active static function map
-Last updated: 2026-11-28 (clarified that CLIPARAMS.mHiDetailMode is initialized FALSE and never parsed/set on retail PC because -hidetail is source-only; identified 0x009cc160/0x009cc190 as DXTrees.obj file-static ID_FMATRIX/ZERO_FVECTOR, corrected CDXImposter__AddQuad name, SetMipFilterNone(0), DeviceObject::mNext, and MAP_WHO global; aligned CVBufTexture draw methods and signatures to CVBufTexture__DrawIndexed and CVBufTexture__DWATS and identified 0x00854e6c as CVertexShader::mSoftware controlling D3DUSAGE_SOFTWAREPROCESSING per onslaught-decomp; earlier: 2026-11-06 names follow the decompilation; close-pass mip bias marked unverified; earlier: reconstructed code and research-campaign records removed)
+Last updated: 2026-11-28
 Summary: the fast tree batch: two card buffers built from the map, how a destroyed tree is hidden, and the fast/close selection facts the rebuild uses.
 Evidence: MEASURED — pristine instructions; the fast/close selection section is the rebuild-cited part.
 Specimen: pristine `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

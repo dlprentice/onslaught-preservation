@@ -1,7 +1,7 @@
 # CBattleEngine__CountActiveWeapons
 
 Status: active static contract
-Last updated: 2026-11-06 (source pin set to the README commit; the earlier audit named as private; earlier: removed private-evidence references and decompiler-style code)
+Last updated: 2026-11-06
 Summary: mode-selected active-weapon count re-derived from the main dispatcher and complete Jet/Walker callees.
 Source File: `references/Onslaught/BattleEngine.cpp:3245-3251` at `c3d8ac464259942b83fa8aa7f867c856e77b734d`. | Binary: BEA.exe.original.backup, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # CCareer__SizeOfSaveGame
 
 Status: active bounded retail size contract
-Last updated: 2026-11-28 (corrected source signature name from CCareer::GetSaveSize to CCareer::SizeOfSaveGame matching Career.cpp:1151 and onslaught-decomp; earlier: 2026-10-22 research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: counts initialized active binding rows; this is allocation sizing, not loader validation.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

@@ -1,7 +1,7 @@
 # Platforms and builds
 
 Status: active — folder index
-Last updated: 2026-11-21 (removed #readme fragment from CE repository link)
+Last updated: 2026-11-21
 Summary: The retail PC executable, the PC demo, console versions, display and launch options, and documented executable patches.
 
 ## Folders

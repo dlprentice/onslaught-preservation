@@ -3,7 +3,7 @@
 Status: active source/history/removed-release audit; format claims remain bounded by
 current corpus and retail evidence
 Date: 2026-08-22
-Last updated: 2026-11-28 (synced contract classification tally and TEXB lane consumer evidence with aya-resource-extractor-contract.tsv and cmsh-fields.md; earlier: updated collision and skinning follow-ups to reflect the current static contracts)
+Last updated: 2026-11-28
 Verdict: **Stuart intentionally published the extractor implementation and its
 reverse-engineered format assumptions. Nothing in the removed release proves
 that original Battle Engine Aquila source was published. No extra named

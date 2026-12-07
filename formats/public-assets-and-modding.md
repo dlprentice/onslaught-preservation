@@ -1,7 +1,7 @@
 # Public assets and modding overview
 
 Status: public-safe overview
-Last updated: 2026-11-28 (updated retired Companion wording to cover current public project repositories; earlier: 2026-11-06 Evidence and Specimen lines added; the walker-to-jet interpretation cites the pinned BattleEngine.cpp lines; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Summary: what public changes may contain, and two controlled copied-game findings (one localization entry, one
 compiled mission command) that show which modified retail inputs the engine consumes.
 Evidence: MEASURED — the two controlled copied-game runs below; SOURCE — the pinned `BattleEngine.cpp` lines cited for the walker-to-jet interpretation only.

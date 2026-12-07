@@ -2,7 +2,7 @@
 
 Status: active format contract — complete PC bank layout and sample decode
 Date: 2026-10-16
-Last updated: 2026-11-28 (corrected PSMP open question to state that CPCSoundManager::LoadSampleBank reads and discards the 4-byte field per sample rather than never reading it, matching line 43 and onslaught-decomp src/pcsoundmanager.cpp:897; earlier: updated retired Companion decoder reference to past tense; earlier: 2026-11-06 function names in the decompilation's spelling and cited to onslaught-decomp, decompilation linked as public, reference build described as maintainer-only, run location and GAME_FOLDER defined, IMA reference named; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Verdict: all five installed banks parse to their exact final byte, 164 samples each (820 in all), and every sample
 decodes. The decode is IMA ADPCM, four bits per sample, high nibble first, from a zero prediction and step index,
 to 16-bit mono PCM at 44,100 Hz. It is byte-identical, for all 820 samples, to a maintainer-only reference build of the

@@ -1,7 +1,7 @@
 # Mission script runtime: native calls, events and waits
 
 Status: active — subsystem description from static evidence, with one runtime observation
-Last updated: 2026-11-11 (new page)
+Last updated: 2026-11-11
 Summary: how a thing's mission script runs: the one shared interpreter, how a script command (a "native") is called,
 the built-in events a script can handle and what raises each, and how `Pause`, the message waits and the animation wait
 suspend a script and bring it back.

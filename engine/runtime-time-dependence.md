@@ -2,7 +2,7 @@
 
 Status: active — controlled runtime observations of replay determinism
 Date: 2026-11-06
-Last updated: 2026-11-07 (the options file row; a recording replays only on the clock it was made on)
+Last updated: 2026-11-07
 Summary: the places where the retail executable lets real time, or the PC's state, change what it does, measured by
 replaying recorded input under a fixed-step clock, with what removes each one. With all of them removed, the original
 repeats itself exactly, with sound and movies on and at 30, 60 and 144 steps a second.

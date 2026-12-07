@@ -1,7 +1,7 @@
 # AYA Tag Reference
 
 Status: superseded for layouts by cmsh-fields.md and cmsh-mesh.md; kept for tag IDs — AYA tag quick reference
-Last updated: 2026-11-28 (identified the collision-grid loader for PBKT and its payloads; earlier: aligned PBKT heading from "Part Bucket" to "CPolyBucket collision-grid wrapper" and Num VFrames from "Vertex frames" to "Virtual frames" matching cmsh-fields.md and cmsh-cpos-cori-identity.md; earlier: 2026-11-06 layouts and roles checked against cmsh-fields.md, cmsh-mesh.md and the extractor audit)
+Last updated: 2026-11-28
 Summary: AYA tag IDs and mesh/texture marker lookup.
 
 Quick reference of the CMSH mesh tag IDs; layouts and open items are in [cmsh-fields.md](cmsh-fields.md) and the [extractor audit](aya-resource-extractor-source-audit.md).

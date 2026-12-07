@@ -1,7 +1,7 @@
 # Rendering
 
 Status: active — folder index
-Last updated: 2026-11-28 (aligned DXBattleLine and DXPalletizer folder-index summaries)
+Last updated: 2026-11-28
 Summary: Render resources, trees, patches, palettes, particles, view distance, LOD constants and the default Direct3D state.
 
 ## Folders

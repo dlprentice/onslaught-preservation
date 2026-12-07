@@ -1,7 +1,7 @@
 # `CController` shared mapping and dispatch semantic recovery
 
 Status: active, bounded semantic recovery
-Last updated: 2026-10-22 (research-campaign records and decompiler-style code removed)
+Last updated: 2026-10-22
 Evidence: MEASURED — complete pristine retail bodies, table accesses, constants,
 virtual calls, and normalized-identical PC demo twins; SOURCE — pinned
 `Controller.cpp` and `Controller.h`; UNKNOWN — physical-device timing, live input

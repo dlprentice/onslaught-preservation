@@ -1,7 +1,7 @@
 # CFEPLoadGame__StartLoad
 
 Status: active bounded retail contract; complete UI/filesystem acceptance pending
-Last updated: 2026-11-06 (table names in the body; pending extra-Goodies field name; 0x prefixes added; volatile count removed from the header)
+Last updated: 2026-11-06
 Summary: original menu-load composition preserves live volumes and conditionally forwards the entire read buffer to default-options persistence.
 Source File: `references/Onslaught/FEPLoadGame.cpp` (`StartLoad`, partial analogue); Binary: pristine `BEA.exe.original.backup`.
 Evidence: MEASURED — selected pristine instructions and isolated original-code controls; UI and filesystem services intercepted.

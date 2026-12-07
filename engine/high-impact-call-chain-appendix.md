@@ -1,7 +1,7 @@
 # High-impact call chains
 
 Status: active — static summary
-Last updated: 2026-11-28 (aligned CPauseMenu__Resume, CFEPDebriefing__Init, CWorld__Load, and CText__GetFollowingString names per onslaught-decomp; updated retired Companion wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion named; primary owner name follows the published function table; earlier: retired tools no longer described as current)
+Last updated: 2026-11-28
 Summary: static call chains with their product consequence for save and options persistence, the world lifecycle and text lookup.
 
 These chains explain product-relevant ownership and side effects. They are

@@ -1,7 +1,7 @@
 # Battle Engine Aquila engine architecture
 
 Status: active — first-party architecture synthesis
-Last updated: 2026-11-11 (folder map added; dated sections reworded as present-tense reference)
+Last updated: 2026-11-11
 Evidence: SOURCE — Jeremy Longley's first-party contemporary 47-slide Lost Toys
 GDC deck; MEASURED — exact PC retail strings, RTTI, source-path remnants, and
 the current function inventory; UNKNOWN — console-binary joins and every

@@ -1,7 +1,7 @@
 # CEventManager__AddEvent_AtTime
 
 Status: active bounded contract
-Last updated: 2026-11-28 (noted canonical onslaught-decomp symbol CEventManager__AddEvent for 0x0044b370 absolute-time overload and aligned caller names CAnimation__HandleEvent and CUnitAI__Unknown9; earlier: 2026-11-06 raw instruction bytes removed, the triple defined, a fragment completed, the source commit named, unpublished receipts marked; earlier: research-campaign records removed; findings unchanged)
+Last updated: 2026-11-28
 Summary: specimen-bound static scheduler contract plus two retained Level-100
 runtime queue envelopes. Two gap-free calls with distinct caller/payload
 identities insert equal-time reused events into one priority-0 ring list in FIFO

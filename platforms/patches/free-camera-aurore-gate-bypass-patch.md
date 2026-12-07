@@ -1,7 +1,7 @@
 # Free-camera Aurore-gate bypass
 
 Status: experimental copied-profile patch with bounded static and runtime evidence.
-Last updated: 2026-11-06 (evidence and specimen lines added; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-06
 Summary: the branch that gates the free-camera toggle behind the Aurore cheat, the bytes that bypassed it, and the
 keyboard camera rows, with what controlled copied runs observed.
 Evidence: MEASURED — controlled copied-profile comparisons and bounded scoped runs; the byte sites are those of the named specimen.

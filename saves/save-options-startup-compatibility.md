@@ -1,7 +1,7 @@
 # Save, options and startup compatibility contract
 
 Status: active bounded contract; comprehensive compatibility recheck in progress
-Last updated: 2026-11-28 (clarified 233 defined non-reserved vs 230 wall-displayable Goodie slots; aligned CText__Copy 0x004f2660, CPCSoundManager__LoadNewSample 0x00517290, CCareer__SizeOfSaveGame, CPauseMenu__Resume, CPlatform__Flip, CPCMemoryCard__WriteSave, CCareer__WriteOptions/ReadOptions, and CCareer__SaveAndMarkInProgress names with onslaught-decomp; updated retired Companion tests and CareerSave.cs ownership wording after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 commit label and companion test names corrected; glossary terms defined at first use; years added to five dated sections; fixture volume order stated; earlier: retired AppCore/WinUI tools in the past tense; VALIDATION citations pinned to sections; neutral evidence wording)
+Last updated: 2026-11-28
 Summary: independently rechecked startup/serialization behavior and explicit remaining save/settings compatibility boundaries.
 Evidence: MEASURED — selected pristine instructions and the isolated execution below; inherited subsystem summaries remain subject to recheck.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

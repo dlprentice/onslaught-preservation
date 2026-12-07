@@ -2,7 +2,7 @@
 
 Status: accepted authored-data and bounded Unit static admission; the rebuild code it describes was
 retired on 2026-09-26 (see "Rebuild pointers")
-Last updated: 2026-11-28 (fixed pinned source line spans including Career.cpp:24-75 for all 43 level_structure rows, Career.cpp:93-111 for CCareerNode::Blank, thing.cpp:28-86, InitThing.cpp:68-87, and game.cpp:910-935; earlier: aligned 0x417190 CBuilding__Init, CWorld__Load, and CWorldMeshList__SpawnUnused per onslaught-decomp; 2026-11-06 retired owners and the test set marked as retired; pinned source named as c3d8ac4; pinned-source citations name `references/Onslaught/`; the evidence label, the commit references and the factory clear are corrected; Core defined; P7 named; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Summary: Static admission of World 110's 40 serialized initial-object rows and of the bounded Unit, tree, Building and Feature construction inputs they feed, as the retired rebuild stage handled them; no runtime construction was observed.
 Verdict: until 2026-09-26, [Core](../INDEX.md#terms) admitted all 40 exact World-110 RLWD initial-object rows as one
 immutable ordered seed projection with closed type-specific tails. These are

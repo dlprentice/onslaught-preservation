@@ -1,7 +1,7 @@
 # CCareer__Update
 
 Status: active function note
-Last updated: 2026-11-28 (aligned IScript__GetSlot 0x005339a0 per onslaught-decomp; earlier: 2026-11-06 Specimen line added; earlier: removed private-evidence references)
+Last updated: 2026-11-28
 Summary: `CCareer__Update` at `0x0041bd00`: how a finished mission updates slots, kills, ranking, links and goodies.
 Specimen: `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.
 

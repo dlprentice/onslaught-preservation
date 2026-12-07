@@ -1,7 +1,7 @@
 # CCareer__Blank
 
 Status: active bounded reset contract; original reset-time Goodie recomputation executed
-Last updated: 2026-11-28 (fixed this+0x2494/+0x2498 ownership to CSArray<BOOL,2> mIsGod cleared by mIsGod.SetAll(FALSE), matching Career.h/Career.cpp and god-mode.md; earlier: 2026-11-06 node-count sentence fixed; unpublished record labelled)
+Last updated: 2026-11-28
 Summary: rebuilds the authored graph, preserves options and unused storage, and leaves nine Goodies at instruction state.
 Source File: `references/Onslaught/Career.cpp` (partial-source comparison) | Binary: pristine `BEA.exe.original.backup`; September 19 byte/control evidence is linked below.
 Specimen: pristine `BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

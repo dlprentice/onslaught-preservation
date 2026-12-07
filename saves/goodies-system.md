@@ -1,7 +1,7 @@
 # Goodies save and unlock contract
 
 Status: active save contract
-Last updated: 2026-11-28 (clarified 233 defined non-reserved save slots 0..232 vs 230 wall-displayable slots 0..70 and 74..232; updated retired Companion ownership wording and pinned historical Companion paths to commit 51129bab after the 2026-11-21 retirement into Onslaught CE; earlier: 2026-11-06 companion migration into CE noted, current ownership wording and published source named; earlier: retired AppCore/WinUI tools in the past tense)
+Last updated: 2026-11-28
 Summary: the 300 Goodie states in the career block, which indices the wall shows, and how unlocks are decided.
 Evidence: MEASURED — pristine instructions and the tracked gold save; SOURCE — `Career.cpp`, `FEPGoodies.cpp`.
 Specimen: pristine Steam retail `BEA.exe`, held as `<maintainer evidence>/safe-copy-bea-pristine/BEA.exe.original.backup`, SHA-256 `74154bfae14ddc8ecb87a0766f5bc381c7b7f1ab334ed7a753040eda1e1e7750`.

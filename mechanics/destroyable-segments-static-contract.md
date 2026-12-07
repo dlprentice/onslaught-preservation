@@ -1,7 +1,7 @@
 # Destroyable Segments Static Contract
 
 Status: active — static contract with a dated inherited subsystem map
-Last updated: 2026-11-28 (aligned segment and controller function names to onslaught-decomp; earlier: 2026-11-11 pointers to the damage and segment-health pages; earlier: name and spelling corrections; unpublished sources named neutrally; earlier: neutral evidence wording)
+Last updated: 2026-11-28
 Summary: retail segment-break ordering and complete Break/SpawnRubble code matches; the broader June 7 map retains its earlier limits.
 
 How a segmented unit divides its life, what a hit does and when its death starts is in [damage, thresholds and the core cascade](destroyable-segments-damage-and-thresholds.md); what the script natives change is in [the segment-health natives](../levels/scripting/native-segment-health.md).

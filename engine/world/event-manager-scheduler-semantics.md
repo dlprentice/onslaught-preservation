@@ -1,7 +1,7 @@
 # Event-manager scheduler semantic recovery
 
 Status: active, bounded semantic recovery
-Last updated: 2026-11-06 (source commit named on the pinned-source lines; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-06
 Evidence: MEASURED — complete pristine retail bodies, constants, branch
 predicates, call order, state writes, and fourteen normalized-identical PC demo
 twins; SOURCE — pinned `eventmanager.cpp`, `eventmanager.h`, `event.h`, and

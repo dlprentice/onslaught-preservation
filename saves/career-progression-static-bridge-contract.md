@@ -1,7 +1,7 @@
 # Career progression static bridge
 
 Status: active routing note
-Last updated: 2026-10-22 (research-campaign records removed)
+Last updated: 2026-10-22
 Summary: where each career-progression concern is documented, from source vocabulary to retail save bytes.
 
 This page connects source-side career vocabulary to the retail save and static

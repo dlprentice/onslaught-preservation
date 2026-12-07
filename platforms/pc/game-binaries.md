@@ -1,7 +1,7 @@
 # Game binaries contract — DLLs and helper executable
 
 Status: active static identity/ABI census
-Last updated: 2026-11-28 (aligned ogg.dll caller attribution to COggFileRead/COggLoader per onslaught-decomp, removing non-existent OggVorbisStream label; earlier: 2026-11-06 ledger wording corrected, a campaign folder name dropped from a receipt path; earlier: research-campaign records and decompiler-style code removed)
+Last updated: 2026-11-28
 Verdict: all five non-main PE files have exact identities, version/import/export
 censuses, and bounded evidence-based roles; invocation/load-time behavior stays
 open.

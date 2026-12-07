@@ -1,7 +1,7 @@
 # Public Save And Options Overview
 
 Status: active — public overview of the `.bes` save and options rules
-Last updated: 2026-11-28 (updated editor-code scope after the 2026-11-21 Companion retirement into Onslaught CE; earlier: 2026-11-06 Summary added; editor-code scope named; true-view offsets point to save-format.md; earlier: links updated for the onslaught-preservation layout)
+Last updated: 2026-11-28
 Summary: the fixed-size `.bes` career save and `defaultoptions.bea` options files, the rules for changing them, and the detailed layout documents to read first.
 
 Battle Engine Aquila `.bes` saves and `defaultoptions.bea` files are fixed-size
