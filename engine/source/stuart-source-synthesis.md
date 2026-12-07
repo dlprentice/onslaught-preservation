@@ -2,7 +2,7 @@
 
 Status: active canonical synthesis of the pinned Stuart Gillam source corpus; its source files remain the
 line-level primary evidence, and the progress queue is historical
-Last updated: 2026-11-28
+Last updated: 2026-12-07
 Summary: Source evidence and its historical research queue, with links to the current project and rebuild owners.
 Verdict: **The pinned `references/Onslaught` drop is an exceptionally valuable
 but incomplete architecture corpus; its counts are in the executive state table,
@@ -165,8 +165,8 @@ are interchangeable.
 | Types | 110 class bodies, 13 struct-body occurrences, 45 enum bodies / 312 enumerators |
 | Steam source-path evidence | 166 case-preserving `<build root>\ONSLAUGHT2\...` strings; 163 case-insensitive full paths; 162 case-insensitive basenames |
 | Drop/Steam-path basename overlap | 28 |
-| Steam-path basenames absent from drop | 134, a lower bound because only assert-bearing paths survive |
-| Drop basenames without a shipped path literal | 78; absence of an assert path is not evidence that the code was absent |
+| Steam-path basenames absent from drop | 134, a lower bound because only `LT_NEW` / `new(aType, __FILE__, __LINE__)`-bearing paths survive (`common.h:366-367`; `ASSERT`/`SASSERT` compile out in retail PC release) |
+| Drop basenames without a shipped path literal | 78; absence of a `LT_NEW` `__FILE__` path is not evidence that the code was absent |
 | Known exact retail use | Hundreds of current symbols carry source-corresponding names; consequential functions still require byte/body review |
 | Strongest new crosswalk in this pass | high-confidence `CBattleEngine::Damage` correspondence at retail `0x0040A890`, including the missing fourth stack argument and one narrow out-of-invariant body delta |
 
@@ -224,6 +224,15 @@ history, not original production revision dates:
 
 The census commit is the last of these upload commits. The fork's pin, `c3d8ac4`, adds 23 files to its tree (21 C/C++ sources and headers and two non-source files) and changes none of the 108 files at the census commit, so the 106 C/C++ files have the same bytes and lines at both commits. Their absence claims do not carry over: several names this file lists as absent (Appendices C and D) are among the added files. Counts and absence claims here refer to the census commit unless a sentence names another commit.
 
+#### 2026-11-13 9-file upload (`stuart73/Onslaught@685f2affd5` / `dlprentice/Onslaught@ada748a`)
+
+On 2026-11-13 Stuart Gillam uploaded 9 additional core files (4,536 physical lines: `DXFCoords.h`, `PCfcoords.h`, `VanillaFCoords.h`, `fcoords.h`, `fcoords.cpp`, `Profile.h`, `Profile.cpp`, `common.h`, `assert.h`), merged into the reference fork at [`ada748a`](https://github.com/dlprentice/Onslaught/tree/ada748a). Cross-checking these files against 100%-matched [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) settles one factual correction and three link-order / profiler mappings:
+
+- **Retail PC `__FILE__` string origin (`assert.h` + `common.h`):** Both `ASSERT` and `SASSERT` compile out in retail PC release builds (`DEV_VERSION` on PC requires `RESBUILDER`). The 166 `<build root>\ONSLAUGHT2\...` strings in retail `BEA.exe` come from `common.h:366-367` (`LT_NEW` / `#define new(aType) new(aType, __FILE__, __LINE__)`), **not** assert strings.
+- **`fcoords.cpp` (`fcoords.obj`, between `explosion.obj` and `FearGrid.obj`):** Owns `0x0044c1c0` (`FVector::Load`, decomp `FVector::Read`) and `0x0044c210` (`FMatrix::Load`, decomp `FMatrix::Read`). Retail PC compiled the PC arm of `DXFCoords.h` (not `VanillaFCoords.h` or obsolete `PCfcoords.h`).
+- **`Profile.cpp` (`Profile.obj`, between `PolyBucket.obj` and `radar.obj`):** Owns `0x004d6240` (`my_strncpy`, decomp `StrCopyN`), and its unreferenced `CProfiler` `.bss` (`mCounters[23]` + `mMemoryMonitors[13]` + `mPageNames[18][200]` + 5 scalars = 6,120 B) accounts for `gLinkBss_PolyBucket[6112]` + `gLinkBss_Profile[8]` (6,124 B total span around `CProfiler::mProfiles[134]` at `0x0082ce80`).
+- **Exact `+16` `PE::EProfile` shift (`Profile.h`):** Retail `BEA.exe`'s profiler IDs and table count are shifted by `+16` from Stuart's `Profile.h` (`ProfileCount = 118` vs retail `134`): `73 = PE::MCMechProcess` (57+16), `74 = PE::GroundVehicleGuide` (58+16), `133 = PE::MCBuggy` (117+16), and `134 = PE::ProfileCount` (118+16).
+
 The root `README.md` contains only `# Onslaught`. There is no changelog,
 original depot metadata, compiler configuration, project file, or claim that
 the uploaded files came from one production revision. Mixed lineage must
@@ -256,10 +265,10 @@ Several independent facts prevent calling this “the Steam source”:
   released `.bes` wrapper/layout.
 - Source contains substantial Xbox, PS2, editor, resource-builder, devkit,
   playable-demo, and development-tool code.
-- Steam assert strings prove at least 134 case-insensitive source basenames that
+- Steam `LT_NEW` (`__FILE__`) strings (`common.h:366-367`; `ASSERT`/`SASSERT` compile out in retail PC release) prove at least 134 case-insensitive source basenames that
   are absent from this drop.
-- The drop contains 78 basenames that have no assert-derived source-path literal
-  in the unpatched baseline binary. That means only “no surviving assert path,” not “not
+- The drop contains 78 basenames that have no `LT_NEW`-derived source-path literal
+  in the unpatched baseline binary. That means only “no surviving allocation path,” not “not
   compiled.”
 
 ## Exact corpus census
@@ -2321,7 +2330,7 @@ The prior 161/133 ledger missed `Hud.cpp` and `PolyBucket.cpp`; Appendix D is
 the corrected 162/134 registry.
 
 This is a **lower bound** on the shipped source tree. Only paths embedded by
-assert/debug macros survive, so a Stuart file with no path literal is not
+`LT_NEW` / `new(aType, __FILE__, __LINE__)` (`common.h:366-367`; `ASSERT`/`SASSERT` compile out in retail PC release) survive, so a Stuart file with no path literal is not
 proven absent from retail. Conversely, a surviving basename establishes that
 some compiled lineage referenced that file; it does not say the entire file
 linked or that the current address map is known.
@@ -3809,7 +3818,7 @@ XBoxMemoryCard.cpp
 XBoxMemoryCard.h
 ```
 
-The final list (the 78 drop basenames above) is non-evidence of absence: a file without an emitted assert
+The final list (the 78 drop basenames above) is non-evidence of absence: a file without an emitted `LT_NEW` `__FILE__`
 path is invisible to this instrument. All three lists are case-insensitive
 basename projections of the 163 distinct full paths / 162 basenames, not a
 claim that source directories were flat in the shipped tree.
