@@ -128,7 +128,7 @@ canonical.
 
 ## Character profiles
 
-The eight-profile shelf used by [`characters.md`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/lore/characters.md) spans
+The eight-profile shelf used by [`characters.md`](https://github.com/dlprentice/onslaught-toolkit/blob/main/lore/characters.md) spans
 96 named fields. All 96 rows in every PS2 canonical language table are exact PC
 bytes. Xbox English, French, Italian, and Spanish are also text-identical.
 Xbox American differs in `GOODIE_TEXT_3_HAIR` and `GOODIE_TEXT_7_TEXT2`; Xbox
@@ -188,7 +188,7 @@ to PC or Xbox encodings.
 ## The shared manual foundation
 
 The PC English manual HTML and the PS2 USA manual independently print the same
-foundation used by [`world-lore.md`](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/lore/world-lore.md): Allium in the
+foundation used by [`world-lore.md`](https://github.com/dlprentice/onslaught-toolkit/blob/main/lore/world-lore.md): Allium in the
 Porrum system, the Forseti and Muspell in the Ampeloprasum Archipelago, the
 Sohra Treaty of 1174, Forseti territory from Forseti Major to Castellian,
 Muspell territory from Iron Isle to Sentinel, and Hawk Winter's dockworker and

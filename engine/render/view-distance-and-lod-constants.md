@@ -18,7 +18,7 @@ local `float howfar = 700;` in `DXEngine.cpp:649` and again at `:788`, and the
 retail binary agrees: `CDXEngine__Render` calls
 `CRenderInfo__SetProjection` (`0x00550b10`) with a far plane of 700.0.
 
-**This corrects an earlier finding** that the Godot client's `Far = 700f` (in [`FirstFlightWorldView.cs`](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/OnslaughtRebuild.Godot/FirstFlightWorldView.cs) of onslaught-godot) was "2.73x the
+**This corrects an earlier finding** that the Godot client's `Far = 700f` (in [`FirstFlightWorldView.cs`](https://github.com/dlprentice/onslaught-godot/blob/archive/pre-freeze-reference-projects-20261206/rebuild/OnslaughtRebuild.Godot/FirstFlightWorldView.cs) of onslaught-godot) was "2.73x the
 reference and larger than the whole map". 700 *is* retail's value. The client is
 right and `DEFAULT_Z_FAR` should not be used as a target.
 
@@ -76,7 +76,7 @@ mesh-to-imposter swap distance from `defaultoptions.bea` offset `0x26CA`.
 | **0.03** | camera smoothing |
 | **8.0 / 512.0** | tile size / map extent |
 
-These are already reproduced in [`Level100HeightFieldAsset.cs`](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/OnslaughtRebuild.Godot/Level100HeightFieldAsset.cs) (onslaught-godot, `rebuild/OnslaughtRebuild.Godot/`) — camera smoothing
+These are already reproduced in [`Level100HeightFieldAsset.cs`](https://github.com/dlprentice/onslaught-godot/blob/archive/pre-freeze-reference-projects-20261206/rebuild/OnslaughtRebuild.Godot/Level100HeightFieldAsset.cs) (onslaught-godot, `rebuild/OnslaughtRebuild.Godot/`) — camera smoothing
 0.03, finest geometry radius 32^2 (the rebuild's geometry cut; the table above has the same value as the texture level 2 threshold, a separate use), root texture radius 128^2, thresholds 64/32/16
 with shifts 60/28/12. No divergence found.
 

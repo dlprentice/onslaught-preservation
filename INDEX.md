@@ -36,7 +36,7 @@ shipped strings or tables; the grade is defined in the source synthesis's [evide
 
 ## Terms
 
-- **Core**: `OnslaughtRebuild.Core`, in the `rebuild/` tree of [onslaught-godot](https://github.com/dlprentice/onslaught-godot), the earlier fixed-point rebuild, kept as reference only. Pages that say Core mean this unless they say otherwise.
+- **Core**: `OnslaughtRebuild.Core`, the earlier fixed-point rebuild in [onslaught-godot](https://github.com/dlprentice/onslaught-godot) (**PAUSED / FROZEN FOR LATER**; preserved at tag [`archive/pre-freeze-reference-projects-20261206`](https://github.com/dlprentice/onslaught-godot/tree/archive/pre-freeze-reference-projects-20261206/rebuild/OnslaughtRebuild.Core)), kept as historical reference only. Pages that say Core mean this unless they say otherwise.
 
 ## Start here
 
@@ -154,5 +154,5 @@ Machine-readable tables:
 - [Save/options boundary](saves/public-save-options.md)
 - [Assets and modding boundary](formats/public-assets-and-modding.md)
 
-The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools, lore and project goals) is [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor); it does not patch executables. Its former standalone Companion GUI was retired on 2026-11-21 now that player-facing career, backup, audio/lore, mod and map-editor features live natively in [onslaught-ce](https://github.com/dlprentice/onslaught-ce) ([the Toolkit's PROGRAM.md](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md)). The
-rebuild is [onslaught-godot](https://github.com/dlprentice/onslaught-godot).
+The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools and lore) is [onslaught-toolkit](https://github.com/dlprentice/onslaught-toolkit) (formerly `Onslaught-Career-Editor`); it does not patch executables. Its former standalone Companion GUI was retired on 2026-11-21 now that player-facing career, backup, audio/lore, mod and map-editor features live natively in [onslaught-ce](https://github.com/dlprentice/onslaught-ce) ([the Toolkit's PROGRAM.md](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/PROGRAM.md)). The
+archived Godot rebuild (**PAUSED / FROZEN FOR LATER**) is [onslaught-godot](https://github.com/dlprentice/onslaught-godot).

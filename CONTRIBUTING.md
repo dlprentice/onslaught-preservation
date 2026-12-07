@@ -19,17 +19,17 @@ contributes by fork and pull request; no invitation, collaborator access or priv
 - The byte-matching decompilation (functions, tools, matching notes):
   [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp) (generated; matching work needs your own copy of the
   game plus the compiler and SDK inputs its guide names). This repository uses its function names.
-- The Godot rebuild: [onslaught-godot](https://github.com/dlprentice/onslaught-godot).
-- The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools, lore, and the program's goals
-  and plan): [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor). Its former standalone Companion
+- The Godot rebuild (**PAUSED / FROZEN FOR LATER**): [onslaught-godot](https://github.com/dlprentice/onslaught-godot).
+- The Modding & Content Toolkit (Content Catalogue, Content Inventory, format/modding tools and lore):
+  [onslaught-toolkit](https://github.com/dlprentice/onslaught-toolkit) (formerly `Onslaught-Career-Editor`). Its former standalone Companion
   GUI and frozen `reverse-engineering/` copy were retired from `main` on 2026-11-21 (player career, backup, mod and map-editor
   features live in Onslaught CE, and game-documentation corrections come here).
 - The [Onslaught](https://github.com/dlprentice/Onslaught) and
   [AYAResourceExtractor](https://github.com/dlprentice/AYAResourceExtractor) forks are pinned references, not
   contribution targets.
 
-The full map, with how each repository takes pull requests, is
-[Where to contribute](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/CONTRIBUTING.md#where-to-contribute).
+The canonical cross-repo map, with how each repository takes pull requests, is
+[Where to contribute](https://github.com/dlprentice/onslaught-ce/blob/main/CONTRIBUTING.md#where-to-contribute).
 Security problems and leaked private material go through [SECURITY.md](SECURITY.md).
 Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md).
 Questions and ideas: https://github.com/dlprentice/onslaught-ce/discussions.

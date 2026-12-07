@@ -108,13 +108,14 @@ Credits are in [`history/attribution.md`](history/attribution.md).
   source, with built-in career management, backups, mods and map editor, to play it on current systems with your own copy of the game.
 - [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp): the byte-matching decompilation of the retail executable, the naming
   authority for the function names used here.
-- [onslaught-godot](https://github.com/dlprentice/onslaught-godot): a proof-of-concept C# rebuild of the game on Godot,
-  not yet a playable release. Its simulation is compared Present by Present with selected recorded runs of Onslaught CE
-  and the original game; its [parity record](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/PARITY.md)
+- [onslaught-godot](https://github.com/dlprentice/onslaught-godot): **PAUSED / FROZEN FOR LATER** — archived C# / Godot
+  rebuild proof of concept (pre-freeze reference projects preserved at tag
+  [`archive/pre-freeze-reference-projects-20261206`](https://github.com/dlprentice/onslaught-godot/tree/archive/pre-freeze-reference-projects-20261206)).
+  Its [parity record](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/PARITY.md)
   describes the measured routes and their limits.
-- [Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor) (the Onslaught Modding & Content Toolkit):
+- [onslaught-toolkit](https://github.com/dlprentice/onslaught-toolkit) (formerly `Onslaught-Career-Editor`; the Onslaught Modding & Content Toolkit):
   the JSON Content Catalogue, byte-level Content Inventory, format decoders/encoders and mod-staging tools, with the game's
-  lore and lore book, and the project's goal and plan. Its former standalone Onslaught Companion GUI was retired on 2026-11-21
+  lore and lore book. Its former standalone Onslaught Companion GUI was retired on 2026-11-21
   now that player-facing career, backup, audio/lore, mod and map-editor features live natively in Onslaught CE.
 - [stuart73/Onslaught](https://github.com/stuart73/Onslaught): Stuart Gillam's published Onslaught source, which
   many findings here cite.

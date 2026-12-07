@@ -26,5 +26,5 @@ Each public repository of the project has its own `SECURITY.md` and reporting fo
 [Onslaught CE](https://github.com/dlprentice/onslaught-ce/security/policy),
 [onslaught-decomp](https://github.com/dlprentice/onslaught-decomp/security/policy),
 [onslaught-godot](https://github.com/dlprentice/onslaught-godot/security/policy) and
-[Onslaught-Career-Editor](https://github.com/dlprentice/Onslaught-Career-Editor/security/policy). Report a problem in the
+[onslaught-toolkit](https://github.com/dlprentice/onslaught-toolkit/security/policy). Report a problem in the
 repository that owns the affected files.

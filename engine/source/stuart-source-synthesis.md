@@ -2626,8 +2626,8 @@ serialization vocabulary—should be expressed in current safe owners.
 
 **Historical queue and labels.** This source audit's former priorities are retained
 below as research context; the heading and priority labels are not a current
-project plan. The cross-project [goal](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/GOAL.md)
-states the direction, the [program](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md)
+project plan. The toolkit [goal](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/GOAL.md)
+and [program](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/PROGRAM.md)
 owns the current work queue, and [onslaught-godot's parity record](https://github.com/dlprentice/onslaught-godot/blob/main/rebuild/PARITY.md)
 owns the current rebuild scope and measured limits. The earlier `OnslaughtRebuild.Core`
 is reference material; `OnslaughtRebuild.Parity` is the current simulation owner.

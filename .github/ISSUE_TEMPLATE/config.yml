@@ -15,6 +15,6 @@ contact_links:
   - name: Godot rebuild
     url: https://github.com/dlprentice/onslaught-godot/issues
     about: Rebuild bugs and parity differences belong in onslaught-godot.
-  - name: Modding & Content Toolkit, lore, and the project's goals and plan
-    url: https://github.com/dlprentice/Onslaught-Career-Editor/issues
-    about: The Content Catalogue, Content Inventory, format/modding tools, lore, and project goals belong in Onslaught-Career-Editor.
+  - name: Modding & Content Toolkit and lore
+    url: https://github.com/dlprentice/onslaught-toolkit/issues
+    about: The Content Catalogue, Content Inventory, format/modding tools and lore belong in onslaught-toolkit.

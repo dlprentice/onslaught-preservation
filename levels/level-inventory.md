@@ -152,8 +152,10 @@ level loads: the frontend takes its choices from this collected copy, and the le
   nowhere else: 950, 951, 952, 960 and 961.
 - The world type is `CWorld::EWorldType` (`world.h`: 0 single player, 1 co-operative, 2 versus). It is 1 for every
   Co-Op level and for 856 and 858, 2 for every Skirmish and Versus level and for 888, and 0 for every other world.
-  In a level, `CWorld::IsMultiplayer` (0050d7d0) tests the world file's copy; no reader of this file's copy
-  (`mUnknown10`) is known.
+  In a level, `CWorld::IsMultiplayer` (0050d7d0) tests the world file's copy; the frontend's copy
+  (`SBEConfigLevel::mUnknown10` at `+0x10`) is populated by `CFEPBEConfig::Load` (`FEPBEConfig.cpp:412,414`)
+  and `CFEPWingmen::Load` (`FEPWingmen.cpp:173,175`) and has no readers anywhere in the 100%-matched retail
+  executable ([onslaught-decomp](https://github.com/dlprentice/onslaught-decomp)).
 
 ## Open questions
 
@@ -166,8 +168,6 @@ thresholds are a good first probe.
 - What were 856 and 858 meant to be? They play (2026-08 traces) but no menu lists them. Cheapest falsifier: a
   capture of `-level 856` from your own copy of the game, compared with 850's opening (not yet made). No capture setup is
   named in this repository for it yet; the 2026-08 traces came from the retired Windows setup named in the header.
-- Does anything read the world type in the frontend's copy? Search the unmatched frontend functions for
-  `SBEConfigLevel` offset `+0x10` loads.
 - Which of 511 and 512 holds the submarine? [Career links](../saves/career-links.md) opens 511 from slot 62 and 512 from
   slot 61 (links 46 and 47), but the submarine section of [MSL scripting](scripting/msl-scripting.md) puts the submarine
   in 512. Cheapest falsifier: in the shipped `.msl` text of folders 511 and 512, find where the submarine's `Dive` and

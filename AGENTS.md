@@ -17,9 +17,11 @@ carries the content and commit rules below that apply to them.
 
 ## Cross-project navigation
 
-The [Onslaught Toolkit goal](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/GOAL.md#how-progress-is-measured)
-defines progress, and its [program](https://github.com/dlprentice/Onslaught-Career-Editor/blob/main/PROGRAM.md#cross-project-progress-and-priorities)
-owns the dated cross-project chart and queue. Check current product evidence and follow the maintainer's current direction (see the Toolkit's GOAL.md and PROGRAM.md);
+The canonical cross-repo contribution and ownership map lives in
+[Onslaught CE's `CONTRIBUTING.md`](https://github.com/dlprentice/onslaught-ce/blob/main/CONTRIBUTING.md#where-to-contribute).
+The [onslaught-toolkit goal](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/GOAL.md#how-progress-is-measured)
+and [program](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/PROGRAM.md#cross-project-progress-and-priorities)
+document the toolkit's scope and backlog (not ecosystem-wide steering authority);
 preservation findings and their history stay in this repository.
 
 ## Document headers
@@ -28,7 +30,7 @@ Every new or edited `.md` starts, after its title, with:
 
 ```text
 Status: <state> — <what the document is>
-Last updated: YYYY-MM-DD (<what changed>)
+Last updated: YYYY-MM-DD
 Summary: <one or two sentences>
 ```
 
