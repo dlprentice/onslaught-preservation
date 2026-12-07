@@ -248,7 +248,7 @@ primary and Aug weapons are not in that list. A Missile Pod burst therefore coun
 from its first missile until its last spawns, and the count stays true for 0.4 s in
 the launcher mode and 0.45 s in the salvo mode. Burst-size-1 weapons (both Vulcans)
 never count. `HandleLocks` asks the jet part in jet state 3 (the Battle Engine state word
-at `+0x260` equal to 3; see the [active-weapon count contract](contracts/CBattleEngine__CountFlag9CBySelectionMode__0040dc90.md))
+at `+0x260` equal to 3; see the [active-weapon count contract](contracts/CBattleEngine__CountActiveWeapons__0040dc90.md))
 and the walker part otherwise, so a pod burst during a transform to walker is not seen.
 
 ## September 27 walker recheck
