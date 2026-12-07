@@ -512,8 +512,9 @@ and
 `tools/aya_archive_inventory.py` in Onslaught-Career-Editor is the
 tracked fail-closed envelope/top-level observer. It rejects overruns and unknown
 raw-stream admission, records exact chunk geometry, and labels embedded CMSH
-bodies candidate-only. `tools/aya_corpus_chunk_inventory.py` supplies corpus
-aggregation. Cross-platform comparison tools add PC/Xbox geometry evidence but
+bodies candidate-only. Historical `tools/aya_corpus_chunk_inventory.py` (cited at commit
+[`843c86e`](https://github.com/dlprentice/Onslaught-Career-Editor/tree/843c86e06810c8fce953226ccebd41bf2cf74473)) supplied corpus
+aggregation before corpus-level inventory moved into `tools/content_inventory.py`. Cross-platform comparison tools add PC/Xbox geometry evidence but
 do not turn differing payloads into decoded semantics.
 `tools/cmsh_animation_usage_census.py` in Onslaught-Career-Editor
 adds the guarded WRES/physics/named-MESH/loose-CMSH join and structurally parses

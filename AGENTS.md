@@ -19,8 +19,8 @@ carries the content and commit rules below that apply to them.
 
 The canonical cross-repo contribution and ownership map lives in
 [Onslaught CE's `CONTRIBUTING.md`](https://github.com/dlprentice/onslaught-ce/blob/main/CONTRIBUTING.md#where-to-contribute).
-The [onslaught-toolkit goal](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/GOAL.md#how-progress-is-measured)
-and [program](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/PROGRAM.md#cross-project-progress-and-priorities)
+The [onslaught-toolkit goal](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/GOAL.md)
+and [program](https://github.com/dlprentice/onslaught-toolkit/blob/main/docs/PROGRAM.md)
 document the toolkit's scope and backlog (not ecosystem-wide steering authority);
 preservation findings and their history stay in this repository.
 
